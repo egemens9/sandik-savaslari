@@ -265,17 +265,53 @@
   .book-item b { color: #fcd34d; }
   .hint-chip {
     background: rgba(16,185,129,0.14); border: 1px solid #10b981; color: #a7f3d0;
-    border-radius: 9px; padding: 6px 10px; font-size: 11px; margin-bottom: 8px; text-align: center; font-weight: 600;
+    border-radius: 10px; padding: 8px 10px; font-size: 11.2px; margin-bottom: 9px; text-align: left; font-weight: 600; line-height: 1.35;
+  }
+  .hint-chip.warn {
+    background: rgba(245,158,11,0.15); border-color: #f59e0b; color: #fde68a;
+  }
+  .hint-chip.danger {
+    background: rgba(220,38,38,0.18); border-color: #ef4444; color: #fecaca;
+  }
+  .card-wrap { position: relative; display: flex; flex-direction: column; }
+  .card-wrap .game-card { flex: 1; }
+  .card-badge-tip {
+    position: absolute; top: -8px; left: 6px; z-index: 5;
+    background: #f59e0b; color: #0f172a; font-size: 8.5px; font-weight: 900;
+    padding: 2px 7px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    pointer-events: none; letter-spacing: 0.2px;
+  }
+  .card-badge-tip.bonus { background: #10b981; color: #052e16; }
+  .card-badge-tip.lock { background: #ef4444; color: #fff; }
+  .card-info-btn {
+    position: absolute; bottom: 26px; right: 5px; z-index: 6;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(15,23,42,0.86); color: #fcd34d; border: 1px solid #f59e0b;
+    font-size: 11px; font-weight: 900; padding: 0; line-height: 20px; text-align: center;
+  }
+  .card-wrap.recommended .game-card {
+    box-shadow: 0 0 0 2.5px #f59e0b, 0 8px 18px rgba(245,158,11,0.28);
+  }
+  .card-wrap.first-bounce {
+    animation: floatY 1.8s ease-in-out infinite;
+  }
+  .icon-btn.hint-on {
+    background: #78350f; border-color: #f59e0b; color: #fef3c7;
+  }
+  .leader-tag {
+    display: inline-block; background: #f59e0b; color: #0f172a;
+    font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px; margin-left: 6px;
   }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:10px; color:#10b981;">ONLINE</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:10px; color:#10b981;">ONLINE</span> <span id="appVersion" style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.4</span></div>
     <div class="topbar-actions">
-      <button class="icon-btn" onclick="openTutorial(0)">🎬 Nasıl?</button>
-      <button class="icon-btn" onclick="openRulebook()">📖 Kural</button>
+      <button class="icon-btn hint-on" id="btnHintToggle" onclick="toggleHintMode()" title="Yardımcılı El İpuçları">💡</button>
+      <button class="icon-btn" onclick="openTutorial(0)">🎬</button>
+      <button class="icon-btn" onclick="openRulebook()">📖</button>
       <button class="icon-btn" id="btnSound" onclick="toggleSound()">🔊</button>
       <button class="icon-btn" id="btnLeave" style="display:none" onclick="leaveRoom()">🚪</button>
     </div>
@@ -446,6 +482,18 @@
       <button class="btn-secondary" id="tutPrev" onclick="stepTutorial(-1)">← Geri</button>
       <button class="btn-primary" id="tutNext" style="padding:11px; font-size:14px;" onclick="stepTutorial(1)">İleri →</button>
     </div>
+  </div>
+</div>
+
+<!-- KART DETAY / NE İŞE YARAR MODALI -->
+<div class="overlay" id="overlayCardInfo">
+  <div class="modal anim-pop">
+    <div style="font-size:40px;" id="ciIco">🃏</div>
+    <h2 id="ciTitle">Kart Adı</h2>
+    <div id="ciBadges" style="margin:6px 0;"></div>
+    <p id="ciDesc" style="text-align:left; background:#0f172a; padding:10px 12px; border-radius:10px; border:1px solid #334155;"></p>
+    <p id="ciTip" style="text-align:left; background:rgba(245,158,11,0.14); padding:9px 11px; border-radius:10px; border:1px solid #f59e0b; color:#fef3c7; font-size:12px;"></p>
+    <button class="btn-primary" style="margin-top:8px;" onclick="closeCardInfo()">👍 Anladım</button>
   </div>
 </div>
 
@@ -696,28 +744,126 @@ function render() {
   bar.className = 'turn-status' + (isMyTurn ? ' my-turn' : '');
   document.getElementById('turnInfoText').textContent = isMyTurn ? '⭐ SENİN SIRAN!' : (s.pendingReaction ? `⚡ ${s.pendingReaction.reactorName} tepki veriyor...` : `Sıra: ${curName}`);
   document.getElementById('cardsLeftText').textContent = `Hamle: ${s.movesUsed}/2`;
-  const hint = document.getElementById('hintChip');
-  if (hint) hint.style.display = isMyTurn ? 'block' : 'none';
 
-  const grid = document.getElementById('handGrid');
-  grid.innerHTML = '';
-  (me?.hand || []).forEach(c => {
+  // Yardımcılı El — Akıllı Koç Kutusu
+  const hint = document.getElementById('hintChip');
+  if (hint) {
+    if (hintMode && isMyTurn && me) {
+      const tip = computeTurnCoach(s, me);
+      hint.className = 'hint-chip' + (tip.tone ? ' ' + tip.tone : '');
+      hint.innerHTML = tip.html;
+      hint.style.display = 'block';
+    } else if (hintMode && !isMyTurn && s.phase === 'playing') {
+      hint.className = 'hint-chip';
+      hint.innerHTML = `👀 Sıra <strong>${curName}</strong>'da. Elindeki <strong style="color:#fcd34d;">?</strong> butonlarıyla kartlarını inceleyebilirsin.`;
+      hint.style.display = 'block';
+    } else {
+      hint.style.display = 'none';
+    }
+  }
+
+  // En iyi kart önerisini belirle
+  const myHand = me?.hand || [];
+  const opps = s.players.filter(p => p.id !== s.meId);
+  const topOpp = opps.slice().sort((a, b) => b.score - a.score)[0];
+  const minScore = Math.min(...s.players.map(p => p.score));
+
+  function evaluateCard(c) {
     const can = isMyTurn && s.movesUsed < 2 &&
       c.kind !== 'reaction_cancel' && c.kind !== 'reaction_reflect' &&
       !(c.type === 'vaat' && (me.score === 0 || me.banVaat)) &&
       !(c.type === 'kulis' && (me.banKulis || s.gundem?.type === 'no_kulis')) &&
       !(s.gundem?.type === 'no_social' && c.social);
 
+    let priority = 0;
+    let tipText = '';
+    let tipClass = '';
+
+    if (c.kind === 'reaction_cancel' || c.kind === 'reaction_reflect') {
+      tipText = '⚡ ANLIK TEPKİ';
+    } else if (me && me.score === 0 && c.type === 'vaat') {
+      tipText = '🔒 5 Oy’da açılır'; tipClass = 'lock';
+    } else if (s.gundem?.type === 'no_kulis' && c.type === 'kulis') {
+      tipText = '🔒 Yasak'; tipClass = 'lock';
+    } else if (s.gundem?.type === 'no_social' && c.social) {
+      tipText = '🔒 Ağ çöktü'; tipClass = 'lock';
+    } else if (can) {
+      if (c.type === 'vaat') {
+        priority = c.pts || 3;
+        if (c.tag === 'proje' && me.leader.id === 'muteahhit') {
+          priority += 3; tipText = '🔥 +2 BONUS!'; tipClass = 'bonus';
+        } else if (me.leader.id === 'bagimsiz' && me.score === minScore) {
+          priority += 3; tipText = '🔥 +2 BONUS!'; tipClass = 'bonus';
+        } else if (c.gamble) {
+          priority = 4; tipText = '🎲 Riskli';
+        }
+      } else {
+        priority = 4;
+        if (topOpp && topOpp.score >= s.targetPts - 12 && (c.kind === 'target_dmg' || c.kind === 'top_dmg' || c.kind === 'target_swap_shift' || c.kind === 'target_steal_pts')) {
+          priority = 11; tipText = `⭐ ${topOpp.name}'ı durdur!`;
+        } else if (me.leader.id === 'kulis_kurdu' && (c.kind === 'target_steal_card' || c.kind === 'target_deal')) {
+          priority = 10; tipText = '🔥 +2 BONUS!'; tipClass = 'bonus';
+        }
+      }
+    }
+    return { can, priority, tipText, tipClass };
+  }
+
+  const evals = myHand.map(c => evaluateCard(c));
+  let bestIdx = -1;
+  let bestPri = 0;
+  if (hintMode && isMyTurn) {
+    evals.forEach((ev, i) => {
+      if (ev.can && ev.priority > bestPri) { bestPri = ev.priority; bestIdx = i; }
+    });
+  }
+
+  const grid = document.getElementById('handGrid');
+  grid.innerHTML = '';
+  myHand.forEach((c, idx) => {
+    const ev = evals[idx];
+    const isBest = idx === bestIdx;
+    const isFirstGuide = hintMode && isMyTurn && s.round === 1 && s.movesUsed === 0 && isBest;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'card-wrap' + (isBest ? ' recommended' : '') + (isFirstGuide ? ' first-bounce' : '');
+
+    if (hintMode) {
+      let badgeLabel = ev.tipText;
+      let badgeCls = ev.tipClass;
+      if (isFirstGuide) { badgeLabel = '👇 Buradan başla!'; badgeCls = ''; }
+      else if (isBest && !badgeLabel) { badgeLabel = '⭐ ÖNERİLEN HAMLE'; badgeCls = ''; }
+      if (badgeLabel) {
+        const tag = document.createElement('span');
+        tag.className = 'card-badge-tip' + (badgeCls ? ' ' + badgeCls : '');
+        tag.textContent = badgeLabel;
+        wrap.appendChild(tag);
+      }
+    }
+
     const b = document.createElement('button');
-    b.className = `game-card ${c.type}` + (can ? '' : ' disabled-card');
-    b.disabled = !can;
+    b.className = `game-card ${c.type}` + (ev.can ? '' : ' disabled-card');
+    b.disabled = !ev.can;
     b.onclick = () => onCardClick(c);
     b.innerHTML = `
       <div class="gc-top"><span>${c.type === 'vaat' ? 'VAAT' : 'KULİS'}</span><span class="gc-pill">${c.badge}</span></div>
       <div class="gc-body"><div class="gc-ico">${c.ico}</div><div class="gc-title">${c.title}</div><div class="gc-effect">${c.eff}</div></div>
-      <div class="gc-footer">${can ? 'OYNA ▸' : (c.kind?.startsWith('reaction_') ? 'Anlık Tepki Kartı' : 'Bekle')}</div>
+      <div class="gc-footer">${ev.can ? 'OYNA ▸' : (c.kind?.startsWith('reaction_') ? 'Anlık Tepki Kartı' : 'Bekle')}</div>
     `;
-    grid.appendChild(b);
+    wrap.appendChild(b);
+
+    // ? Kart detay / ipucu butonu
+    const infoBtn = document.createElement('button');
+    infoBtn.className = 'card-info-btn';
+    infoBtn.textContent = '?';
+    infoBtn.title = 'Bu kart ne işe yarar?';
+    infoBtn.onclick = (e) => {
+      e.stopPropagation();
+      openCardInfo(c);
+    };
+    wrap.appendChild(infoBtn);
+
+    grid.appendChild(wrap);
   });
 
   document.getElementById('btnPassDraw').disabled = !isMyTurn || s.movesUsed > 0 || s.passed;
@@ -761,11 +907,14 @@ function onCardClick(card) {
     document.getElementById('targetDesc').textContent = `${card.eff} — Hedef seç:`;
     const box = document.getElementById('targetButtons');
     box.innerHTML = '';
-    roomState.players.forEach(p => {
-      if (p.id === roomState.meId) return;
+    const others = roomState.players.filter(p => p.id !== roomState.meId);
+    const maxOppScore = Math.max(...others.map(p => p.score));
+    others.forEach(p => {
       const b = document.createElement('button');
       b.className = 'target-btn';
-      b.innerHTML = `<span>${p.isBot ? '🤖' : '👤'} ${p.name}</span><span style="color:#fcd34d">${p.score} Oy</span>`;
+      const isLeader = hintMode && p.score === maxOppScore && maxOppScore > 0;
+      const leaderBadge = isLeader ? '<span class="leader-tag">👑 LİDER</span>' : '';
+      b.innerHTML = `<span>${p.isBot ? '🤖' : '👤'} ${p.name}${leaderBadge}</span><span style="color:#fcd34d">${p.score} Oy</span>`;
       b.onclick = () => {
         document.getElementById('overlayTarget').classList.remove('active');
         sendWS({ type: 'play_card', cardUid: pendingCard.uid, targetId: p.id });
@@ -781,6 +930,77 @@ function onCardClick(card) {
 function closeTarget() {
   pendingCard = null;
   document.getElementById('overlayTarget').classList.remove('active');
+}
+
+// ============ YARDIMCILI EL (AKILLI OYUN KOÇU) ============
+let hintMode = localStorage.getItem('ss_hint_mode') !== '0';
+
+function updateHintBtn() {
+  const b = document.getElementById('btnHintToggle');
+  if (!b) return;
+  b.classList.toggle('hint-on', hintMode);
+  b.textContent = hintMode ? '💡' : '🔌';
+}
+function toggleHintMode() {
+  hintMode = !hintMode;
+  try { localStorage.setItem('ss_hint_mode', hintMode ? '1' : '0'); } catch (_) {}
+  updateHintBtn();
+  showToast(hintMode ? '💡 <strong>Yardımcılı El Açık:</strong> Kart ve hamle önerileri gösteriliyor.' : '🔌 <strong>Yardımcılı El Kapalı.</strong>');
+  if (roomState) render();
+}
+
+function computeTurnCoach(s, me) {
+  const left = 2 - s.movesUsed;
+  const opps = s.players.filter(p => p.id !== me.id).sort((a, b) => b.score - a.score);
+  const top = opps[0];
+
+  if (me.score === 0) {
+    return { tone: 'danger', html: '⚠️ <strong>Baraj Altındasın (0 Oy):</strong> Vaat kartı oynayamazsın. Kulis kartı atarak veya Gündem bekleyerek <strong>5 Oy</strong>’a çık!' };
+  }
+  if (s.gundem?.type === 'no_kulis') {
+    return { tone: 'warn', html: `🤐 <strong>Seçim Yasakları!</strong> Bu tur Kulis kapalı. Elindeki <strong>Yeşil Vaat</strong> kartlarını oyna (${left} hamle).` };
+  }
+  if (s.gundem?.type === 'half_vaat') {
+    return { tone: 'warn', html: `🏝️ <strong>Bayram Tatili:</strong> Vaatler yarı puan veriyor! Bu tur Kulis/Sabotaj veya Pas (+1 kart) daha mantıklı.` };
+  }
+  if (top && top.score >= s.targetPts - 10) {
+    return { tone: 'danger', html: `🚨 <strong>${top.name} (${top.score} Oy) kazanmak üzere!</strong> Kulis/Sabotaj kartlarıyla onu aşağı çek!` };
+  }
+  if (s.movesUsed === 0) {
+    return { tone: '', html: `💡 <strong>Bu Elde Ne Yapabilirim?</strong> Parlayan <strong>⭐ önerilen karta</strong> dokun (${left} hamle) veya <em>Pas Geç</em> ile +1 kart çek.` };
+  }
+  return { tone: '', html: `💡 <strong>${left} hamle hakkın kaldı!</strong> İstersen 1 kart daha oyna veya <em>Turu Bitir</em>’e bas.` };
+}
+
+function openCardInfo(card) {
+  document.getElementById('ciIco').textContent = card.ico;
+  document.getElementById('ciTitle').textContent = card.title;
+  const color = card.type === 'vaat' ? '#047857' : '#b91c1c';
+  document.getElementById('ciBadges').innerHTML =
+    `<span style="background:${color}; color:#fff; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">${card.type === 'vaat' ? 'YEŞİL • VAAT KARTI' : 'KIRMIZI • KULİS / SABOTAJ'} • ${card.badge}</span>`;
+  document.getElementById('ciDesc').innerHTML = `<strong>Ne İşe Yarar?</strong><br>${card.eff}`;
+
+  let tip = 'Sıra sendeyken üstüne dokunarak oynayabilirsin.';
+  if (card.kind === 'reaction_cancel') {
+    tip = '⚡ <strong>Anlık Tepki Kartı!</strong> Sıra sende olmasa bile elinde sakla. Rakibin güçlü bir kart oynadığı an ekranında iptal penceresi açılır!';
+  } else if (card.kind === 'reaction_reflect') {
+    tip = '🛡️ <strong>Savunma Kartı!</strong> Biri sana sabotaj attığında otomatik devreye girer; saldırıyı bozup -2 Oy geri yansıtır!';
+  } else if (card.gamble) {
+    tip = '🎲 <strong>Yüksek Risk:</strong> %50 şansla +8 Oy kazandırır, %50 şansla -2 Oy kaybettirir. Gerideysen harika bir kumar!';
+  } else if (card.debtNext) {
+    tip = '⏱️ <strong>Dikkat:</strong> Şimdi +7 Oy verir ama bir sonraki turun başında -3 Oy geri gider. Zafere 7 puan kaldıysa hemen oyna!';
+  } else if (card.tag === 'proje') {
+    tip = '🏗️ <strong>Proje Kartı:</strong> Eğer liderin <em>Müteahhit Dostu</em> ise bu karttan <strong>+2 ekstra Oy</strong> alırsın!';
+  } else if (card.social) {
+    tip = '🌐 <strong>Sosyal Medya Kartı:</strong> <em>Sosyal Medya Çöktü</em> gündemi varken bu kart kullanılamaz.';
+  } else if (card.kind?.startsWith('target_')) {
+    tip = '👑 <strong>Hedefli Hamle:</strong> Oynadığında rakip listesi açılır; en yüksek oylu rakibi (Lider) seçmen önerilir.';
+  }
+  document.getElementById('ciTip').innerHTML = `💡 ${tip}`;
+  document.getElementById('overlayCardInfo').classList.add('active');
+}
+function closeCardInfo() {
+  document.getElementById('overlayCardInfo').classList.remove('active');
 }
 
 // ============ ANİMASYONLU ÖĞRETİCİ & KURAL KİTAPÇIĞI ============
@@ -870,6 +1090,7 @@ function closeRulebook() {
 }
 
 // Sayfa açıldığında kayıtlı isim ve ?room= parametresini doldur
+updateHintBtn();
 document.getElementById('inpName').value = savedName();
 const urlRoom = new URLSearchParams(location.search).get('room');
 if (urlRoom) {
