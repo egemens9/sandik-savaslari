@@ -197,16 +197,123 @@
     color: #fff; border-radius: 12px; padding: 10px 12px; z-index: 80;
     box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-size: 12px;
   }
-  .toast.show { display: block; }
+  .toast {
+    display: none; position: fixed; top: 54px; left: 50%; transform: translateX(-50%);
+    width: calc(100% - 28px); max-width: 460px; background: #0f172a; border: 2px solid var(--gold);
+    color: #fff; border-radius: 12px; padding: 10px 12px; z-index: 80;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-size: 12px;
+  }
+  .toast.show { display: block; animation: slideDown 0.28s ease-out; }
+
+  /* ANİMASYONLAR */
+  @keyframes slideDown {
+    from { opacity: 0; transform: translate(-50%, -18px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+  }
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.86); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+    50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+  }
+  @keyframes barFillAnim {
+    0% { width: 18%; }
+    65% { width: 92%; }
+    100% { width: 100%; }
+  }
+  .anim-float { animation: floatY 2.4s ease-in-out infinite; display: inline-block; }
+  .anim-pop { animation: popIn 0.28s ease-out; }
+  .turn-status.my-turn { animation: pulseGlow 2s infinite; }
+
+  /* ÖĞRETİCİ SLAYT (CAROUSEL) */
+  .tut-stage {
+    background: #0f172a; border: 1.5px solid #334155; border-radius: 14px;
+    padding: 18px 12px; margin: 10px 0 12px 0; min-height: 155px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .tut-bar { width: 88%; height: 12px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 10px; border: 1px solid #475569; }
+  .tut-bar-inner { height: 100%; background: linear-gradient(90deg, #10b981, #f59e0b); animation: barFillAnim 2.2s ease-in-out infinite; }
+  .tut-dots { display: flex; gap: 6px; justify-content: center; margin: 8px 0 12px 0; }
+  .tut-dot { width: 8px; height: 8px; border-radius: 50%; background: #475569; }
+  .tut-dot.active { width: 22px; border-radius: 999px; background: var(--gold); }
+  .tut-pair { display: flex; gap: 10px; justify-content: center; align-items: center; }
+  .tut-mini {
+    border-radius: 10px; padding: 10px 12px; font-weight: 900; font-size: 12px; color: #fff;
+    min-width: 102px; text-align: center;
+  }
+  .tut-mini.green { background: #047857; border: 2px solid #34d399; }
+  .tut-mini.red { background: #b91c1c; border: 2px solid #f87171; }
+  .tut-mini.amber { background: #b45309; border: 2px solid #fcd34d; }
+
+  /* KURAL KİTAPÇIĞI */
+  .book-card {
+    background: var(--bg-card); border-left: 4px solid var(--gold);
+    border-radius: 11px; padding: 11px 13px; margin-bottom: 10px; font-size: 12px; line-height: 1.45;
+  }
+  .book-card h4 { margin: 0 0 5px 0; color: var(--gold-light); font-size: 13px; }
+  .book-list { display: grid; gap: 6px; margin-top: 6px; }
+  .book-item {
+    background: #0f172a; border: 1px solid #334155; border-radius: 8px;
+    padding: 6px 9px; font-size: 11px;
+  }
+  .book-item b { color: #fcd34d; }
+  .hint-chip {
+    background: rgba(16,185,129,0.14); border: 1px solid #10b981; color: #a7f3d0;
+    border-radius: 10px; padding: 8px 10px; font-size: 11.2px; margin-bottom: 9px; text-align: left; font-weight: 600; line-height: 1.35;
+  }
+  .hint-chip.warn {
+    background: rgba(245,158,11,0.15); border-color: #f59e0b; color: #fde68a;
+  }
+  .hint-chip.danger {
+    background: rgba(220,38,38,0.18); border-color: #ef4444; color: #fecaca;
+  }
+  .card-wrap { position: relative; display: flex; flex-direction: column; }
+  .card-wrap .game-card { flex: 1; }
+  .card-badge-tip {
+    position: absolute; top: -8px; left: 6px; z-index: 5;
+    background: #f59e0b; color: #0f172a; font-size: 8.5px; font-weight: 900;
+    padding: 2px 7px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    pointer-events: none; letter-spacing: 0.2px;
+  }
+  .card-badge-tip.bonus { background: #10b981; color: #052e16; }
+  .card-badge-tip.lock { background: #ef4444; color: #fff; }
+  .card-info-btn {
+    position: absolute; bottom: 26px; right: 5px; z-index: 6;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(15,23,42,0.86); color: #fcd34d; border: 1px solid #f59e0b;
+    font-size: 11px; font-weight: 900; padding: 0; line-height: 20px; text-align: center;
+  }
+  .card-wrap.recommended .game-card {
+    box-shadow: 0 0 0 2.5px #f59e0b, 0 8px 18px rgba(245,158,11,0.28);
+  }
+  .card-wrap.first-bounce {
+    animation: floatY 1.8s ease-in-out infinite;
+  }
+  .icon-btn.hint-on {
+    background: #78350f; border-color: #f59e0b; color: #fef3c7;
+  }
+  .leader-tag {
+    display: inline-block; background: #f59e0b; color: #0f172a;
+    font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px; margin-left: 6px;
+  }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:10px; color:#10b981;">ONLINE</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:10px; color:#10b981;">ONLINE</span> <span id="appVersion" style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.4</span></div>
     <div class="topbar-actions">
+      <button class="icon-btn hint-on" id="btnHintToggle" onclick="toggleHintMode()" title="Yardımcılı El İpuçları">💡</button>
+      <button class="icon-btn" onclick="openTutorial(0)">🎬</button>
+      <button class="icon-btn" onclick="openRulebook()">📖</button>
       <button class="icon-btn" id="btnSound" onclick="toggleSound()">🔊</button>
-      <button class="icon-btn" id="btnLeave" style="display:none" onclick="leaveRoom()">🚪 Çık</button>
+      <button class="icon-btn" id="btnLeave" style="display:none" onclick="leaveRoom()">🚪</button>
     </div>
   </div>
 
@@ -236,12 +343,58 @@
     </div>
 
     <div class="panel" style="font-size:12px; color:#cbd5e1; line-height:1.45;">
-      <h3>📖 Hızlı Kurallar</h3>
-      • <strong>2–3 kişi:</strong> 45 Oy | <strong>4–8 kişi:</strong> 50 Oy (%50+1 Barajı).<br>
-      • Her tur 1 <strong>Gündem</strong> açılır; sırası gelen maks. <strong>2 kart</strong> oynar veya <em>Pas (+1 Kart)</em> geçer.<br>
-      • <strong>Son Dakika Altyazısı:</strong> Rakibin hamlesini kendi telefonundan anında iptal et!<br>
-      • <strong>0 Puan:</strong> Elenmezsin! Baraj Altı Muhalefet olarak sabotajla geri dön.
+      <h3>📖 İlk Defa mı Oynuyorsun?</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">
+        <button class="btn-secondary" onclick="openTutorial(0)" style="background:#1e3a8a; border:1px solid #60a5fa; font-size:12.5px;">🎬 Animasyonlu Tur</button>
+        <button class="btn-secondary" onclick="openRulebook()" style="font-size:12.5px;">📖 Kural Kitapçığı</button>
+      </div>
     </div>
+  </div>
+
+  <!-- KURAL KİTAPÇIĞI EKRANI -->
+  <div class="screen" id="screenRulebook">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı</h2>
+      <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
+    </div>
+
+    <div class="book-card">
+      <h4>🎯 Oyunun Amacı (%50+1 Barajı)</h4>
+      <strong>2–3 kişide 45 Oy</strong>, <strong>4–8 kişide 50 Oy</strong> puanına ilk ulaşan lider <em>Balkon Konuşması</em> yapar ve kazanır!
+    </div>
+
+    <div class="book-card" style="border-left-color:#10b981;">
+      <h4>🔄 Bir Tur Nasıl Oynanır? (4 Adım)</h4>
+      <div class="book-list">
+        <div class="book-item"><b>1. Gündem Açılır:</b> Her turun başında tüm masayı etkileyen 1 Turuncu Gündem kartı otomatik açılır.</div>
+        <div class="book-item"><b>2. Hamle Yap (Maks. 2 Kart):</b> Sırası gelen oyuncu elinden en fazla 2 kart oynar (Vaat veya Kulis). Kart oynamazsa <em>Pas Geç (+1 Kart)</em> yapabilir.</div>
+        <div class="book-item"><b>3. Son Dakika Tepkisi:</b> Rakibinde <em>Son Dakika Altyazısı</em> veya <em>Sandık Müşahidi</em> varsa kendi ekranında anlık iptal penceresi çıkar!</div>
+        <div class="book-item"><b>4. El Yenileme:</b> Tur bitince otomatik 1 Vaat + 1 Kulis çekilir (el limiti 6 kart).</div>
+      </div>
+    </div>
+
+    <div class="book-card" style="border-left-color:#ef4444;">
+      <h4>⚠️ Baraj Altı Kuralı (Elenme Yok!)</h4>
+      Puanın <strong>0'a düşerse</strong> oyundan elenmezsin! <em>Baraj Altı Muhalefet</em> olursun: Vaat kartı oynayamazsın ama Kulis kartlarıyla rakipleri vurup Gündem'den puan toplayarak <strong>5 Oy</strong>'a çıkınca geri dönersin.
+    </div>
+
+    <div class="book-card" style="border-left-color:#3b82f6;">
+      <h4>👤 8 Lider Kartı &amp; Özel Güçleri</h4>
+      <div class="book-list">
+        <div class="book-item"><b>📢 Daimi Ana Muhalefet:</b> Turda 1 kez rakibin yüksek vaadini (≥4) yarıya düşürür.</div>
+        <div class="book-item"><b>🏗️ Müteahhit Dostu:</b> Proje, Metro, Kanal, Uzay vaatlerinden +2 ekstra Oy alır.</div>
+        <div class="book-item"><b>📱 Sosyal Medya Fenomeni:</b> Negatif Gündem krizlerinden etkilenmez; her 3 turda +2 Oy alır.</div>
+        <div class="book-item"><b>🦊 Kulis Kurdu:</b> Kart çaldığında veya pazarlık yaptığında +2 ekstra Oy alır.</div>
+        <div class="book-item"><b>🎤 Popülist Karizma:</b> Tur sonunda elinde ≤2 kart kalırsa +3 Oy kazanır.</div>
+        <div class="book-item"><b>📊 Teknokrat Ekonomist:</b> Dolar krizinden yarı yarıya (-1) etkilenir.</div>
+        <div class="book-item"><b>🚇 Belediye Yıldızı:</b> Her kendi tur başında garantili +1 Oy alır.</div>
+        <div class="book-item"><b>🃏 Sürpriz Bağımsız:</b> En düşük puandayken oynadığı her Vaat +2 ekstra Oy verir.</div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="openTutorial(0)">🎬 Animasyonlu Anlatımı İzle</button>
+    <div style="height:8px"></div>
+    <button class="btn-secondary" onclick="closeRulebook()">👍 Oyuna Dön</button>
   </div>
 
   <!-- LOBİ EKRANI -->
@@ -298,6 +451,7 @@
       <span id="turnInfoText">-</span>
       <span id="cardsLeftText">Hamle: 0/2</span>
     </div>
+    <div class="hint-chip" id="hintChip" style="display:none">💡 Sıra sende! Oynamak istediğin karta dokun (en fazla 2 kart) veya Pas Geç (+1 kart).</div>
 
     <div class="hand-grid" id="handGrid"></div>
 
@@ -310,6 +464,36 @@
       <h3 style="margin-bottom:5px; font-size:11.5px;">📰 Kulis Günlüğü (Oda: <span id="gameRoomCode">----</span>)</h3>
       <div class="log-box" id="logBox"></div>
     </div>
+  </div>
+</div>
+
+<!-- ANİMASYONLU ÖĞRETİCİ (NASIL OYNANIR?) -->
+<div class="overlay" id="overlayTutorial">
+  <div class="modal anim-pop">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span id="tutStepLabel" style="font-size:11px; font-weight:800; color:#94a3b8;">ADIM 1 / 5</span>
+      <button class="icon-btn" onclick="closeTutorial(true)">✕ Kapat</button>
+    </div>
+    <h2 id="tutTitle" style="margin-top:8px;">🎯 Hedef: %50+1 Barajı</h2>
+    <div class="tut-stage" id="tutStage"></div>
+    <p id="tutDesc" style="min-height:42px;">-</p>
+    <div class="tut-dots" id="tutDots"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <button class="btn-secondary" id="tutPrev" onclick="stepTutorial(-1)">← Geri</button>
+      <button class="btn-primary" id="tutNext" style="padding:11px; font-size:14px;" onclick="stepTutorial(1)">İleri →</button>
+    </div>
+  </div>
+</div>
+
+<!-- KART DETAY / NE İŞE YARAR MODALI -->
+<div class="overlay" id="overlayCardInfo">
+  <div class="modal anim-pop">
+    <div style="font-size:40px;" id="ciIco">🃏</div>
+    <h2 id="ciTitle">Kart Adı</h2>
+    <div id="ciBadges" style="margin:6px 0;"></div>
+    <p id="ciDesc" style="text-align:left; background:#0f172a; padding:10px 12px; border-radius:10px; border:1px solid #334155;"></p>
+    <p id="ciTip" style="text-align:left; background:rgba(245,158,11,0.14); padding:9px 11px; border-radius:10px; border:1px solid #f59e0b; color:#fef3c7; font-size:12px;"></p>
+    <button class="btn-primary" style="margin-top:8px;" onclick="closeCardInfo()">👍 Anladım</button>
   </div>
 </div>
 
@@ -561,25 +745,125 @@ function render() {
   document.getElementById('turnInfoText').textContent = isMyTurn ? '⭐ SENİN SIRAN!' : (s.pendingReaction ? `⚡ ${s.pendingReaction.reactorName} tepki veriyor...` : `Sıra: ${curName}`);
   document.getElementById('cardsLeftText').textContent = `Hamle: ${s.movesUsed}/2`;
 
-  const grid = document.getElementById('handGrid');
-  grid.innerHTML = '';
-  (me?.hand || []).forEach(c => {
+  // Yardımcılı El — Akıllı Koç Kutusu
+  const hint = document.getElementById('hintChip');
+  if (hint) {
+    if (hintMode && isMyTurn && me) {
+      const tip = computeTurnCoach(s, me);
+      hint.className = 'hint-chip' + (tip.tone ? ' ' + tip.tone : '');
+      hint.innerHTML = tip.html;
+      hint.style.display = 'block';
+    } else if (hintMode && !isMyTurn && s.phase === 'playing') {
+      hint.className = 'hint-chip';
+      hint.innerHTML = `👀 Sıra <strong>${curName}</strong>'da. Elindeki <strong style="color:#fcd34d;">?</strong> butonlarıyla kartlarını inceleyebilirsin.`;
+      hint.style.display = 'block';
+    } else {
+      hint.style.display = 'none';
+    }
+  }
+
+  // En iyi kart önerisini belirle
+  const myHand = me?.hand || [];
+  const opps = s.players.filter(p => p.id !== s.meId);
+  const topOpp = opps.slice().sort((a, b) => b.score - a.score)[0];
+  const minScore = Math.min(...s.players.map(p => p.score));
+
+  function evaluateCard(c) {
     const can = isMyTurn && s.movesUsed < 2 &&
       c.kind !== 'reaction_cancel' && c.kind !== 'reaction_reflect' &&
       !(c.type === 'vaat' && (me.score === 0 || me.banVaat)) &&
       !(c.type === 'kulis' && (me.banKulis || s.gundem?.type === 'no_kulis')) &&
       !(s.gundem?.type === 'no_social' && c.social);
 
+    let priority = 0;
+    let tipText = '';
+    let tipClass = '';
+
+    if (c.kind === 'reaction_cancel' || c.kind === 'reaction_reflect') {
+      tipText = '⚡ ANLIK TEPKİ';
+    } else if (me && me.score === 0 && c.type === 'vaat') {
+      tipText = '🔒 5 Oy’da açılır'; tipClass = 'lock';
+    } else if (s.gundem?.type === 'no_kulis' && c.type === 'kulis') {
+      tipText = '🔒 Yasak'; tipClass = 'lock';
+    } else if (s.gundem?.type === 'no_social' && c.social) {
+      tipText = '🔒 Ağ çöktü'; tipClass = 'lock';
+    } else if (can) {
+      if (c.type === 'vaat') {
+        priority = c.pts || 3;
+        if (c.tag === 'proje' && me.leader.id === 'muteahhit') {
+          priority += 3; tipText = '🔥 +2 BONUS!'; tipClass = 'bonus';
+        } else if (me.leader.id === 'bagimsiz' && me.score === minScore) {
+          priority += 3; tipText = '🔥 +2 BONUS!'; tipClass = 'bonus';
+        } else if (c.gamble) {
+          priority = 4; tipText = '🎲 Riskli';
+        }
+      } else {
+        priority = 4;
+        if (topOpp && topOpp.score >= s.targetPts - 12 && (c.kind === 'target_dmg' || c.kind === 'top_dmg' || c.kind === 'target_swap_shift' || c.kind === 'target_steal_pts')) {
+          priority = 11; tipText = `⭐ ${topOpp.name}'ı durdur!`;
+        } else if (me.leader.id === 'kulis_kurdu' && (c.kind === 'target_steal_card' || c.kind === 'target_deal')) {
+          priority = 10; tipText = '🔥 +2 BONUS!'; tipClass = 'bonus';
+        }
+      }
+    }
+    return { can, priority, tipText, tipClass };
+  }
+
+  const evals = myHand.map(c => evaluateCard(c));
+  let bestIdx = -1;
+  let bestPri = 0;
+  if (hintMode && isMyTurn) {
+    evals.forEach((ev, i) => {
+      if (ev.can && ev.priority > bestPri) { bestPri = ev.priority; bestIdx = i; }
+    });
+  }
+
+  const grid = document.getElementById('handGrid');
+  grid.innerHTML = '';
+  myHand.forEach((c, idx) => {
+    const ev = evals[idx];
+    const isBest = idx === bestIdx;
+    const isFirstGuide = hintMode && isMyTurn && s.round === 1 && s.movesUsed === 0 && isBest;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'card-wrap' + (isBest ? ' recommended' : '') + (isFirstGuide ? ' first-bounce' : '');
+
+    if (hintMode) {
+      let badgeLabel = ev.tipText;
+      let badgeCls = ev.tipClass;
+      if (isFirstGuide) { badgeLabel = '👇 Buradan başla!'; badgeCls = ''; }
+      else if (isBest && !badgeLabel) { badgeLabel = '⭐ ÖNERİLEN HAMLE'; badgeCls = ''; }
+      if (badgeLabel) {
+        const tag = document.createElement('span');
+        tag.className = 'card-badge-tip' + (badgeCls ? ' ' + badgeCls : '');
+        tag.textContent = badgeLabel;
+        wrap.appendChild(tag);
+      }
+    }
+
     const b = document.createElement('button');
-    b.className = `game-card ${c.type}` + (can ? '' : ' disabled-card');
-    b.disabled = !can;
+    b.className = `game-card ${c.type}` + (ev.can ? '' : ' disabled-card');
+    b.disabled = !ev.can;
     b.onclick = () => onCardClick(c);
     b.innerHTML = `
       <div class="gc-top"><span>${c.type === 'vaat' ? 'VAAT' : 'KULİS'}</span><span class="gc-pill">${c.badge}</span></div>
       <div class="gc-body"><div class="gc-ico">${c.ico}</div><div class="gc-title">${c.title}</div><div class="gc-effect">${c.eff}</div></div>
-      <div class="gc-footer">${can ? 'OYNA ▸' : (c.kind?.startsWith('reaction_') ? 'Anlık Tepki Kartı' : 'Bekle')}</div>
+      <div class="gc-footer">${ev.can ? 'OYNA ▸' : (c.kind?.startsWith('reaction_') ? 'Anlık Tepki Kartı' : 'Bekle')}</div>
     `;
-    grid.appendChild(b);
+    wrap.appendChild(b);
+
+    // ? Kart detay / ipucu butonu
+    const infoBtn = document.createElement('button');
+    infoBtn.className = 'card-info-btn';
+    infoBtn.textContent = '?';
+    infoBtn.title = 'Bu kart ne işe yarar?';
+    infoBtn.onclick = (e) => {
+      e.stopPropagation();
+      openCardInfo(c);
+    };
+    wrap.appendChild(infoBtn);
+
+    grid.appendChild(wrap);
   });
 
   document.getElementById('btnPassDraw').disabled = !isMyTurn || s.movesUsed > 0 || s.passed;
@@ -623,11 +907,14 @@ function onCardClick(card) {
     document.getElementById('targetDesc').textContent = `${card.eff} — Hedef seç:`;
     const box = document.getElementById('targetButtons');
     box.innerHTML = '';
-    roomState.players.forEach(p => {
-      if (p.id === roomState.meId) return;
+    const others = roomState.players.filter(p => p.id !== roomState.meId);
+    const maxOppScore = Math.max(...others.map(p => p.score));
+    others.forEach(p => {
       const b = document.createElement('button');
       b.className = 'target-btn';
-      b.innerHTML = `<span>${p.isBot ? '🤖' : '👤'} ${p.name}</span><span style="color:#fcd34d">${p.score} Oy</span>`;
+      const isLeader = hintMode && p.score === maxOppScore && maxOppScore > 0;
+      const leaderBadge = isLeader ? '<span class="leader-tag">👑 LİDER</span>' : '';
+      b.innerHTML = `<span>${p.isBot ? '🤖' : '👤'} ${p.name}${leaderBadge}</span><span style="color:#fcd34d">${p.score} Oy</span>`;
       b.onclick = () => {
         document.getElementById('overlayTarget').classList.remove('active');
         sendWS({ type: 'play_card', cardUid: pendingCard.uid, targetId: p.id });
@@ -645,12 +932,175 @@ function closeTarget() {
   document.getElementById('overlayTarget').classList.remove('active');
 }
 
+// ============ YARDIMCILI EL (AKILLI OYUN KOÇU) ============
+let hintMode = localStorage.getItem('ss_hint_mode') !== '0';
+
+function updateHintBtn() {
+  const b = document.getElementById('btnHintToggle');
+  if (!b) return;
+  b.classList.toggle('hint-on', hintMode);
+  b.textContent = hintMode ? '💡' : '🔌';
+}
+function toggleHintMode() {
+  hintMode = !hintMode;
+  try { localStorage.setItem('ss_hint_mode', hintMode ? '1' : '0'); } catch (_) {}
+  updateHintBtn();
+  showToast(hintMode ? '💡 <strong>Yardımcılı El Açık:</strong> Kart ve hamle önerileri gösteriliyor.' : '🔌 <strong>Yardımcılı El Kapalı.</strong>');
+  if (roomState) render();
+}
+
+function computeTurnCoach(s, me) {
+  const left = 2 - s.movesUsed;
+  const opps = s.players.filter(p => p.id !== me.id).sort((a, b) => b.score - a.score);
+  const top = opps[0];
+
+  if (me.score === 0) {
+    return { tone: 'danger', html: '⚠️ <strong>Baraj Altındasın (0 Oy):</strong> Vaat kartı oynayamazsın. Kulis kartı atarak veya Gündem bekleyerek <strong>5 Oy</strong>’a çık!' };
+  }
+  if (s.gundem?.type === 'no_kulis') {
+    return { tone: 'warn', html: `🤐 <strong>Seçim Yasakları!</strong> Bu tur Kulis kapalı. Elindeki <strong>Yeşil Vaat</strong> kartlarını oyna (${left} hamle).` };
+  }
+  if (s.gundem?.type === 'half_vaat') {
+    return { tone: 'warn', html: `🏝️ <strong>Bayram Tatili:</strong> Vaatler yarı puan veriyor! Bu tur Kulis/Sabotaj veya Pas (+1 kart) daha mantıklı.` };
+  }
+  if (top && top.score >= s.targetPts - 10) {
+    return { tone: 'danger', html: `🚨 <strong>${top.name} (${top.score} Oy) kazanmak üzere!</strong> Kulis/Sabotaj kartlarıyla onu aşağı çek!` };
+  }
+  if (s.movesUsed === 0) {
+    return { tone: '', html: `💡 <strong>Bu Elde Ne Yapabilirim?</strong> Parlayan <strong>⭐ önerilen karta</strong> dokun (${left} hamle) veya <em>Pas Geç</em> ile +1 kart çek.` };
+  }
+  return { tone: '', html: `💡 <strong>${left} hamle hakkın kaldı!</strong> İstersen 1 kart daha oyna veya <em>Turu Bitir</em>’e bas.` };
+}
+
+function openCardInfo(card) {
+  document.getElementById('ciIco').textContent = card.ico;
+  document.getElementById('ciTitle').textContent = card.title;
+  const color = card.type === 'vaat' ? '#047857' : '#b91c1c';
+  document.getElementById('ciBadges').innerHTML =
+    `<span style="background:${color}; color:#fff; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">${card.type === 'vaat' ? 'YEŞİL • VAAT KARTI' : 'KIRMIZI • KULİS / SABOTAJ'} • ${card.badge}</span>`;
+  document.getElementById('ciDesc').innerHTML = `<strong>Ne İşe Yarar?</strong><br>${card.eff}`;
+
+  let tip = 'Sıra sendeyken üstüne dokunarak oynayabilirsin.';
+  if (card.kind === 'reaction_cancel') {
+    tip = '⚡ <strong>Anlık Tepki Kartı!</strong> Sıra sende olmasa bile elinde sakla. Rakibin güçlü bir kart oynadığı an ekranında iptal penceresi açılır!';
+  } else if (card.kind === 'reaction_reflect') {
+    tip = '🛡️ <strong>Savunma Kartı!</strong> Biri sana sabotaj attığında otomatik devreye girer; saldırıyı bozup -2 Oy geri yansıtır!';
+  } else if (card.gamble) {
+    tip = '🎲 <strong>Yüksek Risk:</strong> %50 şansla +8 Oy kazandırır, %50 şansla -2 Oy kaybettirir. Gerideysen harika bir kumar!';
+  } else if (card.debtNext) {
+    tip = '⏱️ <strong>Dikkat:</strong> Şimdi +7 Oy verir ama bir sonraki turun başında -3 Oy geri gider. Zafere 7 puan kaldıysa hemen oyna!';
+  } else if (card.tag === 'proje') {
+    tip = '🏗️ <strong>Proje Kartı:</strong> Eğer liderin <em>Müteahhit Dostu</em> ise bu karttan <strong>+2 ekstra Oy</strong> alırsın!';
+  } else if (card.social) {
+    tip = '🌐 <strong>Sosyal Medya Kartı:</strong> <em>Sosyal Medya Çöktü</em> gündemi varken bu kart kullanılamaz.';
+  } else if (card.kind?.startsWith('target_')) {
+    tip = '👑 <strong>Hedefli Hamle:</strong> Oynadığında rakip listesi açılır; en yüksek oylu rakibi (Lider) seçmen önerilir.';
+  }
+  document.getElementById('ciTip').innerHTML = `💡 ${tip}`;
+  document.getElementById('overlayCardInfo').classList.add('active');
+}
+function closeCardInfo() {
+  document.getElementById('overlayCardInfo').classList.remove('active');
+}
+
+// ============ ANİMASYONLU ÖĞRETİCİ & KURAL KİTAPÇIĞI ============
+let prevScreenBeforeBook = 'screenHome';
+let tutIdx = 0;
+
+const TUT_SLIDES = [
+  {
+    title: '🎯 Hedef: %50+1 Barajı',
+    stage: `<div class="anim-float" style="font-size:44px;">🗳️🏆</div>
+            <div style="font-size:13px; font-weight:800; color:#fcd34d; margin-top:4px;">2–3 kişi: 45 Oy &nbsp;|&nbsp; 4–8 kişi: 50 Oy</div>
+            <div class="tut-bar"><div class="tut-bar-inner"></div></div>`,
+    desc: 'Bu hedefe ilk ulaşan lider <strong>Balkon Konuşması</strong> yapar ve seçimi kazanır!'
+  },
+  {
+    title: '📺 Adım 1: Gündem Açılır',
+    stage: `<div class="tut-mini amber anim-float">📺<br>DOLAR KRİZİ!<br><span style="font-size:10px; font-weight:600;">Herkes -3 Oy</span></div>`,
+    desc: 'Her turun başında tüm masayı etkileyen <strong>1 Turuncu Gündem</strong> kartı otomatik açılır.'
+  },
+  {
+    title: '🎁 Adım 2: Maks. 2 Kart Oyna',
+    stage: `<div class="tut-pair">
+              <div class="tut-mini green anim-float">🎁<br>VAAT<br>+5 OY</div>
+              <div style="font-weight:900; color:#94a3b8;">veya</div>
+              <div class="tut-mini red anim-float" style="animation-delay:0.4s">🔥<br>KULİS<br>-5 OY</div>
+            </div>`,
+    desc: 'Sıran gelince kartına dokun: <strong>Yeşil Vaat</strong> puan artırır, <strong>Kırmızı Kulis</strong> rakibi düşürür!'
+  },
+  {
+    title: '⚡ Adım 3: Son Dakika İptali!',
+    stage: `<div style="background:#991b1b; border:2px solid #fcd34d; border-radius:10px; padding:10px 14px; font-weight:900; font-size:12px;" class="anim-pop">
+              <span style="background:#fcd34d; color:#0f172a; padding:2px 6px; border-radius:4px; margin-right:6px;">SON DAKİKA</span>
+              RAKİBİN HAMLESİ İPTAL! 🛑
+            </div>`,
+    desc: 'Elinde <strong>Son Dakika Altyazısı</strong> varsa, rakip oynadığı an kendi ekranında iptal butonu çıkar!'
+  },
+  {
+    title: '⚠️ 0 Puan = Elenme Yok!',
+    stage: `<div style="display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px;">
+              <span style="color:#ef4444;">0 Oy</span>
+              <span class="anim-float" style="color:#fcd34d;">➔</span>
+              <span style="color:#10b981;">5+ Oy (Döndün!)</span>
+            </div>`,
+    desc: 'Puanın 0 olursa <strong>Baraj Altı Muhalefet</strong> olursun; sabotaj ve gündemle geri dönebilirsin!'
+  }
+];
+
+function renderTutorial() {
+  const s = TUT_SLIDES[tutIdx];
+  document.getElementById('tutStepLabel').textContent = `ADIM ${tutIdx + 1} / ${TUT_SLIDES.length}`;
+  document.getElementById('tutTitle').textContent = s.title;
+  document.getElementById('tutStage').innerHTML = s.stage;
+  document.getElementById('tutDesc').innerHTML = s.desc;
+  document.getElementById('tutDots').innerHTML = TUT_SLIDES.map((_, i) =>
+    `<span class="tut-dot ${i === tutIdx ? 'active' : ''}"></span>`
+  ).join('');
+  document.getElementById('tutPrev').disabled = tutIdx === 0;
+  document.getElementById('tutNext').textContent = tutIdx === TUT_SLIDES.length - 1 ? '🚀 Başla!' : 'İleri →';
+}
+function openTutorial(startAt = 0) {
+  tutIdx = startAt;
+  renderTutorial();
+  document.getElementById('overlayTutorial').classList.add('active');
+}
+function stepTutorial(delta) {
+  if (delta > 0 && tutIdx === TUT_SLIDES.length - 1) {
+    closeTutorial(true);
+    return;
+  }
+  tutIdx = Math.max(0, Math.min(TUT_SLIDES.length - 1, tutIdx + delta));
+  renderTutorial();
+}
+function closeTutorial(markSeen) {
+  document.getElementById('overlayTutorial').classList.remove('active');
+  if (markSeen) {
+    try { localStorage.setItem('ss_tutorial_seen', '1'); } catch (_) {}
+  }
+}
+
+function openRulebook() {
+  const act = document.querySelector('.screen.active');
+  if (act && act.id !== 'screenRulebook') prevScreenBeforeBook = act.id;
+  showScreen('screenRulebook');
+}
+function closeRulebook() {
+  showScreen(prevScreenBeforeBook || 'screenHome');
+}
+
 // Sayfa açıldığında kayıtlı isim ve ?room= parametresini doldur
+updateHintBtn();
 document.getElementById('inpName').value = savedName();
 const urlRoom = new URLSearchParams(location.search).get('room');
 if (urlRoom) {
   document.getElementById('inpCode').value = urlRoom.toUpperCase();
 }
+try {
+  if (!localStorage.getItem('ss_tutorial_seen')) {
+    setTimeout(() => openTutorial(0), 350);
+  }
+} catch (_) {}
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
