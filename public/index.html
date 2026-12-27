@@ -254,7 +254,52 @@
   .cs-box.kulis { background: linear-gradient(145deg, #dc2626, #7f1d1d); border-color: #fca5a5; }
   .cs-box.block { background: linear-gradient(145deg, #991b1b, #0f172a); border-color: #fcd34d; box-shadow: 0 0 0 4px rgba(252,211,77,0.4), 0 20px 55px rgba(0,0,0,0.85); }
   .cs-box.gundem, .cs-box.win { background: linear-gradient(145deg, #d97706, #78350f); border-color: #fcd34d; }
-  .cs-ico { font-size: 50px; margin-bottom: 4px; animation: popIn 0.35s ease-out; }
+  .cs-ico { font-size: 54px; margin-bottom: 4px; display: inline-block; animation: popIn 0.35s ease-out; }
+  .cs-ico.ico-drive { animation: icoDrive 1.3s ease-in-out infinite; }
+  .cs-ico.ico-hammer { animation: icoHammer 0.42s ease-in-out infinite; transform-origin: bottom right; }
+  .cs-ico.ico-launch { animation: icoLaunch 1.2s ease-in-out infinite; }
+  .cs-ico.ico-money { animation: icoSpinPop 0.9s ease-in-out infinite; }
+  .cs-ico.ico-thunder { animation: icoThunder 0.55s ease-in-out infinite; }
+  .cs-ico.ico-slam { animation: icoSlam 0.6s ease-out 2; }
+  .cs-box.block::after {
+    content: ''; position: absolute; inset: -6px; border-radius: 24px;
+    border: 3px solid #fcd34d; pointer-events: none; animation: shockRing 0.9s ease-out 2;
+  }
+  .cs-box { position: relative; }
+  @keyframes icoDrive {
+    0% { transform: translateX(-26px) rotate(-3deg); }
+    45% { transform: translateX(0) rotate(0deg); }
+    65% { transform: translateX(4px) rotate(1deg); }
+    100% { transform: translateX(26px) rotate(-2deg); }
+  }
+  @keyframes icoHammer {
+    0%, 100% { transform: rotate(-18deg) translateY(0); }
+    50% { transform: rotate(22deg) translateY(6px); }
+  }
+  @keyframes icoLaunch {
+    0% { transform: translateY(10px) scale(0.95); }
+    50% { transform: translateY(-16px) scale(1.12); }
+    100% { transform: translateY(10px) scale(0.95); }
+  }
+  @keyframes icoSpinPop {
+    0%, 100% { transform: scale(1) rotate(-6deg); }
+    50% { transform: scale(1.22) rotate(8deg); }
+  }
+  @keyframes icoThunder {
+    0%, 100% { transform: translateX(0) scale(1); filter: brightness(1); }
+    25% { transform: translateX(-4px) scale(1.08); filter: brightness(1.5); }
+    50% { transform: translateX(4px) scale(0.98); filter: brightness(1); }
+    75% { transform: translateX(-2px) scale(1.06); filter: brightness(1.4); }
+  }
+  @keyframes icoSlam {
+    0% { transform: scale(1.8); }
+    60% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shockRing {
+    0% { transform: scale(0.96); opacity: 0.95; }
+    100% { transform: scale(1.18); opacity: 0; }
+  }
   .cs-title { font-size: 18px; font-weight: 900; margin-bottom: 5px; }
   .cs-delta {
     display: inline-block; background: rgba(0,0,0,0.4); border: 1.5px solid #fcd34d;
@@ -384,12 +429,29 @@
     display: flex; justify-content: space-between; align-items: center;
   }
   .toast {
-    display: none; position: fixed; top: 52px; left: 50%; transform: translateX(-50%);
-    width: calc(100% - 28px); max-width: 460px; background: #0f172a; border: 2px solid var(--gold);
-    color: #fff; border-radius: 12px; padding: 8px 11px; z-index: 80;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-size: 11.5px;
+    display: none; position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    width: calc(100% - 28px); max-width: 460px; background: rgba(15,23,42,0.96); border: 2px solid var(--gold);
+    color: #fff; border-radius: 12px; padding: 9px 12px; z-index: 80;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.65); font-size: 11.5px; pointer-events: none;
   }
-  .toast.show { display: block; animation: slideDown 0.25s ease-out; }
+  .toast.show { display: block; animation: slideUp 0.25s ease-out; }
+  @keyframes slideUp { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+  .joker-bar {
+    background: linear-gradient(135deg, #4c1d95 0%, #1e1b4b 100%);
+    border: 1.5px solid #c084fc; border-radius: 11px; padding: 7px 10px;
+    margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .joker-info { font-size: 10.5px; color: #ede9fe; line-height: 1.25; }
+  .joker-info strong { color: #fde68a; font-size: 11.5px; display: block; }
+  .joker-btn {
+    background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a;
+    font-weight: 900; font-size: 11px; padding: 7px 11px; border-radius: 9px; white-space: nowrap; flex-shrink: 0;
+  }
+  .joker-active-tag {
+    background: #10b981; color: #052e16; font-size: 10px; font-weight: 900;
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
 
   /* ÖĞRETİCİ & KURAL KİTAPÇIĞI */
   .tut-stage {
@@ -446,7 +508,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.7</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.10</span></div>
     <div class="topbar-actions">
       <button class="icon-btn hint-on" id="btnHintToggle" onclick="toggleHintMode()" title="Yardımcılı El">💡</button>
       <button class="icon-btn" onclick="openTutorial(0)">🎬</button>
@@ -485,7 +547,7 @@
       <div class="hero-badge">🌐 CANLI ÇOK OYUNCULU • 2–8 TELEFON • 75 KART</div>
       <h1>SANDIK SAVAŞLARI</h1>
       <p class="sub">HERKES KENDİ TELEFONUNDAN AYNI ANDA!</p>
-      <p class="desc">Selfie kafanı ekle, oda kur, 20 saniyelik turlarla vaat dağıt ve balkon konuşmasına çık!</p>
+      <p class="desc">Torbadan Joker çek, selfie kafanı ekle, 30 saniyelik turlarla yarış ve balkon konuşmasına çık!</p>
     </div>
 
     <div class="panel">
@@ -530,14 +592,14 @@
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="book-card">
-      <h4>🎯 Amaç: %50+1 Barajı</h4>
-      <strong>2–3 kişide 45 Oy</strong>, <strong>4–8 kişide 50 Oy</strong> puanına ilk ulaşan lider <em>Balkon Konuşması</em> yapar!
+      <h4>🎯 Amaç: Sıfırdan %50+1 Barajına!</h4>
+      Herkes <strong>0 Oy</strong> ile başlar! <strong>1. turda</strong> Baraj Altı kilidi çalışmaz; 2. turdan itibaren 0'a düşenler sadece Kulis oynayabilir. <strong>50 Oy</strong> puanına ilk ulaşan lider <em>Balkon Konuşması</em> yapar!
     </div>
     <div class="book-card" style="border-left-color:#10b981;">
-      <h4>⏱️ 20 Saniye Tur Kuralı &amp; Akış</h4>
+      <h4>⏱️ 30 Saniye Tur Kuralı &amp; Akış</h4>
       <div class="book-list">
         <div class="book-item"><b>1. Gündem &amp; Anlatıcı:</b> Her tur ortada yeni tur anonsu ve 1 Gündem kartı çıkar.</div>
-        <div class="book-item"><b>2. 20 Saniye Süre:</b> Her tur geçişinde 2 sn bekleme sonrası maks. <strong>2 kart</strong> oynanır veya <em>Pas (+1 Kart)</em> geçilir. Süre dolarsa sıra otomatik geçer!</div>
+        <div class="book-item"><b>2. 30 Saniye Süre:</b> Her tur geçişinde 2 sn bekleme sonrası maks. <strong>2 kart</strong> oynanır (Joker ile 3!) veya <em>Pas (+1 Kart)</em> geçilir. Süre dolarsa sıra otomatik geçer!</div>
         <div class="book-item"><b>3. Son Dakika İptali:</b> Rakibinde tepki kartı varsa ekranında anında iptal butonu açılır.</div>
         <div class="book-item"><b>4. Baraj Altı (0 Oy):</b> Elenmezsin! Kulis kartlarıyla 5 Oy'a çıkınca geri dönersin.</div>
       </div>
@@ -605,11 +667,15 @@
         <div class="leader-power" id="myLeaderPower">-</div>
       </div>
     </div>
+    <div class="joker-bar" id="jokerBar" style="display:none">
+      <div class="joker-info" id="jokerInfo"></div>
+      <button class="joker-btn" id="btnUseJoker" onclick="onClickUseJoker()">KULLAN</button>
+    </div>
     <div class="turn-status" id="turnStatusBar">
       <div class="ts-row">
         <span id="turnInfoText">-</span>
         <span style="display:flex; gap:6px; align-items:center;">
-          <span class="timer-pill" id="timerText">20s</span>
+          <span class="timer-pill" id="timerText">30s</span>
           <span id="cardsLeftText" style="font-size:11px;">0/2</span>
         </span>
       </div>
@@ -796,31 +862,13 @@ function playTone(freq, dur, type = 'sine', vol = 0.08) {
   } catch (_) {}
 }
 
-function pickNaturalTurkishVoice() {
-  if (!('speechSynthesis' in window)) return null;
-  const voices = window.speechSynthesis.getVoices() || [];
-  const trVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('tr'));
-  if (!trVoices.length) return null;
-  const preferred = trVoices.find(v => /natural|neural|online|google|emel|ahmet|yelda|siri|enhanced|premium/i.test(v.name));
-  return preferred || trVoices[0];
+function speakNarrator() {
+  // Robotik cihaz sesi kapatıldı; yerine sıcak oyun-şovu jingle'ları çalıyor!
 }
 
-function speakNarrator(text) {
-  if (!soundEnabled || !('speechSynthesis' in window)) return;
-  try {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'tr-TR';
-    const best = pickNaturalTurkishVoice();
-    if (best) u.voice = best;
-    u.rate = 0.96;
-    u.pitch = 1.0;
-    u.volume = 0.9;
-    window.speechSynthesis.speak(u);
-  } catch (_) {}
-}
-if ('speechSynthesis' in window) {
-  window.speechSynthesis.onvoiceschanged = () => pickNaturalTurkishVoice();
+function playRoundJingle() {
+  if (!soundEnabled) return;
+  [392, 523, 659, 784].forEach((f, i) => setTimeout(() => playTone(f, 0.16, 'sine', 0.08), i * 85));
 }
 
 function toggleSound() {
@@ -847,46 +895,153 @@ function showRoundBanner(rb) {
   el.classList.remove('show');
   void el.offsetWidth;
   el.classList.add('show');
-  playTone(440, 0.14, 'triangle');
-  setTimeout(() => playTone(587, 0.18, 'triangle'), 120);
-  speakNarrator(`${rb.round}. tur! ${rb.gundemTitle}`);
+  playRoundJingle();
   clearTimeout(window._rbTimer);
   window._rbTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// ============ GERÇEKÇİ TEMATİK SES EFEKTLERİ (WEB AUDIO FOLEY) ============
+function ensureAudio() {
+  if (!soundEnabled) return null;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  } catch (_) { return null; }
+}
+
+function playNoise(dur, filterFreq, filterType = 'bandpass', vol = 0.08, delay = 0, q = 1.2) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const start = ctx.currentTime + delay;
+  const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  const flt = ctx.createBiquadFilter();
+  flt.type = filterType;
+  flt.frequency.setValueAtTime(filterFreq, start);
+  flt.Q.setValueAtTime(q, start);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(vol, start);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  src.connect(flt); flt.connect(g); g.connect(ctx.destination);
+  src.start(start); src.stop(start + dur);
+}
+
+function playSweep(fStart, fEnd, dur, type = 'triangle', vol = 0.08, delay = 0) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const start = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(fStart, start);
+  osc.frequency.exponentialRampToValueAtTime(Math.max(40, fEnd), start + dur);
+  g.gain.setValueAtTime(vol, start);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  osc.connect(g); g.connect(ctx.destination);
+  osc.start(start); osc.stop(start + dur);
+}
+
+function playCarHorn() {
+  // Çift tonlu gerçekçi korna (DÜÜT-DÜÜT!)
+  [0, 0.24].forEach((d) => {
+    playSweep(392, 386, 0.17, 'sawtooth', 0.055, d);
+    playSweep(494, 488, 0.17, 'triangle', 0.075, d);
+  });
+}
+
+function playConstruction() {
+  // İnşaat matkabı / çekiç (TAK-TAK-TAK-TAK)
+  [0, 0.13, 0.26, 0.39, 0.52].forEach((d) => {
+    playNoise(0.065, 950, 'bandpass', 0.11, d, 1.5);
+    playSweep(150, 58, 0.075, 'triangle', 0.1, d);
+  });
+}
+
+function playRocket() {
+  // Roket / Uçak kalkış uğultusu
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  playNoise(0.75, 420, 'bandpass', 0.09, 0, 0.8);
+  playNoise(0.65, 1100, 'highpass', 0.04, 0.1, 0.7);
+  playSweep(110, 520, 0.65, 'triangle', 0.06, 0);
+}
+
+function playCashRegister() {
+  // Kasa sesi (KA-ÇİNG!)
+  playNoise(0.05, 2400, 'highpass', 0.05, 0, 2);
+  playSweep(1318, 1318, 0.22, 'sine', 0.085, 0.06);
+  playSweep(1760, 1760, 0.38, 'sine', 0.08, 0.12);
+}
+
+function playTeaClink() {
+  // İnce belli çay bardağına kaşık şıngırtısı
+  [0, 0.11, 0.22].forEach((d, i) => {
+    playSweep(2450 + i * 110, 2380 + i * 90, 0.13, 'sine', 0.055, d);
+  });
+}
+
+function playThunder() {
+  // Gök gürültüsü
+  playNoise(0.75, 180, 'lowpass', 0.14, 0, 0.7);
+  playNoise(0.45, 90, 'lowpass', 0.12, 0.18, 0.6);
+}
+
+function playCrowdCheer() {
+  // Miting / Balkon alkış ve tezahürat
+  playNoise(0.85, 1200, 'bandpass', 0.065, 0, 0.6);
+  [0, 0.09, 0.18, 0.29, 0.4, 0.52].forEach((d) => playNoise(0.04, 2100, 'bandpass', 0.05, d, 1.8));
+}
+
+function playNewsSting() {
+  // TV Son Dakika / Bloklama efekti (DA-DUM!)
+  playSweep(220, 196, 0.14, 'triangle', 0.1, 0);
+  playSweep(146, 98, 0.34, 'triangle', 0.11, 0.14);
+  playNoise(0.12, 1600, 'bandpass', 0.06, 0.14, 1.4);
+}
+
+function playTweetPop() {
+  playSweep(600, 1280, 0.09, 'sine', 0.075, 0);
+  playSweep(1280, 880, 0.08, 'sine', 0.05, 0.08);
 }
 
 function playCardSound(ev) {
   if (!soundEnabled) return;
   const k = (ev.soundKey || ev.cardId || ev.kind || '').toLowerCase();
-  if (ev.kind === 'block' || k === 'block' || k === 'sondakika' || k === 'musahit') {
-    playTone(659, 0.09, 'triangle', 0.07);
-    setTimeout(() => playTone(523, 0.1, 'triangle', 0.07), 90);
-    setTimeout(() => playTone(196, 0.24, 'triangle', 0.08), 190);
-  } else if (k === 'rocket_win' || k === 'uzay' || k === 'ucak') {
-    [262, 330, 392, 523, 659].forEach((f, i) => setTimeout(() => playTone(f, 0.14, 'triangle', 0.08), i * 65));
-  } else if (['metro','kopru','otoban','toki','stadyum'].includes(k)) {
-    playTone(392, 0.14, 'triangle', 0.07);
-    setTimeout(() => playTone(523, 0.22, 'triangle', 0.08), 130);
+  if (ev.kind === 'block' || ['block','sondakika','musahit','shield','mirror'].includes(k)) {
+    playNewsSting();
+  } else if (['trafik','otoban','otobus'].includes(k)) {
+    playCarHorn();
+  } else if (['toki','metro','kopru','stadyum'].includes(k)) {
+    playConstruction();
+  } else if (['uzay','ucak','rocket_win'].includes(k)) {
+    playRocket();
   } else if (['cay','simit_cay','corba','halk_ekmek'].includes(k)) {
-    playTone(784, 0.11, 'sine', 0.07);
-    setTimeout(() => playTone(1046, 0.19, 'sine', 0.07), 95);
-  } else if (['ikramiye','asgari','self_boost','tutanak'].includes(k)) {
-    playTone(988, 0.09, 'sine', 0.08);
-    setTimeout(() => playTone(1319, 0.22, 'sine', 0.08), 80);
+    playTeaClink();
+  } else if (['ikramiye','asgari','vergi','dolar','benzin','self_boost','tutanak'].includes(k)) {
+    playCashRegister();
+  } else if (['yagmur','catlak','secmen_kaydi','elektrik'].includes(k)) {
+    playThunder();
+  } else if (['miting','balkon','festival','win'].includes(k)) {
+    playCrowdCheer();
+  } else if (['tweet','telefon','wifi','troll','drone'].includes(k)) {
+    playTweetPop();
+  } else if (['sise'].includes(k)) {
+    playSweep(280, 820, 0.09, 'sine', 0.085, 0);
+    playNoise(0.14, 1500, 'bandpass', 0.07, 0.08, 2);
   } else if (['pazarlik','ittifak_davet'].includes(k)) {
-    playTone(440, 0.14, 'sine', 0.07);
-    setTimeout(() => playTone(554, 0.14, 'sine', 0.07), 110);
-    setTimeout(() => playTone(659, 0.22, 'sine', 0.07), 220);
-  } else if (['sise','catlak','secmen_kaydi'].includes(k)) {
-    [330, 277, 415, 220].forEach((f, i) => setTimeout(() => playTone(f, 0.11, 'triangle', 0.06), i * 75));
+    playSweep(440, 554, 0.14, 'sine', 0.07, 0);
+    playSweep(659, 880, 0.22, 'sine', 0.07, 0.13);
   } else if (k === 'timeout') {
-    playTone(392, 0.14, 'sine', 0.06);
-    setTimeout(() => playTone(294, 0.22, 'sine', 0.06), 140);
+    playSweep(420, 260, 0.25, 'triangle', 0.07, 0);
   } else if (k === 'bad_loss' || ev.kind === 'kulis') {
-    playTone(311, 0.14, 'triangle', 0.07);
-    setTimeout(() => playTone(233, 0.24, 'triangle', 0.07), 125);
+    playSweep(320, 140, 0.28, 'triangle', 0.08, 0);
   } else {
-    playTone(523, 0.11, 'sine', 0.07);
-    setTimeout(() => playTone(659, 0.17, 'sine', 0.07), 95);
+    playSweep(523, 784, 0.18, 'sine', 0.07, 0);
   }
 }
 
@@ -905,6 +1060,11 @@ function processEventQueue() {
   if (isPlayingSplash || eventQueue.length === 0) return;
   const ev = eventQueue.shift();
   isPlayingSplash = true;
+  if (ev._isRoundBanner) {
+    showRoundBanner(ev);
+    setTimeout(() => { isPlayingSplash = false; processEventQueue(); }, 2600);
+    return;
+  }
   showCardSplash(ev);
   updateLastActionStrip(ev);
   playCardSound(ev);
@@ -937,7 +1097,17 @@ function showCardSplash(ev) {
   const box = document.getElementById('csBox');
   const cls = ev.kind === 'block' ? 'block' : ev.kind === 'kulis' ? 'kulis' : ev.kind === 'vaat' ? 'vaat' : 'gundem';
   box.className = 'cs-box ' + cls;
-  document.getElementById('csIco').textContent = ev.ico || '🃏';
+  const icoEl = document.getElementById('csIco');
+  icoEl.textContent = ev.ico || '🃏';
+  const cid = (ev.cardId || ev.soundKey || '').toLowerCase();
+  let icoAnim = '';
+  if (ev.kind === 'block' || ['block','shield','mirror','sondakika','musahit'].includes(cid)) icoAnim = 'ico-slam';
+  else if (['trafik','otoban','otobus'].includes(cid)) icoAnim = 'ico-drive';
+  else if (['toki','metro','kopru','stadyum'].includes(cid)) icoAnim = 'ico-hammer';
+  else if (['uzay','ucak','rocket_win'].includes(cid)) icoAnim = 'ico-launch';
+  else if (['ikramiye','asgari','vergi','dolar','benzin','self_boost','tutanak'].includes(cid)) icoAnim = 'ico-money';
+  else if (['yagmur','catlak','secmen_kaydi','elektrik','tweet','troll'].includes(cid)) icoAnim = 'ico-thunder';
+  icoEl.className = 'cs-ico' + (icoAnim ? ' ' + icoAnim : '');
   document.getElementById('csTitle').textContent = ev.title || '';
   const dEl = document.getElementById('csDelta');
   if (ev.deltaText) { dEl.textContent = ev.deltaText; dEl.style.display = 'inline-block'; } else { dEl.style.display = 'none'; }
@@ -1115,8 +1285,8 @@ function startTurnTimerUI() {
       return;
     }
     const remMs = Math.max(0, roomState.turnDeadline - (Date.now() + serverOffsetMs));
-    const remSec = Math.min(20, Math.ceil(remMs / 1000));
-    const pct = Math.max(0, Math.min(100, (remMs / 20000) * 100));
+    const remSec = Math.min(30, Math.ceil(remMs / 1000));
+    const pct = Math.max(0, Math.min(100, (remMs / 30000) * 100));
     const urgent = remSec <= 5;
     if (pill) { pill.textContent = `${remSec}s`; pill.className = 'timer-pill' + (urgent ? ' urgent' : ''); }
     if (fill) { fill.style.width = `${pct}%`; fill.className = 'timer-fill' + (urgent ? ' urgent' : ''); }
@@ -1146,16 +1316,18 @@ function render() {
   const me = s.players.find(p => p.id === s.meId);
   const isHost = s.hostId === s.meId;
 
-  if (s.phase === 'playing' && s.roundBanner && s.roundBanner.id !== lastRoundBannerId) {
-    lastRoundBannerId = s.roundBanner.id;
-    showRoundBanner(s.roundBanner);
-  }
-
   if (s.recentEvents && s.recentEvents.length) {
     enqueueEvents(s.recentEvents);
   } else if (s.lastEvent && s.lastEvent.id !== lastEventId) {
     lastEventId = s.lastEvent.id;
     enqueueEvents([s.lastEvent]);
+  }
+
+  // Yeni tur anonsunu kart animasyonlarının ARKASINA sıraya koy (üst üste binmez!)
+  if (s.phase === 'playing' && s.roundBanner && s.roundBanner.id !== lastRoundBannerId) {
+    lastRoundBannerId = s.roundBanner.id;
+    eventQueue.push({ _isRoundBanner: true, ...s.roundBanner });
+    processEventQueue();
   }
 
   if (s.phase === 'lobby') {
@@ -1194,24 +1366,25 @@ function render() {
   const sb = document.getElementById('scoreboard');
   sb.innerHTML = '';
   s.players.forEach(p => {
-    const pct = Math.min(100, Math.round((p.score / s.targetPts) * 100));
+    const isHidden = p.score === null;
+    const pct = isHidden ? 50 : Math.min(100, Math.round((p.score / s.targetPts) * 100));
     const el = document.createElement('div');
     el.className = 'sb-item' + (p.isCurrent ? ' current' : '') + (p.score === 0 ? ' baraj' : '');
-    const status = p.score === 0 ? '⚠️ Baraj Altı' : `${p.handCount} kart`;
+    const status = isHidden ? '🤫 Gizli Sandık' : ((p.score === 0 && s.round > 1) ? '⚠️ Baraj Altı' : `${p.handCount} kart`);
     const bans = (p.banKulis ? ' 🚫Kulis' : '') + (p.banVaat ? ' 🚫Vaat' : '');
     let popHtml = '';
-    if (prevScores[p.id] !== undefined && prevScores[p.id] !== p.score) {
+    if (!isHidden && prevScores[p.id] !== undefined && prevScores[p.id] !== p.score) {
       const diff = p.score - prevScores[p.id];
       popHtml = `<span class="score-pop ${diff > 0 ? 'pos' : 'neg'}">${diff > 0 ? '+' : ''}${diff}</span>`;
     }
-    prevScores[p.id] = p.score;
+    if (!isHidden) prevScores[p.id] = p.score;
     el.innerHTML = `
       ${popHtml}
       <div class="sb-top">
         <span class="sb-left"><span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span><span class="sb-name">${p.name}</span></span>
-        <span class="sb-score">${p.score}</span>
+        <span class="sb-score">${isHidden ? '???' : p.score}</span>
       </div>
-      <div class="sb-bar"><div class="sb-bar-fill" style="width:${pct}%"></div></div>
+      <div class="sb-bar"><div class="sb-bar-fill" style="width:${pct}%${isHidden ? '; background:#475569;' : ''}"></div></div>
       <div class="sb-meta">${p.leader.ico} ${p.leader.name} • ${status}${bans}</div>
     `;
     sb.appendChild(el);
@@ -1234,13 +1407,43 @@ function render() {
 
   const isMyTurn = s.currentPlayerId === s.meId && !curPlayerObj?.isBot && !s.pendingReaction && s.phase === 'playing';
   const canActNow = isMyTurn && !isLocked;
+  const maxM = me?.maxMoves || 2;
+
+  // JOKER KARTI ÇUBUĞU
+  const jBar = document.getElementById('jokerBar');
+  const jInfo = document.getElementById('jokerInfo');
+  const jBtn = document.getElementById('btnUseJoker');
+  if (jBar && me && me.joker) {
+    jBar.style.display = 'flex';
+    const actTags = [];
+    if (me.activeDoubleVaat) actTags.push('✨ 2X Vaat');
+    if (me.activeDoubleDmg) actTags.push('💥 -2X Hasar');
+    if (me.activeShield) actTags.push('🛡️ Kalkan');
+    if (me.activeMirror) actTags.push('🪞 Ayna');
+    if (me.hiddenScore) actTags.push('🤫 Gizli Sandık');
+    if ((me.maxMoves || 2) > 2) actTags.push('⚡ 3 Hamle');
+    if (actTags.length) {
+      jInfo.innerHTML = `<strong>Aktif Joker: ${actTags.join(' · ')}</strong>Hamleni yapabilirsin!`;
+      jBtn.style.display = 'none';
+    } else if (me.jokerUsed) {
+      jInfo.innerHTML = `<strong>🎟️ ${me.joker.title}</strong>Kullanıldı.`;
+      jBtn.style.display = 'none';
+    } else {
+      jInfo.innerHTML = `<strong>${me.joker.ico} JOKER: ${me.joker.title}</strong>${me.joker.desc}`;
+      jBtn.style.display = 'inline-block';
+      jBtn.disabled = !canActNow;
+    }
+  } else if (jBar) {
+    jBar.style.display = 'none';
+  }
+
   const curName = curPlayerObj?.name || '-';
   const bar = document.getElementById('turnStatusBar');
   bar.className = 'turn-status' + (isMyTurn ? ' my-turn' : '');
   document.getElementById('turnInfoText').textContent = isMyTurn
     ? (isLocked ? '⏳ TUR GEÇİYOR (2 sn bekle)...' : '⭐ SENİN SIRAN!')
     : (s.pendingReaction ? `⚡ ${s.pendingReaction.reactorName} tepki veriyor...` : (curPlayerObj?.isBot ? `🤖 ${curName} düşünüyor...` : `Sıra: ${curName}`));
-  document.getElementById('cardsLeftText').textContent = `${s.movesUsed}/2`;
+  document.getElementById('cardsLeftText').textContent = `${s.movesUsed}/${maxM}`;
 
   const hint = document.getElementById('hintChip');
   if (hint) {
@@ -1253,7 +1456,7 @@ function render() {
       hint.className = 'hint-chip';
       hint.innerHTML = curPlayerObj?.isBot
         ? `🤖 <strong>${curName}</strong> sırasını oynuyor. Bekle, birazdan sıra sende!`
-        : `👀 Sıra <strong>${curName}</strong>'da (20s süre). Kartlarındaki <strong style="color:#fcd34d;">?</strong> ile bilgi alabilirsin.`;
+        : `👀 Sıra <strong>${curName}</strong>'da (30s süre). Kartlarındaki <strong style="color:#fcd34d;">?</strong> ile bilgi alabilirsin.`;
       hint.style.display = 'block';
     } else {
       hint.style.display = 'none';
@@ -1266,15 +1469,15 @@ function render() {
   const minScore = Math.min(...s.players.map(p => p.score));
 
   const evals = myHand.map(c => {
-    const can = canActNow && s.movesUsed < 2 &&
+    const can = canActNow && s.movesUsed < maxM &&
       c.kind !== 'reaction_cancel' && c.kind !== 'reaction_reflect' &&
-      !(c.type === 'vaat' && (me.score === 0 || me.banVaat)) &&
+      !(c.type === 'vaat' && ((me.score === 0 && s.round > 1) || me.banVaat)) &&
       !(c.type === 'kulis' && (me.banKulis || s.gundem?.type === 'no_kulis')) &&
       !(s.gundem?.type === 'no_social' && c.social);
 
     let priority = 0, tipText = '', tipClass = '';
     if (c.kind === 'reaction_cancel' || c.kind === 'reaction_reflect') { tipText = '⚡ ANLIK TEPKİ'; }
-    else if (me && me.score === 0 && c.type === 'vaat') { tipText = '🔒 5 Oy’da açılır'; tipClass = 'lock'; }
+    else if (me && me.score === 0 && s.round > 1 && c.type === 'vaat') { tipText = '🔒 5 Oy’da açılır'; tipClass = 'lock'; }
     else if (s.gundem?.type === 'no_kulis' && c.type === 'kulis') { tipText = '🔒 Yasak'; tipClass = 'lock'; }
     else if (s.gundem?.type === 'no_social' && c.social) { tipText = '🔒 Ağ çöktü'; tipClass = 'lock'; }
     else if (can) {
@@ -1353,13 +1556,31 @@ function render() {
     ro.classList.remove('active');
   }
 
+  const BALCONY_QUOTES = [
+    '“Anketçiler yine yanıldı, çaylar şirketten!” 🍵',
+    '“Balkon sallandı ama koltuk sapasağlam!” 🏛️',
+    '“İlk 100 günde pazartesileri kaldırıyoruz!” 📅',
+    '“Sandıktan çıkamaz diyenlere drone görüntüsü yollayın!” 🛸',
+    '“Köprüyü sattım demiyorum, değerini buldu diyorum!” 🌉',
+    '“Biz konuşurken rakipler hâlâ eski tweet siliyor!” 🐦',
+    '“Teşekkürler! Çorbalar sıcak, oylar taze!” 🥣',
+    '“Sıradaki proje: Wi-Fi çeken piknik masası!” 📶',
+    '“Mikrofon açıkmış, olsun — zaten kazanacaktık!” 🎙️',
+    '“Bu zaferi sabah 9 toplantılarını uyuyanlara armağan ediyorum!” 😴'
+  ];
+
   const wo = document.getElementById('overlayWin');
   if (s.phase === 'finished') {
     stopTurnTimerUI();
     const w = s.players.find(p => p.id === s.winnerId);
     document.getElementById('winTitle').textContent = `🏆 ${w?.name || ''} KAZANDI!`;
     document.getElementById('winnerHead').innerHTML = renderAvatarInner(w?.avatar, w?.leader?.ico || '👑');
-    document.getElementById('balconyBubble').textContent = `“Teşekkürler! Bu zafer hepimizin!” 🎤`;
+    if (!wo.classList.contains('active')) {
+      const q = BALCONY_QUOTES[Math.floor(Math.random() * BALCONY_QUOTES.length)];
+      document.getElementById('balconyBubble').textContent = q;
+      playCrowdCheer();
+      playRoundJingle();
+    }
     document.getElementById('balconyRail').textContent = `${(w?.name || '').toUpperCase()} • ${w?.score || 0} OY`;
     document.getElementById('winDesc').textContent = `${w?.name || ''} %50+1 Barajını geçip balkon konuşmasına çıktı!`;
     populateConfetti();
@@ -1371,12 +1592,35 @@ function render() {
       </div>`
     ).join('');
     document.getElementById('btnRematch').style.display = isHost ? 'block' : 'none';
-    if (!wo.classList.contains('active')) {
-      wo.classList.add('active');
-      speakNarrator(`Tebrikler ${w?.name || ''}! Balkon konuşması başlıyor!`);
-    }
+    wo.classList.add('active');
   } else {
     wo.classList.remove('active');
+  }
+}
+
+function onClickUseJoker() {
+  if (!roomState) return;
+  const me = roomState.players.find(p => p.id === roomState.meId);
+  if (!me || !me.joker || me.jokerUsed) return;
+  if (me.joker.needsTarget) {
+    document.getElementById('targetIco').textContent = me.joker.ico;
+    document.getElementById('targetTitle').textContent = `JOKER: ${me.joker.title}`;
+    document.getElementById('targetDesc').textContent = `${me.joker.desc} — Hedef seç:`;
+    const box = document.getElementById('targetButtons');
+    box.innerHTML = '';
+    roomState.players.filter(p => p.id !== roomState.meId).forEach(p => {
+      const b = document.createElement('button');
+      b.className = 'target-btn';
+      b.innerHTML = `<span style="display:flex; align-items:center; gap:7px;"><span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span>${p.name}</span><span style="color:#fcd34d">${p.score === null ? '???' : p.score + ' Oy'}</span>`;
+      b.onclick = () => {
+        document.getElementById('overlayTarget').classList.remove('active');
+        sendWS({ type: 'use_joker', targetId: p.id });
+      };
+      box.appendChild(b);
+    });
+    document.getElementById('overlayTarget').classList.add('active');
+  } else {
+    sendWS({ type: 'use_joker' });
   }
 }
 
@@ -1389,12 +1633,14 @@ function onCardClick(card) {
     const box = document.getElementById('targetButtons');
     box.innerHTML = '';
     const others = roomState.players.filter(p => p.id !== roomState.meId);
-    const maxOppScore = Math.max(...others.map(p => p.score));
+    const visScores = others.filter(p => p.score !== null).map(p => p.score);
+    const maxOppScore = visScores.length ? Math.max(...visScores) : -1;
     others.forEach(p => {
       const b = document.createElement('button');
       b.className = 'target-btn';
-      const leaderBadge = (hintMode && p.score === maxOppScore && maxOppScore > 0) ? '<span class="leader-tag">👑 LİDER</span>' : '';
-      b.innerHTML = `<span style="display:flex; align-items:center; gap:7px;"><span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span>${p.name}${leaderBadge}</span><span style="color:#fcd34d">${p.score} Oy</span>`;
+      const leaderBadge = (hintMode && p.score !== null && p.score === maxOppScore && maxOppScore > 0) ? '<span class="leader-tag">👑 LİDER</span>' : '';
+      const scoreLbl = p.score === null ? '???' : `${p.score} Oy`;
+      b.innerHTML = `<span style="display:flex; align-items:center; gap:7px;"><span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span>${p.name}${leaderBadge}</span><span style="color:#fcd34d">${scoreLbl}</span>`;
       b.onclick = () => {
         document.getElementById('overlayTarget').classList.remove('active');
         sendWS({ type: 'play_card', cardUid: pendingCard.uid, targetId: p.id });
@@ -1427,11 +1673,11 @@ function computeTurnCoach(s, me) {
   const left = 2 - s.movesUsed;
   const opps = s.players.filter(p => p.id !== me.id).sort((a, b) => b.score - a.score);
   const top = opps[0];
-  if (me.score === 0) return { tone: 'danger', html: '⚠️ <strong>Baraj Altındasın!</strong> Kulis kartıyla <strong>5 Oy</strong>’a çık!' };
+  if (me.score === 0 && s.round > 1) return { tone: 'danger', html: '⚠️ <strong>Baraj Altındasın!</strong> Kulis kartıyla <strong>5 Oy</strong>’a çık!' };
   if (s.gundem?.type === 'no_kulis') return { tone: 'warn', html: `🤐 <strong>Seçim Yasakları!</strong> Sadece Yeşil Vaat oyna (${left} hamle).` };
   if (s.gundem?.type === 'half_vaat') return { tone: 'warn', html: `🏝️ <strong>Bayram Tatili:</strong> Vaatler yarı puan! Kulis veya Pas (+1 kart) mantıklı.` };
   if (top && top.score >= s.targetPts - 10) return { tone: 'danger', html: `🚨 <strong>${top.name} (${top.score} Oy) kazanmak üzere!</strong> Kulisle durdur!` };
-  if (s.movesUsed === 0) return { tone: '', html: `💡 Parlayan <strong>⭐ karta</strong> dokun (${left} hamle, 20s süre) veya <em>Pas Geç</em>.` };
+  if (s.movesUsed === 0) return { tone: '', html: `💡 Parlayan <strong>⭐ karta</strong> dokun (${left} hamle, 30s süre) veya <em>Pas Geç</em>.` };
   return { tone: '', html: `💡 <strong>${left} hamle hakkın kaldı!</strong> 1 kart daha oyna veya <em>Turu Bitir</em>.` };
 }
 function openCardInfo(card) {
@@ -1454,8 +1700,8 @@ function closeCardInfo() { document.getElementById('overlayCardInfo').classList.
 let prevScreenBeforeBook = 'screenHome';
 let tutIdx = 0;
 const TUT_SLIDES = [
-  { title: '🎯 Hedef: %50+1 Barajı', stage: `<div class="anim-float" style="font-size:44px;">🗳️🏆</div><div style="font-size:12.5px; font-weight:800; color:#fcd34d;">2–3 kişi: 45 Oy | 4–8 kişi: 50 Oy</div><div class="tut-bar"><div class="tut-bar-inner"></div></div>`, desc: 'Bu hedefe ilk ulaşan lider selfie kafasıyla <strong>Balkon Konuşması</strong> yapar!' },
-  { title: '⏱️ 20 Saniye Süre & Anlatıcı', stage: `<div class="tut-mini amber anim-float">📢<br>5. TUR<br><span style="font-size:10px;">⏱️ 20s</span></div>`, desc: 'Her tur ortada anons edilir ve 2 sn bekleme olur. 20 saniyede hamle yapmazsan sıra otomatik geçer!' },
+  { title: '🎯 Hedef: Sıfırdan 50 Oy!', stage: `<div class="anim-float" style="font-size:44px;">🗳️🏆</div><div style="font-size:12.5px; font-weight:800; color:#fcd34d;">0 Oy Başlangıç ➔ 50 Oy Hedef</div><div class="tut-bar"><div class="tut-bar-inner"></div></div>`, desc: 'Herkes <strong>0 Oy</strong> ile başlar (1. turda kilit yok). <strong>50 Oy</strong>’a ilk ulaşan balkon konuşmasına çıkar!' },
+  { title: '⏱️ 30 Saniye Süre & Anlatıcı', stage: `<div class="tut-mini amber anim-float">📢<br>5. TUR<br><span style="font-size:10px;">⏱️ 30s</span></div>`, desc: 'Her tur ortada anons edilir ve 2 sn bekleme olur. 30 saniyede hamle yapmazsan sıra otomatik geçer!' },
   { title: '🎁 Maks. 2 Kart Oyna', stage: `<div class="tut-pair"><div class="tut-mini green anim-float">🎁<br>VAAT<br>+5 OY</div><span style="font-weight:900; color:#94a3b8;">/</span><div class="tut-mini red anim-float" style="animation-delay:0.4s">🔥<br>KULİS<br>-5 OY</div></div>`, desc: 'Kartına dokununca ekranda canlı animasyonu patlar!' },
   { title: '⚡ Son Dakika İptali!', stage: `<div style="background:#991b1b; border:2px solid #fcd34d; border-radius:10px; padding:10px 14px; font-weight:900; font-size:12px;">SON DAKİKA İPTAL! 🛑</div>`, desc: 'Tepki kartın varsa, rakip oynadığı an kendi ekranında iptal butonu çıkar!' },
   { title: '📸 Selfie Kafanla Oyna', stage: `<div style="font-size:42px;" class="anim-float">📸 ➜ 🏛️</div>`, desc: 'Ana menüde selfie resmini ekle; lobide, skorlarda ve zafer balkonunda sen görün!' }
