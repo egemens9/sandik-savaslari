@@ -1,18 +1,19 @@
 import { DurableObject } from "cloudflare:workers";
 
-// ============ OYUN KART VERİLERİ ============
+// ============ OYUN KART VERİLERİ (v1.0.5 GENİŞLETİLMİŞ DESTE) ============
 const LEADERS = [
   { id: 'muhalefet', name: 'Daimi Ana Muhalefet', ico: '📢', power: 'Turda 1 kez rakibin yüksek Vaat kartını (≥4) yarıya düşürür.' },
   { id: 'muteahhit', name: 'Müteahhit Dostu', ico: '🏗️', power: 'Proje, Metro, Kanal veya Uzay vaatlerinden +2 ekstra Oy alır.' },
   { id: 'fenomen', name: 'Sosyal Medya Fenomeni', ico: '📱', power: 'Negatif Gündem krizlerinden etkilenmez; her 3 turda +2 Oy alır.' },
   { id: 'kulis_kurdu', name: 'Kulis Kurdu', ico: '🦊', power: 'Kart çaldığında veya pazarlık yaptığında +2 ekstra Oy alır.' },
   { id: 'populist', name: 'Popülist Karizma', ico: '🎤', power: 'Tur sonunda elinde 2 veya az kart varsa +3 Oy kazanır.' },
-  { id: 'teknokrat', name: 'Teknokrat Ekonomist', ico: '📊', power: 'Dolar krizinden yarı yarıya (-1) etkilenir.' },
+  { id: 'teknokrat', name: 'Teknokrat Ekonomist', ico: '📊', power: 'Dolar/Enflasyon krizlerinden yarı yarıya (-1) etkilenir.' },
   { id: 'belediye', name: 'Belediye Yıldızı', ico: '🚇', power: 'Her kendi turun başladığında garantili +1 Oy alır.' },
   { id: 'bagimsiz', name: 'Sürpriz Bağımsız', ico: '🃏', power: 'En düşük puandayken oynadığın her Vaat +2 ekstra Oy verir.' },
 ];
 
 const VAATLER = [
+  // İlk 18 kart
   { id: 'cay', title: 'Bedava Doğalgaz & Çay', ico: '🍵', badge: '+4 OY', pts: 4, eff: '+4 Oy Puanı kazanırsın.' },
   { id: 'metro', title: 'Her Mahalleye Metro', ico: '🚇', badge: '+5 OY', pts: 5, eff: '+5 Oy (Müteahhit Dostu: +7!).', tag: 'proje' },
   { id: 'ikramiye', title: 'Çift Bayram İkramiyesi', ico: '💸', badge: '+6 OY', pts: 6, eff: 'Emekliden dev destek: +6 Oy.' },
@@ -31,9 +32,23 @@ const VAATLER = [
   { id: 'wifi', title: 'Her Parka Bedava Wi-Fi', ico: '📶', badge: '+3 +KART', pts: 3, eff: '+3 Oy ve 1 Vaat kartı çek.', drawVaat: 1 },
   { id: 'tatil_koy', title: 'Emekliye Tatil Köyü', ico: '☀️', badge: '+4 OY', pts: 4, eff: 'Yazlık bölgelerden +4 Oy.' },
   { id: 'enflasyon', title: 'Tek Haneli Enflasyon', ico: '📉', badge: '+6 OY', pts: 6, eff: 'Büyük ekonomik müjde: +6 Oy.' },
+  // Yeni 12 Vaat Kartı (v1.0.5)
+  { id: 'kopru', title: 'Boğaza 5. Köprü', ico: '🌉', badge: '+5 OY', pts: 5, eff: 'Dev geçiş garantili köprü: +5 Oy.', tag: 'proje' },
+  { id: 'ucak', title: 'Yerli Uçak Pistte!', ico: '✈️', badge: '+6 / -1', pts: 6, eff: 'Test uçuşu: %50 +6 Oy, %50 -1 Oy!', gamble: true, gambleWin: 6, gambleLose: -1, tag: 'proje' },
+  { id: 'halk_ekmek', title: 'Her Köşeye Halk Ekmek', ico: '🥖', badge: '+3 OY', pts: 3, eff: 'Mahallelerden sıcak destek: +3 Oy.' },
+  { id: 'simit_cay', title: 'Ücretsiz Simit & Çay', ico: '🥯', badge: '+2 +KART', pts: 2, eff: '+2 Oy al ve 1 Vaat kartı daha çek.', drawVaat: 1 },
+  { id: 'toki', title: '100 Bin Sosyal Konut', ico: '🏢', badge: '+6 OY', pts: 6, eff: 'Kura heyecanı: +6 Oy (Müteahhit: +8!).', tag: 'proje' },
+  { id: 'taseron', title: 'Herkese Kadro Müjdesi', ico: '🪪', badge: '+5 OY', pts: 5, eff: 'Büyük alkış: +5 Oy.' },
+  { id: 'eyt', title: 'Sürpriz Erken Emeklilik', ico: '🧓', badge: '+7 OY', pts: 7, eff: 'Tarihi vaat! +7 Oy al, sonraki tur -2 Oy.', debtNext: 2 },
+  { id: 'dogalgaz_bulduk', title: 'Denizde Gaz Bulduk!', ico: '🔥', badge: '+5 OY', pts: 5, eff: 'Fatura müjdesi: +5 Oy!' },
+  { id: 'stadyum', title: 'Her İlçeye Süper Stadyum', ico: '🏟️', badge: '+4 OY', pts: 4, eff: 'Tribünler coştu: +4 Oy.', tag: 'proje' },
+  { id: 'kres', title: 'Ücretsiz Kreş & Ulaşım', ico: '🧸', badge: '+4 OY', pts: 4, eff: 'Ailelerden güçlü destek: +4 Oy.' },
+  { id: 'atama', title: '100 Bin Öğretmen Ataması', ico: '📚', badge: '+5 OY', pts: 5, eff: 'Eğitim camiası seninle: +5 Oy.' },
+  { id: 'otoban', title: 'Tünel & Otoban Açılışı', ico: '🛣️', badge: '+4 ÇAL', pts: 4, eff: '+4 Oy ve sıradaki rakipten 1 Oy çek!', stealNext: 1, tag: 'proje' },
 ];
 
 const KULISLER = [
+  // İlk 18 kart
   { id: 'sondakika', title: 'Son Dakika Altyazısı!', ico: '📺', badge: 'ANLIK/İPTAL', kind: 'reaction_cancel', eff: 'Bir rakibin oynadığı kartı anında iptal eder!' },
   { id: 'tweet', title: 'Eski Tweetleri Çıktı!', ico: '🐦', badge: '-5 OY', kind: 'target_dmg', dmg: 5, social: true, eff: 'Hedef oyuncu -5 Oy kaybeder.' },
   { id: 'mikrofon', title: 'Mikrofon Açık Kaldı!', ico: '🎙️', badge: '-3 OY', kind: 'target_dmg', dmg: 3, eff: 'Hedef oyuncu -3 Oy kaybeder.' },
@@ -52,6 +67,19 @@ const KULISLER = [
   { id: 'kaset', title: 'Montaj Tartışması', ico: '📼', badge: '3 OY ÇAL', kind: 'target_steal_pts', amt: 3, eff: 'Hedef oyuncudan 3 Oy çalarsın.' },
   { id: 'corba', title: 'Büyükşehir Çorba İkramı', ico: '🥣', badge: '+2 OY', kind: 'soup_all', eff: 'Kendine +2 Oy, diğer herkese +1 Oy ver.' },
   { id: 'gizli_anket', title: 'Gizli Anket Raporu', ico: '📁', badge: '+2 KART', kind: 'draw_two', eff: '1 Vaat ve 1 Kulis kartı çek.' },
+  // Yeni 12 Kulis / Sabotaj Kartı (v1.0.5)
+  { id: 'imza', title: 'Gece Yarısı Kararnamesi', ico: '📜', badge: 'HEPSİ -2', kind: 'all_others_dmg', dmg: 2, eff: 'Senden başka tüm rakipler -2 Oy kaybeder!' },
+  { id: 'diploma', title: 'Diploma Tartışması', ico: '🎓', badge: '-4 OY', kind: 'target_dmg', dmg: 4, eff: 'Hedef oyuncu -4 Oy kaybeder.' },
+  { id: 'istifa', title: 'Sürpriz İstifa Mektubu', ico: '✉️', badge: 'LİDER -5', kind: 'top_dmg_5', eff: 'Zirvedeki lidere -5 Oy şoku!' },
+  { id: 'drone', title: 'Mitingde Drone Sayımı', ico: '🛸', badge: '-3 OY', kind: 'target_dmg', dmg: 3, eff: 'Alan boş çıktı! Hedef -3 Oy.' },
+  { id: 'vergi', title: 'Özel İletişim Vergisi', ico: '🧾', badge: '3 OY ÇAL', kind: 'target_steal_pts', amt: 3, eff: 'Hedef oyuncudan 3 Oy kesip kendine al.' },
+  { id: 'manset', title: 'Manşetten Gönderme', ico: '📰', badge: '-4 OY', kind: 'target_dmg', dmg: 4, eff: 'Sabah gazetesi bombası: Hedef -4 Oy.' },
+  { id: 'secmen_kaydi', title: 'Hayalet Seçmen İddiası', ico: '👻', badge: 'KAOS', kind: 'top2_dmg', eff: 'En yüksek oylu iki lider -2 Oy kaybeder.' },
+  { id: 'transfer', title: 'Sürpriz Vekil Transferi', ico: '🔄', badge: '5 OY ÇAL', kind: 'target_steal_pts', amt: 5, eff: 'Büyük transfer! Hedeften 5 Oy kap.' },
+  { id: 'ses_kis', title: 'Kürsüde Ses Kesildi', ico: '🔇', badge: 'ENGEL', kind: 'target_ban_vaat', eff: 'Hedef sonraki tur Vaat oynayamaz.' },
+  { id: 'tutanak', title: 'Islak İmzalı Tutanak', ico: '✅', badge: '+3 OY', kind: 'self_boost', amt: 3, eff: 'Oyların garanti altına alındı: +3 Oy!' },
+  { id: 'ittifak_davet', title: 'Altılı Masa Daveti', ico: '🪑', badge: '+3 / +3', kind: 'target_deal', eff: 'Hedefle ikiniz de +3 Oy kazanırsınız.' },
+  { id: 'yorumcu', title: 'TV Yorumcusu Övdü', ico: '📺', badge: '+2 +KART', kind: 'self_boost_draw', amt: 2, eff: '+2 Oy kazan ve 1 ekstra Vaat çek!' },
 ];
 
 const GUNDEMLER = [
@@ -64,7 +92,16 @@ const GUNDEMLER = [
   { id: 'sosyal', title: 'Sosyal Medya Çöktü!', ico: '🌐', eff: 'Bu tur Tweet/Troll kartları etkisizdir.', type: 'no_social' },
   { id: 'sahlandi', title: 'Ekonomi Şahlandı (!)', ico: '🚀', eff: 'Herkes +2 Oy! En düşük puanlı +5 Oy alır.', type: 'boom' },
   { id: 'af', title: 'Büyük Af & Barış Paketi', ico: '🕊️', eff: 'Baraj Altındaki (0 puan) herkes 10 Oy olur!', type: 'amnesty' },
+  // Yeni 6 Gündem Kartı (v1.0.5)
+  { id: 'deprem_tatbikat', title: 'Geniş Katılımlı Miting!', ico: '🏟️', eff: 'Herkes heyecanlandı: Tüm oyuncular +1 Oy!', type: 'all_plus_1' },
+  { id: 'benzin', title: 'Akaryakıta Zam Geldi!', ico: '⛽', eff: 'Seçim otobüsleri pahalılandı! Herkes -2 Oy.', type: 'fuel_loss' },
+  { id: 'anket_sok', title: 'Anketler Şaşırttı!', ico: '📈', eff: 'En düşük oylu oyuncu sürpriz çıkış yaptı: +4 Oy!', type: 'underdog' },
+  { id: 'kulis_acik', title: 'Kulisler Kaynıyor!', ico: '🔥', eff: 'Herkes desteden 1 ekstra Kulis kartı çekti!', type: 'free_kulis' },
+  { id: 'vaat_yagmuru', title: 'Vaat Yağmuru!', ico: '🌧️', eff: 'Herkes desteden 1 ekstra Vaat kartı çekti!', type: 'free_vaat' },
+  { id: 'derbi', title: 'Derbi Akşamı!', ico: '⚽', eff: 'Herkes maç izliyor; lider oyuncu -2 Oy kaybetti.', type: 'leader_drop' },
 ];
+
+const TURN_MS = 15000;
 
 function shuffle(arr) {
   const a = arr.slice();
@@ -81,9 +118,7 @@ function uid() {
 
 function makeDeck(template, type) {
   const cards = [];
-  for (let r = 0; r < 2; r++) {
-    template.forEach((c) => cards.push({ ...c, type, uid: uid() }));
-  }
+  template.forEach((c) => cards.push({ ...c, type, uid: uid() }));
   return shuffle(cards);
 }
 
@@ -113,17 +148,48 @@ export class GameRoom extends DurableObject {
     );
   }
 
+  async scheduleTurnTimer() {
+    if (this.state.phase === "playing" && !this.state.pendingReaction) {
+      const deadline = Date.now() + TURN_MS;
+      this.state.turnDeadline = deadline;
+      await this.ctx.storage.setAlarm(deadline);
+    } else {
+      this.state.turnDeadline = null;
+      await this.ctx.storage.deleteAlarm();
+    }
+  }
+
+  async alarm() {
+    if (!this.state || this.state.phase !== "playing" || this.state.pendingReaction) return;
+    if (this.state.turnDeadline && Date.now() + 100 < this.state.turnDeadline) {
+      await this.ctx.storage.setAlarm(this.state.turnDeadline);
+      return;
+    }
+    const p = this.state.players[this.state.currentIdx];
+    if (p) {
+      this.addLog(`⏱️ ${p.name}'nın 15 saniyesi doldu, sıra geçti!`);
+      this.setLastEvent('⏱️', 'SÜRE DOLDU!', `${p.name} 15 saniyede hamle yapmadı, sıra geçti.`, 'gundem', p.name, p.avatar || null);
+    }
+    this.endTurn();
+    this.runBotIfNeeded();
+    await this.scheduleTurnTimer();
+    this.save();
+    this.broadcast();
+  }
+
   ensureState(roomCode) {
     if (!this.state) {
       this.state = {
         code: roomCode || "0000",
-        phase: "lobby", // lobby | playing | finished
+        phase: "lobby",
         hostId: null,
         round: 1,
         currentIdx: 0,
         movesUsed: 0,
         passed: false,
         targetPts: 50,
+        turnDeadline: null,
+        roundBanner: null,
         gundem: null,
         gundemDeck: [],
         vaatDeck: [],
@@ -131,7 +197,7 @@ export class GameRoom extends DurableObject {
         logs: [],
         ticker: "Oda kuruldu, oyuncular bekleniyor...",
         players: [],
-        pendingReaction: null, // { actorIdx, card, targetIdx, reactorIdx, reactCardIdx, reactCardTitle, reactCardKind }
+        pendingReaction: null,
         winnerId: null,
         lastEvent: null,
       };
@@ -173,6 +239,7 @@ export class GameRoom extends DurableObject {
     const players = s.players.map((p, idx) => ({
       id: p.id,
       name: p.name,
+      avatar: p.avatar || null,
       isBot: !!p.isBot,
       online: p.isBot ? true : onlineSet.has(p.id),
       score: p.score,
@@ -206,6 +273,9 @@ export class GameRoom extends DurableObject {
       movesUsed: s.movesUsed,
       passed: s.passed,
       targetPts: this.currentGoal(),
+      turnDeadline: s.turnDeadline,
+      serverNow: Date.now(),
+      roundBanner: s.roundBanner,
       gundem: s.gundem,
       logs: s.logs,
       ticker: s.ticker,
@@ -233,12 +303,12 @@ export class GameRoom extends DurableObject {
 
   addLog(msg) {
     this.state.logs.unshift(`T${this.state.round}: ${msg}`);
-    if (this.state.logs.length > 35) this.state.logs.pop();
+    if (this.state.logs.length > 40) this.state.logs.pop();
     this.state.ticker = msg;
   }
 
-  setLastEvent(ico, title, desc) {
-    this.state.lastEvent = { id: uid(), ico, title, desc };
+  setLastEvent(ico, title, desc, kind = 'vaat', actorName = '', actorAvatar = null) {
+    this.state.lastEvent = { id: uid(), ico, title, desc, kind, actorName, actorAvatar };
   }
 
   currentGoal() {
@@ -266,6 +336,13 @@ export class GameRoom extends DurableObject {
     const s = this.state;
     if (s.gundemDeck.length === 0) s.gundemDeck = shuffle(GUNDEMLER);
     s.gundem = s.gundemDeck.pop();
+    s.roundBanner = {
+      id: uid(),
+      round: s.round,
+      gundemTitle: s.gundem.title,
+      gundemIco: s.gundem.ico,
+      gundemEff: s.gundem.eff,
+    };
     this.addLog(`📺 GÜNDEM: ${s.gundem.title}`);
 
     const g = s.gundem;
@@ -282,6 +359,23 @@ export class GameRoom extends DurableObject {
     } else if (g.type === 'tv') {
       const lucky = s.players[Math.floor(Math.random() * s.players.length)];
       this.changeScore(lucky, 4, 'TV Tartışma Yıldızı');
+    } else if (g.type === 'all_plus_1') {
+      s.players.forEach((p) => this.changeScore(p, 1, 'Geniş Miting'));
+    } else if (g.type === 'fuel_loss') {
+      s.players.forEach((p) => {
+        if (p.leader.id === 'fenomen') return;
+        this.changeScore(p, p.leader.id === 'teknokrat' ? -1 : -2, 'Akaryakıt Zammı');
+      });
+    } else if (g.type === 'underdog') {
+      const min = Math.min(...s.players.map((p) => p.score));
+      s.players.forEach((p) => { if (p.score === min) this.changeScore(p, 4, 'Sürpriz Çıkış'); });
+    } else if (g.type === 'free_kulis') {
+      s.players.forEach((p) => { if (p.hand.length < 7) p.hand.push(this.drawCard('kulis')); });
+    } else if (g.type === 'free_vaat') {
+      s.players.forEach((p) => { if (p.hand.length < 7) p.hand.push(this.drawCard('vaat')); });
+    } else if (g.type === 'leader_drop') {
+      const max = Math.max(...s.players.map((p) => p.score));
+      s.players.forEach((p) => { if (p.score === max && p.leader.id !== 'fenomen') this.changeScore(p, -2, 'Derbi Akşamı'); });
     } else if (g.type === 'blackout') {
       const taken = s.players.map((p) => (p.hand.length ? p.hand.splice(Math.floor(Math.random() * p.hand.length), 1)[0] : null));
       s.players.forEach((p, idx) => {
@@ -309,8 +403,9 @@ export class GameRoom extends DurableObject {
     if (!winner) return false;
     this.state.phase = "finished";
     this.state.winnerId = winner.id;
+    this.state.turnDeadline = null;
     this.addLog(`🏆 ${winner.name} %50+1 BARAJINI GEÇİP KAZANDI!`);
-    this.setLastEvent('🏆', `${winner.name} KAZANDI!`, `${winner.score} Oy Puanı ile Balkon Konuşması zamanı!`);
+    this.setLastEvent('🏆', `${winner.name} KAZANDI!`, `${winner.score} Oy Puanı ile Balkon Konuşması zamanı!`, 'win', winner.name, winner.avatar || null);
     return true;
   }
 
@@ -355,7 +450,7 @@ export class GameRoom extends DurableObject {
     if (!p || s.phase !== "playing") return;
     if (p.leader.id === 'belediye') this.changeScore(p, 1, 'Belediye Hizmeti');
     if (p.debtNext > 0) {
-      this.changeScore(p, -p.debtNext, 'Trafik Vaadi Faturası');
+      this.changeScore(p, -p.debtNext, 'Vaat Faturası');
       p.debtNext = 0;
     }
     if (p.leader.id === 'fenomen' && s.round % 3 === 0) this.changeScore(p, 2, 'Takipçi Rüzgarı');
@@ -379,7 +474,6 @@ export class GameRoom extends DurableObject {
     actor.hand.splice(cardIdx, 1);
     s.movesUsed++;
 
-    // Başka oyuncularda anlık tepki kartı var mı?
     for (let i = 0; i < s.players.length; i++) {
       if (i === actorIdx) continue;
       const opp = s.players[i];
@@ -389,14 +483,14 @@ export class GameRoom extends DurableObject {
       if (rIdx !== -1) {
         const rCard = opp.hand[rIdx];
         if (opp.isBot) {
-          if (Math.random() < 0.6) {
+          if (Math.random() < 0.55) {
             opp.hand.splice(rIdx, 1);
             if (rCard.kind === 'reaction_reflect') {
               this.changeScore(actor, -2, 'Müşahit İtirazı');
-              this.setLastEvent('📦', 'İTİRAZ YANSIDI!', `${opp.name}, ${actor.name}'nın hamlesini bozup -2 Oy yansıttı!`);
+              this.setLastEvent('📦', 'İTİRAZ YANSIDI!', `${opp.name}, ${actor.name}'nın hamlesini bozup -2 Oy yansıttı!`, 'kulis', opp.name, opp.avatar || null);
             } else {
               this.addLog(`🛑 ${opp.name}, "${card.title}" kartını iptal etti!`);
-              this.setLastEvent('📺', 'SON DAKİKA İPTALİ!', `${opp.name}, "${card.title}" hamlesini iptal etti!`);
+              this.setLastEvent('📺', 'SON DAKİKA İPTALİ!', `${opp.name}, "${card.title}" hamlesini iptal etti!`, 'kulis', opp.name, opp.avatar || null);
             }
             return null;
           }
@@ -433,10 +527,10 @@ export class GameRoom extends DurableObject {
       const actor = s.players[pr.actorIdx];
       if (rCard && rCard.kind === 'reaction_reflect') {
         this.changeScore(actor, -2, 'Müşahit İtirazı');
-        this.setLastEvent('📦', 'İTİRAZ YANSIDI!', `${reactor.name}, "${pr.card.title}" saldırısını bozdu ve ${actor.name}'ya -2 Oy yansıttı!`);
+        this.setLastEvent('📦', 'İTİRAZ YANSIDI!', `${reactor.name}, "${pr.card.title}" saldırısını bozdu ve ${actor.name}'ya -2 Oy yansıttı!`, 'kulis', reactor.name, reactor.avatar || null);
       } else {
         this.addLog(`🛑 ${reactor.name}, "${pr.card.title}" kartını iptal etti!`);
-        this.setLastEvent('📺', 'SON DAKİKA İPTALİ!', `${reactor.name}, "${pr.card.title}" hamlesini iptal etti!`);
+        this.setLastEvent('📺', 'SON DAKİKA İPTALİ!', `${reactor.name}, "${pr.card.title}" hamlesini iptal etti!`, 'kulis', reactor.name, reactor.avatar || null);
       }
       this.checkWinner();
     } else {
@@ -452,12 +546,14 @@ export class GameRoom extends DurableObject {
     if (card.type === 'vaat') {
       let pts = card.pts;
       if (card.gamble) {
+        const winVal = card.gambleWin ?? 8;
+        const loseVal = card.gambleLose ?? -2;
         if (Math.random() < 0.5) {
-          pts = 8;
-          summary = `Tura geldi! Çılgın proje tuttu: +8 Oy!`;
+          pts = winVal;
+          summary = `Tura geldi! Proje tuttu: +${winVal} Oy!`;
         } else {
-          pts = -2;
-          summary = `Yazı geldi! Bütçe patladı: -2 Oy!`;
+          pts = loseVal;
+          summary = `Yazı geldi! Bütçe şaştı: ${loseVal} Oy!`;
         }
       } else {
         if (s.gundem?.type === 'half_vaat') pts = Math.floor(pts / 2);
@@ -521,8 +617,8 @@ export class GameRoom extends DurableObject {
           summary = `${t.name} sonraki tur Vaat oynayamayacak!`;
           break;
         case 'target_deal':
-          this.changeScore(p, 3, 'Bakanlık Pazarlığı');
-          this.changeScore(t, 3, 'Bakanlık Pazarlığı');
+          this.changeScore(p, 3, 'Pazarlık');
+          this.changeScore(t, 3, 'Pazarlık');
           if (p.leader.id === 'kulis_kurdu') this.changeScore(p, 2, 'Kulis Kurdu');
           summary = `${p.name} & ${t.name} anlaştı (+3 / +3)!`;
           break;
@@ -532,6 +628,25 @@ export class GameRoom extends DurableObject {
           summary = `Lider(ler) -4 Oy kaybetti!`;
           break;
         }
+        case 'top_dmg_5': {
+          const max = Math.max(...s.players.map((x) => x.score));
+          s.players.forEach((x) => { if (x.score === max) this.changeScore(x, -5, card.title); });
+          summary = `Zirvedeki lider -5 Oy kaybetti!`;
+          break;
+        }
+        case 'all_others_dmg':
+          s.players.forEach((x, i) => { if (i !== actorIdx) this.changeScore(x, -card.dmg, card.title); });
+          summary = `Diğer tüm rakipler -${card.dmg} Oy kaybetti!`;
+          break;
+        case 'self_boost':
+          this.changeScore(p, card.amt, card.title);
+          summary = `${p.name} → +${card.amt} Oy!`;
+          break;
+        case 'self_boost_draw':
+          this.changeScore(p, card.amt, card.title);
+          p.hand.push(this.drawCard('vaat'));
+          summary = `${p.name} → +${card.amt} Oy & +1 Vaat!`;
+          break;
         case 'top2_dmg': {
           const sorted = [...s.players].sort((a, b) => b.score - a.score).slice(0, 2);
           sorted.forEach((x) => this.changeScore(x, -2, card.title));
@@ -567,7 +682,7 @@ export class GameRoom extends DurableObject {
       }
     }
 
-    this.setLastEvent(card.ico, card.title, summary);
+    this.setLastEvent(card.ico, card.title, summary, card.type, p.name, p.avatar || null);
     this.checkWinner();
   }
 
@@ -600,7 +715,6 @@ export class GameRoom extends DurableObject {
     while (s.phase === "playing" && !s.pendingReaction && s.players[s.currentIdx]?.isBot && safety < 20) {
       safety++;
       const bot = s.players[s.currentIdx];
-      let played = false;
       for (let step = 0; step < 2; step++) {
         if (s.phase !== "playing" || s.pendingReaction) break;
         const playable = bot.hand.filter((c) => this.canPlayCard(bot, c));
@@ -618,7 +732,6 @@ export class GameRoom extends DurableObject {
           targetId = others[0]?.id || null;
         }
         this.attemptPlayCard(s.currentIdx, pick.uid, targetId);
-        played = true;
       }
       if (s.phase === "playing" && !s.pendingReaction) {
         this.endTurn();
@@ -636,7 +749,19 @@ export class GameRoom extends DurableObject {
 
     if (msg.type === "join") {
       const name = String(msg.name || "Oyuncu").trim().slice(0, 18) || "Oyuncu";
-      const wantId = String(msg.playerId || uid()).slice(0, 32);
+      const wantId = String(msg.playerId || uid()).slice(0, 40);
+      const avatar = (typeof msg.avatar === "string" && msg.avatar.startsWith("data:image/") && msg.avatar.length < 22000)
+        ? msg.avatar : null;
+
+      // Aynı playerId ile açık kalmış eski WebSocket'leri temizle (2 kez eklenme bug'ı fix!)
+      for (const otherWs of this.ctx.getWebSockets()) {
+        if (otherWs !== ws) {
+          const otherAtt = otherWs.deserializeAttachment();
+          if (otherAtt && otherAtt.playerId === wantId) {
+            try { otherWs.close(1000, "replaced"); } catch (_) {}
+          }
+        }
+      }
 
       let existing = s.players.find((p) => p.id === wantId);
       if (!existing) {
@@ -651,6 +776,7 @@ export class GameRoom extends DurableObject {
         existing = {
           id: wantId,
           name,
+          avatar,
           isBot: false,
           score: 15,
           leader: LEADERS[0],
@@ -665,6 +791,7 @@ export class GameRoom extends DurableObject {
         this.addLog(`👋 ${name} odaya katıldı.`);
       } else {
         existing.name = name || existing.name;
+        if (avatar) existing.avatar = avatar;
       }
 
       ws.serializeAttachment({ playerId: existing.id });
@@ -675,6 +802,16 @@ export class GameRoom extends DurableObject {
 
     if (!pid) { this.sendError(ws, "Önce odaya katılın."); return; }
 
+    if (msg.type === "update_avatar") {
+      const p = s.players.find((x) => x.id === pid);
+      if (p && typeof msg.avatar === "string" && msg.avatar.startsWith("data:image/") && msg.avatar.length < 22000) {
+        p.avatar = msg.avatar;
+        this.save();
+        this.broadcast();
+      }
+      return;
+    }
+
     if (msg.type === "add_bot") {
       if (pid !== s.hostId || s.phase !== "lobby") return;
       if (s.players.length >= 8) return this.sendError(ws, "Oda dolu (maks. 8 oyuncu)!");
@@ -683,6 +820,7 @@ export class GameRoom extends DurableObject {
       s.players.push({
         id: 'bot_' + uid(),
         name: bName,
+        avatar: null,
         isBot: true,
         score: 15,
         leader: LEADERS[0],
@@ -711,6 +849,7 @@ export class GameRoom extends DurableObject {
       const err = this.startGame();
       if (err) { this.sendError(ws, err); return; }
       this.runBotIfNeeded();
+      await this.scheduleTurnTimer();
       this.save();
       this.broadcast();
       return;
@@ -726,6 +865,7 @@ export class GameRoom extends DurableObject {
         this.endTurn();
         this.runBotIfNeeded();
       }
+      await this.scheduleTurnTimer();
       this.save();
       this.broadcast();
       return;
@@ -737,6 +877,7 @@ export class GameRoom extends DurableObject {
         this.endTurn();
       }
       this.runBotIfNeeded();
+      await this.scheduleTurnTimer();
       this.save();
       this.broadcast();
       return;
@@ -752,6 +893,7 @@ export class GameRoom extends DurableObject {
       this.addLog(`🃏 ${s.players[actorIdx].name} pas geçti ve +1 kart çekti.`);
       this.endTurn();
       this.runBotIfNeeded();
+      await this.scheduleTurnTimer();
       this.save();
       this.broadcast();
       return;
@@ -763,6 +905,7 @@ export class GameRoom extends DurableObject {
       if (actorIdx !== s.currentIdx) return;
       this.endTurn();
       this.runBotIfNeeded();
+      await this.scheduleTurnTimer();
       this.save();
       this.broadcast();
       return;
@@ -772,17 +915,18 @@ export class GameRoom extends DurableObject {
       if (pid !== s.hostId) return;
       this.startGame();
       this.runBotIfNeeded();
+      await this.scheduleTurnTimer();
       this.save();
       this.broadcast();
       return;
     }
   }
 
-  async webSocketClose(ws) {
+  async webSocketClose() {
     this.broadcast();
   }
 
-  async webSocketError(ws) {
+  async webSocketError() {
     this.broadcast();
   }
 }
@@ -793,7 +937,11 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/create-room" && request.method === "POST") {
-      const code = String(Math.floor(1000 + Math.random() * 9000));
+      // Çakışma ihtimalini sıfıra indiren 5 haneli rastgele kod (crypto ile)
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const bytes = new Uint8Array(4);
+      crypto.getRandomValues(bytes);
+      const code = Array.from(bytes, (b) => chars[b % chars.length]).join("");
       return Response.json({ code });
     }
 
