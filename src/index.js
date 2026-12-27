@@ -168,7 +168,7 @@ export class GameRoom extends DurableObject {
     const p = this.state.players[this.state.currentIdx];
     if (p) {
       this.addLog(`⏱️ ${p.name}'nın 15 saniyesi doldu, sıra geçti!`);
-      this.setLastEvent('⏱️', 'SÜRE DOLDU!', `${p.name} 15 saniyede hamle yapmadı, sıra geçti.`, 'gundem', p.name, p.avatar || null);
+      this.setLastEvent('⏱️', 'SÜRE DOLDU!', `${p.name} 15 saniyede hamle yapmadı, sıra sonraki oyuncuya geçti.`, 'gundem', p.name, p.avatar || null, { soundKey: 'timeout', deltaText: 'SÜRE BİTTİ' });
     }
     this.endTurn();
     this.runBotIfNeeded();
@@ -200,6 +200,8 @@ export class GameRoom extends DurableObject {
         pendingReaction: null,
         winnerId: null,
         lastEvent: null,
+        eventSeq: 0,
+        recentEvents: [],
       };
       this.save();
     }
@@ -283,6 +285,7 @@ export class GameRoom extends DurableObject {
       pendingReaction: pr,
       winnerId: s.winnerId,
       lastEvent: s.lastEvent,
+      recentEvents: s.recentEvents || [],
       meId: playerId,
     };
   }
@@ -307,8 +310,29 @@ export class GameRoom extends DurableObject {
     this.state.ticker = msg;
   }
 
-  setLastEvent(ico, title, desc, kind = 'vaat', actorName = '', actorAvatar = null) {
-    this.state.lastEvent = { id: uid(), ico, title, desc, kind, actorName, actorAvatar };
+  setLastEvent(ico, title, desc, kind = 'vaat', actorName = '', actorAvatar = null, extra = {}) {
+    this.state.eventSeq = (this.state.eventSeq || 0) + 1;
+    const ev = {
+      id: `${this.state.eventSeq}_${uid()}`,
+      seq: this.state.eventSeq,
+      ico,
+      title,
+      desc,
+      kind,
+      actorName,
+      actorAvatar,
+      cardId: extra.cardId || '',
+      targetName: extra.targetName || '',
+      targetAvatar: extra.targetAvatar || null,
+      deltaText: extra.deltaText || '',
+      blockText: extra.blockText || '',
+      soundKey: extra.soundKey || kind,
+      shake: !!extra.shake,
+    };
+    this.state.lastEvent = ev;
+    if (!Array.isArray(this.state.recentEvents)) this.state.recentEvents = [];
+    this.state.recentEvents.push(ev);
+    if (this.state.recentEvents.length > 8) this.state.recentEvents.shift();
   }
 
   currentGoal() {
@@ -321,6 +345,7 @@ export class GameRoom extends DurableObject {
     p.score = Math.max(0, p.score + delta);
     const diff = p.score - old;
     if (reason) this.addLog(`${p.name} ${diff >= 0 ? '+' : ''}${diff} Oy (${reason}) → ${p.score}`);
+    return diff;
   }
 
   drawCard(type) {
@@ -423,6 +448,7 @@ export class GameRoom extends DurableObject {
     s.passed = false;
     s.winnerId = null;
     s.pendingReaction = null;
+    s.recentEvents = [];
     s.logs = [];
     s.gundemDeck = shuffle(GUNDEMLER);
     s.vaatDeck = makeDeck(VAATLER, 'vaat');
@@ -485,12 +511,45 @@ export class GameRoom extends DurableObject {
         if (opp.isBot) {
           if (Math.random() < 0.55) {
             opp.hand.splice(rIdx, 1);
+            const targetObj = targetIdx !== null && targetIdx >= 0 ? s.players[targetIdx] : null;
             if (rCard.kind === 'reaction_reflect') {
-              this.changeScore(actor, -2, 'Müşahit İtirazı');
-              this.setLastEvent('📦', 'İTİRAZ YANSIDI!', `${opp.name}, ${actor.name}'nın hamlesini bozup -2 Oy yansıttı!`, 'kulis', opp.name, opp.avatar || null);
+              const actualLoss = this.changeScore(actor, -2, `Müşahit İtirazı (${opp.name})`);
+              this.setLastEvent(
+                '📦',
+                'BLOKLANDI & YANSIDI!',
+                `${opp.name}, ${actor.name}'nın "${card.title}" hamlesini engelledi!`,
+                'block',
+                opp.name,
+                opp.avatar || null,
+                {
+                  cardId: rCard.id,
+                  targetName: actor.name,
+                  targetAvatar: actor.avatar || null,
+                  deltaText: `${actualLoss} OY YANSIDI`,
+                  blockText: `🛡️ ${opp.name} BLOKLADI`,
+                  soundKey: 'block',
+                  shake: true,
+                }
+              );
             } else {
-              this.addLog(`🛑 ${opp.name}, "${card.title}" kartını iptal etti!`);
-              this.setLastEvent('📺', 'SON DAKİKA İPTALİ!', `${opp.name}, "${card.title}" hamlesini iptal etti!`, 'kulis', opp.name, opp.avatar || null);
+              this.addLog(`🛑 ${opp.name}, ${actor.name}'nın "${card.title}" kartını İPTAL etti!`);
+              this.setLastEvent(
+                '📺',
+                'SON DAKİKA BLOK!',
+                `${opp.name}, ${actor.name}'nın "${card.title}" kartını iptal etti!`,
+                'block',
+                opp.name,
+                opp.avatar || null,
+                {
+                  cardId: rCard.id,
+                  targetName: actor.name,
+                  targetAvatar: actor.avatar || null,
+                  deltaText: `İPTAL EDİLDİ (0 OY)`,
+                  blockText: `🛑 ${opp.name} ENGELLEDİ`,
+                  soundKey: 'block',
+                  shake: true,
+                }
+              );
             }
             return null;
           }
@@ -526,11 +585,43 @@ export class GameRoom extends DurableObject {
       const rCard = reactor.hand.splice(pr.reactCardIdx, 1)[0];
       const actor = s.players[pr.actorIdx];
       if (rCard && rCard.kind === 'reaction_reflect') {
-        this.changeScore(actor, -2, 'Müşahit İtirazı');
-        this.setLastEvent('📦', 'İTİRAZ YANSIDI!', `${reactor.name}, "${pr.card.title}" saldırısını bozdu ve ${actor.name}'ya -2 Oy yansıttı!`, 'kulis', reactor.name, reactor.avatar || null);
+        const actualLoss = this.changeScore(actor, -2, `Müşahit İtirazı (${reactor.name})`);
+        this.setLastEvent(
+          '📦',
+          'BLOKLANDI & YANSIDI!',
+          `${reactor.name}, ${actor.name}'nın "${pr.card.title}" saldırısını geri yansıttı!`,
+          'block',
+          reactor.name,
+          reactor.avatar || null,
+          {
+            cardId: rCard.id,
+            targetName: actor.name,
+            targetAvatar: actor.avatar || null,
+            deltaText: `${actualLoss} OY YANSIDI`,
+            blockText: `🛡️ ${reactor.name} BLOKLADI`,
+            soundKey: 'block',
+            shake: true,
+          }
+        );
       } else {
-        this.addLog(`🛑 ${reactor.name}, "${pr.card.title}" kartını iptal etti!`);
-        this.setLastEvent('📺', 'SON DAKİKA İPTALİ!', `${reactor.name}, "${pr.card.title}" hamlesini iptal etti!`, 'kulis', reactor.name, reactor.avatar || null);
+        this.addLog(`🛑 ${reactor.name}, ${actor.name}'nın "${pr.card.title}" kartını İPTAL etti!`);
+        this.setLastEvent(
+          '📺',
+          'SON DAKİKA BLOK!',
+          `${reactor.name}, ${actor.name}'nın "${pr.card.title}" hamlesini çöpe attı!`,
+          'block',
+          reactor.name,
+          reactor.avatar || null,
+          {
+            cardId: rCard ? rCard.id : 'sondakika',
+            targetName: actor.name,
+            targetAvatar: actor.avatar || null,
+            deltaText: `İPTAL EDİLDİ (0 OY)`,
+            blockText: `🛑 ${reactor.name} ENGELLEDİ`,
+            soundKey: 'block',
+            shake: true,
+          }
+        );
       }
       this.checkWinner();
     } else {
@@ -542,115 +633,181 @@ export class GameRoom extends DurableObject {
     const s = this.state;
     const p = s.players[actorIdx];
     let summary = '';
+    let targetObj = null;
+    let deltaText = '';
+    let blockText = '';
+    let soundKey = card.id || card.type;
+    let shake = false;
+    let evKind = card.type;
 
     if (card.type === 'vaat') {
       let pts = card.pts;
+      let notes = [];
       if (card.gamble) {
         const winVal = card.gambleWin ?? 8;
         const loseVal = card.gambleLose ?? -2;
         if (Math.random() < 0.5) {
           pts = winVal;
-          summary = `Tura geldi! Proje tuttu: +${winVal} Oy!`;
+          notes.push(`Tura geldi!`);
+          soundKey = 'rocket_win';
         } else {
           pts = loseVal;
-          summary = `Yazı geldi! Bütçe şaştı: ${loseVal} Oy!`;
+          notes.push(`Yazı geldi!`);
+          soundKey = 'bad_loss';
+          shake = true;
         }
       } else {
-        if (s.gundem?.type === 'half_vaat') pts = Math.floor(pts / 2);
-        if (card.tag === 'proje' && p.leader.id === 'muteahhit') pts += 2;
+        const base = pts;
+        if (s.gundem?.type === 'half_vaat') {
+          pts = Math.floor(pts / 2);
+          notes.push(`Bayram Tatili: ${base}→${pts}`);
+        }
+        if (card.tag === 'proje' && p.leader.id === 'muteahhit') {
+          pts += 2;
+          notes.push(`Müteahhit +2`);
+        }
         const minScore = Math.min(...s.players.map((x) => x.score));
-        if (p.leader.id === 'bagimsiz' && p.score === minScore) pts += 2;
+        if (p.leader.id === 'bagimsiz' && p.score === minScore) {
+          pts += 2;
+          notes.push(`Bağımsız +2`);
+        }
 
         const muhalif = s.players.find((x, i) => i !== actorIdx && x.leader.id === 'muhalefet' && !x.muhalefetUsed);
         if (muhalif && pts >= 4) {
           muhalif.muhalefetUsed = true;
+          const before = pts;
           pts = Math.ceil(pts / 2);
-          this.addLog(`📢 ${muhalif.name} itiraz etti, vaat yarıya düştü!`);
+          const cut = before - pts;
+          blockText = `📢 ${muhalif.name} BLOKLADI (-${cut} OY)`;
+          notes.push(`${muhalif.name} itirazı: ${before}→${pts}`);
+          this.addLog(`📢 ${muhalif.name} itiraz etti! ${p.name}'nın vaadi ${before}→${pts} Oy düştü (-${cut} kesinti).`);
+          evKind = 'block';
+          soundKey = 'block';
+          shake = true;
         }
-        summary = `${p.name} → ${pts >= 0 ? '+' : ''}${pts} Oy!`;
       }
-      this.changeScore(p, pts, card.title);
+      const actual = this.changeScore(p, pts, card.title);
+      deltaText = `${actual >= 0 ? '+' : ''}${actual} OY`;
+      summary = `${p.name} ${actual >= 0 ? '+' : ''}${actual} Oy aldı` + (notes.length ? ` (${notes.join(' · ')})` : '!');
+
       if (card.allMinus) {
         s.players.forEach((o, i) => { if (i !== actorIdx) this.changeScore(o, -card.allMinus, 'Zam Kıskançlığı'); });
+        summary += ` · Rakipler -${card.allMinus}`;
       }
       if (card.debtNext) p.debtNext += card.debtNext;
       if (card.drawKulis) p.hand.push(this.drawCard('kulis'));
       if (card.drawVaat) p.hand.push(this.drawCard('vaat'));
       if (card.stealNext) {
         const next = s.players[(actorIdx + 1) % s.players.length];
-        this.changeScore(next, -card.stealNext, 'Miting Şovu');
-        this.changeScore(p, card.stealNext, 'Miting Şovu');
+        targetObj = next;
+        const taken = -this.changeScore(next, -card.stealNext, `Miting Şovu (${p.name})`);
+        const gained = this.changeScore(p, taken, 'Miting Şovu');
+        summary = `${p.name}, ${next.name}'dan ${gained} Oy çekti (+${actual} vaat)!`;
+        deltaText = `+${actual + gained} OY`;
       }
     } else {
       const t = targetIdx !== null && targetIdx >= 0 ? s.players[targetIdx] : null;
+      targetObj = t;
       switch (card.kind) {
-        case 'target_dmg':
-          this.changeScore(t, -card.dmg, card.title);
-          summary = `${p.name} → ${t.name} (-${card.dmg} Oy)!`;
+        case 'target_dmg': {
+          const loss = this.changeScore(t, -card.dmg, `${card.title} (${p.name})`);
+          deltaText = `${loss} OY`;
+          summary = `${p.name}, ${t.name}'ya ${loss} Oy vurdu!`;
+          shake = true;
           break;
-        case 'target_swap_shift':
-          this.changeScore(t, -4, card.title);
-          this.changeScore(p, 4, card.title);
-          summary = `${t.name} -4 Oy, ${p.name} +4 Oy!`;
+        }
+        case 'target_swap_shift': {
+          const taken = -this.changeScore(t, -4, `${card.title} (${p.name})`);
+          const gained = this.changeScore(p, taken, card.title);
+          deltaText = `±${gained} OY`;
+          summary = `${p.name}, ${t.name}'dan ${gained} Oy alıp kendine ekledi!`;
+          shake = true;
           break;
-        case 'target_steal_pts':
-          this.changeScore(t, -card.amt, card.title);
-          this.changeScore(p, card.amt, card.title);
-          summary = `${p.name}, ${t.name}'dan ${card.amt} Oy çaldı!`;
+        }
+        case 'target_steal_pts': {
+          const taken = -this.changeScore(t, -card.amt, `${card.title} (${p.name})`);
+          const gained = this.changeScore(p, taken, card.title);
+          deltaText = `±${gained} OY`;
+          summary = `${p.name}, ${t.name}'dan ${gained} Oy çaldı!`;
+          shake = true;
           break;
+        }
         case 'target_steal_card':
           if (t.hand.length > 0) {
             const stolen = t.hand.splice(Math.floor(Math.random() * t.hand.length), 1)[0];
             p.hand.push(stolen);
             summary = `${p.name}, ${t.name}'dan 1 kart çaldı!`;
-            if (p.leader.id === 'kulis_kurdu') this.changeScore(p, 2, 'Kulis Kurdu');
+            deltaText = `+1 KART`;
+            if (p.leader.id === 'kulis_kurdu') {
+              this.changeScore(p, 2, 'Kulis Kurdu');
+              summary += ' (Kulis Kurdu +2 Oy!)';
+              deltaText = `+1 KART / +2 OY`;
+            }
           } else {
             summary = `${t.name}'nın elinde kart yoktu.`;
+            deltaText = `BOŞ`;
           }
           break;
         case 'target_ban_kulis':
           t.banKulis = true;
-          summary = `${t.name} sonraki tur Kulis oynayamayacak!`;
+          deltaText = `🚫 KULİS`;
+          summary = `${p.name}, ${t.name}'ya Kulis yasağı koydu!`;
           break;
         case 'target_ban_vaat':
           t.banVaat = true;
-          summary = `${t.name} sonraki tur Vaat oynayamayacak!`;
+          deltaText = `🚫 VAAT`;
+          summary = `${p.name}, ${t.name}'ya Vaat yasağı koydu!`;
           break;
-        case 'target_deal':
+        case 'target_deal': {
           this.changeScore(p, 3, 'Pazarlık');
           this.changeScore(t, 3, 'Pazarlık');
-          if (p.leader.id === 'kulis_kurdu') this.changeScore(p, 2, 'Kulis Kurdu');
-          summary = `${p.name} & ${t.name} anlaştı (+3 / +3)!`;
+          let extra = '';
+          if (p.leader.id === 'kulis_kurdu') { this.changeScore(p, 2, 'Kulis Kurdu'); extra = ' (Kulis Kurdu +2!)'; }
+          deltaText = `+3 / +3 OY`;
+          summary = `${p.name} ile ${t.name} anlaştı!${extra}`;
           break;
+        }
         case 'top_dmg': {
           const max = Math.max(...s.players.map((x) => x.score));
-          s.players.forEach((x) => { if (x.score === max) this.changeScore(x, -4, card.title); });
-          summary = `Lider(ler) -4 Oy kaybetti!`;
+          const victims = [];
+          s.players.forEach((x) => { if (x.score === max) { this.changeScore(x, -4, `${card.title} (${p.name})`); victims.push(x.name); } });
+          deltaText = `LİDER -4 OY`;
+          summary = `${p.name} → ${victims.join(', ')} (-4 Oy)!`;
+          shake = true;
           break;
         }
         case 'top_dmg_5': {
           const max = Math.max(...s.players.map((x) => x.score));
-          s.players.forEach((x) => { if (x.score === max) this.changeScore(x, -5, card.title); });
-          summary = `Zirvedeki lider -5 Oy kaybetti!`;
+          const victims = [];
+          s.players.forEach((x) => { if (x.score === max) { this.changeScore(x, -5, `${card.title} (${p.name})`); victims.push(x.name); } });
+          deltaText = `LİDER -5 OY`;
+          summary = `${p.name} → ${victims.join(', ')} (-5 Oy)!`;
+          shake = true;
           break;
         }
         case 'all_others_dmg':
-          s.players.forEach((x, i) => { if (i !== actorIdx) this.changeScore(x, -card.dmg, card.title); });
-          summary = `Diğer tüm rakipler -${card.dmg} Oy kaybetti!`;
+          s.players.forEach((x, i) => { if (i !== actorIdx) this.changeScore(x, -card.dmg, `${card.title} (${p.name})`); });
+          deltaText = `RAKİPLER -${card.dmg} OY`;
+          summary = `${p.name} diğer herkese -${card.dmg} Oy vurdu!`;
+          shake = true;
           break;
         case 'self_boost':
           this.changeScore(p, card.amt, card.title);
-          summary = `${p.name} → +${card.amt} Oy!`;
+          deltaText = `+${card.amt} OY`;
+          summary = `${p.name} → +${card.amt} Oy garantiledi!`;
           break;
         case 'self_boost_draw':
           this.changeScore(p, card.amt, card.title);
           p.hand.push(this.drawCard('vaat'));
-          summary = `${p.name} → +${card.amt} Oy & +1 Vaat!`;
+          deltaText = `+${card.amt} OY / +1 KART`;
+          summary = `${p.name} → +${card.amt} Oy & +1 Vaat çekti!`;
           break;
         case 'top2_dmg': {
           const sorted = [...s.players].sort((a, b) => b.score - a.score).slice(0, 2);
-          sorted.forEach((x) => this.changeScore(x, -2, card.title));
-          summary = `Zirvedeki iki oyuncu -2 Oy kaybetti!`;
+          sorted.forEach((x) => this.changeScore(x, -2, `${card.title} (${p.name})`));
+          deltaText = `İLK 2 -2 OY`;
+          summary = `${p.name} → ${sorted.map(x => x.name).join(' & ')} (-2 Oy)!`;
+          shake = true;
           break;
         }
         case 'pass_cards': {
@@ -659,7 +816,9 @@ export class GameRoom extends DurableObject {
             const g = taken[(idx - 1 + s.players.length) % s.players.length];
             if (g) x.hand.push(g);
           });
-          summary = `Meclis karıştı! Herkes 1 kartını yanındakine verdi!`;
+          deltaText = `KARTLAR DEĞİŞTİ`;
+          summary = `${p.name} meclisi karıştırdı! Herkes 1 kart devretti!`;
+          shake = true;
           break;
         }
         case 'refresh_hand': {
@@ -667,22 +826,33 @@ export class GameRoom extends DurableObject {
           p.hand = [];
           for (let i = 0; i < cnt; i++) p.hand.push(this.drawCard(i % 2 === 0 ? 'vaat' : 'kulis'));
           this.changeScore(p, 2, card.title);
+          deltaText = `+2 OY / YENİ EL`;
           summary = `${p.name} elini yeniledi (+2 Oy)!`;
           break;
         }
         case 'soup_all':
           this.changeScore(p, 2, 'Çorba Dağıtımı');
           s.players.forEach((x, i) => { if (i !== actorIdx) this.changeScore(x, 1, 'Çorba İkramı'); });
-          summary = `${p.name} +2, diğer herkes +1 Oy aldı!`;
+          deltaText = `+2 / HERKES +1`;
+          summary = `${p.name} çorba dağıttı (+2 / diğerleri +1 Oy)!`;
           break;
         case 'draw_two':
           p.hand.push(this.drawCard('vaat'), this.drawCard('kulis'));
-          summary = `${p.name} +2 kart çekti!`;
+          deltaText = `+2 KART`;
+          summary = `${p.name} 1 Vaat + 1 Kulis çekti!`;
           break;
       }
     }
 
-    this.setLastEvent(card.ico, card.title, summary, card.type, p.name, p.avatar || null);
+    this.setLastEvent(card.ico, card.title, summary, evKind, p.name, p.avatar || null, {
+      cardId: card.id,
+      targetName: targetObj ? targetObj.name : '',
+      targetAvatar: targetObj ? (targetObj.avatar || null) : null,
+      deltaText,
+      blockText,
+      soundKey,
+      shake,
+    });
     this.checkWinner();
   }
 
