@@ -503,7 +503,7 @@
   }
   .anim-float { animation: floatY 2.4s ease-in-out infinite; display: inline-block; }
   .anim-pop { animation: popIn 0.25s ease-out; }
-  .mode-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+  .mode-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
   .mode-pill {
     background: #0f172a; border: 1.5px solid #475569; color: #cbd5e1;
     border-radius: 10px; padding: 8px 4px; font-size: 10.5px; font-weight: 800; text-align: center;
@@ -530,7 +530,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.12</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.13</span></div>
     <div class="topbar-actions">
       <button class="icon-btn hint-on" id="btnHintToggle" onclick="toggleHintMode()" title="Yardımcılı El">💡</button>
       <button class="icon-btn" onclick="openTutorial(0)">🎬</button>
@@ -610,12 +610,12 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.12</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.13</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="book-card">
       <h4>🎯 Amaç &amp; Oyun Modları</h4>
-      Herkes <strong>10 Oy</strong> ile başlar! Oda kurucusu lobiden modu seçer: <strong>⚡ Hızlı (30 Oy)</strong>, <strong>🏛️ Klasik (50 Oy)</strong> veya <strong>🏁 Uzun Maraton (70 Oy)</strong>. 100 oyun kartı: 40 Vaat + 40 Kulis + 20 Gündem + 8 Lider + 10 Joker!
+      Herkes <strong>15 Oy</strong> ile başlar! Oda kurucusu lobiden modu seçer: <strong>🏛️ Normal (50 Oy)</strong> veya <strong>🏁 Maraton (70 Oy)</strong>. 100 oyun kartı: 40 Vaat + 40 Kulis + 20 Gündem + 8 Lider + 10 Joker!
     </div>
     <div class="book-card" style="border-left-color:#10b981;">
       <h4>⏱️ 30 Saniye Tur Kuralı, Anket &amp; Koalisyon</h4>
@@ -672,10 +672,9 @@
       </div>
     </div>
     <div class="panel">
-      <h3><span>🎯 Oyun Modu</span><span id="lobbyModeLabel" style="font-size:11px; color:#fcd34d;">Klasik (50 Oy)</span></h3>
+      <h3><span>🎯 Oyun Modu</span><span id="lobbyModeLabel" style="font-size:11px; color:#fcd34d;">Normal (50 Oy)</span></h3>
       <div class="mode-pills" id="modePills">
-        <button class="mode-pill" data-mode="fast" onclick="setRoomMode('fast')">⚡ Hızlı<br>30 Oy</button>
-        <button class="mode-pill active" data-mode="classic" onclick="setRoomMode('classic')">🏛️ Klasik<br>50 Oy</button>
+        <button class="mode-pill active" data-mode="classic" onclick="setRoomMode('classic')">🏛️ Normal<br>50 Oy</button>
         <button class="mode-pill" data-mode="marathon" onclick="setRoomMode('marathon')">🏁 Maraton<br>70 Oy</button>
       </div>
     </div>
@@ -737,7 +736,7 @@
     </div>
     <button class="btn-secondary" id="btnProposeAlly" style="display:none; margin-bottom:8px; background:#065f46; border:1px solid #34d399;" onclick="openAllyPicker()">🤝 Resmi Koalisyon Kur (İhanet -3 Oy)</button>
     <div class="panel" style="padding:9px;">
-      <h3 style="margin-bottom:5px; font-size:11.5px;">📰 Kulis Günlüğü (Oda: <span id="gameRoomCode">----</span>)</h3>
+      <h3 style="margin-bottom:5px; font-size:11.5px;"><span>📰 Kulis Günlüğü</span><span style="color:#94a3b8; font-weight:700;">Oda: <span id="gameRoomCode" style="color:#fcd34d;">----</span></span></h3>
       <div class="log-box" id="logBox"></div>
     </div>
   </div>
@@ -1466,8 +1465,8 @@ function render() {
     showScreen('screenLobby');
     document.getElementById('lobbyCode').textContent = s.code;
     document.getElementById('lobbyCount').textContent = `${s.players.length} / 8`;
-    const mLabels = { fast: '⚡ Hızlı (30 Oy)', classic: '🏛️ Klasik (50 Oy)', marathon: '🏁 Maraton (70 Oy)' };
-    document.getElementById('lobbyModeLabel').textContent = mLabels[s.mode || 'classic'];
+    const mLabels = { classic: '🏛️ Normal (50 Oy)', marathon: '🏁 Maraton (70 Oy)' };
+    document.getElementById('lobbyModeLabel').textContent = mLabels[s.mode || 'classic'] || mLabels.classic;
     document.querySelectorAll('#modePills .mode-pill').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.mode === (s.mode || 'classic'));
       btn.disabled = !isHost;
@@ -1641,9 +1640,11 @@ function render() {
 
     let priority = 0, tipText = '', tipClass = '';
     if (c.kind === 'reaction_cancel' || c.kind === 'reaction_reflect') { tipText = '⚡ ANLIK TEPKİ'; }
+    else if (me && me.banVaat && c.type === 'vaat') { tipText = '🚫 Vaat Yasağı'; tipClass = 'lock'; }
+    else if (me && me.banKulis && c.type === 'kulis') { tipText = '🚫 Kulis Yasağı'; tipClass = 'lock'; }
     else if (me && me.score === 0 && s.round > 1 && c.type === 'vaat') { tipText = '🔒 5 Oy’da açılır'; tipClass = 'lock'; }
-    else if (s.gundem?.type === 'no_kulis' && c.type === 'kulis') { tipText = '🔒 Yasak'; tipClass = 'lock'; }
-    else if (s.gundem?.type === 'no_social' && c.social) { tipText = '🔒 Ağ çöktü'; tipClass = 'lock'; }
+    else if (s.gundem?.type === 'no_kulis' && c.type === 'kulis') { tipText = '🤐 Seçim Yasağı'; tipClass = 'lock'; }
+    else if (s.gundem?.type === 'no_social' && c.social) { tipText = '🌐 Ağ Çöktü'; tipClass = 'lock'; }
     else if (can) {
       if (c.type === 'vaat') {
         priority = c.pts || 3;
@@ -1690,10 +1691,19 @@ function render() {
     b.className = `game-card ${c.type}` + (ev.can ? '' : ' disabled-card');
     b.disabled = !ev.can;
     b.onclick = () => onCardClick(c);
+    let footerText = 'Bekle';
+    if (ev.can) footerText = 'OYNA ▸';
+    else if (c.kind?.startsWith('reaction_')) footerText = '⚡ Anlık Tepki';
+    else if (me && me.banVaat && c.type === 'vaat') footerText = '🚫 Vaat Yasağı (1 tur)';
+    else if (me && me.banKulis && c.type === 'kulis') footerText = '🚫 Kulis Yasağı (1 tur)';
+    else if (me && me.score === 0 && s.round > 1 && c.type === 'vaat') footerText = '🔒 Baraj Altı (5 Oy)';
+    else if (s.gundem?.type === 'no_kulis' && c.type === 'kulis') footerText = '🤐 Seçim Yasağı';
+    else if (s.gundem?.type === 'no_social' && c.social) footerText = '🌐 Ağ Çöktü';
+    else if (isLocked && isMyTurn) footerText = '⏳ 2 sn bekle...';
     b.innerHTML = `
       <div class="gc-top"><span>${c.type === 'vaat' ? 'VAAT' : 'KULİS'}</span><span class="gc-pill">${c.badge}</span></div>
       <div class="gc-body"><div class="gc-ico">${c.ico}</div><div class="gc-title">${c.title}</div><div class="gc-effect">${c.eff}</div></div>
-      <div class="gc-footer">${ev.can ? 'OYNA ▸' : (c.kind?.startsWith('reaction_') ? 'Anlık Tepki' : 'Bekle')}</div>
+      <div class="gc-footer">${footerText}</div>
     `;
     wrap.appendChild(b);
 
@@ -1870,7 +1880,7 @@ function closeCardInfo() { document.getElementById('overlayCardInfo').classList.
 let prevScreenBeforeBook = 'screenHome';
 let tutIdx = 0;
 const TUT_SLIDES = [
-  { title: '🎯 Modunu Seç: 10 ➔ 30/50/70 Oy', stage: `<div class="anim-float" style="font-size:42px;">🗳️🏆</div><div style="font-size:12px; font-weight:800; color:#fcd34d;">⚡ Hızlı 30 | 🏛️ Klasik 50 | 🏁 Maraton 70</div><div class="tut-bar"><div class="tut-bar-inner"></div></div>`, desc: 'Herkes <strong>10 Oy</strong> ile başlar! Hedefe ilk ulaşan balkon konuşmasına çıkar!' },
+  { title: '🎯 Modunu Seç: 15 ➔ 50 / 70 Oy', stage: `<div class="anim-float" style="font-size:42px;">🗳️🏆</div><div style="font-size:12px; font-weight:800; color:#fcd34d;">🏛️ Normal 50 Oy | 🏁 Maraton 70 Oy</div><div class="tut-bar"><div class="tut-bar-inner"></div></div>`, desc: 'Herkes <strong>15 Oy</strong> ile başlar! Hedefe ilk ulaşan balkon konuşmasına çıkar!' },
   { title: '⏱️ 30 Saniye & Canlı Anket', stage: `<div class="tut-mini amber anim-float">📊<br>ANKET &amp; TUR<br><span style="font-size:10px;">⏱️ 30s</span></div>`, desc: 'Her tur sonunda <strong>Anket Grafiği</strong> çıkar; ardından yeni tur anonsu ve 2 sn bekleme gelir.' },
   { title: '🎁 100+ Komik Kart &amp; Özel Ses', stage: `<div class="tut-pair"><div class="tut-mini green anim-float">🎁<br>40 VAAT</div><span style="font-weight:900; color:#94a3b8;">/</span><div class="tut-mini red anim-float" style="animation-delay:0.4s">🔥<br>40 KULİS</div></div><div style="font-size:10.5px; color:#fde68a; margin-top:6px;">+ 20 Gündem • 8 Lider • Gerçekçi Ses &amp; Animasyon</div>`, desc: 'Korna, inşaat matkabı, çay bardağı, kasa sesi ve özel animasyonlarla her hamle canlı oynar!' },
   { title: '🎟️ 10 Joker &amp; 🕵️ Gizli Görev', stage: `<div style="font-size:26px;" class="anim-float">✨ 💥 🛡️ 🪞 🎭 📺 🤫 🧲</div>`, desc: 'Oyun başında herkese <strong>1 Joker</strong> ve <strong>1 Gizli Görev</strong> (+3/+4 Oy bonus) verilir!' },

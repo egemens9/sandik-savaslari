@@ -22,9 +22,8 @@ const MISSIONS = [
 ];
 
 const GAME_MODES = {
-  fast: { label: '⚡ Hızlı Seçim', target: 30 },
-  classic: { label: '🏛️ Klasik', target: 50 },
-  marathon: { label: '🏁 Uzun Maraton', target: 70 },
+  classic: { label: '🏛️ Normal', target: 50 },
+  marathon: { label: '🏁 Maraton', target: 70 },
 };
 
 // ============ JOKER KARTLARI (OYUN BAŞINDA TORBADAN KURA!) ============
@@ -43,49 +42,49 @@ const JOKERS = [
 ];
 
 const VAATLER = [
-  // Tüm tavan puanlar 1 puan düşürüldü (v1.0.8)
-  { id: 'cay', title: 'Bedava Doğalgaz & Çay', ico: '🍵', badge: '+3 OY', pts: 3, eff: '+3 Oy Puanı kazanırsın.' },
-  { id: 'metro', title: 'Her Mahalleye Metro', ico: '🚇', badge: '+4 OY', pts: 4, eff: '+4 Oy (Müteahhit Dostu: +6!).', tag: 'proje' },
-  { id: 'ikramiye', title: 'Çift Bayram İkramiyesi', ico: '💸', badge: '+5 OY', pts: 5, eff: 'Emekliden dev destek: +5 Oy.' },
-  { id: 'telefon', title: 'Vergisiz Telefon & Net', ico: '📲', badge: '+3 OY', pts: 3, eff: 'Genç seçmen coştu: +3 Oy.' },
-  { id: 'asgari', title: 'Asgari Ücrete Ara Zam', ico: '📈', badge: '+4 OY', pts: 4, eff: '+4 Oy al; diğer tüm rakipler -1 Oy.', allMinus: 1 },
-  { id: 'uzay', title: 'Çılgın Uzay & Kanal Projesi', ico: '🚀', badge: '+7 / -2', pts: 7, gambleWin: 7, gambleLose: -2, eff: 'Yazı-Tura: Tura +7 Oy, Yazı -2 Oy!', gamble: true, tag: 'proje' },
-  { id: 'yurt', title: 'Öğrenciye Ücretsiz Yurt', ico: '🎓', badge: '+3 OY', pts: 3, eff: 'Üniversite şehirlerinden +3 Oy.' },
-  { id: 'esnaf', title: 'Esnafa Faizsiz Kredi', ico: '🏪', badge: '+3 OY', pts: 3, eff: 'Çarşı pazardan +3 Oy.' },
-  { id: 'balkon', title: 'Balkon Konuşması Provası', ico: '🏛️', badge: '+3 OY', pts: 3, eff: 'Masa alkışladı: +3 Oy!' },
-  { id: 'trafik', title: 'Trafiksiz Büyük Şehir', ico: '🚗', badge: '+6 OY', pts: 6, eff: '+6 Oy al ama sonraki tur başında -3 Oy!', debtNext: 3, tag: 'proje' },
-  { id: 'festival', title: 'Ücretsiz Kültür Festivali', ico: '🎸', badge: '+2 +KART', pts: 2, eff: '+2 Oy ve 1 Kulis kartı çek.', drawKulis: 1 },
-  { id: 'tarim', title: 'Köye Dönüş & Tarım', ico: '🚜', badge: '+4 OY', pts: 4, eff: 'Kırsaldan güçlü destek: +4 Oy.' },
-  { id: 'miting', title: 'Mitingde Kalabalık Şov', ico: '🚩', badge: '+2 ÇAL', pts: 2, eff: '+2 Oy ve sıradaki rakibinden 2 Oy çek!', stealNext: 2 },
-  { id: 'mulakat', title: 'Mülakatları Kaldırıyoruz', ico: '📝', badge: '+4 OY', pts: 4, eff: 'Atama bekleyenlerden +4 Oy.' },
-  { id: 'dortgun', title: '4 Gün Çalışma Haftası', ico: '🏖️', badge: '+5 OY', pts: 5, eff: 'Çalışanlardan +5 Oy.' },
-  { id: 'wifi', title: 'Her Parka Bedava Wi-Fi', ico: '📶', badge: '+2 +KART', pts: 2, eff: '+2 Oy ve 1 Vaat kartı çek.', drawVaat: 1 },
-  { id: 'tatil_koy', title: 'Emekliye Tatil Köyü', ico: '☀️', badge: '+3 OY', pts: 3, eff: 'Yazlık bölgelerden +3 Oy.' },
-  { id: 'enflasyon', title: 'Tek Haneli Enflasyon', ico: '📉', badge: '+5 OY', pts: 5, eff: 'Büyük ekonomik müjde: +5 Oy.' },
+  // Eski dengeli puan sistemine dönüldü (v1.0.13)
+  { id: 'cay', title: 'Bedava Doğalgaz & Çay', ico: '🍵', badge: '+4 OY', pts: 4, eff: '+4 Oy Puanı kazanırsın.' },
+  { id: 'metro', title: 'Her Mahalleye Metro', ico: '🚇', badge: '+5 OY', pts: 5, eff: '+5 Oy (Müteahhit Dostu: +7!).', tag: 'proje' },
+  { id: 'ikramiye', title: 'Çift Bayram İkramiyesi', ico: '💸', badge: '+6 OY', pts: 6, eff: 'Emekliden dev destek: +6 Oy.' },
+  { id: 'telefon', title: 'Vergisiz Telefon & Net', ico: '📲', badge: '+4 OY', pts: 4, eff: 'Genç seçmen coştu: +4 Oy.' },
+  { id: 'asgari', title: 'Asgari Ücrete Ara Zam', ico: '📈', badge: '+5 OY', pts: 5, eff: '+5 Oy al; diğer tüm rakipler -1 Oy.', allMinus: 1 },
+  { id: 'uzay', title: 'Çılgın Uzay & Kanal Projesi', ico: '🚀', badge: '+8 / -2', pts: 8, gambleWin: 8, gambleLose: -2, eff: 'Yazı-Tura: Tura +8 Oy, Yazı -2 Oy!', gamble: true, tag: 'proje' },
+  { id: 'yurt', title: 'Öğrenciye Ücretsiz Yurt', ico: '🎓', badge: '+4 OY', pts: 4, eff: 'Üniversite şehirlerinden +4 Oy.' },
+  { id: 'esnaf', title: 'Esnafa Faizsiz Kredi', ico: '🏪', badge: '+4 OY', pts: 4, eff: 'Çarşı pazardan +4 Oy.' },
+  { id: 'balkon', title: 'Balkon Konuşması Provası', ico: '🏛️', badge: '+4 OY', pts: 4, eff: 'Masa alkışladı: +4 Oy!' },
+  { id: 'trafik', title: 'Trafiksiz Büyük Şehir', ico: '🚗', badge: '+7 OY', pts: 7, eff: '+7 Oy al ama sonraki tur başında -3 Oy!', debtNext: 3, tag: 'proje' },
+  { id: 'festival', title: 'Ücretsiz Kültür Festivali', ico: '🎸', badge: '+3 +KART', pts: 3, eff: '+3 Oy ve 1 Kulis kartı çek.', drawKulis: 1 },
+  { id: 'tarim', title: 'Köye Dönüş & Tarım', ico: '🚜', badge: '+5 OY', pts: 5, eff: 'Kırsaldan güçlü destek: +5 Oy.' },
+  { id: 'miting', title: 'Mitingde Kalabalık Şov', ico: '🚩', badge: '+3 ÇAL', pts: 3, eff: '+3 Oy ve sıradaki rakibinden 2 Oy çek!', stealNext: 2 },
+  { id: 'mulakat', title: 'Mülakatları Kaldırıyoruz', ico: '📝', badge: '+5 OY', pts: 5, eff: 'Atama bekleyenlerden +5 Oy.' },
+  { id: 'dortgun', title: '4 Gün Çalışma Haftası', ico: '🏖️', badge: '+6 OY', pts: 6, eff: 'Çalışanlardan +6 Oy.' },
+  { id: 'wifi', title: 'Her Parka Bedava Wi-Fi', ico: '📶', badge: '+3 +KART', pts: 3, eff: '+3 Oy ve 1 Vaat kartı çek.', drawVaat: 1 },
+  { id: 'tatil_koy', title: 'Emekliye Tatil Köyü', ico: '☀️', badge: '+4 OY', pts: 4, eff: 'Yazlık bölgelerden +4 Oy.' },
+  { id: 'enflasyon', title: 'Tek Haneli Enflasyon', ico: '📉', badge: '+6 OY', pts: 6, eff: 'Büyük ekonomik müjde: +6 Oy.' },
   // Yeni 12 Vaat Kartı
-  { id: 'kopru', title: 'Boğaza 5. Köprü', ico: '🌉', badge: '+4 OY', pts: 4, eff: 'Dev geçiş garantili köprü: +4 Oy.', tag: 'proje' },
-  { id: 'ucak', title: 'Yerli Uçak Pistte!', ico: '✈️', badge: '+5 / -1', pts: 5, eff: 'Test uçuşu: %50 +5 Oy, %50 -1 Oy!', gamble: true, gambleWin: 5, gambleLose: -1, tag: 'proje' },
-  { id: 'halk_ekmek', title: 'Her Köşeye Halk Ekmek', ico: '🥖', badge: '+2 OY', pts: 2, eff: 'Mahallelerden sıcak destek: +2 Oy.' },
-  { id: 'simit_cay', title: 'Ücretsiz Simit & Çay', ico: '🥯', badge: '+1 +KART', pts: 1, eff: '+1 Oy al ve 1 Vaat kartı daha çek.', drawVaat: 1 },
-  { id: 'toki', title: '100 Bin Sosyal Konut', ico: '🏢', badge: '+5 OY', pts: 5, eff: 'Kura heyecanı: +5 Oy (Müteahhit: +7!).', tag: 'proje' },
-  { id: 'taseron', title: 'Herkese Kadro Müjdesi', ico: '🪪', badge: '+4 OY', pts: 4, eff: 'Büyük alkış: +4 Oy.' },
-  { id: 'eyt', title: 'Sürpriz Erken Emeklilik', ico: '🧓', badge: '+6 OY', pts: 6, eff: 'Tarihi vaat! +6 Oy al, sonraki tur -2 Oy.', debtNext: 2 },
-  { id: 'dogalgaz_bulduk', title: 'Denizde Gaz Bulduk!', ico: '🔥', badge: '+4 OY', pts: 4, eff: 'Fatura müjdesi: +4 Oy!' },
-  { id: 'stadyum', title: 'Her İlçeye Süper Stadyum', ico: '🏟️', badge: '+3 OY', pts: 3, eff: 'Tribünler coştu: +3 Oy.', tag: 'proje' },
-  { id: 'kres', title: 'Ücretsiz Kreş & Ulaşım', ico: '🧸', badge: '+3 OY', pts: 3, eff: 'Ailelerden güçlü destek: +3 Oy.' },
-  { id: 'atama', title: '100 Bin Öğretmen Ataması', ico: '📚', badge: '+4 OY', pts: 4, eff: 'Eğitim camiası seninle: +4 Oy.' },
-  { id: 'otoban', title: 'Tünel & Otoban Açılışı', ico: '🛣️', badge: '+3 ÇAL', pts: 3, eff: '+3 Oy ve sıradaki rakipten 1 Oy çek!', stealNext: 1, tag: 'proje' },
-  // Yeni 10 Komik Vaat Kartı (v1.0.11)
-  { id: 'pazartesi_iptal', title: 'Pazartesi Sendromuna Son', ico: '📅', badge: '+4 OY', pts: 4, eff: 'Hafta salıdan başlıyor! Çalışanlardan +4 Oy.' },
-  { id: 'baklava', title: 'Bayramda Bedava Baklava', ico: '🍯', badge: '+3 OY', pts: 3, eff: 'Şerbet gibi vaat: +3 Oy!' },
-  { id: 'yaz_tatili', title: 'Okula 5 Ay Yaz Tatili', ico: '🏖️', badge: '+4 OY', pts: 4, eff: 'Öğrenciler sokakta bayram etti: +4 Oy!' },
-  { id: 'mangal_alani', title: 'Her Balkona Mangal İzni', ico: '🍖', badge: '+3 OY', pts: 3, eff: 'Komşular kokuyu aldı, oy verdi: +3 Oy!' },
-  { id: 'kasko_indirim', title: 'MTV & Kasko Affı', ico: '🚘', badge: '+4 OY', pts: 4, eff: 'Araç sahipleri kornaya bastı: +4 Oy!' },
-  { id: 'uzaktan_is', title: 'Pijamayla Mesai Yasası', ico: '🛋️', badge: '+3 +KART', pts: 3, eff: '+3 Oy al ve 1 Kulis kartı çek.', drawKulis: 1 },
-  { id: 'ucuz_et', title: 'Et Kuyruğuna Son Projesi', ico: '🥩', badge: '+5 OY', pts: 5, eff: 'Büyük müjde! +5 Oy al ama sonraki tur -2 Oy.', debtNext: 2 },
-  { id: 'metrobus', title: 'Metrobüs Koltuk Garantisi', ico: '🚌', badge: '+4 OY', pts: 4, eff: 'Ayakta gitmeye son: +4 Oy!', tag: 'proje' },
-  { id: 'dron_kargo', title: 'Drone ile Sıcak Börek', ico: '🚁', badge: '+3 +KART', pts: 3, eff: '+3 Oy ve 1 Vaat kartı daha çek.', drawVaat: 1, tag: 'proje' },
-  { id: 'park_yeri', title: 'Her Eve 2 Otopark', ico: '🅿️', badge: '+3 OY', pts: 3, eff: 'Dörtlü yakmaya son: +3 Oy!', tag: 'proje' },
+  { id: 'kopru', title: 'Boğaza 5. Köprü', ico: '🌉', badge: '+5 OY', pts: 5, eff: 'Dev geçiş garantili köprü: +5 Oy.', tag: 'proje' },
+  { id: 'ucak', title: 'Yerli Uçak Pistte!', ico: '✈️', badge: '+6 / -1', pts: 6, eff: 'Test uçuşu: %50 +6 Oy, %50 -1 Oy!', gamble: true, gambleWin: 6, gambleLose: -1, tag: 'proje' },
+  { id: 'halk_ekmek', title: 'Her Köşeye Halk Ekmek', ico: '🥖', badge: '+3 OY', pts: 3, eff: 'Mahallelerden sıcak destek: +3 Oy.' },
+  { id: 'simit_cay', title: 'Ücretsiz Simit & Çay', ico: '🥯', badge: '+2 +KART', pts: 2, eff: '+2 Oy al ve 1 Vaat kartı daha çek.', drawVaat: 1 },
+  { id: 'toki', title: '100 Bin Sosyal Konut', ico: '🏢', badge: '+6 OY', pts: 6, eff: 'Kura heyecanı: +6 Oy (Müteahhit: +8!).', tag: 'proje' },
+  { id: 'taseron', title: 'Herkese Kadro Müjdesi', ico: '🪪', badge: '+5 OY', pts: 5, eff: 'Büyük alkış: +5 Oy.' },
+  { id: 'eyt', title: 'Sürpriz Erken Emeklilik', ico: '🧓', badge: '+7 OY', pts: 7, eff: 'Tarihi vaat! +7 Oy al, sonraki tur -2 Oy.', debtNext: 2 },
+  { id: 'dogalgaz_bulduk', title: 'Denizde Gaz Bulduk!', ico: '🔥', badge: '+5 OY', pts: 5, eff: 'Fatura müjdesi: +5 Oy!' },
+  { id: 'stadyum', title: 'Her İlçeye Süper Stadyum', ico: '🏟️', badge: '+4 OY', pts: 4, eff: 'Tribünler coştu: +4 Oy.', tag: 'proje' },
+  { id: 'kres', title: 'Ücretsiz Kreş & Ulaşım', ico: '🧸', badge: '+4 OY', pts: 4, eff: 'Ailelerden güçlü destek: +4 Oy.' },
+  { id: 'atama', title: '100 Bin Öğretmen Ataması', ico: '📚', badge: '+5 OY', pts: 5, eff: 'Eğitim camiası seninle: +5 Oy.' },
+  { id: 'otoban', title: 'Tünel & Otoban Açılışı', ico: '🛣️', badge: '+4 ÇAL', pts: 4, eff: '+4 Oy ve sıradaki rakipten 1 Oy çek!', stealNext: 1, tag: 'proje' },
+  // Yeni 10 Komik Vaat Kartı
+  { id: 'pazartesi_iptal', title: 'Pazartesi Sendromuna Son', ico: '📅', badge: '+5 OY', pts: 5, eff: 'Hafta salıdan başlıyor! Çalışanlardan +5 Oy.' },
+  { id: 'baklava', title: 'Bayramda Bedava Baklava', ico: '🍯', badge: '+4 OY', pts: 4, eff: 'Şerbet gibi vaat: +4 Oy!' },
+  { id: 'yaz_tatili', title: 'Okula 5 Ay Yaz Tatili', ico: '🏖️', badge: '+5 OY', pts: 5, eff: 'Öğrenciler sokakta bayram etti: +5 Oy!' },
+  { id: 'mangal_alani', title: 'Her Balkona Mangal İzni', ico: '🍖', badge: '+4 OY', pts: 4, eff: 'Komşular kokuyu aldı, oy verdi: +4 Oy!' },
+  { id: 'kasko_indirim', title: 'MTV & Kasko Affı', ico: '🚘', badge: '+5 OY', pts: 5, eff: 'Araç sahipleri kornaya bastı: +5 Oy!' },
+  { id: 'uzaktan_is', title: 'Pijamayla Mesai Yasası', ico: '🛋️', badge: '+4 +KART', pts: 4, eff: '+4 Oy al ve 1 Kulis kartı çek.', drawKulis: 1 },
+  { id: 'ucuz_et', title: 'Et Kuyruğuna Son Projesi', ico: '🥩', badge: '+6 OY', pts: 6, eff: 'Büyük müjde! +6 Oy al ama sonraki tur -2 Oy.', debtNext: 2 },
+  { id: 'metrobus', title: 'Metrobüs Koltuk Garantisi', ico: '🚌', badge: '+5 OY', pts: 5, eff: 'Ayakta gitmeye son: +5 Oy!', tag: 'proje' },
+  { id: 'dron_kargo', title: 'Drone ile Sıcak Börek', ico: '🚁', badge: '+4 +KART', pts: 4, eff: '+4 Oy ve 1 Vaat kartı daha çek.', drawVaat: 1, tag: 'proje' },
+  { id: 'park_yeri', title: 'Her Eve 2 Otopark', ico: '🅿️', badge: '+4 OY', pts: 4, eff: 'Dörtlü yakmaya son: +4 Oy!', tag: 'proje' },
 ];
 
 const KULISLER = [
@@ -118,9 +117,9 @@ const KULISLER = [
   { id: 'secmen_kaydi', title: 'Hayalet Seçmen İddiası', ico: '👻', badge: 'KAOS', kind: 'top2_dmg', eff: 'En yüksek oylu iki lider -2 Oy kaybeder.' },
   { id: 'transfer', title: 'Sürpriz Vekil Transferi', ico: '🔄', badge: '5 OY ÇAL', kind: 'target_steal_pts', amt: 5, eff: 'Büyük transfer! Hedeften 5 Oy kap.' },
   { id: 'ses_kis', title: 'Kürsüde Ses Kesildi', ico: '🔇', badge: 'ENGEL', kind: 'target_ban_vaat', eff: 'Hedef sonraki tur Vaat oynayamaz.' },
-  { id: 'tutanak', title: 'Islak İmzalı Tutanak', ico: '✅', badge: '+2 OY', kind: 'self_boost', amt: 2, eff: 'Oyların garanti altına alındı: +2 Oy!' },
-  { id: 'ittifak_davet', title: 'Altılı Masa Daveti', ico: '🪑', badge: '+2 / +2', kind: 'target_deal', amt: 2, eff: 'Hedefle ikiniz de +2 Oy kazanırsınız.' },
-  { id: 'yorumcu', title: 'TV Yorumcusu Övdü', ico: '📺', badge: '+1 +KART', kind: 'self_boost_draw', amt: 1, eff: '+1 Oy kazan ve 1 ekstra Vaat çek!' },
+  { id: 'tutanak', title: 'Islak İmzalı Tutanak', ico: '✅', badge: '+3 OY', kind: 'self_boost', amt: 3, eff: 'Oyların garanti altına alındı: +3 Oy!' },
+  { id: 'ittifak_davet', title: 'Altılı Masa Daveti', ico: '🪑', badge: '+3 / +3', kind: 'target_deal', amt: 3, eff: 'Hedefle ikiniz de +3 Oy kazanırsınız.' },
+  { id: 'yorumcu', title: 'TV Yorumcusu Övdü', ico: '📺', badge: '+2 +KART', kind: 'self_boost_draw', amt: 2, eff: '+2 Oy kazan ve 1 ekstra Vaat çek!' },
   // Yeni 10 Komik Kulis / Sabotaj Kartı (v1.0.11)
   { id: 'cay_dokuldu', title: 'Canlı Yayında Çay Döküldü', ico: '☕', badge: '-2 OY', kind: 'target_dmg', dmg: 2, eff: 'Evraklar ıslandı! Hedef -2 Oy.' },
   { id: 'yanlis_il', title: 'Yanlış İl Adını Söyledi', ico: '🗺️', badge: '-4 OY', kind: 'target_dmg', dmg: 4, eff: '“Hoş geldiniz...” gafı! Hedef -4 Oy.' },
@@ -627,7 +626,7 @@ export class GameRoom extends DurableObject {
     if (s.players.length < 2) return "En az 2 oyuncu gerekli!";
     const leaders = shuffle(LEADERS);
     const n = s.players.length;
-    const startPts = 10;
+    const startPts = 15;
     const modeInfo = GAME_MODES[s.mode] || GAME_MODES.classic;
     s.targetPts = modeInfo.target;
     s.alliances = [];
@@ -1225,7 +1224,7 @@ export class GameRoom extends DurableObject {
           name,
           avatar,
           isBot: false,
-          score: 10,
+          score: 15,
           leader: LEADERS[0],
           hand: [],
           debtNext: 0,
@@ -1269,7 +1268,7 @@ export class GameRoom extends DurableObject {
         name: bName,
         avatar: null,
         isBot: true,
-        score: 10,
+        score: 15,
         leader: LEADERS[0],
         hand: [],
         debtNext: 0,
