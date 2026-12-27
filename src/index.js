@@ -101,7 +101,10 @@ const GUNDEMLER = [
   { id: 'derbi', title: 'Derbi Akşamı!', ico: '⚽', eff: 'Herkes maç izliyor; lider oyuncu -2 Oy kaybetti.', type: 'leader_drop' },
 ];
 
-const TURN_MS = 15000;
+const TURN_MS = 20000;
+const TURN_LOCK_MS = 2000;
+const ROUND_LOCK_MS = 2600;
+const BOT_STEP_MS = 2900;
 
 function shuffle(arr) {
   const a = arr.slice();
@@ -148,31 +151,84 @@ export class GameRoom extends DurableObject {
     );
   }
 
-  async scheduleTurnTimer() {
-    if (this.state.phase === "playing" && !this.state.pendingReaction) {
-      const deadline = Date.now() + TURN_MS;
-      this.state.turnDeadline = deadline;
-      await this.ctx.storage.setAlarm(deadline);
-    } else {
-      this.state.turnDeadline = null;
+  async scheduleNextAlarm() {
+    const s = this.state;
+    if (!s || s.phase !== "playing" || s.pendingReaction) {
+      if (s) {
+        s.turnDeadline = null;
+        s.botActionAt = null;
+      }
       await this.ctx.storage.deleteAlarm();
+      return;
+    }
+    const cur = s.players[s.currentIdx];
+    if (!cur) return;
+
+    if (cur.isBot) {
+      const when = Math.max(s.actionUnlockAt || 0, Date.now()) + BOT_STEP_MS;
+      s.botActionAt = when;
+      s.turnDeadline = null;
+      await this.ctx.storage.setAlarm(when);
+    } else {
+      const lockMs = Math.max(0, (s.actionUnlockAt || 0) - Date.now());
+      const deadline = Date.now() + lockMs + TURN_MS;
+      s.turnDeadline = deadline;
+      s.botActionAt = null;
+      await this.ctx.storage.setAlarm(deadline);
     }
   }
 
   async alarm() {
-    if (!this.state || this.state.phase !== "playing" || this.state.pendingReaction) return;
-    if (this.state.turnDeadline && Date.now() + 100 < this.state.turnDeadline) {
-      await this.ctx.storage.setAlarm(this.state.turnDeadline);
+    const s = this.state;
+    if (!s || s.phase !== "playing" || s.pendingReaction) return;
+    const cur = s.players[s.currentIdx];
+    if (!cur) return;
+
+    // --- BOT HAMLESİ (adım adım, insan sırası asla ezilmez!) ---
+    if (cur.isBot) {
+      if (s.botActionAt && Date.now() + 80 < s.botActionAt) {
+        await this.ctx.storage.setAlarm(s.botActionAt);
+        return;
+      }
+      if (s.movesUsed >= 2) {
+        this.endTurn();
+      } else {
+        const playable = cur.hand.filter((c) => this.canPlayCard(cur, c));
+        if (playable.length === 0) {
+          if (s.movesUsed === 0) {
+            cur.hand.push(this.drawCard('vaat'));
+            this.addLog(`🤖 ${cur.name} pas geçti (+1 kart).`);
+            this.setLastEvent('🃏', 'PAS GEÇTİ', `${cur.name} hamle yapmayıp +1 kart çekti.`, 'gundem', cur.name, null, { deltaText: '+1 KART', soundKey: 'timeout' });
+          }
+          this.endTurn();
+        } else {
+          const pick = playable[Math.floor(Math.random() * playable.length)];
+          let targetId = null;
+          if (pick.kind?.startsWith('target_')) {
+            const others = s.players.filter((p) => p.id !== cur.id).sort((a, b) => b.score - a.score);
+            targetId = others[0]?.id || null;
+          }
+          this.attemptPlayCard(s.currentIdx, pick.uid, targetId);
+          if (s.phase === "playing" && !s.pendingReaction && s.movesUsed >= 2) {
+            this.endTurn();
+          }
+        }
+      }
+      await this.scheduleNextAlarm();
+      this.save();
+      this.broadcast();
       return;
     }
-    const p = this.state.players[this.state.currentIdx];
-    if (p) {
-      this.addLog(`⏱️ ${p.name}'nın 15 saniyesi doldu, sıra geçti!`);
-      this.setLastEvent('⏱️', 'SÜRE DOLDU!', `${p.name} 15 saniyede hamle yapmadı, sıra sonraki oyuncuya geçti.`, 'gundem', p.name, p.avatar || null, { soundKey: 'timeout', deltaText: 'SÜRE BİTTİ' });
+
+    // --- İNSAN SÜRE DOLUMU (20 saniye) ---
+    if (s.turnDeadline && Date.now() + 100 < s.turnDeadline) {
+      await this.ctx.storage.setAlarm(s.turnDeadline);
+      return;
     }
+    this.addLog(`⏱️ ${cur.name}'nın 20 saniyesi doldu, sıra geçti!`);
+    this.setLastEvent('⏱️', 'SÜRE DOLDU!', `${cur.name} 20 saniyede hamle yapmadı, sıra sonraki oyuncuya geçti.`, 'gundem', cur.name, cur.avatar || null, { soundKey: 'timeout', deltaText: 'SÜRE BİTTİ' });
     this.endTurn();
-    this.runBotIfNeeded();
-    await this.scheduleTurnTimer();
+    await this.scheduleNextAlarm();
     this.save();
     this.broadcast();
   }
@@ -189,6 +245,8 @@ export class GameRoom extends DurableObject {
         passed: false,
         targetPts: 50,
         turnDeadline: null,
+        actionUnlockAt: null,
+        botActionAt: null,
         roundBanner: null,
         gundem: null,
         gundemDeck: [],
@@ -276,6 +334,7 @@ export class GameRoom extends DurableObject {
       passed: s.passed,
       targetPts: this.currentGoal(),
       turnDeadline: s.turnDeadline,
+      actionUnlockAt: s.actionUnlockAt || null,
       serverNow: Date.now(),
       roundBanner: s.roundBanner,
       gundem: s.gundem,
@@ -368,6 +427,7 @@ export class GameRoom extends DurableObject {
       gundemIco: s.gundem.ico,
       gundemEff: s.gundem.eff,
     };
+    s.actionUnlockAt = Date.now() + ROUND_LOCK_MS;
     this.addLog(`📺 GÜNDEM: ${s.gundem.title}`);
 
     const g = s.gundem;
@@ -872,6 +932,7 @@ export class GameRoom extends DurableObject {
     s.movesUsed = 0;
     s.passed = false;
     s.currentIdx = (s.currentIdx + 1) % s.players.length;
+    s.actionUnlockAt = Date.now() + TURN_LOCK_MS;
     if (s.currentIdx === 0) {
       s.round++;
       this.openNewGundem();
@@ -880,33 +941,8 @@ export class GameRoom extends DurableObject {
   }
 
   runBotIfNeeded() {
-    const s = this.state;
-    let safety = 0;
-    while (s.phase === "playing" && !s.pendingReaction && s.players[s.currentIdx]?.isBot && safety < 20) {
-      safety++;
-      const bot = s.players[s.currentIdx];
-      for (let step = 0; step < 2; step++) {
-        if (s.phase !== "playing" || s.pendingReaction) break;
-        const playable = bot.hand.filter((c) => this.canPlayCard(bot, c));
-        if (playable.length === 0) {
-          if (step === 0) {
-            bot.hand.push(this.drawCard('vaat'));
-            this.addLog(`🤖 ${bot.name} pas geçti.`);
-          }
-          break;
-        }
-        const pick = playable[Math.floor(Math.random() * playable.length)];
-        let targetId = null;
-        if (pick.kind?.startsWith('target_')) {
-          const others = s.players.filter((p) => p.id !== bot.id).sort((a, b) => b.score - a.score);
-          targetId = others[0]?.id || null;
-        }
-        this.attemptPlayCard(s.currentIdx, pick.uid, targetId);
-      }
-      if (s.phase === "playing" && !s.pendingReaction) {
-        this.endTurn();
-      }
-    }
+    // Bot hamleleri artık alarm() üzerinden adım adım çalışır;
+    // bu fonksiyon geriye dönük çağrıları güvenli şekilde boş geçer.
   }
 
   async webSocketMessage(ws, message) {
@@ -1018,8 +1054,7 @@ export class GameRoom extends DurableObject {
       if (pid !== s.hostId) return;
       const err = this.startGame();
       if (err) { this.sendError(ws, err); return; }
-      this.runBotIfNeeded();
-      await this.scheduleTurnTimer();
+      await this.scheduleNextAlarm();
       this.save();
       this.broadcast();
       return;
@@ -1027,15 +1062,17 @@ export class GameRoom extends DurableObject {
 
     if (msg.type === "play_card") {
       if (s.phase !== "playing" || s.pendingReaction) return;
+      if (s.actionUnlockAt && Date.now() < s.actionUnlockAt) {
+        return this.sendError(ws, "Tur geçişi bekleniyor, 2 sn sabret!");
+      }
       const actorIdx = s.players.findIndex((p) => p.id === pid);
       if (actorIdx !== s.currentIdx) return this.sendError(ws, "Henüz senin sıran değil!");
       const err = this.attemptPlayCard(actorIdx, msg.cardUid, msg.targetId || null);
       if (err) return this.sendError(ws, err);
       if (s.phase === "playing" && !s.pendingReaction && s.movesUsed >= 2) {
         this.endTurn();
-        this.runBotIfNeeded();
       }
-      await this.scheduleTurnTimer();
+      await this.scheduleNextAlarm();
       this.save();
       this.broadcast();
       return;
@@ -1046,8 +1083,7 @@ export class GameRoom extends DurableObject {
       if (s.phase === "playing" && !s.pendingReaction && s.movesUsed >= 2) {
         this.endTurn();
       }
-      this.runBotIfNeeded();
-      await this.scheduleTurnTimer();
+      await this.scheduleNextAlarm();
       this.save();
       this.broadcast();
       return;
@@ -1055,6 +1091,9 @@ export class GameRoom extends DurableObject {
 
     if (msg.type === "pass_draw") {
       if (s.phase !== "playing" || s.pendingReaction) return;
+      if (s.actionUnlockAt && Date.now() < s.actionUnlockAt) {
+        return this.sendError(ws, "Tur geçişi bekleniyor, 2 sn sabret!");
+      }
       const actorIdx = s.players.findIndex((p) => p.id === pid);
       if (actorIdx !== s.currentIdx) return;
       if (s.movesUsed > 0 || s.passed) return;
@@ -1062,8 +1101,7 @@ export class GameRoom extends DurableObject {
       s.players[actorIdx].hand.push(this.drawCard(Math.random() < 0.5 ? 'vaat' : 'kulis'));
       this.addLog(`🃏 ${s.players[actorIdx].name} pas geçti ve +1 kart çekti.`);
       this.endTurn();
-      this.runBotIfNeeded();
-      await this.scheduleTurnTimer();
+      await this.scheduleNextAlarm();
       this.save();
       this.broadcast();
       return;
@@ -1071,11 +1109,13 @@ export class GameRoom extends DurableObject {
 
     if (msg.type === "end_turn") {
       if (s.phase !== "playing" || s.pendingReaction) return;
+      if (s.actionUnlockAt && Date.now() < s.actionUnlockAt) {
+        return this.sendError(ws, "Tur geçişi bekleniyor, 2 sn sabret!");
+      }
       const actorIdx = s.players.findIndex((p) => p.id === pid);
       if (actorIdx !== s.currentIdx) return;
       this.endTurn();
-      this.runBotIfNeeded();
-      await this.scheduleTurnTimer();
+      await this.scheduleNextAlarm();
       this.save();
       this.broadcast();
       return;
@@ -1084,10 +1124,19 @@ export class GameRoom extends DurableObject {
     if (msg.type === "rematch") {
       if (pid !== s.hostId) return;
       this.startGame();
-      this.runBotIfNeeded();
-      await this.scheduleTurnTimer();
+      await this.scheduleNextAlarm();
       this.save();
       this.broadcast();
+      return;
+    }
+
+    if (msg.type === "clear_avatar") {
+      const p = s.players.find((x) => x.id === pid);
+      if (p) {
+        p.avatar = null;
+        this.save();
+        this.broadcast();
+      }
       return;
     }
   }
