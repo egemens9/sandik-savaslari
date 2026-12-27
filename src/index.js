@@ -161,7 +161,7 @@ const GUNDEMLER = [
 const TURN_MS = 30000;
 const TURN_LOCK_MS = 2200;
 const ROUND_LOCK_MS = 4200;
-const INTRO_LOCK_MS = 6800;
+const INTRO_LOCK_MS = 12000;
 const BOT_STEP_MS = 3200;
 
 function shuffle(arr) {

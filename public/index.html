@@ -227,9 +227,9 @@
 
   /* ANLATICI TUR ANONSU & KART ANİMASYONU */
   .banner-overlay {
-    display: none; position: fixed; inset: 0; z-index: 120; pointer-events: none;
+    display: none; position: fixed; inset: 0; z-index: 125; pointer-events: auto;
     align-items: center; justify-content: center; padding: 20px;
-    background: rgba(2,6,23,0.45);
+    background: rgba(2,6,23,0.68);
   }
   .banner-overlay.show { display: flex; animation: fadePop 2.4s ease-in-out forwards; }
   .round-banner-box {
@@ -261,6 +261,30 @@
   .cs-ico.ico-money { animation: icoSpinPop 0.9s ease-in-out infinite; }
   .cs-ico.ico-thunder { animation: icoThunder 0.55s ease-in-out infinite; }
   .cs-ico.ico-slam { animation: icoSlam 0.6s ease-out 2; }
+  .cs-ico.ico-sip { animation: icoSip 0.9s ease-in-out infinite; }
+  .cs-ico.ico-cheer { animation: icoCheer 0.55s ease-in-out infinite; }
+  .cs-ico.ico-glitch { animation: icoGlitch 0.45s steps(2) infinite; }
+  .cs-ico.ico-float-spin { animation: icoFloatSpin 1.4s ease-in-out infinite; }
+  @keyframes icoSip {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    40% { transform: rotate(-16deg) translateY(-6px); }
+    70% { transform: rotate(8deg) translateY(-2px); }
+  }
+  @keyframes icoCheer {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.16); }
+  }
+  @keyframes icoGlitch {
+    0% { transform: translate(0,0); opacity: 1; }
+    25% { transform: translate(-3px,2px); opacity: 0.75; }
+    50% { transform: translate(3px,-2px); opacity: 1; }
+    75% { transform: translate(-2px,-1px); opacity: 0.85; }
+  }
+  @keyframes icoFloatSpin {
+    0% { transform: translateY(0) rotate(-10deg) scale(1); }
+    50% { transform: translateY(-8px) rotate(10deg) scale(1.12); }
+    100% { transform: translateY(0) rotate(-10deg) scale(1); }
+  }
   .cs-box.block::after {
     content: ''; position: absolute; inset: -6px; border-radius: 24px;
     border: 3px solid #fcd34d; pointer-events: none; animation: shockRing 0.9s ease-out 2;
@@ -366,14 +390,15 @@
 
   /* BALKON KONUŞMASI SAHNESİ (ZAFER) */
   .balcony-scene {
-    position: relative; height: 215px; border-radius: 16px; overflow: hidden;
+    position: relative; height: 232px; border-radius: 16px; overflow: hidden;
     background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 60%, #0f172a 100%);
     border: 2px solid #fcd34d; margin: 8px 0 12px 0;
   }
   .balcony-bubble {
-    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
-    background: #fff; color: #0f172a; font-size: 10.5px; font-weight: 800;
-    padding: 5px 10px; border-radius: 12px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    position: absolute; top: 10px; left: 10px; right: 10px; margin: 0 auto; max-width: 94%;
+    background: #fff; color: #0f172a; font-size: 11px; font-weight: 800; line-height: 1.28;
+    padding: 7px 12px; border-radius: 13px; white-space: normal; text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4); z-index: 6;
     animation: floatY 2.1s ease-in-out infinite;
   }
   .balcony-speaker {
@@ -610,12 +635,90 @@
     color: #fff; font-weight: 900; font-size: 12px; letter-spacing: 0.6px; z-index: 5;
     display: flex; justify-content: space-between; align-items: center;
   }
+  /* JOKER KURASI TORBA & AÇILAN KAĞIT ANİMASYONU (v1.0.16) */
+  .joker-draw-overlay {
+    display: none; position: fixed; inset: 0; z-index: 138;
+    background: radial-gradient(circle at 50% 30%, #4c1d95 0%, #0f172a 68%, #020617 100%);
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .joker-draw-overlay.active { display: flex; animation: popIn 0.3s ease-out; }
+  .jd-card {
+    width: 100%; max-width: 400px; background: #1e1b4b; border: 3px solid #f59e0b;
+    border-radius: 22px; padding: 18px 16px; text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.8); position: relative;
+  }
+  .jd-title { font-size: 20px; font-weight: 900; color: #fcd34d; margin: 2px 0 4px 0; }
+  .jd-sub { font-size: 12px; color: #ddd6fe; margin: 0 0 12px 0; }
+  .jd-stage {
+    position: relative; height: 220px; display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end; cursor: pointer;
+    background: rgba(15,23,42,0.55); border: 1.5px dashed #a855f7; border-radius: 16px;
+    overflow: hidden; margin-bottom: 12px; padding-bottom: 16px;
+  }
+  .jd-hand {
+    position: absolute; top: 8px; left: 50%; margin-left: -26px; font-size: 52px;
+    z-index: 5; transform-origin: top center; pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .jd-stage.drawing .jd-hand { animation: handDip 1.15s ease-in-out forwards; }
+  .jd-bag {
+    position: relative; z-index: 4; width: 120px; height: 112px;
+    background: linear-gradient(145deg, #9333ea 0%, #581c87 100%);
+    border: 3px solid #f59e0b; border-radius: 26px 26px 46px 46px;
+    display: flex; align-items: center; justify-content: center; font-size: 46px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.5); animation: bagWiggle 2s ease-in-out infinite;
+  }
+  .jd-bag::before {
+    content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    width: 78px; height: 16px; background: #7e22ce; border: 2.5px solid #f59e0b;
+    border-radius: 999px;
+  }
+  .jd-stage.drawing .jd-bag { animation: bagShake 0.26s ease-in-out 4; }
+  .jd-stage.revealed .jd-bag { transform: scale(0.84) translateY(20px); opacity: 0.45; animation: none; }
+  .jd-stage.revealed .jd-hand { opacity: 0; }
+  .jd-paper {
+    display: none; position: absolute; inset: 12px; z-index: 8;
+    background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+    color: #1e293b; border: 3px solid #b45309; border-radius: 14px;
+    padding: 14px 12px; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.65); transform-origin: center center;
+  }
+  .jd-stage.revealed .jd-paper {
+    display: flex; animation: paperUnfold 0.72s cubic-bezier(.18,1.25,.35,1) forwards;
+  }
+  .jd-paper-ico { font-size: 46px; margin-bottom: 4px; }
+  .jd-paper-tag {
+    background: #7e22ce; color: #fff; font-size: 9.5px; font-weight: 900;
+    padding: 2px 9px; border-radius: 999px; letter-spacing: 0.6px; margin-bottom: 4px;
+  }
+  .jd-paper-name { font-size: 17px; font-weight: 900; color: #0f172a; margin-bottom: 4px; }
+  .jd-paper-desc { font-size: 12px; font-weight: 700; color: #334155; line-height: 1.3; }
+  @keyframes bagWiggle {
+    0%, 100% { transform: rotate(-2deg) scale(1); }
+    50% { transform: rotate(2deg) scale(1.04); }
+  }
+  @keyframes bagShake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-8px) rotate(-6deg); }
+    75% { transform: translateX(8px) rotate(6deg); }
+  }
+  @keyframes handDip {
+    0% { transform: translateY(-20px) scale(1); opacity: 0.85; }
+    40% { transform: translateY(72px) scale(0.92); opacity: 1; }
+    65% { transform: translateY(84px) scale(0.86); opacity: 1; }
+    100% { transform: translateY(10px) scale(1); opacity: 0; }
+  }
+  @keyframes paperUnfold {
+    0% { transform: scaleY(0.1) scaleX(0.35) translateY(60px); opacity: 0; }
+    55% { transform: scaleY(1.05) scaleX(0.98) translateY(-4px); opacity: 1; }
+    100% { transform: scaleY(1) scaleX(1) translateY(0); opacity: 1; }
+  }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.14</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.16</span></div>
     <div class="topbar-actions">
       <button class="icon-btn hint-on" id="btnHintToggle" onclick="toggleHintMode()" title="Yardımcılı El">💡</button>
       <button class="icon-btn" onclick="openTutorial(0)">🎬</button>
@@ -650,6 +753,28 @@
         <span id="introTicker">Tüm adaylara başarılar dileriz!</span>
         <span style="font-size:14px;">🎙️</span>
       </div>
+    </div>
+  </div>
+
+  <!-- JOKER KURASI TORBASI -->
+  <div class="joker-draw-overlay" id="jokerDrawOverlay">
+    <div class="jd-card">
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="icon-btn" onclick="closeJokerDraw()" style="padding:3px 9px; font-size:10.5px;">Atla ▸</button>
+      </div>
+      <div class="jd-title">🎟️ Joker Kurası!</div>
+      <p class="jd-sub" id="jdSub">Torbaya dokun, elini daldır ve bu oyundaki gizli Jokerini çek!</p>
+      <div class="jd-stage" id="jdStage" onclick="triggerJokerBagDraw()">
+        <div class="jd-hand" id="jdHand">🤚</div>
+        <div class="jd-bag" id="jdBag">🎲</div>
+        <div class="jd-paper" id="jdPaper">
+          <div class="jd-paper-tag">🎟️ JOKER KARTIN ÇIKTI!</div>
+          <div class="jd-paper-ico" id="jdPaperIco">✨</div>
+          <div class="jd-paper-name" id="jdPaperName">-</div>
+          <div class="jd-paper-desc" id="jdPaperDesc">-</div>
+        </div>
+      </div>
+      <button class="btn-primary" id="jdActionBtn" onclick="onJokerDrawButton()">👆 Torbaya Dokun &amp; Çek!</button>
     </div>
   </div>
 
@@ -721,7 +846,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.14</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.16</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="book-card">
@@ -966,6 +1091,7 @@ let lastRoundBannerId = null;
 let lastPollId = null;
 let introShownForRound1Id = null;
 let introTimers = [];
+let jdPhase = 'idle'; // idle | drawing | revealed
 let isConnecting = false;
 let serverOffsetMs = 0;
 let timerInterval = null;
@@ -1195,30 +1321,64 @@ function playTweetPop() {
   playSweep(1280, 880, 0.08, 'sine', 0.05, 0.08);
 }
 
+function playCameraShutter() {
+  playNoise(0.04, 3200, 'highpass', 0.1, 0, 2);
+  playNoise(0.05, 1900, 'bandpass', 0.08, 0.06, 1.8);
+}
+
+function playSchoolBell() {
+  [0, 0.08, 0.16, 0.24, 0.32].forEach((d) => {
+    playSweep(1980, 1920, 0.07, 'triangle', 0.065, d);
+    playSweep(2480, 2400, 0.07, 'sine', 0.05, d);
+  });
+}
+
+function playPaperSlap() {
+  playNoise(0.09, 1400, 'bandpass', 0.1, 0, 1.2);
+  playSweep(190, 90, 0.08, 'triangle', 0.07, 0);
+}
+
+function playWaterSplash() {
+  playNoise(0.28, 700, 'bandpass', 0.09, 0, 0.9);
+  playSweep(480, 180, 0.18, 'sine', 0.06, 0.02);
+}
+
+function playMicFeedback() {
+  playSweep(1400, 1680, 0.18, 'sine', 0.045, 0);
+  playSweep(1680, 980, 0.18, 'sine', 0.04, 0.15);
+}
+
 function playCardSound(ev) {
   if (!soundEnabled) return;
   const k = (ev.soundKey || ev.cardId || ev.kind || '').toLowerCase();
-  if (ev.kind === 'block' || ['block','sondakika','musahit','shield','mirror'].includes(k)) {
+  if (ev.kind === 'block' || ['block','sondakika','musahit','shield','mirror','istifa'].includes(k)) {
     playNewsSting();
   } else if (['trafik','otoban','otobus','metrobus','kasko_indirim','park_yeri','taksici'].includes(k)) {
     playCarHorn();
-  } else if (['toki','metro','kopru','stadyum'].includes(k)) {
+  } else if (['toki','metro','kopru','stadyum','tarim'].includes(k)) {
     playConstruction();
   } else if (['uzay','ucak','rocket_win','dron_kargo'].includes(k)) {
     playRocket();
-  } else if (['cay','simit_cay','corba','halk_ekmek','cay_dokuldu','baklava','mangal_alani'].includes(k)) {
+  } else if (['cay','simit_cay','corba','halk_ekmek','baklava','mangal_alani','ucuz_et'].includes(k)) {
     playTeaClink();
-  } else if (['ikramiye','asgari','vergi','dolar','benzin','self_boost','tutanak','ucuz_et','simit_zam'].includes(k)) {
+  } else if (['cay_dokuldu','sise','yagmur'].includes(k)) {
+    playWaterSplash();
+  } else if (['ikramiye','asgari','vergi','dolar','benzin','self_boost','tutanak','simit_zam','esnaf'].includes(k)) {
     playCashRegister();
-  } else if (['yagmur','catlak','secmen_kaydi','elektrik','kar_tatili'].includes(k)) {
+  } else if (['fotomontaj','kuyruk_krizi','diploma','eski_video','kaset'].includes(k)) {
+    playCameraShutter();
+  } else if (['yurt','atama','yaz_tatili','pazartesi_iptal','kres'].includes(k)) {
+    playSchoolBell();
+  } else if (['imza','mulakat','taseron','manset','gizli_anket','anket','eyt','yeni_logo','uyku','yanlis_il','uzaktan_is','dortgun','tatil_koy'].includes(k)) {
+    playPaperSlap();
+  } else if (['mikrofon','kulaklik','ses_kis','anket_cicek','yorumcu','dogalgaz_bulduk'].includes(k)) {
+    playMicFeedback();
+  } else if (['catlak','secmen_kaydi','elektrik','kar_tatili','yaz_saati'].includes(k)) {
     playThunder();
-  } else if (['miting','balkon','festival','win','pazartesi_iptal','yaz_tatili'].includes(k)) {
+  } else if (['miting','balkon','festival','win','derbi','influencer','yeni_parti','enflasyon'].includes(k)) {
     playCrowdCheer();
-  } else if (['tweet','telefon','wifi','troll','drone','whatsapp_sizmasi','kuyruk_krizi','influencer','fotomontaj'].includes(k)) {
+  } else if (['tweet','telefon','wifi','troll','drone','whatsapp_sizmasi','rtuk'].includes(k)) {
     playTweetPop();
-  } else if (['sise'].includes(k)) {
-    playSweep(280, 820, 0.09, 'sine', 0.085, 0);
-    playNoise(0.14, 1500, 'bandpass', 0.07, 0.08, 2);
   } else if (['pazarlik','ittifak_davet'].includes(k)) {
     playSweep(440, 554, 0.14, 'sine', 0.07, 0);
     playSweep(659, 880, 0.22, 'sine', 0.07, 0.13);
@@ -1297,22 +1457,92 @@ function closeIntro() {
   if (cb) cb();
 }
 
+function showJokerDrawModal(joker, onDone) {
+  window._jdDoneCb = onDone || null;
+  jdPhase = 'idle';
+  const stage = document.getElementById('jdStage');
+  stage.className = 'jd-stage';
+  document.getElementById('jdHand').textContent = '🤚';
+  document.getElementById('jdSub').textContent = 'Torbaya dokun, elini daldır ve bu oyundaki gizli Jokerini çek!';
+  const btn = document.getElementById('jdActionBtn');
+  btn.textContent = '👆 Torbaya Dokun & Çek!';
+  btn.disabled = false;
+
+  document.getElementById('jdPaperIco').textContent = joker?.ico || '🎟️';
+  document.getElementById('jdPaperName').textContent = joker?.title || 'Joker';
+  document.getElementById('jdPaperDesc').textContent = joker?.desc || '';
+
+  document.getElementById('jokerDrawOverlay').classList.add('active');
+}
+
+function triggerJokerBagDraw() {
+  if (jdPhase !== 'idle') return;
+  jdPhase = 'drawing';
+  const stage = document.getElementById('jdStage');
+  const btn = document.getElementById('jdActionBtn');
+  stage.className = 'jd-stage drawing';
+  btn.disabled = true;
+  btn.textContent = '⏳ Torbadan çekiliyor...';
+  document.getElementById('jdSub').textContent = 'El torbaya girdi... bakalım ne çıkacak?';
+
+  // Torba karıştırma sesi
+  playNoise(0.28, 850, 'bandpass', 0.08, 0, 1.3);
+  playNoise(0.24, 1200, 'bandpass', 0.07, 0.35, 1.5);
+  playSweep(330, 587, 0.35, 'triangle', 0.06, 0.72);
+
+  clearTimeout(window._jdTimer);
+  window._jdTimer = setTimeout(() => {
+    jdPhase = 'revealed';
+    stage.className = 'jd-stage revealed';
+    document.getElementById('jdSub').textContent = 'Kağıt açıldı! Bu Jokeri oyun boyunca 1 kez kullanabilirsin.';
+    btn.disabled = false;
+    btn.textContent = '🚀 Seçime Başla!';
+    playCashRegister();
+  }, 1150);
+}
+
+function onJokerDrawButton() {
+  if (jdPhase === 'idle') {
+    triggerJokerBagDraw();
+  } else if (jdPhase === 'revealed') {
+    closeJokerDraw();
+  }
+}
+
+function closeJokerDraw() {
+  clearTimeout(window._jdTimer);
+  document.getElementById('jokerDrawOverlay').classList.remove('active');
+  jdPhase = 'idle';
+  const cb = window._jdDoneCb;
+  window._jdDoneCb = null;
+  if (cb) cb();
+}
+
 function processEventQueue() {
   if (isPlayingSplash || eventQueue.length === 0) return;
   const ev = eventQueue.shift();
   isPlayingSplash = true;
+  if (roomState) render();
   if (ev._isIntro) {
-    showStudioIntro(ev.players, () => { isPlayingSplash = false; processEventQueue(); });
+    showStudioIntro(ev.players, () => { isPlayingSplash = false; if (roomState) render(); processEventQueue(); });
+    return;
+  }
+  if (ev._isJokerDraw) {
+    const me = roomState?.players?.find(p => p.id === roomState.meId);
+    if (me && me.joker) {
+      showJokerDrawModal(me.joker, () => { isPlayingSplash = false; if (roomState) render(); processEventQueue(); });
+    } else {
+      isPlayingSplash = false; if (roomState) render(); processEventQueue();
+    }
     return;
   }
   if (ev._isPoll) {
     showPollModal(ev);
-    setTimeout(() => { isPlayingSplash = false; processEventQueue(); }, 4000);
     return;
   }
   if (ev._isRoundBanner) {
     showRoundBanner(ev);
-    setTimeout(() => { isPlayingSplash = false; processEventQueue(); }, 2600);
+    setTimeout(() => { isPlayingSplash = false; if (roomState) render(); processEventQueue(); }, 2550);
     return;
   }
   showCardSplash(ev);
@@ -1323,9 +1553,10 @@ function processEventQueue() {
     const app = document.querySelector('.app');
     if (app) { app.classList.remove('shake-now'); void app.offsetWidth; app.classList.add('shake-now'); }
   }
-  const dur = ev.kind === 'block' ? 3350 : 2850;
+  const dur = ev.kind === 'block' ? 3200 : 2700;
   setTimeout(() => {
     isPlayingSplash = false;
+    if (roomState) render();
     processEventQueue();
   }, dur);
 }
@@ -1350,14 +1581,17 @@ function showCardSplash(ev) {
   const icoEl = document.getElementById('csIco');
   icoEl.textContent = ev.ico || '🃏';
   const cid = (ev.cardId || ev.soundKey || '').toLowerCase();
-  let icoAnim = '';
-  if (ev.kind === 'block' || ['block','shield','mirror','sondakika','musahit'].includes(cid)) icoAnim = 'ico-slam';
+  let icoAnim = 'ico-cheer';
+  if (ev.kind === 'block' || ['block','shield','mirror','sondakika','musahit','istifa','rtuk'].includes(cid)) icoAnim = 'ico-slam';
   else if (['trafik','otoban','otobus','metrobus','kasko_indirim','park_yeri','taksici'].includes(cid)) icoAnim = 'ico-drive';
-  else if (['toki','metro','kopru','stadyum'].includes(cid)) icoAnim = 'ico-hammer';
+  else if (['toki','metro','kopru','stadyum','tarim'].includes(cid)) icoAnim = 'ico-hammer';
   else if (['uzay','ucak','rocket_win','dron_kargo'].includes(cid)) icoAnim = 'ico-launch';
-  else if (['ikramiye','asgari','vergi','dolar','benzin','self_boost','tutanak','baklava','ucuz_et'].includes(cid)) icoAnim = 'ico-money';
-  else if (['yagmur','catlak','secmen_kaydi','elektrik','tweet','troll','eski_video','yanlis_il'].includes(cid)) icoAnim = 'ico-thunder';
-  icoEl.className = 'cs-ico' + (icoAnim ? ' ' + icoAnim : '');
+  else if (['ikramiye','asgari','vergi','dolar','benzin','self_boost','tutanak','simit_zam','esnaf','eyt'].includes(cid)) icoAnim = 'ico-money';
+  else if (['cay','simit_cay','corba','halk_ekmek','cay_dokuldu','baklava','mangal_alani','ucuz_et'].includes(cid)) icoAnim = 'ico-sip';
+  else if (['tweet','telefon','wifi','troll','drone','whatsapp_sizmasi','kulaklik','ses_kis','mikrofon','fotomontaj'].includes(cid)) icoAnim = 'ico-glitch';
+  else if (['yagmur','catlak','secmen_kaydi','elektrik','eski_video','yanlis_il','kuyruk_krizi','sise'].includes(cid)) icoAnim = 'ico-thunder';
+  else if (['pazarlik','ittifak_davet','imza','mulakat','taseron','manset','gizli_anket','anket','yeni_logo','uyku','uzaktan_is','dortgun','tatil_koy','yaz_tatili','pazartesi_iptal'].includes(cid)) icoAnim = 'ico-float-spin';
+  icoEl.className = 'cs-ico ' + icoAnim;
   document.getElementById('csTitle').textContent = ev.title || '';
   const dEl = document.getElementById('csDelta');
   if (ev.deltaText) { dEl.textContent = ev.deltaText; dEl.style.display = 'inline-block'; } else { dEl.style.display = 'none'; }
@@ -1500,6 +1734,7 @@ function leaveRoom() {
   closeSocketCleanly();
   roomCode = null; roomState = null; lastEventId = null; lastEventSeq = 0; eventQueue = []; isPlayingSplash = false; prevScores = {}; lastRoundBannerId = null; lastPollId = null; introShownForRound1Id = null;
   closeIntro();
+  closeJokerDraw();
   setJoinButtonsBusy(false);
   stopTurnTimerUI();
   document.getElementById('btnLeave').style.display = 'none';
@@ -1585,7 +1820,14 @@ function showPollModal(snap) {
 }
 function closePollModal() {
   clearTimeout(window._pollAutoClose);
-  document.getElementById('overlayPoll').classList.remove('active');
+  const ov = document.getElementById('overlayPoll');
+  const wasActive = ov.classList.contains('active');
+  ov.classList.remove('active');
+  if (wasActive) {
+    isPlayingSplash = false;
+    if (roomState) render();
+    processEventQueue();
+  }
 }
 
 function openAllyPicker() {
@@ -1629,10 +1871,11 @@ function render() {
   }
   if (s.phase === 'playing' && s.roundBanner && s.roundBanner.id !== lastRoundBannerId) {
     lastRoundBannerId = s.roundBanner.id;
-    // 1. Tur başlangıcında önce Seçim Stüdyosu Açılış İntrosu oynat!
+    // 1. Tur başlangıcında sırayla: Stüdyo İntrosu -> Joker Torbası Kurası -> 1. Tur Anonsu!
     if (s.round === 1 && introShownForRound1Id !== s.roundBanner.id) {
       introShownForRound1Id = s.roundBanner.id;
       eventQueue.push({ _isIntro: true, players: s.players });
+      eventQueue.push({ _isJokerDraw: true });
     }
     eventQueue.push({ _isRoundBanner: true, ...s.roundBanner });
     processEventQueue();
@@ -1721,7 +1964,7 @@ function render() {
   }
 
   const isMyTurn = s.currentPlayerId === s.meId && !curPlayerObj?.isBot && !s.pendingReaction && s.phase === 'playing';
-  const canActNow = isMyTurn && !isLocked;
+  const canActNow = isMyTurn && !isLocked && !isPlayingSplash;
   const maxM = me?.maxMoves || 2;
 
   // GİZLİ GÖREV ÇUBUĞU
