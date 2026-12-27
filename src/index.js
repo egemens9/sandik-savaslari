@@ -12,6 +12,21 @@ const LEADERS = [
   { id: 'bagimsiz', name: 'Sürpriz Bağımsız', ico: '🃏', power: 'En düşük puandayken oynadığın her Vaat +2 ekstra Oy verir.' },
 ];
 
+// ============ GİZLİ GÖREV KARTLARI (v1.0.12) ============
+const MISSIONS = [
+  { id: 'play_kulis_3', title: 'Kulis Ustası', ico: '🔥', desc: '3 Kulis kartı oyna → +4 Oy bonus!', goal: 3, reward: 4 },
+  { id: 'play_vaat_3', title: 'Vaat Makinesi', ico: '🎁', desc: '3 Vaat kartı oyna → +4 Oy bonus!', goal: 3, reward: 4 },
+  { id: 'use_joker_1', title: 'Stratejist', ico: '🎟️', desc: 'Joker kartını kullan → +3 Oy bonus!', goal: 1, reward: 3 },
+  { id: 'reach_25', title: 'Hızlı Çıkış', ico: '🚀', desc: '25 Oy puanına ulaş → +3 Oy bonus!', goal: 25, reward: 3 },
+  { id: 'steal_1', title: 'Gölge Hamlesi', ico: '🕵️', desc: 'Bir rakipten kart veya Oy çal → +3 Oy bonus!', goal: 1, reward: 3 },
+];
+
+const GAME_MODES = {
+  fast: { label: '⚡ Hızlı Seçim', target: 30 },
+  classic: { label: '🏛️ Klasik', target: 50 },
+  marathon: { label: '🏁 Uzun Maraton', target: 70 },
+};
+
 // ============ JOKER KARTLARI (OYUN BAŞINDA TORBADAN KURA!) ============
 const JOKERS = [
   { id: 'double_next', title: '2X Vaat Çarpanı', ico: '✨', desc: 'Bir sonraki Vaat kartından 2 kat puan al!' },
@@ -60,6 +75,17 @@ const VAATLER = [
   { id: 'kres', title: 'Ücretsiz Kreş & Ulaşım', ico: '🧸', badge: '+3 OY', pts: 3, eff: 'Ailelerden güçlü destek: +3 Oy.' },
   { id: 'atama', title: '100 Bin Öğretmen Ataması', ico: '📚', badge: '+4 OY', pts: 4, eff: 'Eğitim camiası seninle: +4 Oy.' },
   { id: 'otoban', title: 'Tünel & Otoban Açılışı', ico: '🛣️', badge: '+3 ÇAL', pts: 3, eff: '+3 Oy ve sıradaki rakipten 1 Oy çek!', stealNext: 1, tag: 'proje' },
+  // Yeni 10 Komik Vaat Kartı (v1.0.11)
+  { id: 'pazartesi_iptal', title: 'Pazartesi Sendromuna Son', ico: '📅', badge: '+4 OY', pts: 4, eff: 'Hafta salıdan başlıyor! Çalışanlardan +4 Oy.' },
+  { id: 'baklava', title: 'Bayramda Bedava Baklava', ico: '🍯', badge: '+3 OY', pts: 3, eff: 'Şerbet gibi vaat: +3 Oy!' },
+  { id: 'yaz_tatili', title: 'Okula 5 Ay Yaz Tatili', ico: '🏖️', badge: '+4 OY', pts: 4, eff: 'Öğrenciler sokakta bayram etti: +4 Oy!' },
+  { id: 'mangal_alani', title: 'Her Balkona Mangal İzni', ico: '🍖', badge: '+3 OY', pts: 3, eff: 'Komşular kokuyu aldı, oy verdi: +3 Oy!' },
+  { id: 'kasko_indirim', title: 'MTV & Kasko Affı', ico: '🚘', badge: '+4 OY', pts: 4, eff: 'Araç sahipleri kornaya bastı: +4 Oy!' },
+  { id: 'uzaktan_is', title: 'Pijamayla Mesai Yasası', ico: '🛋️', badge: '+3 +KART', pts: 3, eff: '+3 Oy al ve 1 Kulis kartı çek.', drawKulis: 1 },
+  { id: 'ucuz_et', title: 'Et Kuyruğuna Son Projesi', ico: '🥩', badge: '+5 OY', pts: 5, eff: 'Büyük müjde! +5 Oy al ama sonraki tur -2 Oy.', debtNext: 2 },
+  { id: 'metrobus', title: 'Metrobüs Koltuk Garantisi', ico: '🚌', badge: '+4 OY', pts: 4, eff: 'Ayakta gitmeye son: +4 Oy!', tag: 'proje' },
+  { id: 'dron_kargo', title: 'Drone ile Sıcak Börek', ico: '🚁', badge: '+3 +KART', pts: 3, eff: '+3 Oy ve 1 Vaat kartı daha çek.', drawVaat: 1, tag: 'proje' },
+  { id: 'park_yeri', title: 'Her Eve 2 Otopark', ico: '🅿️', badge: '+3 OY', pts: 3, eff: 'Dörtlü yakmaya son: +3 Oy!', tag: 'proje' },
 ];
 
 const KULISLER = [
@@ -95,6 +121,17 @@ const KULISLER = [
   { id: 'tutanak', title: 'Islak İmzalı Tutanak', ico: '✅', badge: '+2 OY', kind: 'self_boost', amt: 2, eff: 'Oyların garanti altına alındı: +2 Oy!' },
   { id: 'ittifak_davet', title: 'Altılı Masa Daveti', ico: '🪑', badge: '+2 / +2', kind: 'target_deal', amt: 2, eff: 'Hedefle ikiniz de +2 Oy kazanırsınız.' },
   { id: 'yorumcu', title: 'TV Yorumcusu Övdü', ico: '📺', badge: '+1 +KART', kind: 'self_boost_draw', amt: 1, eff: '+1 Oy kazan ve 1 ekstra Vaat çek!' },
+  // Yeni 10 Komik Kulis / Sabotaj Kartı (v1.0.11)
+  { id: 'cay_dokuldu', title: 'Canlı Yayında Çay Döküldü', ico: '☕', badge: '-2 OY', kind: 'target_dmg', dmg: 2, eff: 'Evraklar ıslandı! Hedef -2 Oy.' },
+  { id: 'yanlis_il', title: 'Yanlış İl Adını Söyledi', ico: '🗺️', badge: '-4 OY', kind: 'target_dmg', dmg: 4, eff: '“Hoş geldiniz...” gafı! Hedef -4 Oy.' },
+  { id: 'fotomontaj', title: 'Kötü Photoshop Mitingi', ico: '🖼️', badge: '-3 OY', kind: 'target_dmg', dmg: 3, eff: 'Klonlanmış kalabalık yakalandı: -3 Oy.' },
+  { id: 'kulaklik', title: 'Prompter Bozuldu!', ico: '📟', badge: '-3 OY', kind: 'target_dmg', dmg: 3, eff: '5 saniye sessizlik... Hedef -3 Oy.' },
+  { id: 'whatsapp_sizmasi', title: 'Grup Mesajı Yanlış Gitti', ico: '💬', badge: 'ÇAL', kind: 'target_steal_card', eff: 'Hedeften rastgele 1 kart kap!' },
+  { id: 'taksici', title: 'Taksici Röportajda Gömdü', ico: '🚕', badge: '-3 OY', kind: 'target_dmg', dmg: 3, eff: '“Abi bu iş böyle olmaz” dedi: -3 Oy.' },
+  { id: 'kuyruk_krizi', title: 'Eski Kuyruk Fotoğrafı', ico: '📸', badge: 'LİDER -3', kind: 'top_dmg_3', eff: 'Zirvedeki lidere -3 Oy nostalji şoku!' },
+  { id: 'yeni_logo', title: 'Logo Değiştirdik', ico: '🎨', badge: '+2 OY', kind: 'self_boost', amt: 2, eff: 'Yeni imaj tuttu: +2 Oy!' },
+  { id: 'eski_video', title: '2009 Röportajı Hortladı', ico: '📼', badge: '-4 OY', kind: 'target_dmg', dmg: 4, social: true, eff: 'Kendi sözleriyle vuruldu: -4 Oy.' },
+  { id: 'anket_cicek', title: 'Sokak Röportajı Şoku', ico: '🎤', badge: '2 OY ÇAL', kind: 'target_steal_pts', amt: 2, eff: 'Hedeften 2 Oy çekip kendine al!' },
 ];
 
 const GUNDEMLER = [
@@ -114,6 +151,12 @@ const GUNDEMLER = [
   { id: 'kulis_acik', title: 'Kulisler Kaynıyor!', ico: '🔥', eff: 'Herkes desteden 1 ekstra Kulis kartı çekti!', type: 'free_kulis' },
   { id: 'vaat_yagmuru', title: 'Vaat Yağmuru!', ico: '🌧️', eff: 'Herkes desteden 1 ekstra Vaat kartı çekti!', type: 'free_vaat' },
   { id: 'derbi', title: 'Derbi Akşamı!', ico: '⚽', eff: 'Herkes maç izliyor; lider oyuncu -2 Oy kaybetti.', type: 'leader_drop' },
+  // Yeni 5 Komik Gündem Kartı (v1.0.11)
+  { id: 'kar_tatili', title: 'Ani Kar Tatili!', ico: '❄️', eff: 'Herkes evde sıcak çay içiyor: Tüm oyuncular +1 Oy!', type: 'all_plus_1' },
+  { id: 'yaz_saati', title: 'Saatler İleri Alınmadı', ico: '🕰️', eff: 'Herkes uykusuz kaldı! Lider -2 Oy kaybetti.', type: 'leader_drop' },
+  { id: 'influencer', title: 'Ünlü Yorumcu Paylaştı', ico: '🌟', eff: 'En düşük oylu oyuncu viral oldu: +4 Oy!', type: 'underdog' },
+  { id: 'simit_zam', title: 'Simite Zam Geldi!', ico: '🥯', eff: 'Kahvaltı krizi! Herkes -2 Oy (Teknokrat -1).', type: 'fuel_loss' },
+  { id: 'kisa_secim', title: 'Anket Patlaması!', ico: '📊', eff: 'Herkes heyecandan 1 ekstra Kulis kartı çekti!', type: 'free_kulis' },
 ];
 
 const TURN_MS = 30000;
@@ -265,6 +308,12 @@ export class GameRoom extends DurableObject {
         movesUsed: 0,
         passed: false,
         targetPts: 50,
+        mode: 'classic',
+        alliances: [],
+        allyRequest: null,
+        pollSnapshot: null,
+        roundStartScores: {},
+        awards: [],
         turnDeadline: null,
         actionUnlockAt: null,
         botActionAt: null,
@@ -331,6 +380,10 @@ export class GameRoom extends DurableObject {
       banVaat: !!p.banVaat,
       joker: p.id === playerId ? p.joker : undefined,
       jokerUsed: !!p.jokerUsed,
+      mission: p.id === playerId ? p.mission : undefined,
+      missionProg: p.id === playerId ? (p.missionProg || 0) : undefined,
+      missionDone: p.id === playerId ? !!p.missionDone : undefined,
+      allyId: this.getAllyId(p.id),
       activeDoubleVaat: !!p.activeDoubleVaat,
       activeDoubleDmg: !!p.activeDoubleDmg,
       activeShield: !!p.activeShield,
@@ -362,6 +415,11 @@ export class GameRoom extends DurableObject {
       movesUsed: s.movesUsed,
       passed: s.passed,
       targetPts: this.currentGoal(),
+      mode: s.mode || 'classic',
+      alliances: s.alliances || [],
+      allyRequest: s.allyRequest || null,
+      pollSnapshot: s.pollSnapshot || null,
+      awards: s.awards || [],
       turnDeadline: s.turnDeadline,
       actionUnlockAt: s.actionUnlockAt || null,
       serverNow: Date.now(),
@@ -428,11 +486,50 @@ export class GameRoom extends DurableObject {
     return s.gundem && s.gundem.type === 'early' ? s.targetPts - 5 : s.targetPts;
   }
 
+  getAllyId(pid) {
+    const pair = (this.state.alliances || []).find((a) => a[0] === pid || a[1] === pid);
+    if (!pair) return null;
+    return pair[0] === pid ? pair[1] : pair[0];
+  }
+
+  trackMission(p, kind, value = 1) {
+    if (!p || p.missionDone || !p.mission || this.state.phase !== 'playing') return;
+    if (p.mission.id !== kind) return;
+    if (kind === 'reach_25') p.missionProg = Math.min(25, value);
+    else p.missionProg = (p.missionProg || 0) + value;
+    if (p.missionProg >= p.mission.goal) {
+      p.missionDone = true;
+      this.changeScore(p, p.mission.reward, `Gizli Görev: ${p.mission.title}`);
+      this.addLog(`🕵️ ${p.name} gizli görevini tamamladı (+${p.mission.reward} Oy)!`);
+      this.setLastEvent('🕵️', `GİZLİ GÖREV TAMAM!`, `${p.name}, "${p.mission.title}" görevinden +${p.mission.reward} Oy kaptı!`, 'gundem', p.name, p.avatar || null, { deltaText: `+${p.mission.reward} BONUS`, soundKey: 'rocket_win' });
+    }
+  }
+
+  computeAwards() {
+    const ps = this.state.players;
+    const pick = (key, label, ico) => {
+      let best = null, val = 0;
+      ps.forEach((p) => {
+        const v = (p.stats && p.stats[key]) || 0;
+        if (v > val) { val = v; best = p; }
+      });
+      return best ? { ico, label, name: best.name, avatar: best.avatar || null, count: val } : null;
+    };
+    return [
+      pick('sabotages', 'En Çok Sabotaj Yapan', '🔥'),
+      pick('blocks', 'En Çok Bloklayan', '🛡️'),
+      pick('vaats', 'En Büyük Vaatçi', '🎁'),
+      pick('dmgTaken', 'Şanssız Kriz Kurbanı', '😭'),
+    ].filter(Boolean);
+  }
+
   changeScore(p, delta, reason) {
     const old = p.score;
     p.score = Math.max(0, p.score + delta);
     const diff = p.score - old;
+    if (diff < 0 && p.stats) p.stats.dmgTaken = (p.stats.dmgTaken || 0) + (-diff);
     if (reason) this.addLog(`${p.name} ${diff >= 0 ? '+' : ''}${diff} Oy (${reason}) → ${p.score}`);
+    if (diff > 0) this.trackMission(p, 'reach_25', p.score);
     return diff;
   }
 
@@ -519,6 +616,7 @@ export class GameRoom extends DurableObject {
     this.state.phase = "finished";
     this.state.winnerId = winner.id;
     this.state.turnDeadline = null;
+    this.state.awards = this.computeAwards();
     this.addLog(`🏆 ${winner.name} %50+1 BARAJINI GEÇİP KAZANDI!`);
     this.setLastEvent('🏆', `${winner.name} KAZANDI!`, `${winner.score} Oy Puanı ile Balkon Konuşması zamanı!`, 'win', winner.name, winner.avatar || null);
     return true;
@@ -529,8 +627,14 @@ export class GameRoom extends DurableObject {
     if (s.players.length < 2) return "En az 2 oyuncu gerekli!";
     const leaders = shuffle(LEADERS);
     const n = s.players.length;
-    const startPts = 0;
-    s.targetPts = 50;
+    const startPts = 10;
+    const modeInfo = GAME_MODES[s.mode] || GAME_MODES.classic;
+    s.targetPts = modeInfo.target;
+    s.alliances = [];
+    s.allyRequest = null;
+    s.pollSnapshot = null;
+    s.awards = [];
+    s.roundStartScores = {};
     s.phase = "playing";
     s.round = 1;
     s.currentIdx = 0;
@@ -549,6 +653,10 @@ export class GameRoom extends DurableObject {
       p.leader = leaders[i % leaders.length];
       p.joker = JOKERS[Math.floor(Math.random() * JOKERS.length)];
       p.jokerUsed = false;
+      p.mission = MISSIONS[Math.floor(Math.random() * MISSIONS.length)];
+      p.missionProg = 0;
+      p.missionDone = false;
+      p.stats = { sabotages: 0, blocks: 0, vaats: 0, dmgTaken: 0 };
       p.activeDoubleVaat = false;
       p.activeDoubleDmg = false;
       p.activeShield = false;
@@ -564,6 +672,7 @@ export class GameRoom extends DurableObject {
     });
 
     this.addLog(`🚀 Seçim başladı! (${n} oyuncu, Hedef: ${s.targetPts} Oy, herkes torbadan 1 Joker çekti!)`);
+    s.players.forEach((p) => { s.roundStartScores[p.id] = p.score; });
     this.openNewGundem();
     if (!s.players[s.currentIdx]?.isBot) {
       s.players[s.currentIdx]._turnStartDone = true;
@@ -603,8 +712,18 @@ export class GameRoom extends DurableObject {
     s.movesUsed++;
 
     const targetObj = targetIdx !== null && targetIdx >= 0 ? s.players[targetIdx] : null;
+    // Koalisyon / İttifak İhanet Kontrolü (-3 Oy Ceza!)
+    if (card.type === 'kulis' && targetObj && card.kind !== 'target_deal' && this.getAllyId(actor.id) === targetObj.id) {
+      s.alliances = (s.alliances || []).filter((a) => !(a.includes(actor.id) && a.includes(targetObj.id)));
+      this.changeScore(actor, -3, 'Koalisyon İhanet Cezası');
+      this.addLog(`💔 ${actor.name}, ittifak ortağı ${targetObj.name}'ya saldırıp -3 Oy ihanet cezası yedi!`);
+      this.setLastEvent('💔', 'KOALİSYON İHANETİ!', `${actor.name} sözünü bozdu ve -3 Oy İhanet Cezası yedi!`, 'block', actor.name, actor.avatar || null, {
+        targetName: targetObj.name, targetAvatar: targetObj.avatar || null, deltaText: '-3 OY CEZA!', blockText: '💔 İTTİFAK BOZULDU', soundKey: 'block', shake: true
+      });
+    }
     if (card.type === 'kulis' && targetObj && targetObj.activeShield) {
       targetObj.activeShield = false;
+      if (targetObj.stats) targetObj.stats.blocks = (targetObj.stats.blocks || 0) + 1;
       this.addLog(`🛡️ ${targetObj.name}'nın Dokunulmazlık Kalkanı, ${actor.name}'nın "${card.title}" saldırısını engelledi!`);
       this.setLastEvent('🛡️', 'KALKAN ENGELLEDİ!', `${targetObj.name}, Dokunulmazlık Jokeri ile "${card.title}" saldırısını sıfırladı!`, 'block', targetObj.name, targetObj.avatar || null, {
         targetName: actor.name, targetAvatar: actor.avatar || null, deltaText: 'ENGELLENDİ (0 OY)', blockText: `🛡️ ${targetObj.name} KALKANI`, soundKey: 'block', shake: true
@@ -614,6 +733,7 @@ export class GameRoom extends DurableObject {
 
     if (card.type === 'kulis' && targetObj && targetObj.activeMirror) {
       targetObj.activeMirror = false;
+      if (targetObj.stats) targetObj.stats.blocks = (targetObj.stats.blocks || 0) + 1;
       this.addLog(`🪞 ${targetObj.name}'nın Ayna Jokeri, ${actor.name}'nın "${card.title}" saldırısını geri yansıttı!`);
       this.executeCardEffect(targetIdx, card, actorIdx);
       this.setLastEvent('🪞', 'AYNA GERİ YANSITTI!', `${targetObj.name}, "${card.title}" saldırısını birebir ${actor.name}'ya geri vurdu!`, 'block', targetObj.name, targetObj.avatar || null, {
@@ -633,6 +753,7 @@ export class GameRoom extends DurableObject {
         if (opp.isBot) {
           if (Math.random() < 0.55) {
             opp.hand.splice(rIdx, 1);
+            if (opp.stats) opp.stats.blocks = (opp.stats.blocks || 0) + 1;
             const targetObj = targetIdx !== null && targetIdx >= 0 ? s.players[targetIdx] : null;
             if (rCard.kind === 'reaction_reflect') {
               const actualLoss = this.changeScore(actor, -2, `Müşahit İtirazı (${opp.name})`);
@@ -706,6 +827,7 @@ export class GameRoom extends DurableObject {
     if (useIt) {
       const rCard = reactor.hand.splice(pr.reactCardIdx, 1)[0];
       const actor = s.players[pr.actorIdx];
+      if (reactor.stats) reactor.stats.blocks = (reactor.stats.blocks || 0) + 1;
       if (rCard && rCard.kind === 'reaction_reflect') {
         const actualLoss = this.changeScore(actor, -2, `Müşahit İtirazı (${reactor.name})`);
         this.setLastEvent(
@@ -763,6 +885,8 @@ export class GameRoom extends DurableObject {
     let evKind = card.type;
 
     if (card.type === 'vaat') {
+      if (p.stats) p.stats.vaats = (p.stats.vaats || 0) + 1;
+      this.trackMission(p, 'play_vaat_3', 1);
       let pts = card.pts;
       let notes = [];
       if (card.gamble) {
@@ -797,6 +921,7 @@ export class GameRoom extends DurableObject {
         const muhalif = s.players.find((x, i) => i !== actorIdx && x.leader.id === 'muhalefet' && !x.muhalefetUsed);
         if (muhalif && pts >= 4) {
           muhalif.muhalefetUsed = true;
+          if (muhalif.stats) muhalif.stats.blocks = (muhalif.stats.blocks || 0) + 1;
           const before = pts;
           pts = Math.ceil(pts / 2);
           const cut = before - pts;
@@ -835,6 +960,8 @@ export class GameRoom extends DurableObject {
         deltaText = `+${actual + gained} OY`;
       }
     } else {
+      if (p.stats) p.stats.sabotages = (p.stats.sabotages || 0) + 1;
+      this.trackMission(p, 'play_kulis_3', 1);
       const t = targetIdx !== null && targetIdx >= 0 ? s.players[targetIdx] : null;
       const dmgMult = (p.activeDoubleDmg && ['target_dmg','target_swap_shift','target_steal_pts','top_dmg','top_dmg_5','all_others_dmg','top2_dmg'].includes(card.kind)) ? 2 : 1;
       if (dmgMult === 2) { p.activeDoubleDmg = false; blockText = '💥 -2X JOKER AKTİF!'; }
@@ -858,6 +985,7 @@ export class GameRoom extends DurableObject {
         case 'target_steal_pts': {
           const taken = -this.changeScore(t, -(card.amt * dmgMult), `${card.title} (${p.name})`);
           const gained = this.changeScore(p, taken, card.title);
+          if (gained > 0) this.trackMission(p, 'steal_1', 1);
           deltaText = `±${gained} OY`;
           summary = `${p.name}, ${t.name}'dan ${gained} Oy çaldı!`;
           shake = true;
@@ -867,6 +995,7 @@ export class GameRoom extends DurableObject {
           if (t.hand.length > 0) {
             const stolen = t.hand.splice(Math.floor(Math.random() * t.hand.length), 1)[0];
             p.hand.push(stolen);
+            this.trackMission(p, 'steal_1', 1);
             summary = `${p.name}, ${t.name}'dan 1 kart çaldı!`;
             deltaText = `+1 KART`;
             if (p.leader.id === 'kulis_kurdu') {
@@ -907,6 +1036,17 @@ export class GameRoom extends DurableObject {
           list.forEach((x) => { if (x.score === max) { this.changeScore(x, -4, `${card.title} (${p.name})`); victims.push(x.name); } });
           deltaText = `LİDER -4 OY`;
           summary = `${p.name} → ${victims.join(', ')} (-4 Oy)!`;
+          shake = true;
+          break;
+        }
+        case 'top_dmg_3': {
+          const pool = s.players.filter((x) => !x.hiddenScore);
+          const list = pool.length ? pool : s.players;
+          const max = Math.max(...list.map((x) => x.score));
+          const victims = [];
+          list.forEach((x) => { if (x.score === max) { this.changeScore(x, -3, `${card.title} (${p.name})`); victims.push(x.name); } });
+          deltaText = `LİDER -3 OY`;
+          summary = `${p.name} → ${victims.join(', ')} (-3 Oy)!`;
           shake = true;
           break;
         }
@@ -1016,6 +1156,21 @@ export class GameRoom extends DurableObject {
     if (nextP.hiddenScore) nextP.hiddenScore = false; // 1 tam tur sonra gizlilik açılır
     nextP._turnStartDone = false;
     if (s.currentIdx === 0) {
+      // Tur sonu Canlı Anket Grafiği
+      const prevMap = s.roundStartScores || {};
+      s.pollSnapshot = {
+        id: uid(),
+        round: s.round,
+        rows: s.players.map((pl) => ({
+          name: pl.name,
+          avatar: pl.avatar || null,
+          isBot: !!pl.isBot,
+          score: pl.score,
+          hiddenScore: !!pl.hiddenScore,
+          delta: pl.score - (prevMap[pl.id] !== undefined ? prevMap[pl.id] : pl.score),
+        })),
+      };
+      s.players.forEach((pl) => { s.roundStartScores[pl.id] = pl.score; });
       s.round++;
       this.openNewGundem();
     }
@@ -1070,7 +1225,7 @@ export class GameRoom extends DurableObject {
           name,
           avatar,
           isBot: false,
-          score: 0,
+          score: 10,
           leader: LEADERS[0],
           hand: [],
           debtNext: 0,
@@ -1114,7 +1269,7 @@ export class GameRoom extends DurableObject {
         name: bName,
         avatar: null,
         isBot: true,
-        score: 0,
+        score: 10,
         leader: LEADERS[0],
         hand: [],
         debtNext: 0,
@@ -1131,6 +1286,53 @@ export class GameRoom extends DurableObject {
       if (pid !== s.hostId || s.phase !== "lobby") return;
       if (msg.targetId === s.hostId) return;
       s.players = s.players.filter((p) => p.id !== msg.targetId);
+      this.save();
+      this.broadcast();
+      return;
+    }
+
+    if (msg.type === "set_mode") {
+      if (pid !== s.hostId || s.phase !== "lobby") return;
+      if (GAME_MODES[msg.mode]) {
+        s.mode = msg.mode;
+        s.targetPts = GAME_MODES[msg.mode].target;
+        this.save();
+        this.broadcast();
+      }
+      return;
+    }
+
+    if (msg.type === "propose_ally") {
+      if (s.phase !== "playing" || s.players.length < 4) return this.sendError(ws, "Koalisyon 4–8 kişilik oyunlarda açılır!");
+      if (this.getAllyId(pid)) return this.sendError(ws, "Zaten bir ittifak ortağın var!");
+      const target = s.players.find((x) => x.id === msg.targetId && x.id !== pid);
+      if (!target) return;
+      if (this.getAllyId(target.id)) return this.sendError(ws, `${target.name}'nın zaten bir ortağı var!`);
+      const me = s.players.find((x) => x.id === pid);
+      if (target.isBot) {
+        s.alliances.push([me.id, target.id]);
+        this.addLog(`🤝 ${me.name} ile ${target.name} Resmi Koalisyon imzaladı!`);
+        this.setLastEvent('🤝', 'KOALİSYON KURULDU!', `${me.name} ve ${target.name} birbirine saldırmama sözü verdi!`, 'gundem', me.name, me.avatar || null, { targetName: target.name, targetAvatar: target.avatar || null, deltaText: '🤝 İTTİFAK', soundKey: 'pazarlik' });
+      } else {
+        s.allyRequest = { fromId: me.id, fromName: me.name, toId: target.id, toName: target.name };
+        this.addLog(`🤝 ${me.name}, ${target.name}'ya Koalisyon teklif etti!`);
+      }
+      this.save();
+      this.broadcast();
+      return;
+    }
+
+    if (msg.type === "respond_ally") {
+      const req = s.allyRequest;
+      if (!req || req.toId !== pid) return;
+      s.allyRequest = null;
+      if (msg.accept && !this.getAllyId(req.fromId) && !this.getAllyId(req.toId)) {
+        s.alliances.push([req.fromId, req.toId]);
+        this.addLog(`🤝 ${req.fromName} ile ${req.toName} Resmi Koalisyon imzaladı!`);
+        this.setLastEvent('🤝', 'KOALİSYON KURULDU!', `${req.fromName} ve ${req.toName} ittifak kurdu! İhanet cezası -3 Oy!`, 'gundem', req.fromName, null, { targetName: req.toName, deltaText: '🤝 İTTİFAK', soundKey: 'pazarlik' });
+      } else {
+        this.addLog(`🚫 ${req.toName}, ${req.fromName}'nın ittifak teklifini reddetti.`);
+      }
       this.save();
       this.broadcast();
       return;
@@ -1204,6 +1406,7 @@ export class GameRoom extends DurableObject {
       }
 
       p.jokerUsed = true;
+      this.trackMission(p, 'use_joker_1', 1);
       this.addLog(`🎟️ ${p.name}, "${j.title}" Jokerini kullandı!`);
       this.setLastEvent(j.ico, `JOKER: ${j.title}`, extraDesc, 'gundem', p.name, p.avatar || null, {
         targetName: targetObj ? targetObj.name : '',

@@ -503,12 +503,34 @@
   }
   .anim-float { animation: floatY 2.4s ease-in-out infinite; display: inline-block; }
   .anim-pop { animation: popIn 0.25s ease-out; }
+  .mode-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+  .mode-pill {
+    background: #0f172a; border: 1.5px solid #475569; color: #cbd5e1;
+    border-radius: 10px; padding: 8px 4px; font-size: 10.5px; font-weight: 800; text-align: center;
+  }
+  .mode-pill.active { background: #f59e0b; border-color: #fde68a; color: #0f172a; }
+  .mission-bar {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border: 1.5px dashed #38bdf8; border-radius: 10px; padding: 6px 10px;
+    margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10.5px;
+  }
+  .mission-bar.done { border-color: #10b981; border-style: solid; background: rgba(6,78,59,0.55); }
+  .poll-row { margin-bottom: 8px; text-align: left; }
+  .poll-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; margin-bottom: 3px; }
+  .poll-track { height: 10px; background: #0f172a; border-radius: 999px; overflow: hidden; border: 1px solid #334155; }
+  .poll-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #f59e0b); border-radius: 999px; transition: width 0.6s ease; }
+  .awards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 8px 0; }
+  .award-pill {
+    background: #0f172a; border: 1px solid #f59e0b; border-radius: 9px;
+    padding: 6px 7px; font-size: 10px; text-align: left; line-height: 1.25;
+  }
+  .award-pill strong { color: #fcd34d; display: block; font-size: 10.5px; }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.10</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.12</span></div>
     <div class="topbar-actions">
       <button class="icon-btn hint-on" id="btnHintToggle" onclick="toggleHintMode()" title="Yardımcılı El">💡</button>
       <button class="icon-btn" onclick="openTutorial(0)">🎬</button>
@@ -544,7 +566,7 @@
   <!-- ANA MENÜ -->
   <div class="screen active" id="screenHome">
     <div class="hero">
-      <div class="hero-badge">🌐 CANLI ÇOK OYUNCULU • 2–8 TELEFON • 75 KART</div>
+      <div class="hero-badge">🌐 CANLI ÇOK OYUNCULU • 2–8 TELEFON • 100+ KART</div>
       <h1>SANDIK SAVAŞLARI</h1>
       <p class="sub">HERKES KENDİ TELEFONUNDAN AYNI ANDA!</p>
       <p class="desc">Torbadan Joker çek, selfie kafanı ekle, 30 saniyelik turlarla yarış ve balkon konuşmasına çık!</p>
@@ -585,34 +607,51 @@
     </div>
   </div>
 
-  <!-- KURAL KİTAPÇIĞI -->
+  <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı</h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.12</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="book-card">
-      <h4>🎯 Amaç: Sıfırdan %50+1 Barajına!</h4>
-      Herkes <strong>0 Oy</strong> ile başlar! <strong>1. turda</strong> Baraj Altı kilidi çalışmaz; 2. turdan itibaren 0'a düşenler sadece Kulis oynayabilir. <strong>50 Oy</strong> puanına ilk ulaşan lider <em>Balkon Konuşması</em> yapar!
+      <h4>🎯 Amaç &amp; Oyun Modları</h4>
+      Herkes <strong>10 Oy</strong> ile başlar! Oda kurucusu lobiden modu seçer: <strong>⚡ Hızlı (30 Oy)</strong>, <strong>🏛️ Klasik (50 Oy)</strong> veya <strong>🏁 Uzun Maraton (70 Oy)</strong>. 100 oyun kartı: 40 Vaat + 40 Kulis + 20 Gündem + 8 Lider + 10 Joker!
     </div>
     <div class="book-card" style="border-left-color:#10b981;">
-      <h4>⏱️ 30 Saniye Tur Kuralı &amp; Akış</h4>
+      <h4>⏱️ 30 Saniye Tur Kuralı, Anket &amp; Koalisyon</h4>
       <div class="book-list">
-        <div class="book-item"><b>1. Gündem &amp; Anlatıcı:</b> Her tur ortada yeni tur anonsu ve 1 Gündem kartı çıkar.</div>
-        <div class="book-item"><b>2. 30 Saniye Süre:</b> Her tur geçişinde 2 sn bekleme sonrası maks. <strong>2 kart</strong> oynanır (Joker ile 3!) veya <em>Pas (+1 Kart)</em> geçilir. Süre dolarsa sıra otomatik geçer!</div>
-        <div class="book-item"><b>3. Son Dakika İptali:</b> Rakibinde tepki kartı varsa ekranında anında iptal butonu açılır.</div>
-        <div class="book-item"><b>4. Baraj Altı (0 Oy):</b> Elenmezsin! Kulis kartlarıyla 5 Oy'a çıkınca geri dönersin.</div>
+        <div class="book-item"><b>1. Anlatıcı &amp; Anket Grafiği:</b> Her tur sonunda <em>“Anketler Şu An Ne Diyor?”</em> çubuk grafiğiyle yükseliş/düşüşler gösterilir, ardından yeni tur ve Gündem açılır.</div>
+        <div class="book-item"><b>2. 30 Saniye Süre:</b> Tur geçişinde 2 sn bekleme sonrası maks. <strong>2 kart</strong> oynanır (Ekstra Hamle Jokeri ile 3!) veya <em>Pas (+1 Kart)</em> geçilir.</div>
+        <div class="book-item"><b>3. 🤝 Resmi Koalisyon (4–8 Kişi):</b> Bir oyuncuyla ittifak kur! İttifak ortağına sabotaj atarsan sözleşme bozulur ve <strong>-3 Oy İhanet Cezası</strong> yersin.</div>
+        <div class="book-item"><b>4. 🕵️ Gizli Görev:</b> Oyun başında herkese 1 gizli görev verilir (ör. <em>3 Kulis oyna → +4 Oy</em>).</div>
+        <div class="book-item"><b>5. Bloklama &amp; Baraj Altı:</b> <em>Son Dakika Altyazısı</em>, <em>Müşahit</em>, <em>Kalkan</em> ve <em>Ayna</em> hamleleri bozar! 0'a düşen elenmez; 5 Oy'a çıkınca geri döner.</div>
+        <div class="book-item"><b>6. Maç Sonu Ödülleri &amp; Gizlilik:</b> Oyun sonunda ünvan rozetleri dağıtılır. Selfie resmin cihazına <strong>kaydedilmez</strong>.</div>
+      </div>
+    </div>
+    <div class="book-card" style="border-left-color:#a855f7;">
+      <h4>🎟️ 10 Joker Kartı (Oyun Başında Torbadan Kura!)</h4>
+      <div class="book-list">
+        <div class="book-item"><b>✨ 2X Vaat Çarpanı:</b> Sonraki Vaat kartın 2 kat puan verir.</div>
+        <div class="book-item"><b>💥 -2X Sabotaj Çarpanı:</b> Sonraki Kulis saldırın 2 kat hasar vurur.</div>
+        <div class="book-item"><b>🛡️ Dokunulmazlık Kalkanı:</b> Sana gelecek 1 sabotajı sıfırlar.</div>
+        <div class="book-item"><b>🔄 Acil Kabine Değişikliği:</b> Tüm elini yeniler +1 Oy.</div>
+        <div class="book-item"><b>⚡ Ekstra Hamle Hakkı:</b> O tur 3 kart oynarsın.</div>
+        <div class="book-item"><b>🪞 Ayna Jokeri:</b> Gelen 1 sabotajı oynayana birebir geri yansıtır.</div>
+        <div class="book-item"><b>🎭 Takas Jokeri:</b> Seçtiğin rakiple tüm elini değiştirir.</div>
+        <div class="book-item"><b>📺 Canlı Yayın Baskını:</b> Gündemi iptal edip yeniden çeker.</div>
+        <div class="book-item"><b>🤫 Gizli Sandık:</b> Puanını 1 tur herkes için <b>???</b> gizler.</div>
+        <div class="book-item"><b>🧲 Oy Mıknatısı:</b> En yüksek 2 rakipten 1'er Oy çeker.</div>
       </div>
     </div>
     <div class="book-card" style="border-left-color:#3b82f6;">
-      <h4>👤 8 Lider Kartı</h4>
+      <h4>👤 8 Lider Kartı (Sabit Pasif Güçler)</h4>
       <div class="book-list">
         <div class="book-item"><b>📢 Daimi Ana Muhalefet:</b> Turda 1 kez rakibin yüksek vaadini (≥4) yarıya düşürür.</div>
-        <div class="book-item"><b>🏗️ Müteahhit Dostu:</b> Proje, Metro, Kanal, Uzay, Köprü vaatlerinden +2 Oy.</div>
+        <div class="book-item"><b>🏗️ Müteahhit Dostu:</b> Proje, Metro, Kanal, Uzay, Köprü, Otopark vaatlerinden +2 Oy.</div>
         <div class="book-item"><b>📱 Sosyal Medya Fenomeni:</b> Negatif Gündem krizlerinden etkilenmez; her 3 turda +2 Oy.</div>
         <div class="book-item"><b>🦊 Kulis Kurdu:</b> Kart çaldığında / pazarlık yaptığında +2 ekstra Oy.</div>
         <div class="book-item"><b>🎤 Popülist Karizma:</b> Tur sonunda elinde ≤2 kart kalırsa +3 Oy.</div>
-        <div class="book-item"><b>📊 Teknokrat Ekonomist:</b> Dolar/Enflasyon krizlerinden yarı yarıya (-1) etkilenir.</div>
+        <div class="book-item"><b>📊 Teknokrat Ekonomist:</b> Dolar/Zam krizlerinden yarı yarıya (-1) etkilenir.</div>
         <div class="book-item"><b>🚇 Belediye Yıldızı:</b> Her kendi tur başında garantili +1 Oy.</div>
         <div class="book-item"><b>🃏 Sürpriz Bağımsız:</b> En düşük puandayken oynadığı her Vaat +2 Oy.</div>
       </div>
@@ -630,6 +669,14 @@
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
         <button class="btn-secondary" onclick="copyShareLink()" style="padding:8px; font-size:12px;">📋 Linki Kopyala</button>
         <button class="btn-secondary" onclick="shareWhatsApp()" style="padding:8px; font-size:12px; background:#065f46;">💬 WhatsApp</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3><span>🎯 Oyun Modu</span><span id="lobbyModeLabel" style="font-size:11px; color:#fcd34d;">Klasik (50 Oy)</span></h3>
+      <div class="mode-pills" id="modePills">
+        <button class="mode-pill" data-mode="fast" onclick="setRoomMode('fast')">⚡ Hızlı<br>30 Oy</button>
+        <button class="mode-pill active" data-mode="classic" onclick="setRoomMode('classic')">🏛️ Klasik<br>50 Oy</button>
+        <button class="mode-pill" data-mode="marathon" onclick="setRoomMode('marathon')">🏁 Maraton<br>70 Oy</button>
       </div>
     </div>
     <div class="panel">
@@ -667,6 +714,7 @@
         <div class="leader-power" id="myLeaderPower">-</div>
       </div>
     </div>
+    <div class="mission-bar" id="missionBar" style="display:none"></div>
     <div class="joker-bar" id="jokerBar" style="display:none">
       <div class="joker-info" id="jokerInfo"></div>
       <button class="joker-btn" id="btnUseJoker" onclick="onClickUseJoker()">KULLAN</button>
@@ -687,6 +735,7 @@
       <button class="btn-secondary" id="btnPassDraw" onclick="sendWS({type:'pass_draw'})">🃏 Pas Geç (+1 Kart)</button>
       <button class="btn-primary" id="btnEndTurn" style="padding:10px; font-size:13.5px;" onclick="sendWS({type:'end_turn'})">⏭️ Turu Bitir</button>
     </div>
+    <button class="btn-secondary" id="btnProposeAlly" style="display:none; margin-bottom:8px; background:#065f46; border:1px solid #34d399;" onclick="openAllyPicker()">🤝 Resmi Koalisyon Kur (İhanet -3 Oy)</button>
     <div class="panel" style="padding:9px;">
       <h3 style="margin-bottom:5px; font-size:11.5px;">📰 Kulis Günlüğü (Oda: <span id="gameRoomCode">----</span>)</h3>
       <div class="log-box" id="logBox"></div>
@@ -735,6 +784,29 @@
   </div>
 </div>
 
+<!-- CANLI ANKET GRAFİĞİ -->
+<div class="overlay" id="overlayPoll">
+  <div class="modal anim-pop" style="border-color:#38bdf8;">
+    <div style="font-size:32px;">📊</div>
+    <h2 id="pollTitle" style="color:#7dd3fc;">Anketler Şu An Ne Diyor?</h2>
+    <div id="pollRows" style="margin:10px 0;"></div>
+    <button class="btn-primary" onclick="closePollModal()">Devam Et ▸</button>
+  </div>
+</div>
+
+<!-- KOALİSYON TEKLİFİ -->
+<div class="overlay" id="overlayAllyReq">
+  <div class="modal anim-pop" style="border-color:#10b981;">
+    <div style="font-size:40px;">🤝</div>
+    <h2 style="color:#6ee7b7;">Koalisyon Teklifi!</h2>
+    <p id="allyReqDesc">-</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
+      <button class="btn-green" onclick="sendWS({type:'respond_ally', accept:true})">✅ İmzala</button>
+      <button class="btn-secondary" onclick="sendWS({type:'respond_ally', accept:false})">Reddet</button>
+    </div>
+  </div>
+</div>
+
 <!-- ANLIK TEPKİ -->
 <div class="overlay" id="overlayReaction">
   <div class="modal" style="border-color:#ef4444;">
@@ -761,8 +833,9 @@
       <div class="balcony-rail" id="balconyRail">BAŞKANLIK BALKONU • %50+1</div>
       <div class="balcony-crowd">🙌 👏 🎉 🙋 👏 🙌 🎉</div>
     </div>
-    <p id="winDesc" style="margin:4px 0 8px 0;">-</p>
-    <div id="winTable" style="margin:8px 0; text-align:left; font-size:12px;"></div>
+    <p id="winDesc" style="margin:4px 0 6px 0;">-</p>
+    <div class="awards-grid" id="awardsGrid"></div>
+    <div id="winTable" style="margin:6px 0; text-align:left; font-size:12px;"></div>
     <button class="btn-primary" id="btnRematch" onclick="sendWS({type:'rematch'})">🔄 Tekrar Oyna</button>
     <div style="height:8px"></div>
     <button class="btn-secondary" onclick="leaveRoom()">🏠 Yeni Oda / Ana Menü</button>
@@ -780,6 +853,7 @@ let eventQueue = [];
 let isPlayingSplash = false;
 let prevScores = {};
 let lastRoundBannerId = null;
+let lastPollId = null;
 let isConnecting = false;
 let serverOffsetMs = 0;
 let timerInterval = null;
@@ -1014,21 +1088,21 @@ function playCardSound(ev) {
   const k = (ev.soundKey || ev.cardId || ev.kind || '').toLowerCase();
   if (ev.kind === 'block' || ['block','sondakika','musahit','shield','mirror'].includes(k)) {
     playNewsSting();
-  } else if (['trafik','otoban','otobus'].includes(k)) {
+  } else if (['trafik','otoban','otobus','metrobus','kasko_indirim','park_yeri','taksici'].includes(k)) {
     playCarHorn();
   } else if (['toki','metro','kopru','stadyum'].includes(k)) {
     playConstruction();
-  } else if (['uzay','ucak','rocket_win'].includes(k)) {
+  } else if (['uzay','ucak','rocket_win','dron_kargo'].includes(k)) {
     playRocket();
-  } else if (['cay','simit_cay','corba','halk_ekmek'].includes(k)) {
+  } else if (['cay','simit_cay','corba','halk_ekmek','cay_dokuldu','baklava','mangal_alani'].includes(k)) {
     playTeaClink();
-  } else if (['ikramiye','asgari','vergi','dolar','benzin','self_boost','tutanak'].includes(k)) {
+  } else if (['ikramiye','asgari','vergi','dolar','benzin','self_boost','tutanak','ucuz_et','simit_zam'].includes(k)) {
     playCashRegister();
-  } else if (['yagmur','catlak','secmen_kaydi','elektrik'].includes(k)) {
+  } else if (['yagmur','catlak','secmen_kaydi','elektrik','kar_tatili'].includes(k)) {
     playThunder();
-  } else if (['miting','balkon','festival','win'].includes(k)) {
+  } else if (['miting','balkon','festival','win','pazartesi_iptal','yaz_tatili'].includes(k)) {
     playCrowdCheer();
-  } else if (['tweet','telefon','wifi','troll','drone'].includes(k)) {
+  } else if (['tweet','telefon','wifi','troll','drone','whatsapp_sizmasi','kuyruk_krizi','influencer','fotomontaj'].includes(k)) {
     playTweetPop();
   } else if (['sise'].includes(k)) {
     playSweep(280, 820, 0.09, 'sine', 0.085, 0);
@@ -1060,6 +1134,11 @@ function processEventQueue() {
   if (isPlayingSplash || eventQueue.length === 0) return;
   const ev = eventQueue.shift();
   isPlayingSplash = true;
+  if (ev._isPoll) {
+    showPollModal(ev);
+    setTimeout(() => { isPlayingSplash = false; processEventQueue(); }, 4000);
+    return;
+  }
   if (ev._isRoundBanner) {
     showRoundBanner(ev);
     setTimeout(() => { isPlayingSplash = false; processEventQueue(); }, 2600);
@@ -1102,11 +1181,11 @@ function showCardSplash(ev) {
   const cid = (ev.cardId || ev.soundKey || '').toLowerCase();
   let icoAnim = '';
   if (ev.kind === 'block' || ['block','shield','mirror','sondakika','musahit'].includes(cid)) icoAnim = 'ico-slam';
-  else if (['trafik','otoban','otobus'].includes(cid)) icoAnim = 'ico-drive';
+  else if (['trafik','otoban','otobus','metrobus','kasko_indirim','park_yeri','taksici'].includes(cid)) icoAnim = 'ico-drive';
   else if (['toki','metro','kopru','stadyum'].includes(cid)) icoAnim = 'ico-hammer';
-  else if (['uzay','ucak','rocket_win'].includes(cid)) icoAnim = 'ico-launch';
-  else if (['ikramiye','asgari','vergi','dolar','benzin','self_boost','tutanak'].includes(cid)) icoAnim = 'ico-money';
-  else if (['yagmur','catlak','secmen_kaydi','elektrik','tweet','troll'].includes(cid)) icoAnim = 'ico-thunder';
+  else if (['uzay','ucak','rocket_win','dron_kargo'].includes(cid)) icoAnim = 'ico-launch';
+  else if (['ikramiye','asgari','vergi','dolar','benzin','self_boost','tutanak','baklava','ucuz_et'].includes(cid)) icoAnim = 'ico-money';
+  else if (['yagmur','catlak','secmen_kaydi','elektrik','tweet','troll','eski_video','yanlis_il'].includes(cid)) icoAnim = 'ico-thunder';
   icoEl.className = 'cs-ico' + (icoAnim ? ' ' + icoAnim : '');
   document.getElementById('csTitle').textContent = ev.title || '';
   const dEl = document.getElementById('csDelta');
@@ -1310,6 +1389,53 @@ function populateConfetti() {
   }
 }
 
+function setRoomMode(mode) {
+  sendWS({ type: 'set_mode', mode });
+}
+
+function showPollModal(snap) {
+  if (!snap || !snap.rows) return;
+  document.getElementById('pollTitle').textContent = `${snap.round}. Tur Sonu Anketi`;
+  const target = roomState?.targetPts || 50;
+  const rows = [...snap.rows].sort((a, b) => (b.hiddenScore ? -1 : b.score) - (a.hiddenScore ? -1 : a.score));
+  document.getElementById('pollRows').innerHTML = rows.map(r => {
+    const pct = r.hiddenScore ? 50 : Math.min(100, Math.round((r.score / target) * 100));
+    const dStr = r.hiddenScore ? '???' : `${r.score} Oy (${r.delta >= 0 ? '+' : ''}${r.delta})`;
+    const dCol = r.delta > 0 ? '#34d399' : (r.delta < 0 ? '#f87171' : '#94a3b8');
+    return `<div class="poll-row">
+      <div class="poll-top"><span>${r.isBot ? '🤖' : '👤'} ${r.name}</span><span style="color:${dCol}">${dStr}</span></div>
+      <div class="poll-track"><div class="poll-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+  document.getElementById('overlayPoll').classList.add('active');
+  clearTimeout(window._pollAutoClose);
+  window._pollAutoClose = setTimeout(() => closePollModal(), 3900);
+}
+function closePollModal() {
+  clearTimeout(window._pollAutoClose);
+  document.getElementById('overlayPoll').classList.remove('active');
+}
+
+function openAllyPicker() {
+  if (!roomState) return;
+  document.getElementById('targetIco').textContent = '🤝';
+  document.getElementById('targetTitle').textContent = 'Koalisyon Ortağı Seç';
+  document.getElementById('targetDesc').textContent = 'Birbirinize saldırmama sözleşmesi! Sözü bozan -3 Oy İhanet Cezası yer.';
+  const box = document.getElementById('targetButtons');
+  box.innerHTML = '';
+  roomState.players.filter(p => p.id !== roomState.meId && !p.allyId).forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'target-btn';
+    b.innerHTML = `<span style="display:flex; align-items:center; gap:7px;"><span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span>${p.name}</span><span style="color:#6ee7b7">Teklif Et ▸</span>`;
+    b.onclick = () => {
+      document.getElementById('overlayTarget').classList.remove('active');
+      sendWS({ type: 'propose_ally', targetId: p.id });
+    };
+    box.appendChild(b);
+  });
+  document.getElementById('overlayTarget').classList.add('active');
+}
+
 function render() {
   const s = roomState;
   if (!s) return;
@@ -1323,7 +1449,12 @@ function render() {
     enqueueEvents([s.lastEvent]);
   }
 
-  // Yeni tur anonsunu kart animasyonlarının ARKASINA sıraya koy (üst üste binmez!)
+  // Tur sonu Canlı Anket Grafiği + yeni tur anonsu (sırayla, üst üste binmez!)
+  if (s.phase === 'playing' && s.pollSnapshot && s.pollSnapshot.id !== lastPollId) {
+    lastPollId = s.pollSnapshot.id;
+    eventQueue.push({ _isPoll: true, ...s.pollSnapshot });
+    processEventQueue();
+  }
   if (s.phase === 'playing' && s.roundBanner && s.roundBanner.id !== lastRoundBannerId) {
     lastRoundBannerId = s.roundBanner.id;
     eventQueue.push({ _isRoundBanner: true, ...s.roundBanner });
@@ -1335,6 +1466,12 @@ function render() {
     showScreen('screenLobby');
     document.getElementById('lobbyCode').textContent = s.code;
     document.getElementById('lobbyCount').textContent = `${s.players.length} / 8`;
+    const mLabels = { fast: '⚡ Hızlı (30 Oy)', classic: '🏛️ Klasik (50 Oy)', marathon: '🏁 Maraton (70 Oy)' };
+    document.getElementById('lobbyModeLabel').textContent = mLabels[s.mode || 'classic'];
+    document.querySelectorAll('#modePills .mode-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mode === (s.mode || 'classic'));
+      btn.disabled = !isHost;
+    });
     const list = document.getElementById('lobbyPlayers');
     list.innerHTML = '';
     s.players.forEach(p => {
@@ -1378,10 +1515,11 @@ function render() {
       popHtml = `<span class="score-pop ${diff > 0 ? 'pos' : 'neg'}">${diff > 0 ? '+' : ''}${diff}</span>`;
     }
     if (!isHidden) prevScores[p.id] = p.score;
+    const allyMark = p.allyId ? ' 🤝' : '';
     el.innerHTML = `
       ${popHtml}
       <div class="sb-top">
-        <span class="sb-left"><span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span><span class="sb-name">${p.name}</span></span>
+        <span class="sb-left"><span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span><span class="sb-name">${p.name}${allyMark}</span></span>
         <span class="sb-score">${isHidden ? '???' : p.score}</span>
       </div>
       <div class="sb-bar"><div class="sb-bar-fill" style="width:${pct}%${isHidden ? '; background:#475569;' : ''}"></div></div>
@@ -1408,6 +1546,32 @@ function render() {
   const isMyTurn = s.currentPlayerId === s.meId && !curPlayerObj?.isBot && !s.pendingReaction && s.phase === 'playing';
   const canActNow = isMyTurn && !isLocked;
   const maxM = me?.maxMoves || 2;
+
+  // GİZLİ GÖREV ÇUBUĞU
+  const mBar = document.getElementById('missionBar');
+  if (mBar && me && me.mission) {
+    mBar.style.display = 'flex';
+    mBar.className = 'mission-bar' + (me.missionDone ? ' done' : '');
+    const progTxt = me.missionDone ? '✅ TAMAMLANDI' : `${me.missionProg || 0} / ${me.mission.goal}`;
+    mBar.innerHTML = `<span>${me.mission.ico} <strong>Gizli Görev:</strong> ${me.mission.desc}</span><strong style="color:${me.missionDone ? '#34d399' : '#7dd3fc'}; white-space:nowrap;">${progTxt}</strong>`;
+  } else if (mBar) {
+    mBar.style.display = 'none';
+  }
+
+  // KOALİSYON BUTONU (4–8 kişilik oyunlarda!)
+  const allyBtn = document.getElementById('btnProposeAlly');
+  if (allyBtn) {
+    allyBtn.style.display = (s.phase === 'playing' && s.players.length >= 4 && me && !me.allyId) ? 'block' : 'none';
+  }
+  const ar = document.getElementById('overlayAllyReq');
+  if (ar) {
+    if (s.allyRequest && s.allyRequest.toId === s.meId) {
+      document.getElementById('allyReqDesc').innerHTML = `<strong>${s.allyRequest.fromName}</strong> sana Resmi Koalisyon teklif ediyor!<br><br>Kabul edersen birbirinize saldıramazsınız (ihanet cezası <strong>-3 Oy</strong>!).`;
+      ar.classList.add('active');
+    } else {
+      ar.classList.remove('active');
+    }
+  }
 
   // JOKER KARTI ÇUBUĞU
   const jBar = document.getElementById('jokerBar');
@@ -1584,6 +1748,12 @@ function render() {
     document.getElementById('balconyRail').textContent = `${(w?.name || '').toUpperCase()} • ${w?.score || 0} OY`;
     document.getElementById('winDesc').textContent = `${w?.name || ''} %50+1 Barajını geçip balkon konuşmasına çıktı!`;
     populateConfetti();
+    const awBox = document.getElementById('awardsGrid');
+    if (awBox) {
+      awBox.innerHTML = (s.awards || []).map(a =>
+        `<div class="award-pill"><strong>${a.ico} ${a.label}</strong>${a.name} (${a.count})</div>`
+      ).join('');
+    }
     const sorted = [...s.players].sort((a, b) => b.score - a.score);
     document.getElementById('winTable').innerHTML = sorted.map((p, i) =>
       `<div style="display:flex; justify-content:space-between; align-items:center; padding:4px 6px; border-bottom:1px solid #334155;">
@@ -1700,11 +1870,12 @@ function closeCardInfo() { document.getElementById('overlayCardInfo').classList.
 let prevScreenBeforeBook = 'screenHome';
 let tutIdx = 0;
 const TUT_SLIDES = [
-  { title: '🎯 Hedef: Sıfırdan 50 Oy!', stage: `<div class="anim-float" style="font-size:44px;">🗳️🏆</div><div style="font-size:12.5px; font-weight:800; color:#fcd34d;">0 Oy Başlangıç ➔ 50 Oy Hedef</div><div class="tut-bar"><div class="tut-bar-inner"></div></div>`, desc: 'Herkes <strong>0 Oy</strong> ile başlar (1. turda kilit yok). <strong>50 Oy</strong>’a ilk ulaşan balkon konuşmasına çıkar!' },
-  { title: '⏱️ 30 Saniye Süre & Anlatıcı', stage: `<div class="tut-mini amber anim-float">📢<br>5. TUR<br><span style="font-size:10px;">⏱️ 30s</span></div>`, desc: 'Her tur ortada anons edilir ve 2 sn bekleme olur. 30 saniyede hamle yapmazsan sıra otomatik geçer!' },
-  { title: '🎁 Maks. 2 Kart Oyna', stage: `<div class="tut-pair"><div class="tut-mini green anim-float">🎁<br>VAAT<br>+5 OY</div><span style="font-weight:900; color:#94a3b8;">/</span><div class="tut-mini red anim-float" style="animation-delay:0.4s">🔥<br>KULİS<br>-5 OY</div></div>`, desc: 'Kartına dokununca ekranda canlı animasyonu patlar!' },
-  { title: '⚡ Son Dakika İptali!', stage: `<div style="background:#991b1b; border:2px solid #fcd34d; border-radius:10px; padding:10px 14px; font-weight:900; font-size:12px;">SON DAKİKA İPTAL! 🛑</div>`, desc: 'Tepki kartın varsa, rakip oynadığı an kendi ekranında iptal butonu çıkar!' },
-  { title: '📸 Selfie Kafanla Oyna', stage: `<div style="font-size:42px;" class="anim-float">📸 ➜ 🏛️</div>`, desc: 'Ana menüde selfie resmini ekle; lobide, skorlarda ve zafer balkonunda sen görün!' }
+  { title: '🎯 Modunu Seç: 10 ➔ 30/50/70 Oy', stage: `<div class="anim-float" style="font-size:42px;">🗳️🏆</div><div style="font-size:12px; font-weight:800; color:#fcd34d;">⚡ Hızlı 30 | 🏛️ Klasik 50 | 🏁 Maraton 70</div><div class="tut-bar"><div class="tut-bar-inner"></div></div>`, desc: 'Herkes <strong>10 Oy</strong> ile başlar! Hedefe ilk ulaşan balkon konuşmasına çıkar!' },
+  { title: '⏱️ 30 Saniye & Canlı Anket', stage: `<div class="tut-mini amber anim-float">📊<br>ANKET &amp; TUR<br><span style="font-size:10px;">⏱️ 30s</span></div>`, desc: 'Her tur sonunda <strong>Anket Grafiği</strong> çıkar; ardından yeni tur anonsu ve 2 sn bekleme gelir.' },
+  { title: '🎁 100+ Komik Kart &amp; Özel Ses', stage: `<div class="tut-pair"><div class="tut-mini green anim-float">🎁<br>40 VAAT</div><span style="font-weight:900; color:#94a3b8;">/</span><div class="tut-mini red anim-float" style="animation-delay:0.4s">🔥<br>40 KULİS</div></div><div style="font-size:10.5px; color:#fde68a; margin-top:6px;">+ 20 Gündem • 8 Lider • Gerçekçi Ses &amp; Animasyon</div>`, desc: 'Korna, inşaat matkabı, çay bardağı, kasa sesi ve özel animasyonlarla her hamle canlı oynar!' },
+  { title: '🎟️ 10 Joker &amp; 🕵️ Gizli Görev', stage: `<div style="font-size:26px;" class="anim-float">✨ 💥 🛡️ 🪞 🎭 📺 🤫 🧲</div>`, desc: 'Oyun başında herkese <strong>1 Joker</strong> ve <strong>1 Gizli Görev</strong> (+3/+4 Oy bonus) verilir!' },
+  { title: '🤝 Resmi Koalisyon &amp; Blok', stage: `<div style="background:#065f46; border:2px solid #34d399; border-radius:10px; padding:10px 14px; font-weight:900; font-size:12px;">🤝 İTTİFAK • İHANET -3 OY!</div>`, desc: '4–8 kişide ittifak kurabilir, <em>Son Dakika / Müşahit / Ayna / Kalkan</em> ile hamle bozabilirsin!' },
+  { title: '🏆 Maç Sonu Ödülleri &amp; Balkon', stage: `<div style="font-size:40px;" class="anim-float">📸 ➜ 🏛️</div>`, desc: 'Oyun sonunda selfie kafanla balkon konuşması ve <strong>4 özel ünvan rozeti</strong> dağıtılır!' }
 ];
 function renderTutorial() {
   const s = TUT_SLIDES[tutIdx];
