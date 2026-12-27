@@ -252,11 +252,75 @@
   }
   .cs-box.vaat { background: linear-gradient(145deg, #059669, #064e3b); border-color: #6ee7b7; }
   .cs-box.kulis { background: linear-gradient(145deg, #dc2626, #7f1d1d); border-color: #fca5a5; }
+  .cs-box.block { background: linear-gradient(145deg, #991b1b, #0f172a); border-color: #fcd34d; box-shadow: 0 0 0 4px rgba(252,211,77,0.4), 0 20px 55px rgba(0,0,0,0.85); }
   .cs-box.gundem, .cs-box.win { background: linear-gradient(145deg, #d97706, #78350f); border-color: #fcd34d; }
-  .cs-ico { font-size: 48px; margin-bottom: 4px; }
-  .cs-title { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
-  .cs-desc { font-size: 12.5px; opacity: 0.95; font-weight: 700; }
-  .cs-actor { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; font-size: 11.5px; font-weight: 800; color: #fef3c7; }
+  .cs-ico { font-size: 50px; margin-bottom: 4px; animation: popIn 0.35s ease-out; }
+  .cs-title { font-size: 18px; font-weight: 900; margin-bottom: 5px; }
+  .cs-delta {
+    display: inline-block; background: rgba(0,0,0,0.4); border: 1.5px solid #fcd34d;
+    color: #fcd34d; font-size: 15px; font-weight: 900; padding: 3px 12px; border-radius: 999px; margin: 4px 0 6px 0;
+  }
+  .cs-block-pill {
+    display: block; background: #fcd34d; color: #0f172a; font-size: 11px; font-weight: 900;
+    padding: 4px 9px; border-radius: 8px; margin: 6px auto 4px auto;
+  }
+  .cs-desc { font-size: 12.2px; opacity: 0.96; font-weight: 700; line-height: 1.35; }
+  .cs-actor { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 9px; font-size: 11.5px; font-weight: 800; color: #fef3c7; flex-wrap: wrap; }
+  .cs-arrow { color: #fcd34d; font-size: 15px; font-weight: 900; }
+
+  .card-splash.show { display: flex; animation: splashZoomLong 2.85s ease-out forwards; }
+  .card-splash.show.is-block { animation: splashZoomBlock 3.35s ease-out forwards; }
+
+  /* SKOR DEĞİŞİM BALONU */
+  .sb-item { position: relative; }
+  .score-pop {
+    position: absolute; top: -10px; right: 6px; z-index: 15;
+    font-size: 13px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+    pointer-events: none; animation: scoreFloat 1.9s ease-out forwards;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+  }
+  .score-pop.pos { background: #10b981; color: #052e16; }
+  .score-pop.neg { background: #ef4444; color: #fff; }
+
+  /* EKRAN TİTREME */
+  @keyframes screenShake {
+    0%, 100% { transform: translateX(0); }
+    15% { transform: translateX(-7px) rotate(-0.5deg); }
+    30% { transform: translateX(7px) rotate(0.5deg); }
+    45% { transform: translateX(-5px); }
+    60% { transform: translateX(5px); }
+    75% { transform: translateX(-3px); }
+    90% { transform: translateX(3px); }
+  }
+  .shake-now { animation: screenShake 0.42s ease-in-out; }
+  @keyframes scoreFloat {
+    0% { opacity: 0; transform: translateY(6px) scale(0.8); }
+    18% { opacity: 1; transform: translateY(-4px) scale(1.12); }
+    80% { opacity: 1; transform: translateY(-20px) scale(1); }
+    100% { opacity: 0; transform: translateY(-34px) scale(0.95); }
+  }
+  @keyframes splashZoomLong {
+    0% { opacity: 0; transform: scale(0.55) translateY(35px); }
+    12% { opacity: 1; transform: scale(1.06) translateY(0); }
+    20% { opacity: 1; transform: scale(1); }
+    85% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.94) translateY(-22px); }
+  }
+  @keyframes splashZoomBlock {
+    0% { opacity: 0; transform: scale(1.4) rotate(-3deg); }
+    12% { opacity: 1; transform: scale(0.96) rotate(1deg); }
+    20% { opacity: 1; transform: scale(1) rotate(0deg); }
+    86% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.92) translateY(-18px); }
+  }
+  .last-action-strip {
+    background: #1e293b; border: 1px solid #475569; border-radius: 10px;
+    padding: 6px 9px; margin-bottom: 8px; font-size: 11px; color: #e2e8f0;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .las-left { display: flex; align-items: center; gap: 5px; font-weight: 700; min-width: 0; }
+  .las-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .las-pill { background: #334155; color: #fcd34d; font-size: 9.5px; font-weight: 900; padding: 2px 6px; border-radius: 999px; flex-shrink: 0; }
 
   /* BALKON KONUŞMASI SAHNESİ (ZAFER) */
   .balcony-scene {
@@ -385,7 +449,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.5</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.6</span></div>
     <div class="topbar-actions">
       <button class="icon-btn hint-on" id="btnHintToggle" onclick="toggleHintMode()" title="Yardımcılı El">💡</button>
       <button class="icon-btn" onclick="openTutorial(0)">🎬</button>
@@ -411,6 +475,8 @@
     <div class="cs-box vaat" id="csBox">
       <div class="cs-ico" id="csIco">🎁</div>
       <div class="cs-title" id="csTitle">-</div>
+      <div class="cs-delta" id="csDelta" style="display:none"></div>
+      <div class="cs-block-pill" id="csBlock" style="display:none"></div>
       <div class="cs-desc" id="csDesc">-</div>
       <div class="cs-actor" id="csActor"></div>
     </div>
@@ -518,6 +584,10 @@
     <div class="ticker">
       <span class="ticker-tag">SON DAKİKA</span>
       <span id="tickerText" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</span>
+    </div>
+    <div class="last-action-strip" id="lastActionStrip" style="display:none">
+      <div class="las-left" id="lasLeft"></div>
+      <span class="las-pill" id="lasPill"></span>
     </div>
     <div class="gundem-box">
       <div class="gundem-ico" id="gundemIco">📺</div>
@@ -639,6 +709,10 @@ let roomCode = null;
 let roomState = null;
 let pendingCard = null;
 let lastEventId = null;
+let lastEventSeq = 0;
+let eventQueue = [];
+let isPlayingSplash = false;
+let prevScores = {};
 let lastRoundBannerId = null;
 let isConnecting = false;
 let serverOffsetMs = 0;
@@ -750,24 +824,124 @@ function showRoundBanner(rb) {
   window._rbTimer = setTimeout(() => el.classList.remove('show'), 2500);
 }
 
+function playCardSound(ev) {
+  if (!soundEnabled) return;
+  const k = (ev.soundKey || ev.cardId || ev.kind || '').toLowerCase();
+  if (ev.kind === 'block' || k === 'block' || k === 'sondakika' || k === 'musahit') {
+    // Acil TV son dakika + blok sesi
+    playTone(880, 0.1, 'square', 0.06);
+    setTimeout(() => playTone(660, 0.1, 'square', 0.06), 90);
+    setTimeout(() => playTone(160, 0.28, 'sawtooth', 0.08), 190);
+  } else if (k === 'rocket_win' || k === 'uzay' || k === 'ucak') {
+    // Roket kalkış yükselişi
+    [220, 330, 440, 587, 784].forEach((f, i) => setTimeout(() => playTone(f, 0.14, 'triangle', 0.09), i * 65));
+  } else if (['metro','kopru','otoban','toki','stadyum'].includes(k)) {
+    // İnşaat / açılış kornası
+    playTone(392, 0.14, 'sawtooth', 0.05);
+    setTimeout(() => playTone(523, 0.22, 'sawtooth', 0.06), 130);
+  } else if (['cay','simit_cay','corba','halk_ekmek'].includes(k)) {
+    // Sıcak ikram zili
+    playTone(784, 0.1, 'sine', 0.08);
+    setTimeout(() => playTone(1046, 0.18, 'sine', 0.08), 95);
+  } else if (['ikramiye','asgari','self_boost','tutanak'].includes(k)) {
+    // Para / zam şıngırtısı
+    playTone(988, 0.09, 'triangle', 0.09);
+    setTimeout(() => playTone(1319, 0.22, 'triangle', 0.09), 80);
+  } else if (['pazarlik','ittifak_davet'].includes(k)) {
+    // El sıkışma akoru
+    playTone(440, 0.14, 'triangle', 0.08);
+    setTimeout(() => playTone(554, 0.14, 'triangle', 0.08), 110);
+    setTimeout(() => playTone(659, 0.22, 'triangle', 0.08), 220);
+  } else if (['sise','catlak','secmen_kaydi'].includes(k)) {
+    // Kaos / kargaşa
+    [320, 260, 420, 190].forEach((f, i) => setTimeout(() => playTone(f, 0.11, 'sawtooth', 0.06), i * 75));
+  } else if (k === 'timeout') {
+    playTone(330, 0.15, 'square', 0.06);
+    setTimeout(() => playTone(220, 0.25, 'square', 0.06), 140);
+  } else if (k === 'bad_loss' || ev.kind === 'kulis') {
+    // Sabotaj düşüşü
+    playTone(300, 0.15, 'sawtooth', 0.07);
+    setTimeout(() => playTone(195, 0.26, 'sawtooth', 0.07), 130);
+  } else {
+    // Standart Vaat sevinci
+    playTone(523, 0.11, 'triangle', 0.08);
+    setTimeout(() => playTone(659, 0.16, 'triangle', 0.08), 95);
+  }
+}
+
+function enqueueEvents(list) {
+  if (!Array.isArray(list)) return;
+  const fresh = list.filter(e => (e.seq || 0) > lastEventSeq);
+  if (fresh.length === 0) return;
+  fresh.forEach(e => {
+    if ((e.seq || 0) > lastEventSeq) lastEventSeq = e.seq;
+    if (e.kind !== 'win') eventQueue.push(e);
+  });
+  processEventQueue();
+}
+
+function processEventQueue() {
+  if (isPlayingSplash || eventQueue.length === 0) return;
+  const ev = eventQueue.shift();
+  isPlayingSplash = true;
+  showCardSplash(ev);
+  updateLastActionStrip(ev);
+  playCardSound(ev);
+  showToast(`${ev.ico} <strong>${ev.title}</strong> — ${ev.desc}`);
+  if (ev.shake) {
+    const app = document.querySelector('.app');
+    if (app) { app.classList.remove('shake-now'); void app.offsetWidth; app.classList.add('shake-now'); }
+  }
+  const dur = ev.kind === 'block' ? 3350 : 2850;
+  setTimeout(() => {
+    isPlayingSplash = false;
+    processEventQueue();
+  }, dur);
+}
+
+function updateLastActionStrip(ev) {
+  const strip = document.getElementById('lastActionStrip');
+  if (!strip) return;
+  const left = document.getElementById('lasLeft');
+  const pill = document.getElementById('lasPill');
+  const actorHtml = ev.actorName ? `<strong>${ev.actorName}</strong>` : '';
+  const targetHtml = ev.targetName ? ` <span style="color:#fcd34d;">➔</span> <strong>${ev.targetName}</strong>` : '';
+  left.innerHTML = `<span style="font-size:14px;">${ev.ico}</span><span class="las-txt">${actorHtml}${targetHtml} · ${ev.title}</span>`;
+  pill.textContent = ev.blockText ? 'BLOK!' : (ev.deltaText || ev.kind.toUpperCase());
+  strip.style.display = 'flex';
+}
+
 function showCardSplash(ev) {
   const el = document.getElementById('cardSplash');
   const box = document.getElementById('csBox');
-  box.className = 'cs-box ' + (ev.kind === 'kulis' ? 'kulis' : ev.kind === 'vaat' ? 'vaat' : 'gundem');
+  const cls = ev.kind === 'block' ? 'block' : ev.kind === 'kulis' ? 'kulis' : ev.kind === 'vaat' ? 'vaat' : 'gundem';
+  box.className = 'cs-box ' + cls;
   document.getElementById('csIco').textContent = ev.ico || '🃏';
   document.getElementById('csTitle').textContent = ev.title || '';
+  const dEl = document.getElementById('csDelta');
+  if (ev.deltaText) { dEl.textContent = ev.deltaText; dEl.style.display = 'inline-block'; } else { dEl.style.display = 'none'; }
+  const bEl = document.getElementById('csBlock');
+  if (ev.blockText) { bEl.textContent = ev.blockText; bEl.style.display = 'block'; } else { bEl.style.display = 'none'; }
   document.getElementById('csDesc').textContent = ev.desc || '';
   const actorEl = document.getElementById('csActor');
-  if (ev.actorName) {
-    actorEl.innerHTML = `<div class="avatar-circle xs">${renderAvatarInner(ev.actorAvatar)}</div><span>${ev.actorName}</span>`;
+  if (ev.actorName && ev.targetName) {
+    actorEl.innerHTML = `
+      <span style="display:flex; align-items:center; gap:5px;"><span class="avatar-circle xs">${renderAvatarInner(ev.actorAvatar)}</span>${ev.actorName}</span>
+      <span class="cs-arrow">${ev.kind === 'block' ? '🛑' : '➔'}</span>
+      <span style="display:flex; align-items:center; gap:5px;"><span class="avatar-circle xs">${renderAvatarInner(ev.targetAvatar)}</span>${ev.targetName}</span>
+    `;
+  } else if (ev.actorName) {
+    actorEl.innerHTML = `<span class="avatar-circle xs">${renderAvatarInner(ev.actorAvatar)}</span><span>${ev.actorName}</span>`;
   } else {
     actorEl.innerHTML = '';
   }
-  el.classList.remove('show');
+  el.classList.remove('show', 'is-block');
   void el.offsetWidth;
   el.classList.add('show');
+  if (ev.kind === 'block') el.classList.add('is-block');
   clearTimeout(window._csTimer);
-  window._csTimer = setTimeout(() => el.classList.remove('show'), 1950);
+  const dur = ev.kind === 'block' ? 3300 : 2800;
+  window._csTimer = setTimeout(() => el.classList.remove('show', 'is-block'), dur);
 }
 
 function showScreen(id) {
@@ -825,6 +999,10 @@ function connectRoom(code, name) {
   closeSocketCleanly();
   roomCode = code;
   lastEventId = null;
+  lastEventSeq = 0;
+  eventQueue = [];
+  isPlayingSplash = false;
+  prevScores = {};
   lastRoundBannerId = null;
   roomState = null;
   const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -879,7 +1057,7 @@ function sendWS(payload) {
 
 function leaveRoom() {
   closeSocketCleanly();
-  roomCode = null; roomState = null; lastEventId = null; lastRoundBannerId = null;
+  roomCode = null; roomState = null; lastEventId = null; lastEventSeq = 0; eventQueue = []; isPlayingSplash = false; prevScores = {}; lastRoundBannerId = null;
   setJoinButtonsBusy(false);
   stopTurnTimerUI();
   document.getElementById('btnLeave').style.display = 'none';
@@ -952,13 +1130,11 @@ function render() {
     showRoundBanner(s.roundBanner);
   }
 
-  if (s.lastEvent && s.lastEvent.id !== lastEventId) {
+  if (s.recentEvents && s.recentEvents.length) {
+    enqueueEvents(s.recentEvents);
+  } else if (s.lastEvent && s.lastEvent.id !== lastEventId) {
     lastEventId = s.lastEvent.id;
-    if (s.lastEvent.kind !== 'win') {
-      showCardSplash(s.lastEvent);
-    }
-    showToast(`${s.lastEvent.ico} <strong>${s.lastEvent.title}</strong> — ${s.lastEvent.desc}`);
-    playTone(s.lastEvent.kind === 'kulis' ? 250 : 540, 0.13, 'triangle');
+    enqueueEvents([s.lastEvent]);
   }
 
   if (s.phase === 'lobby') {
@@ -1002,7 +1178,14 @@ function render() {
     el.className = 'sb-item' + (p.isCurrent ? ' current' : '') + (p.score === 0 ? ' baraj' : '');
     const status = p.score === 0 ? '⚠️ Baraj Altı' : `${p.handCount} kart`;
     const bans = (p.banKulis ? ' 🚫Kulis' : '') + (p.banVaat ? ' 🚫Vaat' : '');
+    let popHtml = '';
+    if (prevScores[p.id] !== undefined && prevScores[p.id] !== p.score) {
+      const diff = p.score - prevScores[p.id];
+      popHtml = `<span class="score-pop ${diff > 0 ? 'pos' : 'neg'}">${diff > 0 ? '+' : ''}${diff}</span>`;
+    }
+    prevScores[p.id] = p.score;
     el.innerHTML = `
+      ${popHtml}
       <div class="sb-top">
         <span class="sb-left"><span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span><span class="sb-name">${p.name}</span></span>
         <span class="sb-score">${p.score}</span>
