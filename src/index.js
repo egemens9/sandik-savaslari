@@ -1,0 +1,809 @@
+import { DurableObject } from "cloudflare:workers";
+
+// ============ OYUN KART VERİLERİ ============
+const LEADERS = [
+  { id: 'muhalefet', name: 'Daimi Ana Muhalefet', ico: '📢', power: 'Turda 1 kez rakibin yüksek Vaat kartını (≥4) yarıya düşürür.' },
+  { id: 'muteahhit', name: 'Müteahhit Dostu', ico: '🏗️', power: 'Proje, Metro, Kanal veya Uzay vaatlerinden +2 ekstra Oy alır.' },
+  { id: 'fenomen', name: 'Sosyal Medya Fenomeni', ico: '📱', power: 'Negatif Gündem krizlerinden etkilenmez; her 3 turda +2 Oy alır.' },
+  { id: 'kulis_kurdu', name: 'Kulis Kurdu', ico: '🦊', power: 'Kart çaldığında veya pazarlık yaptığında +2 ekstra Oy alır.' },
+  { id: 'populist', name: 'Popülist Karizma', ico: '🎤', power: 'Tur sonunda elinde 2 veya az kart varsa +3 Oy kazanır.' },
+  { id: 'teknokrat', name: 'Teknokrat Ekonomist', ico: '📊', power: 'Dolar krizinden yarı yarıya (-1) etkilenir.' },
+  { id: 'belediye', name: 'Belediye Yıldızı', ico: '🚇', power: 'Her kendi turun başladığında garantili +1 Oy alır.' },
+  { id: 'bagimsiz', name: 'Sürpriz Bağımsız', ico: '🃏', power: 'En düşük puandayken oynadığın her Vaat +2 ekstra Oy verir.' },
+];
+
+const VAATLER = [
+  { id: 'cay', title: 'Bedava Doğalgaz & Çay', ico: '🍵', badge: '+4 OY', pts: 4, eff: '+4 Oy Puanı kazanırsın.' },
+  { id: 'metro', title: 'Her Mahalleye Metro', ico: '🚇', badge: '+5 OY', pts: 5, eff: '+5 Oy (Müteahhit Dostu: +7!).', tag: 'proje' },
+  { id: 'ikramiye', title: 'Çift Bayram İkramiyesi', ico: '💸', badge: '+6 OY', pts: 6, eff: 'Emekliden dev destek: +6 Oy.' },
+  { id: 'telefon', title: 'Vergisiz Telefon & Net', ico: '📲', badge: '+4 OY', pts: 4, eff: 'Genç seçmen coştu: +4 Oy.' },
+  { id: 'asgari', title: 'Asgari Ücrete Ara Zam', ico: '📈', badge: '+5 OY', pts: 5, eff: '+5 Oy al; diğer tüm rakipler -1 Oy.', allMinus: 1 },
+  { id: 'uzay', title: 'Çılgın Uzay & Kanal Projesi', ico: '🚀', badge: '+8 / -2', pts: 8, eff: 'Yazı-Tura: Tura +8 Oy, Yazı -2 Oy!', gamble: true, tag: 'proje' },
+  { id: 'yurt', title: 'Öğrenciye Ücretsiz Yurt', ico: '🎓', badge: '+4 OY', pts: 4, eff: 'Üniversite şehirlerinden +4 Oy.' },
+  { id: 'esnaf', title: 'Esnafa Faizsiz Kredi', ico: '🏪', badge: '+4 OY', pts: 4, eff: 'Çarşı pazardan +4 Oy.' },
+  { id: 'balkon', title: 'Balkon Konuşması Provası', ico: '🏛️', badge: '+4 OY', pts: 4, eff: 'Masa alkışladı: +4 Oy!' },
+  { id: 'trafik', title: 'Trafiksiz Büyük Şehir', ico: '🚗', badge: '+7 OY', pts: 7, eff: '+7 Oy al ama sonraki tur başında -3 Oy!', debtNext: 3, tag: 'proje' },
+  { id: 'festival', title: 'Ücretsiz Kültür Festivali', ico: '🎸', badge: '+3 +KART', pts: 3, eff: '+3 Oy ve 1 Kulis kartı çek.', drawKulis: 1 },
+  { id: 'tarim', title: 'Köye Dönüş & Tarım', ico: '🚜', badge: '+5 OY', pts: 5, eff: 'Kırsaldan güçlü destek: +5 Oy.' },
+  { id: 'miting', title: 'Mitingde Kalabalık Şov', ico: '🚩', badge: '+3 ÇAL', pts: 3, eff: '+3 Oy ve sıradaki rakibinden 2 Oy çek!', stealNext: 2 },
+  { id: 'mulakat', title: 'Mülakatları Kaldırıyoruz', ico: '📝', badge: '+5 OY', pts: 5, eff: 'Atama bekleyenlerden +5 Oy.' },
+  { id: 'dortgun', title: '4 Gün Çalışma Haftası', ico: '🏖️', badge: '+6 OY', pts: 6, eff: 'Çalışanlardan +6 Oy.' },
+  { id: 'wifi', title: 'Her Parka Bedava Wi-Fi', ico: '📶', badge: '+3 +KART', pts: 3, eff: '+3 Oy ve 1 Vaat kartı çek.', drawVaat: 1 },
+  { id: 'tatil_koy', title: 'Emekliye Tatil Köyü', ico: '☀️', badge: '+4 OY', pts: 4, eff: 'Yazlık bölgelerden +4 Oy.' },
+  { id: 'enflasyon', title: 'Tek Haneli Enflasyon', ico: '📉', badge: '+6 OY', pts: 6, eff: 'Büyük ekonomik müjde: +6 Oy.' },
+];
+
+const KULISLER = [
+  { id: 'sondakika', title: 'Son Dakika Altyazısı!', ico: '📺', badge: 'ANLIK/İPTAL', kind: 'reaction_cancel', eff: 'Bir rakibin oynadığı kartı anında iptal eder!' },
+  { id: 'tweet', title: 'Eski Tweetleri Çıktı!', ico: '🐦', badge: '-5 OY', kind: 'target_dmg', dmg: 5, social: true, eff: 'Hedef oyuncu -5 Oy kaybeder.' },
+  { id: 'mikrofon', title: 'Mikrofon Açık Kaldı!', ico: '🎙️', badge: '-3 OY', kind: 'target_dmg', dmg: 3, eff: 'Hedef oyuncu -3 Oy kaybeder.' },
+  { id: 'anket', title: 'Anket Operasyonu', ico: '📊', badge: '+4 / -4', kind: 'target_swap_shift', eff: 'Hedef oyuncudan 4 Oy alıp kendine eklersin!' },
+  { id: 'catlak', title: 'İttifak Çatlağı', ico: '⚡', badge: 'KAOS', kind: 'top2_dmg', eff: 'En yüksek oylu iki oyuncu -2 Oy kaybeder.' },
+  { id: 'sise', title: 'Mecliste Su Şişesi!', ico: '🍾', badge: 'KAOS', kind: 'pass_cards', eff: 'Herkes 1 kartı yanındaki oyuncuya verir!' },
+  { id: 'sizinti', title: 'Kulis Sızıntısı', ico: '🕵️', badge: 'ÇAL', kind: 'target_steal_card', eff: 'Hedef oyuncudan rastgele 1 kart çalarsın.' },
+  { id: 'rtuk', title: 'RTÜK Yayın Yasağı', ico: '🚫', badge: 'ENGEL', kind: 'target_ban_kulis', eff: 'Hedef sonraki tur Kulis kartı oynayamaz.' },
+  { id: 'otobus', title: 'Seçim Otobüsü Arızalı', ico: '🚌', badge: 'ENGEL', kind: 'target_ban_vaat', eff: 'Hedef sonraki tur Vaat kartı oynayamaz.' },
+  { id: 'pazarlik', title: 'Bakanlık Pazarlığı', ico: '🤝', badge: '+3 / +3', kind: 'target_deal', eff: 'Hedefle ikiniz de +3 Oy alırsınız.' },
+  { id: 'troll', title: 'Troll Ordusu Saldırısı', ico: '🤖', badge: 'LİDER -4', kind: 'top_dmg', social: true, eff: 'En yüksek oylu oyuncuya -4 Oy vurur!' },
+  { id: 'musahit', title: 'Sandık Müşahidi İtirazı', ico: '📦', badge: 'SAVUNMA', kind: 'reaction_reflect', eff: 'Sana gelen Sabotajı bozup oynayana -2 Oy yansıtır!' },
+  { id: 'uyku', title: 'Canlı Yayında Uyudu', ico: '😴', badge: '-3 OY', kind: 'target_dmg', dmg: 3, eff: 'Hedef oyuncu -3 Oy kaybeder.' },
+  { id: 'yeni_parti', title: 'Sürpriz Parti Kurdu!', ico: '🆕', badge: 'YENİ EL', kind: 'refresh_hand', eff: 'Elini yenile ve +2 Oy kazan.' },
+  { id: 'yagmur', title: 'Mitingde Yağmur', ico: '🌧️', badge: '-3 OY', kind: 'target_dmg', dmg: 3, eff: 'Hedef oyuncunun mitingi dağıldı: -3 Oy.' },
+  { id: 'kaset', title: 'Montaj Tartışması', ico: '📼', badge: '3 OY ÇAL', kind: 'target_steal_pts', amt: 3, eff: 'Hedef oyuncudan 3 Oy çalarsın.' },
+  { id: 'corba', title: 'Büyükşehir Çorba İkramı', ico: '🥣', badge: '+2 OY', kind: 'soup_all', eff: 'Kendine +2 Oy, diğer herkese +1 Oy ver.' },
+  { id: 'gizli_anket', title: 'Gizli Anket Raporu', ico: '📁', badge: '+2 KART', kind: 'draw_two', eff: '1 Vaat ve 1 Kulis kartı çek.' },
+];
+
+const GUNDEMLER = [
+  { id: 'dolar', title: 'Dolar Kuru Rekor Kırdı!', ico: '💵', eff: 'Herkes -3 Oy (Teknokrat: -1, Fenomen: etkilenmez).', type: 'dolar' },
+  { id: 'yasak', title: 'Seçim Yasakları Başladı!', ico: '🤐', eff: 'Bu tur Kulis kartı oynanamaz. Sadece Vaat!', type: 'no_kulis' },
+  { id: 'tv', title: 'Canlı TV Tartışma Programı!', ico: '🎙️', eff: 'Rastgele en ikna edici lider (+4 Oy) seçildi!', type: 'tv' },
+  { id: 'elektrik', title: 'Sandıkta Elektrikler Kesildi!', ico: '🕯️', eff: 'Herkes 1 kartı yanındaki oyuncuya devreder.', type: 'blackout' },
+  { id: 'bayram', title: '9 Günlük Bayram Tatili!', ico: '🏝️', eff: 'Bu tur Vaat kartları yarı puan (aşağı yuvarla) verir.', type: 'half_vaat' },
+  { id: 'erken', title: 'Erken Seçim Kararı!', ico: '⏰', eff: 'Bu tur boyunca Zafer Barajı 5 puan düşer!', type: 'early' },
+  { id: 'sosyal', title: 'Sosyal Medya Çöktü!', ico: '🌐', eff: 'Bu tur Tweet/Troll kartları etkisizdir.', type: 'no_social' },
+  { id: 'sahlandi', title: 'Ekonomi Şahlandı (!)', ico: '🚀', eff: 'Herkes +2 Oy! En düşük puanlı +5 Oy alır.', type: 'boom' },
+  { id: 'af', title: 'Büyük Af & Barış Paketi', ico: '🕊️', eff: 'Baraj Altındaki (0 puan) herkes 10 Oy olur!', type: 'amnesty' },
+];
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function uid() {
+  return crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : Math.random().toString(36).slice(2, 10);
+}
+
+function makeDeck(template, type) {
+  const cards = [];
+  for (let r = 0; r < 2; r++) {
+    template.forEach((c) => cards.push({ ...c, type, uid: uid() }));
+  }
+  return shuffle(cards);
+}
+
+// ============ DURABLE OBJECT: GAME ROOM ============
+export class GameRoom extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.state = null;
+    this.ctx.blockConcurrencyWhile(async () => {
+      this.ctx.storage.sql.exec(`
+        CREATE TABLE IF NOT EXISTS room_state (
+          id INTEGER PRIMARY KEY CHECK (id = 1),
+          json TEXT NOT NULL
+        )
+      `);
+      const row = this.ctx.storage.sql.exec("SELECT json FROM room_state WHERE id = 1").toArray();
+      if (row.length > 0) {
+        try { this.state = JSON.parse(row[0].json); } catch (_) { this.state = null; }
+      }
+    });
+  }
+
+  save() {
+    this.ctx.storage.sql.exec(
+      "INSERT INTO room_state (id, json) VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET json = excluded.json",
+      JSON.stringify(this.state)
+    );
+  }
+
+  ensureState(roomCode) {
+    if (!this.state) {
+      this.state = {
+        code: roomCode || "0000",
+        phase: "lobby", // lobby | playing | finished
+        hostId: null,
+        round: 1,
+        currentIdx: 0,
+        movesUsed: 0,
+        passed: false,
+        targetPts: 50,
+        gundem: null,
+        gundemDeck: [],
+        vaatDeck: [],
+        kulisDeck: [],
+        logs: [],
+        ticker: "Oda kuruldu, oyuncular bekleniyor...",
+        players: [],
+        pendingReaction: null, // { actorIdx, card, targetIdx, reactorIdx, reactCardIdx, reactCardTitle, reactCardKind }
+        winnerId: null,
+        lastEvent: null,
+      };
+      this.save();
+    }
+  }
+
+  async fetch(request) {
+    const url = new URL(request.url);
+    const roomCode = (url.pathname.split("/").pop() || "0000").toUpperCase();
+    this.ensureState(roomCode);
+
+    if (request.headers.get("Upgrade") !== "websocket") {
+      return Response.json({
+        code: this.state.code,
+        phase: this.state.phase,
+        playerCount: this.state.players.length,
+      });
+    }
+
+    const pair = new WebSocketPair();
+    const [client, server] = Object.values(pair);
+    this.ctx.acceptWebSocket(server);
+    return new Response(null, { status: 101, webSocket: client });
+  }
+
+  getConnectedPlayerIds() {
+    const set = new Set();
+    for (const ws of this.ctx.getWebSockets()) {
+      const att = ws.deserializeAttachment();
+      if (att && att.playerId) set.add(att.playerId);
+    }
+    return set;
+  }
+
+  viewFor(playerId) {
+    const s = this.state;
+    const onlineSet = this.getConnectedPlayerIds();
+    const players = s.players.map((p, idx) => ({
+      id: p.id,
+      name: p.name,
+      isBot: !!p.isBot,
+      online: p.isBot ? true : onlineSet.has(p.id),
+      score: p.score,
+      leader: p.leader,
+      handCount: p.hand.length,
+      banKulis: !!p.banKulis,
+      banVaat: !!p.banVaat,
+      isHost: p.id === s.hostId,
+      isCurrent: idx === s.currentIdx,
+      hand: p.id === playerId ? p.hand : undefined,
+    }));
+
+    const pr = s.pendingReaction
+      ? {
+          actorName: s.players[s.pendingReaction.actorIdx]?.name,
+          cardTitle: s.pendingReaction.card.title,
+          cardIco: s.pendingReaction.card.ico,
+          reactorId: s.players[s.pendingReaction.reactorIdx]?.id,
+          reactorName: s.players[s.pendingReaction.reactorIdx]?.name,
+          reactCardTitle: s.pendingReaction.reactCardTitle,
+        }
+      : null;
+
+    return {
+      code: s.code,
+      phase: s.phase,
+      hostId: s.hostId,
+      round: s.round,
+      currentIdx: s.currentIdx,
+      currentPlayerId: s.players[s.currentIdx]?.id || null,
+      movesUsed: s.movesUsed,
+      passed: s.passed,
+      targetPts: this.currentGoal(),
+      gundem: s.gundem,
+      logs: s.logs,
+      ticker: s.ticker,
+      players,
+      pendingReaction: pr,
+      winnerId: s.winnerId,
+      lastEvent: s.lastEvent,
+      meId: playerId,
+    };
+  }
+
+  broadcast() {
+    for (const ws of this.ctx.getWebSockets()) {
+      try {
+        const att = ws.deserializeAttachment();
+        const pid = att?.playerId || null;
+        ws.send(JSON.stringify({ type: "state", state: this.viewFor(pid) }));
+      } catch (_) {}
+    }
+  }
+
+  sendError(ws, message) {
+    try { ws.send(JSON.stringify({ type: "error", message })); } catch (_) {}
+  }
+
+  addLog(msg) {
+    this.state.logs.unshift(`T${this.state.round}: ${msg}`);
+    if (this.state.logs.length > 35) this.state.logs.pop();
+    this.state.ticker = msg;
+  }
+
+  setLastEvent(ico, title, desc) {
+    this.state.lastEvent = { id: uid(), ico, title, desc };
+  }
+
+  currentGoal() {
+    const s = this.state;
+    return s.gundem && s.gundem.type === 'early' ? s.targetPts - 5 : s.targetPts;
+  }
+
+  changeScore(p, delta, reason) {
+    const old = p.score;
+    p.score = Math.max(0, p.score + delta);
+    const diff = p.score - old;
+    if (reason) this.addLog(`${p.name} ${diff >= 0 ? '+' : ''}${diff} Oy (${reason}) → ${p.score}`);
+  }
+
+  drawCard(type) {
+    const key = type === 'vaat' ? 'vaatDeck' : 'kulisDeck';
+    if (this.state[key].length === 0) {
+      this.state[key] = makeDeck(type === 'vaat' ? VAATLER : KULISLER, type);
+      this.addLog(`🔄 ${type === 'vaat' ? 'Vaat' : 'Kulis'} destesi yeniden karıştırıldı.`);
+    }
+    return this.state[key].pop();
+  }
+
+  openNewGundem() {
+    const s = this.state;
+    if (s.gundemDeck.length === 0) s.gundemDeck = shuffle(GUNDEMLER);
+    s.gundem = s.gundemDeck.pop();
+    this.addLog(`📺 GÜNDEM: ${s.gundem.title}`);
+
+    const g = s.gundem;
+    if (g.type === 'dolar') {
+      s.players.forEach((p) => {
+        if (p.leader.id === 'fenomen') return;
+        this.changeScore(p, p.leader.id === 'teknokrat' ? -1 : -3, 'Dolar Krizi');
+      });
+    } else if (g.type === 'boom') {
+      const min = Math.min(...s.players.map((p) => p.score));
+      s.players.forEach((p) => this.changeScore(p, p.score === min ? 5 : 2, 'Ekonomi Şahlandı'));
+    } else if (g.type === 'amnesty') {
+      s.players.forEach((p) => { if (p.score === 0) this.changeScore(p, 10, 'Büyük Af'); });
+    } else if (g.type === 'tv') {
+      const lucky = s.players[Math.floor(Math.random() * s.players.length)];
+      this.changeScore(lucky, 4, 'TV Tartışma Yıldızı');
+    } else if (g.type === 'blackout') {
+      const taken = s.players.map((p) => (p.hand.length ? p.hand.splice(Math.floor(Math.random() * p.hand.length), 1)[0] : null));
+      s.players.forEach((p, idx) => {
+        const gift = taken[(idx - 1 + s.players.length) % s.players.length];
+        if (gift) p.hand.push(gift);
+      });
+      this.addLog('🕯️ Elektrikler kesildi, herkes 1 kartı yanındakine devretti!');
+    }
+    s.players.forEach((p) => { p.muhalefetUsed = false; });
+  }
+
+  canPlayCard(p, c) {
+    if (this.state.movesUsed >= 2) return false;
+    if (this.state.pendingReaction) return false;
+    if (c.kind === 'reaction_cancel' || c.kind === 'reaction_reflect') return false;
+    if (c.type === 'vaat' && (p.score === 0 || p.banVaat)) return false;
+    if (c.type === 'kulis' && (p.banKulis || this.state.gundem?.type === 'no_kulis')) return false;
+    if (this.state.gundem?.type === 'no_social' && c.social) return false;
+    return true;
+  }
+
+  checkWinner() {
+    const goal = this.currentGoal();
+    const winner = this.state.players.find((p) => p.score >= goal);
+    if (!winner) return false;
+    this.state.phase = "finished";
+    this.state.winnerId = winner.id;
+    this.addLog(`🏆 ${winner.name} %50+1 BARAJINI GEÇİP KAZANDI!`);
+    this.setLastEvent('🏆', `${winner.name} KAZANDI!`, `${winner.score} Oy Puanı ile Balkon Konuşması zamanı!`);
+    return true;
+  }
+
+  startGame() {
+    const s = this.state;
+    if (s.players.length < 2) return "En az 2 oyuncu gerekli!";
+    const leaders = shuffle(LEADERS);
+    const n = s.players.length;
+    const startPts = n >= 6 ? 12 : 15;
+    s.targetPts = n <= 3 ? 45 : 50;
+    s.phase = "playing";
+    s.round = 1;
+    s.currentIdx = 0;
+    s.movesUsed = 0;
+    s.passed = false;
+    s.winnerId = null;
+    s.pendingReaction = null;
+    s.logs = [];
+    s.gundemDeck = shuffle(GUNDEMLER);
+    s.vaatDeck = makeDeck(VAATLER, 'vaat');
+    s.kulisDeck = makeDeck(KULISLER, 'kulis');
+
+    s.players.forEach((p, i) => {
+      p.score = startPts;
+      p.leader = leaders[i % leaders.length];
+      p.hand = [this.drawCard('vaat'), this.drawCard('vaat'), this.drawCard('kulis'), this.drawCard('kulis')];
+      p.debtNext = 0;
+      p.banKulis = false;
+      p.banVaat = false;
+      p.muhalefetUsed = false;
+    });
+
+    this.addLog(`🚀 Seçim başladı! (${n} oyuncu, Hedef: ${s.targetPts} Oy)`);
+    this.openNewGundem();
+    this.onTurnStartEffects();
+    return null;
+  }
+
+  onTurnStartEffects() {
+    const s = this.state;
+    const p = s.players[s.currentIdx];
+    if (!p || s.phase !== "playing") return;
+    if (p.leader.id === 'belediye') this.changeScore(p, 1, 'Belediye Hizmeti');
+    if (p.debtNext > 0) {
+      this.changeScore(p, -p.debtNext, 'Trafik Vaadi Faturası');
+      p.debtNext = 0;
+    }
+    if (p.leader.id === 'fenomen' && s.round % 3 === 0) this.changeScore(p, 2, 'Takipçi Rüzgarı');
+    this.checkWinner();
+  }
+
+  attemptPlayCard(actorIdx, cardUid, targetId) {
+    const s = this.state;
+    const actor = s.players[actorIdx];
+    const cardIdx = actor.hand.findIndex((c) => c.uid === cardUid);
+    if (cardIdx === -1) return "Kart bulunamadı.";
+    const card = actor.hand[cardIdx];
+    if (!this.canPlayCard(actor, card)) return "Bu kart şu an oynanamaz.";
+
+    let targetIdx = null;
+    if (card.type === 'kulis' && card.kind?.startsWith('target_')) {
+      targetIdx = s.players.findIndex((p) => p.id === targetId && p.id !== actor.id);
+      if (targetIdx === -1) return "Lütfen geçerli bir hedef seçin.";
+    }
+
+    actor.hand.splice(cardIdx, 1);
+    s.movesUsed++;
+
+    // Başka oyuncularda anlık tepki kartı var mı?
+    for (let i = 0; i < s.players.length; i++) {
+      if (i === actorIdx) continue;
+      const opp = s.players[i];
+      const rIdx = opp.hand.findIndex(
+        (c) => c.kind === 'reaction_cancel' || (c.kind === 'reaction_reflect' && targetIdx === i && card.type === 'kulis')
+      );
+      if (rIdx !== -1) {
+        const rCard = opp.hand[rIdx];
+        if (opp.isBot) {
+          if (Math.random() < 0.6) {
+            opp.hand.splice(rIdx, 1);
+            if (rCard.kind === 'reaction_reflect') {
+              this.changeScore(actor, -2, 'Müşahit İtirazı');
+              this.setLastEvent('📦', 'İTİRAZ YANSIDI!', `${opp.name}, ${actor.name}'nın hamlesini bozup -2 Oy yansıttı!`);
+            } else {
+              this.addLog(`🛑 ${opp.name}, "${card.title}" kartını iptal etti!`);
+              this.setLastEvent('📺', 'SON DAKİKA İPTALİ!', `${opp.name}, "${card.title}" hamlesini iptal etti!`);
+            }
+            return null;
+          }
+        } else {
+          s.pendingReaction = {
+            actorIdx,
+            card,
+            targetIdx,
+            reactorIdx: i,
+            reactCardIdx: rIdx,
+            reactCardTitle: rCard.title,
+            reactCardKind: rCard.kind,
+          };
+          this.addLog(`⚡ ${opp.name}'nın tepki hakkı bekleniyor...`);
+          return null;
+        }
+      }
+    }
+
+    this.executeCardEffect(actorIdx, card, targetIdx);
+    return null;
+  }
+
+  resolveReaction(playerId, useIt) {
+    const s = this.state;
+    const pr = s.pendingReaction;
+    if (!pr) return;
+    const reactor = s.players[pr.reactorIdx];
+    if (reactor.id !== playerId) return;
+
+    s.pendingReaction = null;
+    if (useIt) {
+      const rCard = reactor.hand.splice(pr.reactCardIdx, 1)[0];
+      const actor = s.players[pr.actorIdx];
+      if (rCard && rCard.kind === 'reaction_reflect') {
+        this.changeScore(actor, -2, 'Müşahit İtirazı');
+        this.setLastEvent('📦', 'İTİRAZ YANSIDI!', `${reactor.name}, "${pr.card.title}" saldırısını bozdu ve ${actor.name}'ya -2 Oy yansıttı!`);
+      } else {
+        this.addLog(`🛑 ${reactor.name}, "${pr.card.title}" kartını iptal etti!`);
+        this.setLastEvent('📺', 'SON DAKİKA İPTALİ!', `${reactor.name}, "${pr.card.title}" hamlesini iptal etti!`);
+      }
+      this.checkWinner();
+    } else {
+      this.executeCardEffect(pr.actorIdx, pr.card, pr.targetIdx);
+    }
+  }
+
+  executeCardEffect(actorIdx, card, targetIdx) {
+    const s = this.state;
+    const p = s.players[actorIdx];
+    let summary = '';
+
+    if (card.type === 'vaat') {
+      let pts = card.pts;
+      if (card.gamble) {
+        if (Math.random() < 0.5) {
+          pts = 8;
+          summary = `Tura geldi! Çılgın proje tuttu: +8 Oy!`;
+        } else {
+          pts = -2;
+          summary = `Yazı geldi! Bütçe patladı: -2 Oy!`;
+        }
+      } else {
+        if (s.gundem?.type === 'half_vaat') pts = Math.floor(pts / 2);
+        if (card.tag === 'proje' && p.leader.id === 'muteahhit') pts += 2;
+        const minScore = Math.min(...s.players.map((x) => x.score));
+        if (p.leader.id === 'bagimsiz' && p.score === minScore) pts += 2;
+
+        const muhalif = s.players.find((x, i) => i !== actorIdx && x.leader.id === 'muhalefet' && !x.muhalefetUsed);
+        if (muhalif && pts >= 4) {
+          muhalif.muhalefetUsed = true;
+          pts = Math.ceil(pts / 2);
+          this.addLog(`📢 ${muhalif.name} itiraz etti, vaat yarıya düştü!`);
+        }
+        summary = `${p.name} → ${pts >= 0 ? '+' : ''}${pts} Oy!`;
+      }
+      this.changeScore(p, pts, card.title);
+      if (card.allMinus) {
+        s.players.forEach((o, i) => { if (i !== actorIdx) this.changeScore(o, -card.allMinus, 'Zam Kıskançlığı'); });
+      }
+      if (card.debtNext) p.debtNext += card.debtNext;
+      if (card.drawKulis) p.hand.push(this.drawCard('kulis'));
+      if (card.drawVaat) p.hand.push(this.drawCard('vaat'));
+      if (card.stealNext) {
+        const next = s.players[(actorIdx + 1) % s.players.length];
+        this.changeScore(next, -card.stealNext, 'Miting Şovu');
+        this.changeScore(p, card.stealNext, 'Miting Şovu');
+      }
+    } else {
+      const t = targetIdx !== null && targetIdx >= 0 ? s.players[targetIdx] : null;
+      switch (card.kind) {
+        case 'target_dmg':
+          this.changeScore(t, -card.dmg, card.title);
+          summary = `${p.name} → ${t.name} (-${card.dmg} Oy)!`;
+          break;
+        case 'target_swap_shift':
+          this.changeScore(t, -4, card.title);
+          this.changeScore(p, 4, card.title);
+          summary = `${t.name} -4 Oy, ${p.name} +4 Oy!`;
+          break;
+        case 'target_steal_pts':
+          this.changeScore(t, -card.amt, card.title);
+          this.changeScore(p, card.amt, card.title);
+          summary = `${p.name}, ${t.name}'dan ${card.amt} Oy çaldı!`;
+          break;
+        case 'target_steal_card':
+          if (t.hand.length > 0) {
+            const stolen = t.hand.splice(Math.floor(Math.random() * t.hand.length), 1)[0];
+            p.hand.push(stolen);
+            summary = `${p.name}, ${t.name}'dan 1 kart çaldı!`;
+            if (p.leader.id === 'kulis_kurdu') this.changeScore(p, 2, 'Kulis Kurdu');
+          } else {
+            summary = `${t.name}'nın elinde kart yoktu.`;
+          }
+          break;
+        case 'target_ban_kulis':
+          t.banKulis = true;
+          summary = `${t.name} sonraki tur Kulis oynayamayacak!`;
+          break;
+        case 'target_ban_vaat':
+          t.banVaat = true;
+          summary = `${t.name} sonraki tur Vaat oynayamayacak!`;
+          break;
+        case 'target_deal':
+          this.changeScore(p, 3, 'Bakanlık Pazarlığı');
+          this.changeScore(t, 3, 'Bakanlık Pazarlığı');
+          if (p.leader.id === 'kulis_kurdu') this.changeScore(p, 2, 'Kulis Kurdu');
+          summary = `${p.name} & ${t.name} anlaştı (+3 / +3)!`;
+          break;
+        case 'top_dmg': {
+          const max = Math.max(...s.players.map((x) => x.score));
+          s.players.forEach((x) => { if (x.score === max) this.changeScore(x, -4, card.title); });
+          summary = `Lider(ler) -4 Oy kaybetti!`;
+          break;
+        }
+        case 'top2_dmg': {
+          const sorted = [...s.players].sort((a, b) => b.score - a.score).slice(0, 2);
+          sorted.forEach((x) => this.changeScore(x, -2, card.title));
+          summary = `Zirvedeki iki oyuncu -2 Oy kaybetti!`;
+          break;
+        }
+        case 'pass_cards': {
+          const taken = s.players.map((x) => (x.hand.length ? x.hand.splice(Math.floor(Math.random() * x.hand.length), 1)[0] : null));
+          s.players.forEach((x, idx) => {
+            const g = taken[(idx - 1 + s.players.length) % s.players.length];
+            if (g) x.hand.push(g);
+          });
+          summary = `Meclis karıştı! Herkes 1 kartını yanındakine verdi!`;
+          break;
+        }
+        case 'refresh_hand': {
+          const cnt = Math.max(4, p.hand.length);
+          p.hand = [];
+          for (let i = 0; i < cnt; i++) p.hand.push(this.drawCard(i % 2 === 0 ? 'vaat' : 'kulis'));
+          this.changeScore(p, 2, card.title);
+          summary = `${p.name} elini yeniledi (+2 Oy)!`;
+          break;
+        }
+        case 'soup_all':
+          this.changeScore(p, 2, 'Çorba Dağıtımı');
+          s.players.forEach((x, i) => { if (i !== actorIdx) this.changeScore(x, 1, 'Çorba İkramı'); });
+          summary = `${p.name} +2, diğer herkes +1 Oy aldı!`;
+          break;
+        case 'draw_two':
+          p.hand.push(this.drawCard('vaat'), this.drawCard('kulis'));
+          summary = `${p.name} +2 kart çekti!`;
+          break;
+      }
+    }
+
+    this.setLastEvent(card.ico, card.title, summary);
+    this.checkWinner();
+  }
+
+  endTurn() {
+    const s = this.state;
+    if (s.phase !== "playing" || s.pendingReaction) return;
+    const me = s.players[s.currentIdx];
+    if (me.leader.id === 'populist' && me.hand.length <= 2) {
+      this.changeScore(me, 3, 'Popülist Kürsü Şovu');
+      if (this.checkWinner()) return;
+    }
+    me.banKulis = false;
+    me.banVaat = false;
+    me.hand.push(this.drawCard('vaat'), this.drawCard('kulis'));
+    while (me.hand.length > 6) me.hand.shift();
+
+    s.movesUsed = 0;
+    s.passed = false;
+    s.currentIdx = (s.currentIdx + 1) % s.players.length;
+    if (s.currentIdx === 0) {
+      s.round++;
+      this.openNewGundem();
+    }
+    this.onTurnStartEffects();
+  }
+
+  runBotIfNeeded() {
+    const s = this.state;
+    let safety = 0;
+    while (s.phase === "playing" && !s.pendingReaction && s.players[s.currentIdx]?.isBot && safety < 20) {
+      safety++;
+      const bot = s.players[s.currentIdx];
+      let played = false;
+      for (let step = 0; step < 2; step++) {
+        if (s.phase !== "playing" || s.pendingReaction) break;
+        const playable = bot.hand.filter((c) => this.canPlayCard(bot, c));
+        if (playable.length === 0) {
+          if (step === 0) {
+            bot.hand.push(this.drawCard('vaat'));
+            this.addLog(`🤖 ${bot.name} pas geçti.`);
+          }
+          break;
+        }
+        const pick = playable[Math.floor(Math.random() * playable.length)];
+        let targetId = null;
+        if (pick.kind?.startsWith('target_')) {
+          const others = s.players.filter((p) => p.id !== bot.id).sort((a, b) => b.score - a.score);
+          targetId = others[0]?.id || null;
+        }
+        this.attemptPlayCard(s.currentIdx, pick.uid, targetId);
+        played = true;
+      }
+      if (s.phase === "playing" && !s.pendingReaction) {
+        this.endTurn();
+      }
+    }
+  }
+
+  async webSocketMessage(ws, message) {
+    let msg;
+    try { msg = JSON.parse(message); } catch (_) { return; }
+
+    const s = this.state;
+    const att = ws.deserializeAttachment() || {};
+    const pid = att.playerId;
+
+    if (msg.type === "join") {
+      const name = String(msg.name || "Oyuncu").trim().slice(0, 18) || "Oyuncu";
+      const wantId = String(msg.playerId || uid()).slice(0, 32);
+
+      let existing = s.players.find((p) => p.id === wantId);
+      if (!existing) {
+        if (s.phase !== "lobby") {
+          this.sendError(ws, "Bu oda zaten oyuna başlamış! Yeni bir oda kurun.");
+          return;
+        }
+        if (s.players.length >= 8) {
+          this.sendError(ws, "Oda dolu (maks. 8 oyuncu)!");
+          return;
+        }
+        existing = {
+          id: wantId,
+          name,
+          isBot: false,
+          score: 15,
+          leader: LEADERS[0],
+          hand: [],
+          debtNext: 0,
+          banKulis: false,
+          banVaat: false,
+          muhalefetUsed: false,
+        };
+        s.players.push(existing);
+        if (!s.hostId) s.hostId = existing.id;
+        this.addLog(`👋 ${name} odaya katıldı.`);
+      } else {
+        existing.name = name || existing.name;
+      }
+
+      ws.serializeAttachment({ playerId: existing.id });
+      this.save();
+      this.broadcast();
+      return;
+    }
+
+    if (!pid) { this.sendError(ws, "Önce odaya katılın."); return; }
+
+    if (msg.type === "add_bot") {
+      if (pid !== s.hostId || s.phase !== "lobby") return;
+      if (s.players.length >= 8) return this.sendError(ws, "Oda dolu (maks. 8 oyuncu)!");
+      const botNames = ['Ankara Bot', 'Meclis Bot', 'Kulis Bot', 'Sandık Bot', 'Miting Bot', 'Balkon Bot', 'Trafik Bot'];
+      const bName = botNames[s.players.length % botNames.length];
+      s.players.push({
+        id: 'bot_' + uid(),
+        name: bName,
+        isBot: true,
+        score: 15,
+        leader: LEADERS[0],
+        hand: [],
+        debtNext: 0,
+        banKulis: false,
+        banVaat: false,
+        muhalefetUsed: false,
+      });
+      this.save();
+      this.broadcast();
+      return;
+    }
+
+    if (msg.type === "remove_player") {
+      if (pid !== s.hostId || s.phase !== "lobby") return;
+      if (msg.targetId === s.hostId) return;
+      s.players = s.players.filter((p) => p.id !== msg.targetId);
+      this.save();
+      this.broadcast();
+      return;
+    }
+
+    if (msg.type === "start") {
+      if (pid !== s.hostId) return;
+      const err = this.startGame();
+      if (err) { this.sendError(ws, err); return; }
+      this.runBotIfNeeded();
+      this.save();
+      this.broadcast();
+      return;
+    }
+
+    if (msg.type === "play_card") {
+      if (s.phase !== "playing" || s.pendingReaction) return;
+      const actorIdx = s.players.findIndex((p) => p.id === pid);
+      if (actorIdx !== s.currentIdx) return this.sendError(ws, "Henüz senin sıran değil!");
+      const err = this.attemptPlayCard(actorIdx, msg.cardUid, msg.targetId || null);
+      if (err) return this.sendError(ws, err);
+      if (s.phase === "playing" && !s.pendingReaction && s.movesUsed >= 2) {
+        this.endTurn();
+        this.runBotIfNeeded();
+      }
+      this.save();
+      this.broadcast();
+      return;
+    }
+
+    if (msg.type === "react") {
+      this.resolveReaction(pid, !!msg.useIt);
+      if (s.phase === "playing" && !s.pendingReaction && s.movesUsed >= 2) {
+        this.endTurn();
+      }
+      this.runBotIfNeeded();
+      this.save();
+      this.broadcast();
+      return;
+    }
+
+    if (msg.type === "pass_draw") {
+      if (s.phase !== "playing" || s.pendingReaction) return;
+      const actorIdx = s.players.findIndex((p) => p.id === pid);
+      if (actorIdx !== s.currentIdx) return;
+      if (s.movesUsed > 0 || s.passed) return;
+      s.passed = true;
+      s.players[actorIdx].hand.push(this.drawCard(Math.random() < 0.5 ? 'vaat' : 'kulis'));
+      this.addLog(`🃏 ${s.players[actorIdx].name} pas geçti ve +1 kart çekti.`);
+      this.endTurn();
+      this.runBotIfNeeded();
+      this.save();
+      this.broadcast();
+      return;
+    }
+
+    if (msg.type === "end_turn") {
+      if (s.phase !== "playing" || s.pendingReaction) return;
+      const actorIdx = s.players.findIndex((p) => p.id === pid);
+      if (actorIdx !== s.currentIdx) return;
+      this.endTurn();
+      this.runBotIfNeeded();
+      this.save();
+      this.broadcast();
+      return;
+    }
+
+    if (msg.type === "rematch") {
+      if (pid !== s.hostId) return;
+      this.startGame();
+      this.runBotIfNeeded();
+      this.save();
+      this.broadcast();
+      return;
+    }
+  }
+
+  async webSocketClose(ws) {
+    this.broadcast();
+  }
+
+  async webSocketError(ws) {
+    this.broadcast();
+  }
+}
+
+// ============ WORKER ROUTER ============
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/create-room" && request.method === "POST") {
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      return Response.json({ code });
+    }
+
+    if (url.pathname.startsWith("/ws/")) {
+      const code = url.pathname.slice(4).replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 8);
+      if (!code) return new Response("Invalid room code", { status: 400 });
+      const stub = env.GAME_ROOM.getByName(code);
+      return stub.fetch(request);
+    }
+
+    return env.ASSETS.fetch(request);
+  },
+};
