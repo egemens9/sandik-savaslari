@@ -161,6 +161,7 @@ const GUNDEMLER = [
 const TURN_MS = 30000;
 const TURN_LOCK_MS = 2200;
 const ROUND_LOCK_MS = 4200;
+const INTRO_LOCK_MS = 6800;
 const BOT_STEP_MS = 3200;
 
 function shuffle(arr) {
@@ -673,6 +674,7 @@ export class GameRoom extends DurableObject {
     this.addLog(`🚀 Seçim başladı! (${n} oyuncu, Hedef: ${s.targetPts} Oy, herkes torbadan 1 Joker çekti!)`);
     s.players.forEach((p) => { s.roundStartScores[p.id] = p.score; });
     this.openNewGundem();
+    s.actionUnlockAt = Date.now() + INTRO_LOCK_MS;
     if (!s.players[s.currentIdx]?.isBot) {
       s.players[s.currentIdx]._turnStartDone = true;
       this.onTurnStartEffects();

@@ -525,12 +525,97 @@
     padding: 6px 7px; font-size: 10px; text-align: left; line-height: 1.25;
   }
   .award-pill strong { color: #fcd34d; display: block; font-size: 10.5px; }
+  /* SEÇİM STÜDYOSU AÇILIŞ İNTROSU (v1.0.14) */
+  .intro-overlay {
+    display: none; position: fixed; inset: 0; z-index: 140;
+    background: radial-gradient(circle at 50% 25%, #1e3a8a 0%, #0f172a 60%, #020617 100%);
+    align-items: center; justify-content: center; padding: 14px;
+  }
+  .intro-overlay.active { display: flex; animation: popIn 0.35s ease-out; }
+  .intro-studio {
+    width: 100%; max-width: 440px; border: 3px solid #f59e0b; border-radius: 20px;
+    background: #0f172a; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+    position: relative;
+  }
+  .intro-topbar {
+    background: #991b1b; color: #fff; padding: 7px 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; font-weight: 900; letter-spacing: 0.6px;
+  }
+  .live-dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: #f87171; margin-right: 5px; animation: pulseFast 0.8s infinite;
+  }
+  .intro-led {
+    margin: 10px 12px 0 12px; border: 2px solid #38bdf8; border-radius: 14px;
+    background: linear-gradient(135deg, #0c4a6e 0%, #0f172a 100%);
+    padding: 10px 8px; min-height: 148px; text-align: center;
+    box-shadow: inset 0 0 22px rgba(56,189,248,0.22);
+  }
+  .intro-led-title {
+    font-size: 11px; font-weight: 900; color: #7dd3fc; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .intro-candidates {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  }
+  .intro-cand {
+    background: rgba(15,23,42,0.85); border: 1.5px solid #f59e0b; border-radius: 11px;
+    padding: 5px 7px; width: 78px; text-align: center;
+    opacity: 0; transform: scale(0.7) translateY(12px);
+    animation: candPop 0.45s cubic-bezier(.2,1.4,.4,1) forwards;
+  }
+  .intro-cand-name {
+    font-size: 9.5px; font-weight: 800; color: #fff; margin-top: 3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .intro-cand-role { font-size: 9px; color: #fcd34d; }
+  @keyframes candPop {
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .intro-anchor-stage {
+    position: relative; height: 152px; display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end; padding-top: 10px;
+  }
+  .intro-bubble {
+    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+    background: #fff; color: #0f172a; border-radius: 14px; padding: 7px 14px;
+    font-size: 12px; font-weight: 900; max-width: 88%; text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45); z-index: 6;
+    animation: floatY 1.8s ease-in-out infinite;
+  }
+  .anchor-char {
+    display: flex; flex-direction: column; align-items: center; z-index: 4;
+    animation: anchorTalk 0.65s ease-in-out infinite alternate;
+  }
+  .anchor-head {
+    width: 48px; height: 48px; border-radius: 50%; background: #fde68a;
+    border: 2.5px solid #0f172a; display: flex; align-items: center; justify-content: center;
+    font-size: 27px; z-index: 3; box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  }
+  .anchor-torso {
+    width: 62px; height: 32px; background: #1e293b; border-radius: 18px 18px 0 0;
+    margin-top: -5px; border: 2px solid #475569; position: relative;
+  }
+  .anchor-tie {
+    position: absolute; top: 3px; left: 50%; transform: translateX(-50%);
+    width: 9px; height: 22px; background: #dc2626; border-radius: 0 0 5px 5px;
+  }
+  @keyframes anchorTalk {
+    from { transform: translateY(0); }
+    to { transform: translateY(-4px); }
+  }
+  .intro-desk {
+    width: 100%; background: linear-gradient(90deg, #7f1d1d 0%, #dc2626 50%, #7f1d1d 100%);
+    border-top: 3px solid #fcd34d; padding: 9px 12px; text-align: center;
+    color: #fff; font-weight: 900; font-size: 12px; letter-spacing: 0.6px; z-index: 5;
+    display: flex; justify-content: space-between; align-items: center;
+  }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.13</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.14</span></div>
     <div class="topbar-actions">
       <button class="icon-btn hint-on" id="btnHintToggle" onclick="toggleHintMode()" title="Yardımcılı El">💡</button>
       <button class="icon-btn" onclick="openTutorial(0)">🎬</button>
@@ -541,6 +626,32 @@
   </div>
 
   <div class="toast" id="toast"></div>
+
+  <!-- SEÇİM STÜDYOSU AÇILIŞ İNTROSU -->
+  <div class="intro-overlay" id="introOverlay">
+    <div class="intro-studio">
+      <div class="intro-topbar">
+        <span><span class="live-dot"></span>CANLI YAYIN • SEÇİM ÖZEL</span>
+        <button class="icon-btn" onclick="closeIntro()" style="padding:3px 9px; font-size:10.5px;">Atla ▸</button>
+      </div>
+      <div class="intro-led">
+        <div class="intro-led-title" id="introLedTitle">📺 SANDIK SAVAŞLARI BAŞLIYOR!</div>
+        <div class="intro-candidates" id="introCandidates"></div>
+      </div>
+      <div class="intro-anchor-stage">
+        <div class="intro-bubble" id="introBubble">“İyi akşamlar! Seçim başlıyor!” 🎙️</div>
+        <div class="anchor-char">
+          <div class="anchor-head">🧑‍💼</div>
+          <div class="anchor-torso"><div class="anchor-tie"></div></div>
+        </div>
+      </div>
+      <div class="intro-desk">
+        <span style="background:#fcd34d; color:#0f172a; padding:2px 6px; border-radius:4px; font-size:9.5px;">SON DAKİKA</span>
+        <span id="introTicker">Tüm adaylara başarılar dileriz!</span>
+        <span style="font-size:14px;">🎙️</span>
+      </div>
+    </div>
+  </div>
 
   <!-- ANLATICI: TUR BAŞLANGICI ANONSU -->
   <div class="banner-overlay" id="roundBannerOverlay">
@@ -610,7 +721,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.13</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.14</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="book-card">
@@ -853,6 +964,8 @@ let isPlayingSplash = false;
 let prevScores = {};
 let lastRoundBannerId = null;
 let lastPollId = null;
+let introShownForRound1Id = null;
+let introTimers = [];
 let isConnecting = false;
 let serverOffsetMs = 0;
 let timerInterval = null;
@@ -1129,10 +1242,69 @@ function enqueueEvents(list) {
   processEventQueue();
 }
 
+function showStudioIntro(players, onDone) {
+  const ov = document.getElementById('introOverlay');
+  const grid = document.getElementById('introCandidates');
+  const bubble = document.getElementById('introBubble');
+  const ledTitle = document.getElementById('introLedTitle');
+  const ticker = document.getElementById('introTicker');
+
+  introTimers.forEach(clearTimeout);
+  introTimers = [];
+
+  ledTitle.textContent = '📺 SEÇİM GECESİ • ADAYLAR SAHNEDE';
+  bubble.textContent = '“İyi akşamlar! Seçim başlıyor!” 🎙️';
+  ticker.textContent = 'Sandıklar açılıyor, heyecan dorukta!';
+  grid.innerHTML = '';
+
+  (players || []).forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'intro-cand';
+    card.style.animationDelay = (0.9 + i * 0.35) + 's';
+    card.innerHTML = `
+      <div class="avatar-circle sm" style="margin:0 auto;">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</div>
+      <div class="intro-cand-name">${p.name}</div>
+      <div class="intro-cand-role">${p.leader?.ico || '🗳️'}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  ov.classList.add('active');
+  playNewsSting();
+
+  introTimers.push(setTimeout(() => {
+    ledTitle.textContent = '✨ İŞTE ADAYLARIMIZ!';
+    bubble.textContent = '“Evet, adaylarımız işte bunlar!” 👉';
+    playRoundJingle();
+  }, 1600));
+
+  introTimers.push(setTimeout(() => {
+    bubble.textContent = '“Tüm adaylara başarılar dileriz!” 👏';
+    ticker.textContent = 'Seçim yarışı resmen başlıyor!';
+    playCrowdCheer();
+  }, 4100));
+
+  window._introDoneCb = onDone || null;
+  introTimers.push(setTimeout(() => closeIntro(), 6300));
+}
+
+function closeIntro() {
+  introTimers.forEach(clearTimeout);
+  introTimers = [];
+  document.getElementById('introOverlay').classList.remove('active');
+  const cb = window._introDoneCb;
+  window._introDoneCb = null;
+  if (cb) cb();
+}
+
 function processEventQueue() {
   if (isPlayingSplash || eventQueue.length === 0) return;
   const ev = eventQueue.shift();
   isPlayingSplash = true;
+  if (ev._isIntro) {
+    showStudioIntro(ev.players, () => { isPlayingSplash = false; processEventQueue(); });
+    return;
+  }
   if (ev._isPoll) {
     showPollModal(ev);
     setTimeout(() => { isPlayingSplash = false; processEventQueue(); }, 4000);
@@ -1326,7 +1498,8 @@ function sendWS(payload) {
 
 function leaveRoom() {
   closeSocketCleanly();
-  roomCode = null; roomState = null; lastEventId = null; lastEventSeq = 0; eventQueue = []; isPlayingSplash = false; prevScores = {}; lastRoundBannerId = null;
+  roomCode = null; roomState = null; lastEventId = null; lastEventSeq = 0; eventQueue = []; isPlayingSplash = false; prevScores = {}; lastRoundBannerId = null; lastPollId = null; introShownForRound1Id = null;
+  closeIntro();
   setJoinButtonsBusy(false);
   stopTurnTimerUI();
   document.getElementById('btnLeave').style.display = 'none';
@@ -1456,6 +1629,11 @@ function render() {
   }
   if (s.phase === 'playing' && s.roundBanner && s.roundBanner.id !== lastRoundBannerId) {
     lastRoundBannerId = s.roundBanner.id;
+    // 1. Tur başlangıcında önce Seçim Stüdyosu Açılış İntrosu oynat!
+    if (s.round === 1 && introShownForRound1Id !== s.roundBanner.id) {
+      introShownForRound1Id = s.roundBanner.id;
+      eventQueue.push({ _isIntro: true, players: s.players });
+    }
     eventQueue.push({ _isRoundBanner: true, ...s.roundBanner });
     processEventQueue();
   }
