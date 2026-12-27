@@ -30,6 +30,7 @@
     background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
     min-height: 100%;
+    overflow-x: hidden;
   }
   button { font-family: inherit; cursor: pointer; border: none; outline: none; transition: transform 0.08s ease; }
   button:active { transform: scale(0.96); }
@@ -39,121 +40,153 @@
   .app { max-width: 520px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
   .topbar {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 9px 12px; background: rgba(15,23,42,0.96);
+    padding: 8px 10px; background: rgba(15,23,42,0.96);
     border-bottom: 1.5px solid #334155; position: sticky; top: 0; z-index: 30;
   }
-  .brand { font-weight: 800; font-size: 14.5px; color: var(--gold-light); display: flex; align-items: center; gap: 6px; }
-  .topbar-actions { display: flex; gap: 6px; }
+  .brand { font-weight: 800; font-size: 13.5px; color: var(--gold-light); display: flex; align-items: center; gap: 5px; }
+  .topbar-actions { display: flex; gap: 4px; }
   .icon-btn {
     background: var(--bg-card); color: var(--text); border: 1px solid #475569;
-    border-radius: 9px; padding: 5px 9px; font-size: 12px; font-weight: 700;
+    border-radius: 9px; padding: 5px 8px; font-size: 12px; font-weight: 700;
   }
+  .icon-btn.hint-on { background: #78350f; border-color: #f59e0b; color: #fef3c7; }
 
-  .screen { display: none; flex: 1; flex-direction: column; padding: 14px; padding-bottom: 30px; }
+  .screen { display: none; flex: 1; flex-direction: column; padding: 13px; padding-bottom: 30px; }
   .screen.active { display: flex; }
 
   .hero {
     background: linear-gradient(145deg, #1e293b 0%, #0f172a 55%, #7f1d1d 100%);
     border: 2px solid var(--gold); border-radius: 20px;
-    padding: 20px 16px; text-align: center; margin-bottom: 14px;
+    padding: 18px 14px; text-align: center; margin-bottom: 12px;
   }
   .hero-badge {
     display: inline-block; background: rgba(245,158,11,0.18); border: 1px solid var(--gold);
-    color: var(--gold-light); padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; margin-bottom: 8px;
+    color: var(--gold-light); padding: 4px 12px; border-radius: 999px; font-size: 10.5px; font-weight: 800; margin-bottom: 6px;
   }
-  .hero h1 { margin: 4px 0; font-size: 28px; color: #fff; text-transform: uppercase; letter-spacing: 0.8px; }
-  .hero .sub { color: var(--gold-light); font-weight: 700; font-size: 12.5px; margin: 2px 0 8px 0; }
-  .hero p.desc { margin: 0; font-size: 12px; color: #e2e8f0; line-height: 1.45; }
+  .hero h1 { margin: 4px 0; font-size: 26px; color: #fff; text-transform: uppercase; letter-spacing: 0.7px; }
+  .hero .sub { color: var(--gold-light); font-weight: 700; font-size: 12px; margin: 2px 0 6px 0; }
+  .hero p.desc { margin: 0; font-size: 11.8px; color: #e2e8f0; line-height: 1.4; }
 
   .panel {
     background: var(--bg-card); border: 1px solid #334155;
-    border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+    border-radius: var(--radius); padding: 13px; margin-bottom: 11px;
   }
-  .panel h3 { margin: 0 0 10px 0; font-size: 13.5px; color: var(--gold-light); display: flex; justify-content: space-between; align-items: center; }
+  .panel h3 { margin: 0 0 9px 0; font-size: 13px; color: var(--gold-light); display: flex; justify-content: space-between; align-items: center; }
 
   .field {
     width: 100%; background: #0f172a; border: 1.5px solid #475569;
-    color: #fff; padding: 11px 12px; border-radius: 11px; font-size: 14px; font-weight: 700; margin-bottom: 10px;
+    color: #fff; padding: 11px 12px; border-radius: 11px; font-size: 14px; font-weight: 700; margin-bottom: 9px;
   }
   .btn-primary {
     width: 100%; padding: 13px; border-radius: 13px;
     background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-    color: #0f172a; font-weight: 900; font-size: 15px;
+    color: #0f172a; font-weight: 900; font-size: 14.5px;
   }
   .btn-secondary {
     width: 100%; padding: 11px; border-radius: 12px;
-    background: #334155; color: #f8fafc; font-weight: 700; font-size: 13.5px;
+    background: #334155; color: #f8fafc; font-weight: 700; font-size: 13px;
   }
   .btn-green {
-    width: 100%; padding: 13px; border-radius: 13px;
+    width: 100%; padding: 12px; border-radius: 12px;
     background: linear-gradient(135deg, #10b981 0%, #047857 100%);
-    color: #fff; font-weight: 900; font-size: 15px;
+    color: #fff; font-weight: 900; font-size: 14px;
   }
   .btn-danger { background: var(--red); color: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 800; }
 
-  .join-row { display: grid; grid-template-columns: 1fr 120px; gap: 8px; }
+  /* SELFIE AVATAR */
+  .selfie-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .avatar-circle {
+    width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center top;
+    border: 2.5px solid var(--gold); background: #0f172a;
+    display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; overflow: hidden;
+  }
+  .avatar-circle.sm { width: 28px; height: 28px; font-size: 14px; border-width: 1.5px; }
+  .avatar-circle.xs { width: 22px; height: 22px; font-size: 12px; border-width: 1.5px; }
+  .avatar-circle.lg { width: 78px; height: 78px; font-size: 38px; border-width: 3px; }
+  .avatar-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+
+  .join-row { display: grid; grid-template-columns: 1fr 110px; gap: 8px; }
   .room-code-big {
     background: #0f172a; border: 2px dashed var(--gold); border-radius: 14px;
     padding: 12px; text-align: center; margin-bottom: 10px;
   }
-  .room-code-big .lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; letter-spacing: 1px; }
+  .room-code-big .lbl { font-size: 10px; color: var(--muted); font-weight: 700; letter-spacing: 1px; }
   .room-code-big .code { font-size: 34px; font-weight: 900; color: var(--gold-light); letter-spacing: 6px; margin: 2px 0; }
 
   .lobby-player {
     display: flex; justify-content: space-between; align-items: center;
     background: #0f172a; border: 1px solid #334155; border-radius: 10px;
-    padding: 9px 11px; margin-bottom: 6px; font-size: 13px; font-weight: 700;
+    padding: 7px 10px; margin-bottom: 6px; font-size: 13px; font-weight: 700;
   }
-  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .lp-left { display: flex; align-items: center; gap: 8px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
   .dot.on { background: #10b981; }
   .dot.off { background: #64748b; }
 
   .ticker {
     background: linear-gradient(90deg, #991b1b, #b91c1c);
-    color: #fff; border-radius: 10px; padding: 7px 10px;
-    font-size: 11px; font-weight: 700; margin-bottom: 9px;
+    color: #fff; border-radius: 10px; padding: 6px 10px;
+    font-size: 11px; font-weight: 700; margin-bottom: 8px;
     display: flex; align-items: center; gap: 7px; border: 1px solid #f87171;
   }
-  .ticker-tag { background: #fcd34d; color: #0f172a; font-weight: 900; font-size: 9px; padding: 2px 5px; border-radius: 4px; white-space: nowrap; }
+  .ticker-tag { background: #fcd34d; color: #0f172a; font-weight: 900; font-size: 8.5px; padding: 2px 5px; border-radius: 4px; white-space: nowrap; }
 
   .gundem-box {
     background: linear-gradient(135deg, #78350f 0%, #451a03 100%);
-    border: 2px solid #f59e0b; border-radius: 13px; padding: 9px 11px;
-    margin-bottom: 9px; display: flex; align-items: center; gap: 9px;
+    border: 2px solid #f59e0b; border-radius: 12px; padding: 8px 10px;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 9px;
   }
-  .gundem-ico { font-size: 26px; }
+  .gundem-ico { font-size: 24px; }
   .gundem-info .lbl { font-size: 9px; font-weight: 900; color: #fcd34d; }
-  .gundem-info .ttl { font-size: 13px; font-weight: 800; color: #fff; }
-  .gundem-info .eff { font-size: 11px; color: #fef3c7; line-height: 1.25; }
+  .gundem-info .ttl { font-size: 12.5px; font-weight: 800; color: #fff; }
+  .gundem-info .eff { font-size: 10.5px; color: #fef3c7; line-height: 1.25; }
 
-  .scoreboard { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 9px; }
+  .scoreboard { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; }
   .sb-item { background: var(--bg-card); border: 1.5px solid #334155; border-radius: 10px; padding: 6px 8px; font-size: 11px; }
   .sb-item.current { border-color: var(--gold); background: #272e45; }
   .sb-item.baraj { border-color: #ef4444; background: #3b1219; }
-  .sb-top { display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 2px; }
-  .sb-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px; }
-  .sb-score { color: var(--gold-light); font-size: 12.5px; }
+  .sb-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; margin-bottom: 3px; gap: 4px; }
+  .sb-left { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .sb-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 92px; }
+  .sb-score { color: var(--gold-light); font-size: 12.5px; flex-shrink: 0; }
   .sb-bar { height: 5px; background: #0f172a; border-radius: 999px; overflow: hidden; margin-bottom: 2px; }
   .sb-bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #f59e0b); transition: width 0.3s ease; }
   .sb-meta { font-size: 9px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .leader-banner {
     background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
-    border: 1.5px solid #60a5fa; border-radius: 11px; padding: 8px 10px;
-    margin-bottom: 9px; display: flex; gap: 9px; align-items: center;
+    border: 1.5px solid #60a5fa; border-radius: 11px; padding: 7px 10px;
+    margin-bottom: 8px; display: flex; gap: 9px; align-items: center;
   }
-  .leader-ico { font-size: 24px; }
-  .leader-title { font-size: 12px; font-weight: 800; color: #dbeafe; }
-  .leader-power { font-size: 10px; color: #bfdbfe; line-height: 1.25; }
+  .leader-title { font-size: 11.8px; font-weight: 800; color: #dbeafe; }
+  .leader-power { font-size: 9.8px; color: #bfdbfe; line-height: 1.25; }
 
+  /* 15 SN SAYAÇ */
   .turn-status {
-    display: flex; justify-content: space-between; align-items: center;
     background: #0f172a; border: 1px solid #475569; border-radius: 10px;
-    padding: 7px 10px; margin-bottom: 9px; font-size: 12px; font-weight: 800;
+    padding: 7px 10px; margin-bottom: 7px; font-size: 11.8px; font-weight: 800;
   }
-  .turn-status.my-turn { border-color: #10b981; background: #064e3b; color: #d1fae5; }
+  .turn-status.my-turn { border-color: #10b981; background: #064e3b; color: #d1fae5; animation: pulseGlow 2s infinite; }
+  .ts-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .timer-pill {
+    background: rgba(245,158,11,0.2); border: 1px solid #f59e0b; color: #fcd34d;
+    padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 900;
+  }
+  .timer-pill.urgent { background: rgba(220,38,38,0.35); border-color: #f87171; color: #fecaca; animation: pulseFast 0.6s infinite; }
+  .timer-bar { height: 5px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+  .timer-fill { height: 100%; background: linear-gradient(90deg, #10b981, #f59e0b); transition: width 0.2s linear; }
+  .timer-fill.urgent { background: #ef4444; }
+
+  .hint-chip {
+    background: rgba(16,185,129,0.14); border: 1px solid #10b981; color: #a7f3d0;
+    border-radius: 10px; padding: 7px 10px; font-size: 11px; margin-bottom: 9px; font-weight: 600; line-height: 1.3;
+  }
+  .hint-chip.warn { background: rgba(245,158,11,0.15); border-color: #f59e0b; color: #fde68a; }
+  .hint-chip.danger { background: rgba(220,38,38,0.18); border-color: #ef4444; color: #fecaca; }
 
   .hand-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+  .card-wrap { position: relative; display: flex; flex-direction: column; }
+  .card-wrap .game-card { flex: 1; }
   .game-card {
     border-radius: 13px; border: 2px solid #475569; background: #fff; color: #0f172a;
     overflow: hidden; display: flex; flex-direction: column; text-align: left;
@@ -167,74 +200,140 @@
   .gc-pill { background: rgba(255,255,255,0.25); padding: 1px 5px; border-radius: 999px; font-size: 8px; }
   .gc-body { padding: 7px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .gc-ico { font-size: 24px; margin-bottom: 2px; }
-  .gc-title { font-size: 11.5px; font-weight: 800; line-height: 1.2; margin-bottom: 3px; }
-  .gc-effect { font-size: 9.8px; color: #334155; font-weight: 600; line-height: 1.25; }
+  .gc-title { font-size: 11.2px; font-weight: 800; line-height: 1.2; margin-bottom: 3px; }
+  .gc-effect { font-size: 9.6px; color: #334155; font-weight: 600; line-height: 1.25; }
   .gc-footer { background: #f1f5f9; border-top: 1px solid #e2e8f0; padding: 4px; text-align: center; font-size: 9.5px; font-weight: 800; }
 
+  .card-badge-tip {
+    position: absolute; top: -8px; left: 6px; z-index: 5;
+    background: #f59e0b; color: #0f172a; font-size: 8.5px; font-weight: 900;
+    padding: 2px 7px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,0.45); pointer-events: none;
+  }
+  .card-badge-tip.bonus { background: #10b981; color: #052e16; }
+  .card-badge-tip.lock { background: #ef4444; color: #fff; }
+  .card-info-btn {
+    position: absolute; bottom: 26px; right: 5px; z-index: 6;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(15,23,42,0.88); color: #fcd34d; border: 1px solid #f59e0b;
+    font-size: 11px; font-weight: 900; padding: 0; line-height: 20px; text-align: center;
+  }
+  .card-wrap.recommended .game-card { box-shadow: 0 0 0 2.5px #f59e0b, 0 8px 18px rgba(245,158,11,0.28); }
+  .card-wrap.first-bounce { animation: floatY 1.8s ease-in-out infinite; }
+  .leader-tag { display: inline-block; background: #f59e0b; color: #0f172a; font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px; margin-left: 6px; }
+
   .turn-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 9px; }
-  .log-box { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 7px 9px; max-height: 120px; overflow-y: auto; font-size: 10.5px; color: #cbd5e1; }
+  .log-box { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 7px 9px; max-height: 115px; overflow-y: auto; font-size: 10.5px; color: #cbd5e1; }
   .log-entry { padding: 2px 0; border-bottom: 1px dashed #1e293b; }
 
+  /* ANLATICI TUR ANONSU & KART ANİMASYONU */
+  .banner-overlay {
+    display: none; position: fixed; inset: 0; z-index: 120; pointer-events: none;
+    align-items: center; justify-content: center; padding: 20px;
+    background: rgba(2,6,23,0.45);
+  }
+  .banner-overlay.show { display: flex; animation: fadePop 2.4s ease-in-out forwards; }
+  .round-banner-box {
+    background: linear-gradient(135deg, #0f172a 0%, #7f1d1d 100%);
+    border: 3px solid #fcd34d; border-radius: 22px; padding: 22px 26px;
+    text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.8); max-width: 360px; width: 100%;
+  }
+  .round-banner-box .rb-num { font-size: 38px; font-weight: 900; color: #fcd34d; letter-spacing: 2px; line-height: 1.05; }
+  .round-banner-box .rb-sub { font-size: 12px; color: #fecaca; font-weight: 800; letter-spacing: 1.2px; margin-bottom: 10px; }
+  .round-banner-box .rb-gundem { background: rgba(0,0,0,0.35); border-radius: 12px; padding: 9px 12px; font-size: 13px; color: #fff; font-weight: 800; }
+
+  .card-splash {
+    display: none; position: fixed; inset: 0; z-index: 115; pointer-events: none;
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .card-splash.show { display: flex; animation: splashZoom 1.9s ease-out forwards; }
+  .cs-box {
+    border-radius: 20px; padding: 18px 22px; text-align: center; min-width: 220px; max-width: 320px;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.75); border: 3px solid #fff; color: #fff;
+  }
+  .cs-box.vaat { background: linear-gradient(145deg, #059669, #064e3b); border-color: #6ee7b7; }
+  .cs-box.kulis { background: linear-gradient(145deg, #dc2626, #7f1d1d); border-color: #fca5a5; }
+  .cs-box.gundem, .cs-box.win { background: linear-gradient(145deg, #d97706, #78350f); border-color: #fcd34d; }
+  .cs-ico { font-size: 48px; margin-bottom: 4px; }
+  .cs-title { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
+  .cs-desc { font-size: 12.5px; opacity: 0.95; font-weight: 700; }
+  .cs-actor { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; font-size: 11.5px; font-weight: 800; color: #fef3c7; }
+
+  /* BALKON KONUŞMASI SAHNESİ (ZAFER) */
+  .balcony-scene {
+    position: relative; height: 215px; border-radius: 16px; overflow: hidden;
+    background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 60%, #0f172a 100%);
+    border: 2px solid #fcd34d; margin: 8px 0 12px 0;
+  }
+  .balcony-bubble {
+    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+    background: #fff; color: #0f172a; font-size: 10.5px; font-weight: 800;
+    padding: 5px 10px; border-radius: 12px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    animation: floatY 2.1s ease-in-out infinite;
+  }
+  .balcony-speaker {
+    position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center;
+    animation: waveBounce 1.1s ease-in-out infinite;
+  }
+  .winner-head {
+    width: 68px; height: 68px; border-radius: 50%; border: 3px solid #fcd34d;
+    background: #1e293b; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    font-size: 34px; box-shadow: 0 6px 16px rgba(0,0,0,0.5); z-index: 3;
+  }
+  .winner-body {
+    width: 58px; height: 34px; background: #0f172a; border-radius: 18px 18px 0 0;
+    margin-top: -6px; border: 2px solid #475569; position: relative; z-index: 2;
+  }
+  .winner-tie {
+    position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+    width: 8px; height: 22px; background: #dc2626; border-radius: 0 0 6px 6px;
+  }
+  .balcony-rail {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    width: 78%; height: 28px; background: #f8fafc; border: 3px solid #f59e0b;
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    color: #0f172a; font-size: 10px; font-weight: 900; z-index: 4;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  }
+  .balcony-crowd {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 32px;
+    background: #020617; display: flex; align-items: center; justify-content: space-around;
+    font-size: 17px; z-index: 5; animation: crowdCheer 0.7s ease-in-out infinite alternate;
+  }
+  .confetti-dot {
+    position: absolute; width: 7px; height: 7px; border-radius: 2px; top: -10px;
+    animation: confettiFall 2.8s linear infinite;
+  }
+
+  /* MODALLAR & ANİMASYONLAR */
   .overlay {
     display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.92);
-    z-index: 100; align-items: center; justify-content: center; padding: 18px;
+    z-index: 100; align-items: center; justify-content: center; padding: 16px;
   }
   .overlay.active { display: flex; }
   .modal {
     width: 100%; max-width: 400px; background: #1e293b; border: 2px solid var(--gold);
-    border-radius: 18px; padding: 20px 16px; text-align: center; max-height: 88vh; overflow-y: auto;
+    border-radius: 18px; padding: 18px 15px; text-align: center; max-height: 90vh; overflow-y: auto;
   }
-  .modal h2 { margin: 6px 0; font-size: 20px; color: var(--gold-light); }
+  .modal h2 { margin: 5px 0; font-size: 20px; color: var(--gold-light); }
   .modal p { font-size: 12.5px; color: #e2e8f0; line-height: 1.4; }
   .target-btn {
-    width: 100%; padding: 11px; margin-bottom: 7px; border-radius: 11px;
-    background: #0f172a; border: 1.5px solid #475569; color: #fff; font-weight: 800; font-size: 13.5px;
-    display: flex; justify-content: space-between;
+    width: 100%; padding: 10px 12px; margin-bottom: 7px; border-radius: 11px;
+    background: #0f172a; border: 1.5px solid #475569; color: #fff; font-weight: 800; font-size: 13px;
+    display: flex; justify-content: space-between; align-items: center;
   }
   .toast {
-    display: none; position: fixed; top: 54px; left: 50%; transform: translateX(-50%);
+    display: none; position: fixed; top: 52px; left: 50%; transform: translateX(-50%);
     width: calc(100% - 28px); max-width: 460px; background: #0f172a; border: 2px solid var(--gold);
-    color: #fff; border-radius: 12px; padding: 10px 12px; z-index: 80;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-size: 12px;
+    color: #fff; border-radius: 12px; padding: 8px 11px; z-index: 80;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-size: 11.5px;
   }
-  .toast {
-    display: none; position: fixed; top: 54px; left: 50%; transform: translateX(-50%);
-    width: calc(100% - 28px); max-width: 460px; background: #0f172a; border: 2px solid var(--gold);
-    color: #fff; border-radius: 12px; padding: 10px 12px; z-index: 80;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-size: 12px;
-  }
-  .toast.show { display: block; animation: slideDown 0.28s ease-out; }
+  .toast.show { display: block; animation: slideDown 0.25s ease-out; }
 
-  /* ANİMASYONLAR */
-  @keyframes slideDown {
-    from { opacity: 0; transform: translate(-50%, -18px); }
-    to { opacity: 1; transform: translate(-50%, 0); }
-  }
-  @keyframes floatY {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-9px); }
-  }
-  @keyframes popIn {
-    0% { opacity: 0; transform: scale(0.86); }
-    100% { opacity: 1; transform: scale(1); }
-  }
-  @keyframes pulseGlow {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
-    50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
-  }
-  @keyframes barFillAnim {
-    0% { width: 18%; }
-    65% { width: 92%; }
-    100% { width: 100%; }
-  }
-  .anim-float { animation: floatY 2.4s ease-in-out infinite; display: inline-block; }
-  .anim-pop { animation: popIn 0.28s ease-out; }
-  .turn-status.my-turn { animation: pulseGlow 2s infinite; }
-
-  /* ÖĞRETİCİ SLAYT (CAROUSEL) */
+  /* ÖĞRETİCİ & KURAL KİTAPÇIĞI */
   .tut-stage {
     background: #0f172a; border: 1.5px solid #334155; border-radius: 14px;
-    padding: 18px 12px; margin: 10px 0 12px 0; min-height: 155px;
+    padding: 16px 12px; margin: 10px 0 12px 0; min-height: 145px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
   .tut-bar { width: 88%; height: 12px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 10px; border: 1px solid #475569; }
@@ -243,73 +342,52 @@
   .tut-dot { width: 8px; height: 8px; border-radius: 50%; background: #475569; }
   .tut-dot.active { width: 22px; border-radius: 999px; background: var(--gold); }
   .tut-pair { display: flex; gap: 10px; justify-content: center; align-items: center; }
-  .tut-mini {
-    border-radius: 10px; padding: 10px 12px; font-weight: 900; font-size: 12px; color: #fff;
-    min-width: 102px; text-align: center;
-  }
+  .tut-mini { border-radius: 10px; padding: 10px 12px; font-weight: 900; font-size: 12px; color: #fff; min-width: 100px; text-align: center; }
   .tut-mini.green { background: #047857; border: 2px solid #34d399; }
   .tut-mini.red { background: #b91c1c; border: 2px solid #f87171; }
   .tut-mini.amber { background: #b45309; border: 2px solid #fcd34d; }
-
-  /* KURAL KİTAPÇIĞI */
-  .book-card {
-    background: var(--bg-card); border-left: 4px solid var(--gold);
-    border-radius: 11px; padding: 11px 13px; margin-bottom: 10px; font-size: 12px; line-height: 1.45;
-  }
+  .book-card { background: var(--bg-card); border-left: 4px solid var(--gold); border-radius: 11px; padding: 10px 12px; margin-bottom: 9px; font-size: 11.8px; line-height: 1.45; }
   .book-card h4 { margin: 0 0 5px 0; color: var(--gold-light); font-size: 13px; }
-  .book-list { display: grid; gap: 6px; margin-top: 6px; }
-  .book-item {
-    background: #0f172a; border: 1px solid #334155; border-radius: 8px;
-    padding: 6px 9px; font-size: 11px;
-  }
+  .book-list { display: grid; gap: 5px; margin-top: 5px; }
+  .book-item { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 6px 8px; font-size: 10.8px; }
   .book-item b { color: #fcd34d; }
-  .hint-chip {
-    background: rgba(16,185,129,0.14); border: 1px solid #10b981; color: #a7f3d0;
-    border-radius: 10px; padding: 8px 10px; font-size: 11.2px; margin-bottom: 9px; text-align: left; font-weight: 600; line-height: 1.35;
+
+  @keyframes slideDown { from { opacity: 0; transform: translate(-50%, -18px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @keyframes popIn { 0% { opacity: 0; transform: scale(0.86); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); } 50% { box-shadow: 0 0 0 8px rgba(16,185,129,0); } }
+  @keyframes pulseFast { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+  @keyframes barFillAnim { 0% { width: 18%; } 65% { width: 92%; } 100% { width: 100%; } }
+  @keyframes fadePop {
+    0% { opacity: 0; transform: scale(0.82); }
+    15% { opacity: 1; transform: scale(1.03); }
+    24% { opacity: 1; transform: scale(1); }
+    82% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.08); }
   }
-  .hint-chip.warn {
-    background: rgba(245,158,11,0.15); border-color: #f59e0b; color: #fde68a;
+  @keyframes splashZoom {
+    0% { opacity: 0; transform: scale(0.6) translateY(30px); }
+    16% { opacity: 1; transform: scale(1.05) translateY(0); }
+    28% { opacity: 1; transform: scale(1); }
+    80% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.92) translateY(-28px); }
   }
-  .hint-chip.danger {
-    background: rgba(220,38,38,0.18); border-color: #ef4444; color: #fecaca;
+  @keyframes waveBounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-6px); } }
+  @keyframes crowdCheer { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+  @keyframes confettiFall {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(230px) rotate(360deg); opacity: 0.25; }
   }
-  .card-wrap { position: relative; display: flex; flex-direction: column; }
-  .card-wrap .game-card { flex: 1; }
-  .card-badge-tip {
-    position: absolute; top: -8px; left: 6px; z-index: 5;
-    background: #f59e0b; color: #0f172a; font-size: 8.5px; font-weight: 900;
-    padding: 2px 7px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,0.45);
-    pointer-events: none; letter-spacing: 0.2px;
-  }
-  .card-badge-tip.bonus { background: #10b981; color: #052e16; }
-  .card-badge-tip.lock { background: #ef4444; color: #fff; }
-  .card-info-btn {
-    position: absolute; bottom: 26px; right: 5px; z-index: 6;
-    width: 22px; height: 22px; border-radius: 50%;
-    background: rgba(15,23,42,0.86); color: #fcd34d; border: 1px solid #f59e0b;
-    font-size: 11px; font-weight: 900; padding: 0; line-height: 20px; text-align: center;
-  }
-  .card-wrap.recommended .game-card {
-    box-shadow: 0 0 0 2.5px #f59e0b, 0 8px 18px rgba(245,158,11,0.28);
-  }
-  .card-wrap.first-bounce {
-    animation: floatY 1.8s ease-in-out infinite;
-  }
-  .icon-btn.hint-on {
-    background: #78350f; border-color: #f59e0b; color: #fef3c7;
-  }
-  .leader-tag {
-    display: inline-block; background: #f59e0b; color: #0f172a;
-    font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px; margin-left: 6px;
-  }
+  .anim-float { animation: floatY 2.4s ease-in-out infinite; display: inline-block; }
+  .anim-pop { animation: popIn 0.25s ease-out; }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:10px; color:#10b981;">ONLINE</span> <span id="appVersion" style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.4</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.5</span></div>
     <div class="topbar-actions">
-      <button class="icon-btn hint-on" id="btnHintToggle" onclick="toggleHintMode()" title="Yardımcılı El İpuçları">💡</button>
+      <button class="icon-btn hint-on" id="btnHintToggle" onclick="toggleHintMode()" title="Yardımcılı El">💡</button>
       <button class="icon-btn" onclick="openTutorial(0)">🎬</button>
       <button class="icon-btn" onclick="openRulebook()">📖</button>
       <button class="icon-btn" id="btnSound" onclick="toggleSound()">🔊</button>
@@ -319,104 +397,118 @@
 
   <div class="toast" id="toast"></div>
 
+  <!-- ANLATICI: TUR BAŞLANGICI ANONSU -->
+  <div class="banner-overlay" id="roundBannerOverlay">
+    <div class="round-banner-box">
+      <div class="rb-num" id="rbNum">1. TUR</div>
+      <div class="rb-sub" id="rbSub">📢 SANDIKLAR AÇILIYOR!</div>
+      <div class="rb-gundem" id="rbGundem">📺 -</div>
+    </div>
+  </div>
+
+  <!-- OYNANAN KART ANİMASYONU -->
+  <div class="card-splash" id="cardSplash">
+    <div class="cs-box vaat" id="csBox">
+      <div class="cs-ico" id="csIco">🎁</div>
+      <div class="cs-title" id="csTitle">-</div>
+      <div class="cs-desc" id="csDesc">-</div>
+      <div class="cs-actor" id="csActor"></div>
+    </div>
+  </div>
+
   <!-- ANA MENÜ -->
   <div class="screen active" id="screenHome">
     <div class="hero">
-      <div class="hero-badge">🌐 CANLI ÇOK OYUNCULU • 2–8 TELEFON</div>
+      <div class="hero-badge">🌐 CANLI ÇOK OYUNCULU • 2–8 TELEFON • 75 KART</div>
       <h1>SANDIK SAVAŞLARI</h1>
       <p class="sub">HERKES KENDİ TELEFONUNDAN AYNI ANDA!</p>
-      <p class="desc">Oda kur, 4 haneli kodu veya linki arkadaşlarına gönder. Herkes kendi gizli kartlarını kendi ekranında görsün!</p>
+      <p class="desc">Selfie kafanı ekle, oda kur, 15 saniyelik turlarla vaat dağıt ve balkon konuşmasına çık!</p>
     </div>
 
     <div class="panel">
-      <h3>👤 Adını Gir</h3>
-      <input class="field" id="inpName" maxlength="18" placeholder="Örn: Egemen, Ayşe, Can...">
+      <h3>👤 Oyuncu Profilin</h3>
+      <div class="selfie-row">
+        <div class="avatar-circle" id="homeAvatarPreview">👤</div>
+        <div style="flex:1;">
+          <label class="btn-secondary" style="display:block; text-align:center; padding:9px; font-size:12px; cursor:pointer; background:#1e3a8a; border:1px solid #60a5fa;">
+            📸 Selfie / Kafa Resmi Ekle
+            <input type="file" accept="image/*" capture="user" style="display:none" onchange="handleAvatarFile(event)">
+          </label>
+          <div style="font-size:10px; color:#94a3b8; margin-top:4px;">Balkon konuşmasında senin kafan çıkar!</div>
+        </div>
+      </div>
 
-      <button class="btn-primary" onclick="createRoom()">🚀 YENİ ODA KUR</button>
+      <input class="field" id="inpName" maxlength="18" placeholder="Adın (Örn: Egemen, Ayşe, Can...)">
+      <button class="btn-primary" id="btnCreateRoom" onclick="createRoom()">🚀 YENİ ODA KUR</button>
 
-      <div style="text-align:center; color:#94a3b8; font-size:11px; margin:10px 0;">— veya var olan odaya katıl —</div>
-
+      <div style="text-align:center; color:#94a3b8; font-size:11px; margin:9px 0;">— veya var olan odaya katıl —</div>
       <div class="join-row">
-        <input class="field" id="inpCode" maxlength="6" placeholder="Oda Kodu (4829)" style="margin:0; text-align:center; letter-spacing:3px; text-transform:uppercase;">
-        <button class="btn-green" onclick="joinRoomFromInput()" style="padding:10px; font-size:14px;">Katıl</button>
+        <input class="field" id="inpCode" maxlength="6" placeholder="Oda Kodu" style="margin:0; text-align:center; letter-spacing:3px; text-transform:uppercase;">
+        <button class="btn-green" id="btnJoinRoom" onclick="joinRoomFromInput()">Katıl</button>
       </div>
     </div>
 
-    <div class="panel" style="font-size:12px; color:#cbd5e1; line-height:1.45;">
+    <div class="panel" style="font-size:12px;">
       <h3>📖 İlk Defa mı Oynuyorsun?</h3>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">
-        <button class="btn-secondary" onclick="openTutorial(0)" style="background:#1e3a8a; border:1px solid #60a5fa; font-size:12.5px;">🎬 Animasyonlu Tur</button>
-        <button class="btn-secondary" onclick="openRulebook()" style="font-size:12.5px;">📖 Kural Kitapçığı</button>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="btn-secondary" onclick="openTutorial(0)" style="background:#1e3a8a; border:1px solid #60a5fa; font-size:12px;">🎬 Animasyonlu Tur</button>
+        <button class="btn-secondary" onclick="openRulebook()" style="font-size:12px;">📖 Kural Kitapçığı</button>
       </div>
     </div>
   </div>
 
-  <!-- KURAL KİTAPÇIĞI EKRANI -->
+  <!-- KURAL KİTAPÇIĞI -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı</h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
-
     <div class="book-card">
-      <h4>🎯 Oyunun Amacı (%50+1 Barajı)</h4>
-      <strong>2–3 kişide 45 Oy</strong>, <strong>4–8 kişide 50 Oy</strong> puanına ilk ulaşan lider <em>Balkon Konuşması</em> yapar ve kazanır!
+      <h4>🎯 Amaç: %50+1 Barajı</h4>
+      <strong>2–3 kişide 45 Oy</strong>, <strong>4–8 kişide 50 Oy</strong> puanına ilk ulaşan lider <em>Balkon Konuşması</em> yapar!
     </div>
-
     <div class="book-card" style="border-left-color:#10b981;">
-      <h4>🔄 Bir Tur Nasıl Oynanır? (4 Adım)</h4>
+      <h4>⏱️ 15 Saniye Tur Kuralı &amp; Akış</h4>
       <div class="book-list">
-        <div class="book-item"><b>1. Gündem Açılır:</b> Her turun başında tüm masayı etkileyen 1 Turuncu Gündem kartı otomatik açılır.</div>
-        <div class="book-item"><b>2. Hamle Yap (Maks. 2 Kart):</b> Sırası gelen oyuncu elinden en fazla 2 kart oynar (Vaat veya Kulis). Kart oynamazsa <em>Pas Geç (+1 Kart)</em> yapabilir.</div>
-        <div class="book-item"><b>3. Son Dakika Tepkisi:</b> Rakibinde <em>Son Dakika Altyazısı</em> veya <em>Sandık Müşahidi</em> varsa kendi ekranında anlık iptal penceresi çıkar!</div>
-        <div class="book-item"><b>4. El Yenileme:</b> Tur bitince otomatik 1 Vaat + 1 Kulis çekilir (el limiti 6 kart).</div>
+        <div class="book-item"><b>1. Gündem &amp; Anlatıcı:</b> Her tur ortada yeni tur anonsu ve 1 Gündem kartı çıkar.</div>
+        <div class="book-item"><b>2. 15 Saniye Süre:</b> Sırası gelen maks. <strong>2 kart</strong> oynar veya <em>Pas (+1 Kart)</em> geçer. Süre dolarsa sıra otomatik geçer!</div>
+        <div class="book-item"><b>3. Son Dakika İptali:</b> Rakibinde tepki kartı varsa ekranında anında iptal butonu açılır.</div>
+        <div class="book-item"><b>4. Baraj Altı (0 Oy):</b> Elenmezsin! Kulis kartlarıyla 5 Oy'a çıkınca geri dönersin.</div>
       </div>
     </div>
-
-    <div class="book-card" style="border-left-color:#ef4444;">
-      <h4>⚠️ Baraj Altı Kuralı (Elenme Yok!)</h4>
-      Puanın <strong>0'a düşerse</strong> oyundan elenmezsin! <em>Baraj Altı Muhalefet</em> olursun: Vaat kartı oynayamazsın ama Kulis kartlarıyla rakipleri vurup Gündem'den puan toplayarak <strong>5 Oy</strong>'a çıkınca geri dönersin.
-    </div>
-
     <div class="book-card" style="border-left-color:#3b82f6;">
-      <h4>👤 8 Lider Kartı &amp; Özel Güçleri</h4>
+      <h4>👤 8 Lider Kartı</h4>
       <div class="book-list">
         <div class="book-item"><b>📢 Daimi Ana Muhalefet:</b> Turda 1 kez rakibin yüksek vaadini (≥4) yarıya düşürür.</div>
-        <div class="book-item"><b>🏗️ Müteahhit Dostu:</b> Proje, Metro, Kanal, Uzay vaatlerinden +2 ekstra Oy alır.</div>
-        <div class="book-item"><b>📱 Sosyal Medya Fenomeni:</b> Negatif Gündem krizlerinden etkilenmez; her 3 turda +2 Oy alır.</div>
-        <div class="book-item"><b>🦊 Kulis Kurdu:</b> Kart çaldığında veya pazarlık yaptığında +2 ekstra Oy alır.</div>
-        <div class="book-item"><b>🎤 Popülist Karizma:</b> Tur sonunda elinde ≤2 kart kalırsa +3 Oy kazanır.</div>
-        <div class="book-item"><b>📊 Teknokrat Ekonomist:</b> Dolar krizinden yarı yarıya (-1) etkilenir.</div>
-        <div class="book-item"><b>🚇 Belediye Yıldızı:</b> Her kendi tur başında garantili +1 Oy alır.</div>
-        <div class="book-item"><b>🃏 Sürpriz Bağımsız:</b> En düşük puandayken oynadığı her Vaat +2 ekstra Oy verir.</div>
+        <div class="book-item"><b>🏗️ Müteahhit Dostu:</b> Proje, Metro, Kanal, Uzay, Köprü vaatlerinden +2 Oy.</div>
+        <div class="book-item"><b>📱 Sosyal Medya Fenomeni:</b> Negatif Gündem krizlerinden etkilenmez; her 3 turda +2 Oy.</div>
+        <div class="book-item"><b>🦊 Kulis Kurdu:</b> Kart çaldığında / pazarlık yaptığında +2 ekstra Oy.</div>
+        <div class="book-item"><b>🎤 Popülist Karizma:</b> Tur sonunda elinde ≤2 kart kalırsa +3 Oy.</div>
+        <div class="book-item"><b>📊 Teknokrat Ekonomist:</b> Dolar/Enflasyon krizlerinden yarı yarıya (-1) etkilenir.</div>
+        <div class="book-item"><b>🚇 Belediye Yıldızı:</b> Her kendi tur başında garantili +1 Oy.</div>
+        <div class="book-item"><b>🃏 Sürpriz Bağımsız:</b> En düşük puandayken oynadığı her Vaat +2 Oy.</div>
       </div>
     </div>
-
     <button class="btn-primary" onclick="openTutorial(0)">🎬 Animasyonlu Anlatımı İzle</button>
     <div style="height:8px"></div>
     <button class="btn-secondary" onclick="closeRulebook()">👍 Oyuna Dön</button>
   </div>
 
-  <!-- LOBİ EKRANI -->
+  <!-- LOBİ -->
   <div class="screen" id="screenLobby">
     <div class="room-code-big">
       <div class="lbl">ODA KODU (ARKADAŞLARINLA PAYLAŞ)</div>
       <div class="code" id="lobbyCode">----</div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
-        <button class="btn-secondary" onclick="copyShareLink()" style="padding:9px; font-size:12px;">📋 Linki Kopyala</button>
-        <button class="btn-secondary" onclick="shareWhatsApp()" style="padding:9px; font-size:12px; background:#065f46;">💬 WhatsApp</button>
+        <button class="btn-secondary" onclick="copyShareLink()" style="padding:8px; font-size:12px;">📋 Linki Kopyala</button>
+        <button class="btn-secondary" onclick="shareWhatsApp()" style="padding:8px; font-size:12px; background:#065f46;">💬 WhatsApp</button>
       </div>
     </div>
-
     <div class="panel">
-      <h3>
-        <span>👥 Odadaki Oyuncular</span>
-        <span id="lobbyCount" style="font-size:12px; color:#38bdf8;">0 / 8</span>
-      </h3>
+      <h3><span>👥 Odadaki Oyuncular</span><span id="lobbyCount" style="font-size:12px; color:#38bdf8;">0 / 8</span></h3>
       <div id="lobbyPlayers"></div>
       <button class="btn-secondary" id="btnAddBot" onclick="sendWS({type:'add_bot'})" style="margin-top:6px;">🤖 Bot Oyuncu Ekle</button>
     </div>
-
     <button class="btn-primary" id="btnStartGame" onclick="sendWS({type:'start'})">🚀 SEÇİMİ BAŞLAT</button>
     <p id="lobbyWaitMsg" style="text-align:center; font-size:12px; color:#94a3b8; display:none;">Oda sahibinin oyunu başlatması bekleniyor...</p>
   </div>
@@ -427,7 +519,6 @@
       <span class="ticker-tag">SON DAKİKA</span>
       <span id="tickerText" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</span>
     </div>
-
     <div class="gundem-box">
       <div class="gundem-ico" id="gundemIco">📺</div>
       <div class="gundem-info">
@@ -436,30 +527,30 @@
         <div class="eff" id="gundemEffect">-</div>
       </div>
     </div>
-
     <div class="scoreboard" id="scoreboard"></div>
-
     <div class="leader-banner">
-      <div class="leader-ico" id="myLeaderIco">👤</div>
+      <div class="avatar-circle sm" id="myLeaderAvatar">👤</div>
       <div>
         <div class="leader-title" id="myLeaderTitle">-</div>
         <div class="leader-power" id="myLeaderPower">-</div>
       </div>
     </div>
-
     <div class="turn-status" id="turnStatusBar">
-      <span id="turnInfoText">-</span>
-      <span id="cardsLeftText">Hamle: 0/2</span>
+      <div class="ts-row">
+        <span id="turnInfoText">-</span>
+        <span style="display:flex; gap:6px; align-items:center;">
+          <span class="timer-pill" id="timerText">15s</span>
+          <span id="cardsLeftText" style="font-size:11px;">0/2</span>
+        </span>
+      </div>
+      <div class="timer-bar"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>
     </div>
-    <div class="hint-chip" id="hintChip" style="display:none">💡 Sıra sende! Oynamak istediğin karta dokun (en fazla 2 kart) veya Pas Geç (+1 kart).</div>
-
+    <div class="hint-chip" id="hintChip" style="display:none"></div>
     <div class="hand-grid" id="handGrid"></div>
-
     <div class="turn-actions">
       <button class="btn-secondary" id="btnPassDraw" onclick="sendWS({type:'pass_draw'})">🃏 Pas Geç (+1 Kart)</button>
       <button class="btn-primary" id="btnEndTurn" style="padding:10px; font-size:13.5px;" onclick="sendWS({type:'end_turn'})">⏭️ Turu Bitir</button>
     </div>
-
     <div class="panel" style="padding:9px;">
       <h3 style="margin-bottom:5px; font-size:11.5px;">📰 Kulis Günlüğü (Oda: <span id="gameRoomCode">----</span>)</h3>
       <div class="log-box" id="logBox"></div>
@@ -467,16 +558,16 @@
   </div>
 </div>
 
-<!-- ANİMASYONLU ÖĞRETİCİ (NASIL OYNANIR?) -->
+<!-- ANİMASYONLU ÖĞRETİCİ -->
 <div class="overlay" id="overlayTutorial">
   <div class="modal anim-pop">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <span id="tutStepLabel" style="font-size:11px; font-weight:800; color:#94a3b8;">ADIM 1 / 5</span>
-      <button class="icon-btn" onclick="closeTutorial(true)">✕ Kapat</button>
+      <button class="icon-btn" onclick="closeTutorial(true)">✕</button>
     </div>
     <h2 id="tutTitle" style="margin-top:8px;">🎯 Hedef: %50+1 Barajı</h2>
     <div class="tut-stage" id="tutStage"></div>
-    <p id="tutDesc" style="min-height:42px;">-</p>
+    <p id="tutDesc" style="min-height:40px;">-</p>
     <div class="tut-dots" id="tutDots"></div>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
       <button class="btn-secondary" id="tutPrev" onclick="stepTutorial(-1)">← Geri</button>
@@ -485,7 +576,7 @@
   </div>
 </div>
 
-<!-- KART DETAY / NE İŞE YARAR MODALI -->
+<!-- KART DETAY MODALI -->
 <div class="overlay" id="overlayCardInfo">
   <div class="modal anim-pop">
     <div style="font-size:40px;" id="ciIco">🃏</div>
@@ -508,7 +599,7 @@
   </div>
 </div>
 
-<!-- ANLIK TEPKİ (SON DAKİKA ALTYAZISI) -->
+<!-- ANLIK TEPKİ -->
 <div class="overlay" id="overlayReaction">
   <div class="modal" style="border-color:#ef4444;">
     <div style="font-size:40px;">📺⚡</div>
@@ -521,16 +612,24 @@
   </div>
 </div>
 
-<!-- ZAFER EKRANI -->
+<!-- ZAFER / BALKON KONUŞMASI -->
 <div class="overlay" id="overlayWin">
   <div class="modal" style="border-color:#fcd34d;">
-    <div style="font-size:50px;">🏛️🏆</div>
-    <h2 id="winTitle">BALKON KONUŞMASI!</h2>
-    <p id="winDesc">-</p>
-    <div id="winTable" style="margin:10px 0; text-align:left; font-size:12.5px;"></div>
+    <h2 id="winTitle" style="font-size:19px;">🏆 BALKON KONUŞMASI!</h2>
+    <div class="balcony-scene" id="balconyScene">
+      <div class="balcony-bubble" id="balconyBubble">“Bu zafer hepimizin!” 🎤</div>
+      <div class="balcony-speaker">
+        <div class="winner-head" id="winnerHead">🏆</div>
+        <div class="winner-body"><div class="winner-tie"></div></div>
+      </div>
+      <div class="balcony-rail" id="balconyRail">BAŞKANLIK BALKONU • %50+1</div>
+      <div class="balcony-crowd">🙌 👏 🎉 🙋 👏 🙌 🎉</div>
+    </div>
+    <p id="winDesc" style="margin:4px 0 8px 0;">-</p>
+    <div id="winTable" style="margin:8px 0; text-align:left; font-size:12px;"></div>
     <button class="btn-primary" id="btnRematch" onclick="sendWS({type:'rematch'})">🔄 Tekrar Oyna</button>
     <div style="height:8px"></div>
-    <button class="btn-secondary" onclick="leaveRoom()">🏠 Ana Menüye Dön</button>
+    <button class="btn-secondary" onclick="leaveRoom()">🏠 Yeni Oda / Ana Menü</button>
   </div>
 </div>
 
@@ -540,7 +639,12 @@ let roomCode = null;
 let roomState = null;
 let pendingCard = null;
 let lastEventId = null;
-let soundEnabled = true;
+let lastRoundBannerId = null;
+let isConnecting = false;
+let serverOffsetMs = 0;
+let timerInterval = null;
+let soundEnabled = localStorage.getItem('ss_sound') !== '0';
+let hintMode = localStorage.getItem('ss_hint_mode') !== '0';
 let audioCtx = null;
 
 function getPlayerId() {
@@ -550,6 +654,45 @@ function getPlayerId() {
     localStorage.setItem('ss_player_id', id);
   }
   return id;
+}
+
+function getSavedAvatar() {
+  return localStorage.getItem('ss_avatar') || null;
+}
+
+function renderAvatarInner(avatar, fallback = '👤') {
+  if (avatar && avatar.startsWith('data:image/')) {
+    return `<img class="avatar-img" src="${avatar}" alt="avatar">`;
+  }
+  return fallback;
+}
+
+function handleAvatarFile(ev) {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      // Kafa odaklı kare kırpma + 96x96 küçük JPEG (~4 KB)
+      const canvas = document.createElement('canvas');
+      canvas.width = 96; canvas.height = 96;
+      const ctx = canvas.getContext('2d');
+      const size = Math.min(img.width, img.height);
+      const sx = (img.width - size) / 2;
+      const sy = Math.max(0, (img.height - size) * 0.2); // Üst/kafa odaklı
+      ctx.drawImage(img, sx, sy, size, size, 0, 0, 96, 96);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.68);
+      try { localStorage.setItem('ss_avatar', dataUrl); } catch (_) {}
+      document.getElementById('homeAvatarPreview').innerHTML = renderAvatarInner(dataUrl);
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        sendWS({ type: 'update_avatar', avatar: dataUrl });
+      }
+      showToast('📸 <strong>Selfie resmin kaydedildi!</strong>');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
 }
 
 function playTone(freq, dur, type = 'sine', vol = 0.08) {
@@ -564,17 +707,67 @@ function playTone(freq, dur, type = 'sine', vol = 0.08) {
     osc.stop(audioCtx.currentTime + dur);
   } catch (_) {}
 }
+
+function speakNarrator(text) {
+  if (!soundEnabled || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'tr-TR';
+    u.rate = 1.05;
+    window.speechSynthesis.speak(u);
+  } catch (_) {}
+}
+
 function toggleSound() {
   soundEnabled = !soundEnabled;
+  try { localStorage.setItem('ss_sound', soundEnabled ? '1' : '0'); } catch (_) {}
   document.getElementById('btnSound').textContent = soundEnabled ? '🔊' : '🔇';
 }
 
 function showToast(html) {
   const t = document.getElementById('toast');
   t.innerHTML = html;
+  t.classList.remove('show');
+  void t.offsetWidth;
   t.classList.add('show');
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => t.classList.remove('show'), 3600);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+function showRoundBanner(rb) {
+  const el = document.getElementById('roundBannerOverlay');
+  document.getElementById('rbNum').textContent = `${rb.round}. TUR`;
+  document.getElementById('rbSub').textContent = rb.round === 1 ? '📢 SEÇİM BAŞLIYOR!' : '📢 YENİ TUR BAŞLADI!';
+  document.getElementById('rbGundem').innerHTML = `${rb.gundemIco} ${rb.gundemTitle}`;
+  el.classList.remove('show');
+  void el.offsetWidth;
+  el.classList.add('show');
+  playTone(440, 0.14, 'triangle');
+  setTimeout(() => playTone(587, 0.18, 'triangle'), 120);
+  speakNarrator(`${rb.round}. tur! ${rb.gundemTitle}`);
+  clearTimeout(window._rbTimer);
+  window._rbTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function showCardSplash(ev) {
+  const el = document.getElementById('cardSplash');
+  const box = document.getElementById('csBox');
+  box.className = 'cs-box ' + (ev.kind === 'kulis' ? 'kulis' : ev.kind === 'vaat' ? 'vaat' : 'gundem');
+  document.getElementById('csIco').textContent = ev.ico || '🃏';
+  document.getElementById('csTitle').textContent = ev.title || '';
+  document.getElementById('csDesc').textContent = ev.desc || '';
+  const actorEl = document.getElementById('csActor');
+  if (ev.actorName) {
+    actorEl.innerHTML = `<div class="avatar-circle xs">${renderAvatarInner(ev.actorAvatar)}</div><span>${ev.actorName}</span>`;
+  } else {
+    actorEl.innerHTML = '';
+  }
+  el.classList.remove('show');
+  void el.offsetWidth;
+  el.classList.add('show');
+  clearTimeout(window._csTimer);
+  window._csTimer = setTimeout(() => el.classList.remove('show'), 1950);
 }
 
 function showScreen(id) {
@@ -582,63 +775,99 @@ function showScreen(id) {
   document.getElementById(id).classList.add('active');
 }
 
-function savedName() {
-  return localStorage.getItem('ss_player_name') || '';
+function setJoinButtonsBusy(busy) {
+  isConnecting = busy;
+  const b1 = document.getElementById('btnCreateRoom');
+  const b2 = document.getElementById('btnJoinRoom');
+  if (b1) { b1.disabled = busy; b1.textContent = busy ? '⏳ Oda kuruluyor...' : '🚀 YENİ ODA KUR'; }
+  if (b2) { b2.disabled = busy; b2.textContent = busy ? '...' : 'Katıl'; }
+}
+
+function closeSocketCleanly() {
+  if (ws) {
+    try {
+      ws.onopen = null; ws.onmessage = null; ws.onclose = null; ws.onerror = null;
+      ws.close(1000, 'cleanup');
+    } catch (_) {}
+    ws = null;
+  }
 }
 
 async function createRoom() {
+  if (isConnecting) return;
   const name = document.getElementById('inpName').value.trim();
   if (!name) return alert('Lütfen önce adını gir!');
   localStorage.setItem('ss_player_name', name);
+  setJoinButtonsBusy(true);
   try {
-    const res = await fetch('/api/create-room', { method: 'POST' });
+    closeSocketCleanly();
+    const res = await fetch('/api/create-room', { method: 'POST', cache: 'no-store' });
     const data = await res.json();
     connectRoom(data.code, name);
   } catch (_) {
+    setJoinButtonsBusy(false);
     alert('Sunucuya bağlanılamadı. İnternet bağlantını kontrol et.');
   }
 }
 
 function joinRoomFromInput() {
+  if (isConnecting) return;
   const name = document.getElementById('inpName').value.trim();
   const code = document.getElementById('inpCode').value.trim().toUpperCase();
   if (!name) return alert('Lütfen önce adını gir!');
   if (!code) return alert('Lütfen oda kodunu gir!');
   localStorage.setItem('ss_player_name', name);
+  setJoinButtonsBusy(true);
   connectRoom(code, name);
 }
 
 function connectRoom(code, name) {
-  if (ws) { try { ws.close(); } catch (_) {} }
+  closeSocketCleanly();
   roomCode = code;
-  localStorage.setItem('ss_last_room', code);
+  lastEventId = null;
+  lastRoundBannerId = null;
+  roomState = null;
   const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
-  ws = new WebSocket(`${proto}//${location.host}/ws/${code}`);
+  const sock = new WebSocket(`${proto}//${location.host}/ws/${code}`);
+  ws = sock;
 
-  ws.onopen = () => {
-    ws.send(JSON.stringify({ type: 'join', name, playerId: getPlayerId() }));
+  sock.onopen = () => {
+    if (ws !== sock) return;
+    sock.send(JSON.stringify({
+      type: 'join',
+      name,
+      playerId: getPlayerId(),
+      avatar: getSavedAvatar(),
+    }));
     document.getElementById('btnLeave').style.display = 'inline-block';
     const u = new URL(location.href);
     u.searchParams.set('room', code);
     history.replaceState({}, '', u.toString());
+    setJoinButtonsBusy(false);
   };
 
-  ws.onmessage = (ev) => {
+  sock.onmessage = (ev) => {
+    if (ws !== sock) return;
     let data;
     try { data = JSON.parse(ev.data); } catch (_) { return; }
     if (data.type === 'error') {
       showToast(`⚠️ <strong>${data.message}</strong>`);
       playTone(220, 0.18, 'sawtooth', 0.06);
+      setJoinButtonsBusy(false);
       return;
     }
     if (data.type === 'state') {
       roomState = data.state;
+      if (roomState.serverNow) serverOffsetMs = roomState.serverNow - Date.now();
       render();
     }
   };
 
-  ws.onclose = () => {
-    // Bağlantı koptuysa hafif bilgilendirme
+  sock.onclose = () => {
+    if (ws === sock) setJoinButtonsBusy(false);
+  };
+  sock.onerror = () => {
+    if (ws === sock) setJoinButtonsBusy(false);
   };
 }
 
@@ -649,25 +878,67 @@ function sendWS(payload) {
 }
 
 function leaveRoom() {
-  if (ws) { try { ws.close(); } catch (_) {} ws = null; }
-  roomCode = null; roomState = null;
-  localStorage.removeItem('ss_last_room');
+  closeSocketCleanly();
+  roomCode = null; roomState = null; lastEventId = null; lastRoundBannerId = null;
+  setJoinButtonsBusy(false);
+  stopTurnTimerUI();
   document.getElementById('btnLeave').style.display = 'none';
   document.getElementById('overlayWin').classList.remove('active');
   document.getElementById('overlayReaction').classList.remove('active');
+  document.getElementById('overlayTarget').classList.remove('active');
+  document.getElementById('roundBannerOverlay').classList.remove('show');
+  document.getElementById('cardSplash').classList.remove('show');
   const u = new URL(location.href); u.searchParams.delete('room'); history.replaceState({}, '', u.toString());
   showScreen('screenHome');
 }
 
-function shareUrl() {
-  return `${location.origin}${location.pathname}?room=${roomCode}`;
-}
+function shareUrl() { return `${location.origin}${location.pathname}?room=${roomCode}`; }
 function copyShareLink() {
-  navigator.clipboard?.writeText(shareUrl()).then(() => showToast('📋 Link kopyalandı! Arkadaşlarına gönder.'));
+  navigator.clipboard?.writeText(shareUrl()).then(() => showToast('📋 Link kopyalandı!'));
 }
 function shareWhatsApp() {
   const txt = encodeURIComponent(`Sandık Savaşları oynuyoruz! Oda kodu: ${roomCode}\nHemen katıl: ${shareUrl()}`);
   window.open(`https://wa.me/?text=${txt}`, '_blank');
+}
+
+function stopTurnTimerUI() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+
+function startTurnTimerUI() {
+  stopTurnTimerUI();
+  const update = () => {
+    const pill = document.getElementById('timerText');
+    const fill = document.getElementById('timerFill');
+    if (!roomState || roomState.phase !== 'playing' || !roomState.turnDeadline || roomState.pendingReaction) {
+      if (pill) { pill.textContent = '⏸'; pill.className = 'timer-pill'; }
+      if (fill) { fill.style.width = '100%'; fill.className = 'timer-fill'; }
+      return;
+    }
+    const remMs = Math.max(0, roomState.turnDeadline - (Date.now() + serverOffsetMs));
+    const remSec = Math.ceil(remMs / 1000);
+    const pct = Math.max(0, Math.min(100, (remMs / 15000) * 100));
+    const urgent = remSec <= 5;
+    if (pill) { pill.textContent = `${remSec}s`; pill.className = 'timer-pill' + (urgent ? ' urgent' : ''); }
+    if (fill) { fill.style.width = `${pct}%`; fill.className = 'timer-fill' + (urgent ? ' urgent' : ''); }
+  };
+  update();
+  timerInterval = setInterval(update, 200);
+}
+
+function populateConfetti() {
+  const scene = document.getElementById('balconyScene');
+  scene.querySelectorAll('.confetti-dot').forEach(el => el.remove());
+  const colors = ['#fcd34d', '#ef4444', '#10b981', '#38bdf8', '#f472b6', '#ffffff'];
+  for (let i = 0; i < 24; i++) {
+    const d = document.createElement('div');
+    d.className = 'confetti-dot';
+    d.style.left = (Math.random() * 96) + '%';
+    d.style.background = colors[i % colors.length];
+    d.style.animationDelay = (Math.random() * 2.2) + 's';
+    d.style.animationDuration = (2.1 + Math.random() * 1.4) + 's';
+    scene.appendChild(d);
+  }
 }
 
 function render() {
@@ -676,13 +947,22 @@ function render() {
   const me = s.players.find(p => p.id === s.meId);
   const isHost = s.hostId === s.meId;
 
+  if (s.phase === 'playing' && s.roundBanner && s.roundBanner.id !== lastRoundBannerId) {
+    lastRoundBannerId = s.roundBanner.id;
+    showRoundBanner(s.roundBanner);
+  }
+
   if (s.lastEvent && s.lastEvent.id !== lastEventId) {
     lastEventId = s.lastEvent.id;
+    if (s.lastEvent.kind !== 'win') {
+      showCardSplash(s.lastEvent);
+    }
     showToast(`${s.lastEvent.ico} <strong>${s.lastEvent.title}</strong> — ${s.lastEvent.desc}`);
-    playTone(540, 0.12, 'triangle');
+    playTone(s.lastEvent.kind === 'kulis' ? 250 : 540, 0.13, 'triangle');
   }
 
   if (s.phase === 'lobby') {
+    stopTurnTimerUI();
     showScreen('screenLobby');
     document.getElementById('lobbyCode').textContent = s.code;
     document.getElementById('lobbyCount').textContent = `${s.players.length} / 8`;
@@ -694,7 +974,7 @@ function render() {
       const right = (isHost && !p.isHost)
         ? `<button class="icon-btn" onclick="sendWS({type:'remove_player', targetId:'${p.id}'})">✕</button>`
         : (p.isHost ? '<span style="color:#fcd34d; font-size:11px;">👑 Kurucu</span>' : '');
-      row.innerHTML = `<span><span class="dot ${p.online ? 'on' : 'off'}"></span>${p.isBot ? '🤖' : '👤'} ${p.name}</span>${right}`;
+      row.innerHTML = `<span class="lp-left"><span class="dot ${p.online ? 'on' : 'off'}"></span><span class="avatar-circle sm">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span><span>${p.name}</span></span>${right}`;
       list.appendChild(row);
     });
     document.getElementById('btnAddBot').style.display = isHost && s.players.length < 8 ? 'block' : 'none';
@@ -706,6 +986,7 @@ function render() {
   }
 
   showScreen('screenGame');
+  startTurnTimerUI();
   document.getElementById('gameRoomCode').textContent = s.code;
   document.getElementById('tickerText').textContent = s.ticker;
   document.getElementById('gundemIco').textContent = s.gundem?.ico || '📺';
@@ -723,7 +1004,7 @@ function render() {
     const bans = (p.banKulis ? ' 🚫Kulis' : '') + (p.banVaat ? ' 🚫Vaat' : '');
     el.innerHTML = `
       <div class="sb-top">
-        <span class="sb-name"><span class="dot ${p.online ? 'on' : 'off'}"></span>${p.isBot ? '🤖' : ''}${p.name}</span>
+        <span class="sb-left"><span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span><span class="sb-name">${p.name}</span></span>
         <span class="sb-score">${p.score}</span>
       </div>
       <div class="sb-bar"><div class="sb-bar-fill" style="width:${pct}%"></div></div>
@@ -733,8 +1014,8 @@ function render() {
   });
 
   if (me) {
-    document.getElementById('myLeaderIco').textContent = me.leader.ico;
-    document.getElementById('myLeaderTitle').textContent = `${me.name} — ${me.leader.name}`;
+    document.getElementById('myLeaderAvatar').innerHTML = renderAvatarInner(me.avatar, me.leader.ico);
+    document.getElementById('myLeaderTitle').textContent = `${me.name} — ${me.leader.ico} ${me.leader.name}`;
     document.getElementById('myLeaderPower').textContent = me.leader.power;
   }
 
@@ -743,9 +1024,8 @@ function render() {
   const bar = document.getElementById('turnStatusBar');
   bar.className = 'turn-status' + (isMyTurn ? ' my-turn' : '');
   document.getElementById('turnInfoText').textContent = isMyTurn ? '⭐ SENİN SIRAN!' : (s.pendingReaction ? `⚡ ${s.pendingReaction.reactorName} tepki veriyor...` : `Sıra: ${curName}`);
-  document.getElementById('cardsLeftText').textContent = `Hamle: ${s.movesUsed}/2`;
+  document.getElementById('cardsLeftText').textContent = `${s.movesUsed}/2`;
 
-  // Yardımcılı El — Akıllı Koç Kutusu
   const hint = document.getElementById('hintChip');
   if (hint) {
     if (hintMode && isMyTurn && me) {
@@ -755,51 +1035,39 @@ function render() {
       hint.style.display = 'block';
     } else if (hintMode && !isMyTurn && s.phase === 'playing') {
       hint.className = 'hint-chip';
-      hint.innerHTML = `👀 Sıra <strong>${curName}</strong>'da. Elindeki <strong style="color:#fcd34d;">?</strong> butonlarıyla kartlarını inceleyebilirsin.`;
+      hint.innerHTML = `👀 Sıra <strong>${curName}</strong>'da (15s süre). Kartlarındaki <strong style="color:#fcd34d;">?</strong> ile bilgi alabilirsin.`;
       hint.style.display = 'block';
     } else {
       hint.style.display = 'none';
     }
   }
 
-  // En iyi kart önerisini belirle
   const myHand = me?.hand || [];
   const opps = s.players.filter(p => p.id !== s.meId);
   const topOpp = opps.slice().sort((a, b) => b.score - a.score)[0];
   const minScore = Math.min(...s.players.map(p => p.score));
 
-  function evaluateCard(c) {
+  const evals = myHand.map(c => {
     const can = isMyTurn && s.movesUsed < 2 &&
       c.kind !== 'reaction_cancel' && c.kind !== 'reaction_reflect' &&
       !(c.type === 'vaat' && (me.score === 0 || me.banVaat)) &&
       !(c.type === 'kulis' && (me.banKulis || s.gundem?.type === 'no_kulis')) &&
       !(s.gundem?.type === 'no_social' && c.social);
 
-    let priority = 0;
-    let tipText = '';
-    let tipClass = '';
-
-    if (c.kind === 'reaction_cancel' || c.kind === 'reaction_reflect') {
-      tipText = '⚡ ANLIK TEPKİ';
-    } else if (me && me.score === 0 && c.type === 'vaat') {
-      tipText = '🔒 5 Oy’da açılır'; tipClass = 'lock';
-    } else if (s.gundem?.type === 'no_kulis' && c.type === 'kulis') {
-      tipText = '🔒 Yasak'; tipClass = 'lock';
-    } else if (s.gundem?.type === 'no_social' && c.social) {
-      tipText = '🔒 Ağ çöktü'; tipClass = 'lock';
-    } else if (can) {
+    let priority = 0, tipText = '', tipClass = '';
+    if (c.kind === 'reaction_cancel' || c.kind === 'reaction_reflect') { tipText = '⚡ ANLIK TEPKİ'; }
+    else if (me && me.score === 0 && c.type === 'vaat') { tipText = '🔒 5 Oy’da açılır'; tipClass = 'lock'; }
+    else if (s.gundem?.type === 'no_kulis' && c.type === 'kulis') { tipText = '🔒 Yasak'; tipClass = 'lock'; }
+    else if (s.gundem?.type === 'no_social' && c.social) { tipText = '🔒 Ağ çöktü'; tipClass = 'lock'; }
+    else if (can) {
       if (c.type === 'vaat') {
         priority = c.pts || 3;
-        if (c.tag === 'proje' && me.leader.id === 'muteahhit') {
-          priority += 3; tipText = '🔥 +2 BONUS!'; tipClass = 'bonus';
-        } else if (me.leader.id === 'bagimsiz' && me.score === minScore) {
-          priority += 3; tipText = '🔥 +2 BONUS!'; tipClass = 'bonus';
-        } else if (c.gamble) {
-          priority = 4; tipText = '🎲 Riskli';
-        }
+        if (c.tag === 'proje' && me.leader.id === 'muteahhit') { priority += 3; tipText = '🔥 +2 BONUS!'; tipClass = 'bonus'; }
+        else if (me.leader.id === 'bagimsiz' && me.score === minScore) { priority += 3; tipText = '🔥 +2 BONUS!'; tipClass = 'bonus'; }
+        else if (c.gamble) { priority = 4; tipText = '🎲 Riskli'; }
       } else {
         priority = 4;
-        if (topOpp && topOpp.score >= s.targetPts - 12 && (c.kind === 'target_dmg' || c.kind === 'top_dmg' || c.kind === 'target_swap_shift' || c.kind === 'target_steal_pts')) {
+        if (topOpp && topOpp.score >= s.targetPts - 12 && ['target_dmg','top_dmg','top_dmg_5','target_swap_shift','target_steal_pts'].includes(c.kind)) {
           priority = 11; tipText = `⭐ ${topOpp.name}'ı durdur!`;
         } else if (me.leader.id === 'kulis_kurdu' && (c.kind === 'target_steal_card' || c.kind === 'target_deal')) {
           priority = 10; tipText = '🔥 +2 BONUS!'; tipClass = 'bonus';
@@ -807,16 +1075,10 @@ function render() {
       }
     }
     return { can, priority, tipText, tipClass };
-  }
+  });
 
-  const evals = myHand.map(c => evaluateCard(c));
-  let bestIdx = -1;
-  let bestPri = 0;
-  if (hintMode && isMyTurn) {
-    evals.forEach((ev, i) => {
-      if (ev.can && ev.priority > bestPri) { bestPri = ev.priority; bestIdx = i; }
-    });
-  }
+  let bestIdx = -1, bestPri = 0;
+  if (hintMode && isMyTurn) evals.forEach((ev, i) => { if (ev.can && ev.priority > bestPri) { bestPri = ev.priority; bestIdx = i; } });
 
   const grid = document.getElementById('handGrid');
   grid.innerHTML = '';
@@ -824,15 +1086,13 @@ function render() {
     const ev = evals[idx];
     const isBest = idx === bestIdx;
     const isFirstGuide = hintMode && isMyTurn && s.round === 1 && s.movesUsed === 0 && isBest;
-
     const wrap = document.createElement('div');
     wrap.className = 'card-wrap' + (isBest ? ' recommended' : '') + (isFirstGuide ? ' first-bounce' : '');
 
     if (hintMode) {
-      let badgeLabel = ev.tipText;
-      let badgeCls = ev.tipClass;
+      let badgeLabel = ev.tipText, badgeCls = ev.tipClass;
       if (isFirstGuide) { badgeLabel = '👇 Buradan başla!'; badgeCls = ''; }
-      else if (isBest && !badgeLabel) { badgeLabel = '⭐ ÖNERİLEN HAMLE'; badgeCls = ''; }
+      else if (isBest && !badgeLabel) { badgeLabel = '⭐ ÖNERİ'; badgeCls = ''; }
       if (badgeLabel) {
         const tag = document.createElement('span');
         tag.className = 'card-badge-tip' + (badgeCls ? ' ' + badgeCls : '');
@@ -848,21 +1108,15 @@ function render() {
     b.innerHTML = `
       <div class="gc-top"><span>${c.type === 'vaat' ? 'VAAT' : 'KULİS'}</span><span class="gc-pill">${c.badge}</span></div>
       <div class="gc-body"><div class="gc-ico">${c.ico}</div><div class="gc-title">${c.title}</div><div class="gc-effect">${c.eff}</div></div>
-      <div class="gc-footer">${ev.can ? 'OYNA ▸' : (c.kind?.startsWith('reaction_') ? 'Anlık Tepki Kartı' : 'Bekle')}</div>
+      <div class="gc-footer">${ev.can ? 'OYNA ▸' : (c.kind?.startsWith('reaction_') ? 'Anlık Tepki' : 'Bekle')}</div>
     `;
     wrap.appendChild(b);
 
-    // ? Kart detay / ipucu butonu
     const infoBtn = document.createElement('button');
     infoBtn.className = 'card-info-btn';
     infoBtn.textContent = '?';
-    infoBtn.title = 'Bu kart ne işe yarar?';
-    infoBtn.onclick = (e) => {
-      e.stopPropagation();
-      openCardInfo(c);
-    };
+    infoBtn.onclick = (e) => { e.stopPropagation(); openCardInfo(c); };
     wrap.appendChild(infoBtn);
-
     grid.appendChild(wrap);
   });
 
@@ -870,7 +1124,6 @@ function render() {
   document.getElementById('btnEndTurn').disabled = !isMyTurn;
   document.getElementById('logBox').innerHTML = (s.logs || []).map(l => `<div class="log-entry">${l}</div>`).join('');
 
-  // Tepki penceresi (sadece tepki hakkı olan oyuncuda açılır!)
   const ro = document.getElementById('overlayReaction');
   if (s.pendingReaction && s.pendingReaction.reactorId === s.meId) {
     document.getElementById('reactionDesc').innerHTML =
@@ -882,18 +1135,28 @@ function render() {
     ro.classList.remove('active');
   }
 
-  // Zafer ekranı
   const wo = document.getElementById('overlayWin');
   if (s.phase === 'finished') {
+    stopTurnTimerUI();
     const w = s.players.find(p => p.id === s.winnerId);
     document.getElementById('winTitle').textContent = `🏆 ${w?.name || ''} KAZANDI!`;
-    document.getElementById('winDesc').textContent = `${w?.score || 0} Oy Puanı ile %50+1 Barajını geçti!`;
+    document.getElementById('winnerHead').innerHTML = renderAvatarInner(w?.avatar, w?.leader?.ico || '👑');
+    document.getElementById('balconyBubble').textContent = `“Teşekkürler! Bu zafer hepimizin!” 🎤`;
+    document.getElementById('balconyRail').textContent = `${(w?.name || '').toUpperCase()} • ${w?.score || 0} OY`;
+    document.getElementById('winDesc').textContent = `${w?.name || ''} %50+1 Barajını geçip balkon konuşmasına çıktı!`;
+    populateConfetti();
     const sorted = [...s.players].sort((a, b) => b.score - a.score);
     document.getElementById('winTable').innerHTML = sorted.map((p, i) =>
-      `<div style="display:flex; justify-content:space-between; padding:5px 6px; border-bottom:1px solid #334155;"><span>#${i+1} ${p.leader.ico} ${p.name}</span><strong style="color:#fcd34d">${p.score} Oy</strong></div>`
+      `<div style="display:flex; justify-content:space-between; align-items:center; padding:4px 6px; border-bottom:1px solid #334155;">
+        <span style="display:flex; align-items:center; gap:6px;">#${i+1} <span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span> ${p.name}</span>
+        <strong style="color:#fcd34d">${p.score} Oy</strong>
+      </div>`
     ).join('');
     document.getElementById('btnRematch').style.display = isHost ? 'block' : 'none';
-    wo.classList.add('active');
+    if (!wo.classList.contains('active')) {
+      wo.classList.add('active');
+      speakNarrator(`Tebrikler ${w?.name || ''}! Balkon konuşması başlıyor!`);
+    }
   } else {
     wo.classList.remove('active');
   }
@@ -912,9 +1175,8 @@ function onCardClick(card) {
     others.forEach(p => {
       const b = document.createElement('button');
       b.className = 'target-btn';
-      const isLeader = hintMode && p.score === maxOppScore && maxOppScore > 0;
-      const leaderBadge = isLeader ? '<span class="leader-tag">👑 LİDER</span>' : '';
-      b.innerHTML = `<span>${p.isBot ? '🤖' : '👤'} ${p.name}${leaderBadge}</span><span style="color:#fcd34d">${p.score} Oy</span>`;
+      const leaderBadge = (hintMode && p.score === maxOppScore && maxOppScore > 0) ? '<span class="leader-tag">👑 LİDER</span>' : '';
+      b.innerHTML = `<span style="display:flex; align-items:center; gap:7px;"><span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span>${p.name}${leaderBadge}</span><span style="color:#fcd34d">${p.score} Oy</span>`;
       b.onclick = () => {
         document.getElementById('overlayTarget').classList.remove('active');
         sendWS({ type: 'play_card', cardUid: pendingCard.uid, targetId: p.id });
@@ -927,14 +1189,9 @@ function onCardClick(card) {
     sendWS({ type: 'play_card', cardUid: card.uid });
   }
 }
-function closeTarget() {
-  pendingCard = null;
-  document.getElementById('overlayTarget').classList.remove('active');
-}
+function closeTarget() { pendingCard = null; document.getElementById('overlayTarget').classList.remove('active'); }
 
-// ============ YARDIMCILI EL (AKILLI OYUN KOÇU) ============
-let hintMode = localStorage.getItem('ss_hint_mode') !== '0';
-
+// ============ YARDIMCILI EL ============
 function updateHintBtn() {
   const b = document.getElementById('btnHintToggle');
   if (!b) return;
@@ -945,162 +1202,71 @@ function toggleHintMode() {
   hintMode = !hintMode;
   try { localStorage.setItem('ss_hint_mode', hintMode ? '1' : '0'); } catch (_) {}
   updateHintBtn();
-  showToast(hintMode ? '💡 <strong>Yardımcılı El Açık:</strong> Kart ve hamle önerileri gösteriliyor.' : '🔌 <strong>Yardımcılı El Kapalı.</strong>');
+  showToast(hintMode ? '💡 <strong>Yardımcılı El Açık</strong>' : '🔌 <strong>Yardımcılı El Kapalı</strong>');
   if (roomState) render();
 }
-
 function computeTurnCoach(s, me) {
   const left = 2 - s.movesUsed;
   const opps = s.players.filter(p => p.id !== me.id).sort((a, b) => b.score - a.score);
   const top = opps[0];
-
-  if (me.score === 0) {
-    return { tone: 'danger', html: '⚠️ <strong>Baraj Altındasın (0 Oy):</strong> Vaat kartı oynayamazsın. Kulis kartı atarak veya Gündem bekleyerek <strong>5 Oy</strong>’a çık!' };
-  }
-  if (s.gundem?.type === 'no_kulis') {
-    return { tone: 'warn', html: `🤐 <strong>Seçim Yasakları!</strong> Bu tur Kulis kapalı. Elindeki <strong>Yeşil Vaat</strong> kartlarını oyna (${left} hamle).` };
-  }
-  if (s.gundem?.type === 'half_vaat') {
-    return { tone: 'warn', html: `🏝️ <strong>Bayram Tatili:</strong> Vaatler yarı puan veriyor! Bu tur Kulis/Sabotaj veya Pas (+1 kart) daha mantıklı.` };
-  }
-  if (top && top.score >= s.targetPts - 10) {
-    return { tone: 'danger', html: `🚨 <strong>${top.name} (${top.score} Oy) kazanmak üzere!</strong> Kulis/Sabotaj kartlarıyla onu aşağı çek!` };
-  }
-  if (s.movesUsed === 0) {
-    return { tone: '', html: `💡 <strong>Bu Elde Ne Yapabilirim?</strong> Parlayan <strong>⭐ önerilen karta</strong> dokun (${left} hamle) veya <em>Pas Geç</em> ile +1 kart çek.` };
-  }
-  return { tone: '', html: `💡 <strong>${left} hamle hakkın kaldı!</strong> İstersen 1 kart daha oyna veya <em>Turu Bitir</em>’e bas.` };
+  if (me.score === 0) return { tone: 'danger', html: '⚠️ <strong>Baraj Altındasın!</strong> Kulis kartıyla <strong>5 Oy</strong>’a çık!' };
+  if (s.gundem?.type === 'no_kulis') return { tone: 'warn', html: `🤐 <strong>Seçim Yasakları!</strong> Sadece Yeşil Vaat oyna (${left} hamle).` };
+  if (s.gundem?.type === 'half_vaat') return { tone: 'warn', html: `🏝️ <strong>Bayram Tatili:</strong> Vaatler yarı puan! Kulis veya Pas (+1 kart) mantıklı.` };
+  if (top && top.score >= s.targetPts - 10) return { tone: 'danger', html: `🚨 <strong>${top.name} (${top.score} Oy) kazanmak üzere!</strong> Kulisle durdur!` };
+  if (s.movesUsed === 0) return { tone: '', html: `💡 Parlayan <strong>⭐ karta</strong> dokun (${left} hamle, 15s süre) veya <em>Pas Geç</em>.` };
+  return { tone: '', html: `💡 <strong>${left} hamle hakkın kaldı!</strong> 1 kart daha oyna veya <em>Turu Bitir</em>.` };
 }
-
 function openCardInfo(card) {
   document.getElementById('ciIco').textContent = card.ico;
   document.getElementById('ciTitle').textContent = card.title;
   const color = card.type === 'vaat' ? '#047857' : '#b91c1c';
-  document.getElementById('ciBadges').innerHTML =
-    `<span style="background:${color}; color:#fff; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">${card.type === 'vaat' ? 'YEŞİL • VAAT KARTI' : 'KIRMIZI • KULİS / SABOTAJ'} • ${card.badge}</span>`;
+  document.getElementById('ciBadges').innerHTML = `<span style="background:${color}; color:#fff; padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800;">${card.type === 'vaat' ? 'VAAT' : 'KULİS'} • ${card.badge}</span>`;
   document.getElementById('ciDesc').innerHTML = `<strong>Ne İşe Yarar?</strong><br>${card.eff}`;
-
   let tip = 'Sıra sendeyken üstüne dokunarak oynayabilirsin.';
-  if (card.kind === 'reaction_cancel') {
-    tip = '⚡ <strong>Anlık Tepki Kartı!</strong> Sıra sende olmasa bile elinde sakla. Rakibin güçlü bir kart oynadığı an ekranında iptal penceresi açılır!';
-  } else if (card.kind === 'reaction_reflect') {
-    tip = '🛡️ <strong>Savunma Kartı!</strong> Biri sana sabotaj attığında otomatik devreye girer; saldırıyı bozup -2 Oy geri yansıtır!';
-  } else if (card.gamble) {
-    tip = '🎲 <strong>Yüksek Risk:</strong> %50 şansla +8 Oy kazandırır, %50 şansla -2 Oy kaybettirir. Gerideysen harika bir kumar!';
-  } else if (card.debtNext) {
-    tip = '⏱️ <strong>Dikkat:</strong> Şimdi +7 Oy verir ama bir sonraki turun başında -3 Oy geri gider. Zafere 7 puan kaldıysa hemen oyna!';
-  } else if (card.tag === 'proje') {
-    tip = '🏗️ <strong>Proje Kartı:</strong> Eğer liderin <em>Müteahhit Dostu</em> ise bu karttan <strong>+2 ekstra Oy</strong> alırsın!';
-  } else if (card.social) {
-    tip = '🌐 <strong>Sosyal Medya Kartı:</strong> <em>Sosyal Medya Çöktü</em> gündemi varken bu kart kullanılamaz.';
-  } else if (card.kind?.startsWith('target_')) {
-    tip = '👑 <strong>Hedefli Hamle:</strong> Oynadığında rakip listesi açılır; en yüksek oylu rakibi (Lider) seçmen önerilir.';
-  }
+  if (card.kind === 'reaction_cancel') tip = '⚡ Anlık Tepki! Elinde sakla; rakip hamle yapınca ekranında iptal butonu açılır.';
+  else if (card.kind === 'reaction_reflect') tip = '🛡️ Savunma! Sana gelen sabotajı bozup -2 Oy geri yansıtır.';
+  else if (card.gamble) tip = '🎲 Şans kartı! Gerideysen harika bir hamle.';
+  else if (card.tag === 'proje') tip = '🏗️ Müteahhit Dostu lideri bu karttan +2 ekstra Oy alır!';
   document.getElementById('ciTip').innerHTML = `💡 ${tip}`;
   document.getElementById('overlayCardInfo').classList.add('active');
 }
-function closeCardInfo() {
-  document.getElementById('overlayCardInfo').classList.remove('active');
-}
+function closeCardInfo() { document.getElementById('overlayCardInfo').classList.remove('active'); }
 
-// ============ ANİMASYONLU ÖĞRETİCİ & KURAL KİTAPÇIĞI ============
+// ============ ÖĞRETİCİ & KURAL KİTAPÇIĞI ============
 let prevScreenBeforeBook = 'screenHome';
 let tutIdx = 0;
-
 const TUT_SLIDES = [
-  {
-    title: '🎯 Hedef: %50+1 Barajı',
-    stage: `<div class="anim-float" style="font-size:44px;">🗳️🏆</div>
-            <div style="font-size:13px; font-weight:800; color:#fcd34d; margin-top:4px;">2–3 kişi: 45 Oy &nbsp;|&nbsp; 4–8 kişi: 50 Oy</div>
-            <div class="tut-bar"><div class="tut-bar-inner"></div></div>`,
-    desc: 'Bu hedefe ilk ulaşan lider <strong>Balkon Konuşması</strong> yapar ve seçimi kazanır!'
-  },
-  {
-    title: '📺 Adım 1: Gündem Açılır',
-    stage: `<div class="tut-mini amber anim-float">📺<br>DOLAR KRİZİ!<br><span style="font-size:10px; font-weight:600;">Herkes -3 Oy</span></div>`,
-    desc: 'Her turun başında tüm masayı etkileyen <strong>1 Turuncu Gündem</strong> kartı otomatik açılır.'
-  },
-  {
-    title: '🎁 Adım 2: Maks. 2 Kart Oyna',
-    stage: `<div class="tut-pair">
-              <div class="tut-mini green anim-float">🎁<br>VAAT<br>+5 OY</div>
-              <div style="font-weight:900; color:#94a3b8;">veya</div>
-              <div class="tut-mini red anim-float" style="animation-delay:0.4s">🔥<br>KULİS<br>-5 OY</div>
-            </div>`,
-    desc: 'Sıran gelince kartına dokun: <strong>Yeşil Vaat</strong> puan artırır, <strong>Kırmızı Kulis</strong> rakibi düşürür!'
-  },
-  {
-    title: '⚡ Adım 3: Son Dakika İptali!',
-    stage: `<div style="background:#991b1b; border:2px solid #fcd34d; border-radius:10px; padding:10px 14px; font-weight:900; font-size:12px;" class="anim-pop">
-              <span style="background:#fcd34d; color:#0f172a; padding:2px 6px; border-radius:4px; margin-right:6px;">SON DAKİKA</span>
-              RAKİBİN HAMLESİ İPTAL! 🛑
-            </div>`,
-    desc: 'Elinde <strong>Son Dakika Altyazısı</strong> varsa, rakip oynadığı an kendi ekranında iptal butonu çıkar!'
-  },
-  {
-    title: '⚠️ 0 Puan = Elenme Yok!',
-    stage: `<div style="display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px;">
-              <span style="color:#ef4444;">0 Oy</span>
-              <span class="anim-float" style="color:#fcd34d;">➔</span>
-              <span style="color:#10b981;">5+ Oy (Döndün!)</span>
-            </div>`,
-    desc: 'Puanın 0 olursa <strong>Baraj Altı Muhalefet</strong> olursun; sabotaj ve gündemle geri dönebilirsin!'
-  }
+  { title: '🎯 Hedef: %50+1 Barajı', stage: `<div class="anim-float" style="font-size:44px;">🗳️🏆</div><div style="font-size:12.5px; font-weight:800; color:#fcd34d;">2–3 kişi: 45 Oy | 4–8 kişi: 50 Oy</div><div class="tut-bar"><div class="tut-bar-inner"></div></div>`, desc: 'Bu hedefe ilk ulaşan lider selfie kafasıyla <strong>Balkon Konuşması</strong> yapar!' },
+  { title: '⏱️ 15 Saniye Süre & Anlatıcı', stage: `<div class="tut-mini amber anim-float">📢<br>5. TUR<br><span style="font-size:10px;">⏱️ 15s</span></div>`, desc: 'Her tur ortada anons edilir. 15 saniyede hamle yapmazsan sıra otomatik geçer!' },
+  { title: '🎁 Maks. 2 Kart Oyna', stage: `<div class="tut-pair"><div class="tut-mini green anim-float">🎁<br>VAAT<br>+5 OY</div><span style="font-weight:900; color:#94a3b8;">/</span><div class="tut-mini red anim-float" style="animation-delay:0.4s">🔥<br>KULİS<br>-5 OY</div></div>`, desc: 'Kartına dokununca ekranda canlı animasyonu patlar!' },
+  { title: '⚡ Son Dakika İptali!', stage: `<div style="background:#991b1b; border:2px solid #fcd34d; border-radius:10px; padding:10px 14px; font-weight:900; font-size:12px;">SON DAKİKA İPTAL! 🛑</div>`, desc: 'Tepki kartın varsa, rakip oynadığı an kendi ekranında iptal butonu çıkar!' },
+  { title: '📸 Selfie Kafanla Oyna', stage: `<div style="font-size:42px;" class="anim-float">📸 ➜ 🏛️</div>`, desc: 'Ana menüde selfie resmini ekle; lobide, skorlarda ve zafer balkonunda sen görün!' }
 ];
-
 function renderTutorial() {
   const s = TUT_SLIDES[tutIdx];
   document.getElementById('tutStepLabel').textContent = `ADIM ${tutIdx + 1} / ${TUT_SLIDES.length}`;
   document.getElementById('tutTitle').textContent = s.title;
   document.getElementById('tutStage').innerHTML = s.stage;
   document.getElementById('tutDesc').innerHTML = s.desc;
-  document.getElementById('tutDots').innerHTML = TUT_SLIDES.map((_, i) =>
-    `<span class="tut-dot ${i === tutIdx ? 'active' : ''}"></span>`
-  ).join('');
+  document.getElementById('tutDots').innerHTML = TUT_SLIDES.map((_, i) => `<span class="tut-dot ${i === tutIdx ? 'active' : ''}"></span>`).join('');
   document.getElementById('tutPrev').disabled = tutIdx === 0;
   document.getElementById('tutNext').textContent = tutIdx === TUT_SLIDES.length - 1 ? '🚀 Başla!' : 'İleri →';
 }
-function openTutorial(startAt = 0) {
-  tutIdx = startAt;
-  renderTutorial();
-  document.getElementById('overlayTutorial').classList.add('active');
-}
-function stepTutorial(delta) {
-  if (delta > 0 && tutIdx === TUT_SLIDES.length - 1) {
-    closeTutorial(true);
-    return;
-  }
-  tutIdx = Math.max(0, Math.min(TUT_SLIDES.length - 1, tutIdx + delta));
-  renderTutorial();
-}
-function closeTutorial(markSeen) {
-  document.getElementById('overlayTutorial').classList.remove('active');
-  if (markSeen) {
-    try { localStorage.setItem('ss_tutorial_seen', '1'); } catch (_) {}
-  }
-}
+function openTutorial(startAt = 0) { tutIdx = startAt; renderTutorial(); document.getElementById('overlayTutorial').classList.add('active'); }
+function stepTutorial(d) { if (d > 0 && tutIdx === TUT_SLIDES.length - 1) return closeTutorial(true); tutIdx = Math.max(0, Math.min(TUT_SLIDES.length - 1, tutIdx + d)); renderTutorial(); }
+function closeTutorial(markSeen) { document.getElementById('overlayTutorial').classList.remove('active'); if (markSeen) try { localStorage.setItem('ss_tutorial_seen', '1'); } catch (_) {} }
+function openRulebook() { const act = document.querySelector('.screen.active'); if (act && act.id !== 'screenRulebook') prevScreenBeforeBook = act.id; showScreen('screenRulebook'); }
+function closeRulebook() { showScreen(prevScreenBeforeBook || 'screenHome'); }
 
-function openRulebook() {
-  const act = document.querySelector('.screen.active');
-  if (act && act.id !== 'screenRulebook') prevScreenBeforeBook = act.id;
-  showScreen('screenRulebook');
-}
-function closeRulebook() {
-  showScreen(prevScreenBeforeBook || 'screenHome');
-}
-
-// Sayfa açıldığında kayıtlı isim ve ?room= parametresini doldur
+// Başlangıç
 updateHintBtn();
-document.getElementById('inpName').value = savedName();
+document.getElementById('btnSound').textContent = soundEnabled ? '🔊' : '🔇';
+document.getElementById('inpName').value = localStorage.getItem('ss_player_name') || '';
+const savedAv = getSavedAvatar();
+if (savedAv) document.getElementById('homeAvatarPreview').innerHTML = renderAvatarInner(savedAv);
 const urlRoom = new URLSearchParams(location.search).get('room');
-if (urlRoom) {
-  document.getElementById('inpCode').value = urlRoom.toUpperCase();
-}
-try {
-  if (!localStorage.getItem('ss_tutorial_seen')) {
-    setTimeout(() => openTutorial(0), 350);
-  }
-} catch (_) {}
+if (urlRoom) document.getElementById('inpCode').value = urlRoom.toUpperCase();
+try { if (!localStorage.getItem('ss_tutorial_seen')) setTimeout(() => openTutorial(0), 350); } catch (_) {}
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
