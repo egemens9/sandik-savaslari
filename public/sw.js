@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sandik-savaslari-online-v2';
+const CACHE_NAME = 'sandik-savaslari-online-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -25,7 +25,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (url.pathname.startsWith('/ws/') || url.pathname.startsWith('/api/')) {
-    return; // Never cache live API / WebSocket
+    return;
   }
   e.respondWith(
     fetch(e.request).catch(() => caches.match(e.request))
