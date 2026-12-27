@@ -282,17 +282,14 @@
   .score-pop.pos { background: #10b981; color: #052e16; }
   .score-pop.neg { background: #ef4444; color: #fff; }
 
-  /* EKRAN TİTREME */
+  /* EKRAN TİTREME (HAFİF) */
   @keyframes screenShake {
     0%, 100% { transform: translateX(0); }
-    15% { transform: translateX(-7px) rotate(-0.5deg); }
-    30% { transform: translateX(7px) rotate(0.5deg); }
-    45% { transform: translateX(-5px); }
-    60% { transform: translateX(5px); }
-    75% { transform: translateX(-3px); }
-    90% { transform: translateX(3px); }
+    25% { transform: translateX(-2.5px); }
+    50% { transform: translateX(2.5px); }
+    75% { transform: translateX(-1.5px); }
   }
-  .shake-now { animation: screenShake 0.42s ease-in-out; }
+  .shake-now { animation: screenShake 0.28s ease-in-out; }
   @keyframes scoreFloat {
     0% { opacity: 0; transform: translateY(6px) scale(0.8); }
     18% { opacity: 1; transform: translateY(-4px) scale(1.12); }
@@ -449,7 +446,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.6</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.7</span></div>
     <div class="topbar-actions">
       <button class="icon-btn hint-on" id="btnHintToggle" onclick="toggleHintMode()" title="Yardımcılı El">💡</button>
       <button class="icon-btn" onclick="openTutorial(0)">🎬</button>
@@ -488,7 +485,7 @@
       <div class="hero-badge">🌐 CANLI ÇOK OYUNCULU • 2–8 TELEFON • 75 KART</div>
       <h1>SANDIK SAVAŞLARI</h1>
       <p class="sub">HERKES KENDİ TELEFONUNDAN AYNI ANDA!</p>
-      <p class="desc">Selfie kafanı ekle, oda kur, 15 saniyelik turlarla vaat dağıt ve balkon konuşmasına çık!</p>
+      <p class="desc">Selfie kafanı ekle, oda kur, 20 saniyelik turlarla vaat dağıt ve balkon konuşmasına çık!</p>
     </div>
 
     <div class="panel">
@@ -496,11 +493,14 @@
       <div class="selfie-row">
         <div class="avatar-circle" id="homeAvatarPreview">👤</div>
         <div style="flex:1;">
-          <label class="btn-secondary" style="display:block; text-align:center; padding:9px; font-size:12px; cursor:pointer; background:#1e3a8a; border:1px solid #60a5fa;">
-            📸 Selfie / Kafa Resmi Ekle
-            <input type="file" accept="image/*" capture="user" style="display:none" onchange="handleAvatarFile(event)">
-          </label>
-          <div style="font-size:10px; color:#94a3b8; margin-top:4px;">Balkon konuşmasında senin kafan çıkar!</div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <label class="btn-secondary" style="flex:1; display:block; text-align:center; padding:9px; font-size:12px; cursor:pointer; background:#1e3a8a; border:1px solid #60a5fa;">
+              📸 Selfie Ekle
+              <input type="file" accept="image/*" capture="user" style="display:none" onchange="handleAvatarFile(event)">
+            </label>
+            <button class="icon-btn" id="btnClearAvatar" onclick="clearAvatar()" style="display:none; padding:9px 10px;" title="Resmi Kaldır">🗑️</button>
+          </div>
+          <div style="font-size:10px; color:#94a3b8; margin-top:4px;">Cihazına kaydedilmez; sayfa kapanınca silinir.</div>
         </div>
       </div>
 
@@ -534,10 +534,10 @@
       <strong>2–3 kişide 45 Oy</strong>, <strong>4–8 kişide 50 Oy</strong> puanına ilk ulaşan lider <em>Balkon Konuşması</em> yapar!
     </div>
     <div class="book-card" style="border-left-color:#10b981;">
-      <h4>⏱️ 15 Saniye Tur Kuralı &amp; Akış</h4>
+      <h4>⏱️ 20 Saniye Tur Kuralı &amp; Akış</h4>
       <div class="book-list">
         <div class="book-item"><b>1. Gündem &amp; Anlatıcı:</b> Her tur ortada yeni tur anonsu ve 1 Gündem kartı çıkar.</div>
-        <div class="book-item"><b>2. 15 Saniye Süre:</b> Sırası gelen maks. <strong>2 kart</strong> oynar veya <em>Pas (+1 Kart)</em> geçer. Süre dolarsa sıra otomatik geçer!</div>
+        <div class="book-item"><b>2. 20 Saniye Süre:</b> Her tur geçişinde 2 sn bekleme sonrası maks. <strong>2 kart</strong> oynanır veya <em>Pas (+1 Kart)</em> geçilir. Süre dolarsa sıra otomatik geçer!</div>
         <div class="book-item"><b>3. Son Dakika İptali:</b> Rakibinde tepki kartı varsa ekranında anında iptal butonu açılır.</div>
         <div class="book-item"><b>4. Baraj Altı (0 Oy):</b> Elenmezsin! Kulis kartlarıyla 5 Oy'a çıkınca geri dönersin.</div>
       </div>
@@ -609,7 +609,7 @@
       <div class="ts-row">
         <span id="turnInfoText">-</span>
         <span style="display:flex; gap:6px; align-items:center;">
-          <span class="timer-pill" id="timerText">15s</span>
+          <span class="timer-pill" id="timerText">20s</span>
           <span id="cardsLeftText" style="font-size:11px;">0/2</span>
         </span>
       </div>
@@ -717,6 +717,8 @@ let lastRoundBannerId = null;
 let isConnecting = false;
 let serverOffsetMs = 0;
 let timerInterval = null;
+let unlockTimeout = null;
+let sessionAvatar = null; // Kalıcı kaydedilmez! Sayfa kapanınca silinir.
 let soundEnabled = localStorage.getItem('ss_sound') !== '0';
 let hintMode = localStorage.getItem('ss_hint_mode') !== '0';
 let audioCtx = null;
@@ -731,7 +733,17 @@ function getPlayerId() {
 }
 
 function getSavedAvatar() {
-  return localStorage.getItem('ss_avatar') || null;
+  return sessionAvatar;
+}
+
+function clearAvatar() {
+  sessionAvatar = null;
+  try { localStorage.removeItem('ss_avatar'); } catch (_) {}
+  document.getElementById('homeAvatarPreview').innerHTML = '👤';
+  const cb = document.getElementById('btnClearAvatar');
+  if (cb) cb.style.display = 'none';
+  if (ws && ws.readyState === WebSocket.OPEN) sendWS({ type: 'clear_avatar' });
+  showToast('🗑️ <strong>Resim kaldırıldı.</strong>');
 }
 
 function renderAvatarInner(avatar, fallback = '👤') {
@@ -748,21 +760,23 @@ function handleAvatarFile(ev) {
   reader.onload = (e) => {
     const img = new Image();
     img.onload = () => {
-      // Kafa odaklı kare kırpma + 96x96 küçük JPEG (~4 KB)
+      // Kafa odaklı kare kırpma + 96x96 küçük JPEG (~4 KB) — cihazda KALICI saklanmaz!
       const canvas = document.createElement('canvas');
       canvas.width = 96; canvas.height = 96;
       const ctx = canvas.getContext('2d');
       const size = Math.min(img.width, img.height);
       const sx = (img.width - size) / 2;
-      const sy = Math.max(0, (img.height - size) * 0.2); // Üst/kafa odaklı
+      const sy = Math.max(0, (img.height - size) * 0.2);
       ctx.drawImage(img, sx, sy, size, size, 0, 0, 96, 96);
       const dataUrl = canvas.toDataURL('image/jpeg', 0.68);
-      try { localStorage.setItem('ss_avatar', dataUrl); } catch (_) {}
+      sessionAvatar = dataUrl;
       document.getElementById('homeAvatarPreview').innerHTML = renderAvatarInner(dataUrl);
+      const cb = document.getElementById('btnClearAvatar');
+      if (cb) cb.style.display = 'inline-block';
       if (ws && ws.readyState === WebSocket.OPEN) {
         sendWS({ type: 'update_avatar', avatar: dataUrl });
       }
-      showToast('📸 <strong>Selfie resmin kaydedildi!</strong>');
+      showToast('📸 <strong>Resim yalnızca bu oturum için eklendi (kaydedilmez).</strong>');
     };
     img.src = e.target.result;
   };
@@ -782,15 +796,31 @@ function playTone(freq, dur, type = 'sine', vol = 0.08) {
   } catch (_) {}
 }
 
+function pickNaturalTurkishVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  const trVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('tr'));
+  if (!trVoices.length) return null;
+  const preferred = trVoices.find(v => /natural|neural|online|google|emel|ahmet|yelda|siri|enhanced|premium/i.test(v.name));
+  return preferred || trVoices[0];
+}
+
 function speakNarrator(text) {
   if (!soundEnabled || !('speechSynthesis' in window)) return;
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'tr-TR';
-    u.rate = 1.05;
+    const best = pickNaturalTurkishVoice();
+    if (best) u.voice = best;
+    u.rate = 0.96;
+    u.pitch = 1.0;
+    u.volume = 0.9;
     window.speechSynthesis.speak(u);
   } catch (_) {}
+}
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => pickNaturalTurkishVoice();
 }
 
 function toggleSound() {
@@ -828,44 +858,35 @@ function playCardSound(ev) {
   if (!soundEnabled) return;
   const k = (ev.soundKey || ev.cardId || ev.kind || '').toLowerCase();
   if (ev.kind === 'block' || k === 'block' || k === 'sondakika' || k === 'musahit') {
-    // Acil TV son dakika + blok sesi
-    playTone(880, 0.1, 'square', 0.06);
-    setTimeout(() => playTone(660, 0.1, 'square', 0.06), 90);
-    setTimeout(() => playTone(160, 0.28, 'sawtooth', 0.08), 190);
+    playTone(659, 0.09, 'triangle', 0.07);
+    setTimeout(() => playTone(523, 0.1, 'triangle', 0.07), 90);
+    setTimeout(() => playTone(196, 0.24, 'triangle', 0.08), 190);
   } else if (k === 'rocket_win' || k === 'uzay' || k === 'ucak') {
-    // Roket kalkış yükselişi
-    [220, 330, 440, 587, 784].forEach((f, i) => setTimeout(() => playTone(f, 0.14, 'triangle', 0.09), i * 65));
+    [262, 330, 392, 523, 659].forEach((f, i) => setTimeout(() => playTone(f, 0.14, 'triangle', 0.08), i * 65));
   } else if (['metro','kopru','otoban','toki','stadyum'].includes(k)) {
-    // İnşaat / açılış kornası
-    playTone(392, 0.14, 'sawtooth', 0.05);
-    setTimeout(() => playTone(523, 0.22, 'sawtooth', 0.06), 130);
+    playTone(392, 0.14, 'triangle', 0.07);
+    setTimeout(() => playTone(523, 0.22, 'triangle', 0.08), 130);
   } else if (['cay','simit_cay','corba','halk_ekmek'].includes(k)) {
-    // Sıcak ikram zili
-    playTone(784, 0.1, 'sine', 0.08);
-    setTimeout(() => playTone(1046, 0.18, 'sine', 0.08), 95);
+    playTone(784, 0.11, 'sine', 0.07);
+    setTimeout(() => playTone(1046, 0.19, 'sine', 0.07), 95);
   } else if (['ikramiye','asgari','self_boost','tutanak'].includes(k)) {
-    // Para / zam şıngırtısı
-    playTone(988, 0.09, 'triangle', 0.09);
-    setTimeout(() => playTone(1319, 0.22, 'triangle', 0.09), 80);
+    playTone(988, 0.09, 'sine', 0.08);
+    setTimeout(() => playTone(1319, 0.22, 'sine', 0.08), 80);
   } else if (['pazarlik','ittifak_davet'].includes(k)) {
-    // El sıkışma akoru
-    playTone(440, 0.14, 'triangle', 0.08);
-    setTimeout(() => playTone(554, 0.14, 'triangle', 0.08), 110);
-    setTimeout(() => playTone(659, 0.22, 'triangle', 0.08), 220);
+    playTone(440, 0.14, 'sine', 0.07);
+    setTimeout(() => playTone(554, 0.14, 'sine', 0.07), 110);
+    setTimeout(() => playTone(659, 0.22, 'sine', 0.07), 220);
   } else if (['sise','catlak','secmen_kaydi'].includes(k)) {
-    // Kaos / kargaşa
-    [320, 260, 420, 190].forEach((f, i) => setTimeout(() => playTone(f, 0.11, 'sawtooth', 0.06), i * 75));
+    [330, 277, 415, 220].forEach((f, i) => setTimeout(() => playTone(f, 0.11, 'triangle', 0.06), i * 75));
   } else if (k === 'timeout') {
-    playTone(330, 0.15, 'square', 0.06);
-    setTimeout(() => playTone(220, 0.25, 'square', 0.06), 140);
+    playTone(392, 0.14, 'sine', 0.06);
+    setTimeout(() => playTone(294, 0.22, 'sine', 0.06), 140);
   } else if (k === 'bad_loss' || ev.kind === 'kulis') {
-    // Sabotaj düşüşü
-    playTone(300, 0.15, 'sawtooth', 0.07);
-    setTimeout(() => playTone(195, 0.26, 'sawtooth', 0.07), 130);
+    playTone(311, 0.14, 'triangle', 0.07);
+    setTimeout(() => playTone(233, 0.24, 'triangle', 0.07), 125);
   } else {
-    // Standart Vaat sevinci
-    playTone(523, 0.11, 'triangle', 0.08);
-    setTimeout(() => playTone(659, 0.16, 'triangle', 0.08), 95);
+    playTone(523, 0.11, 'sine', 0.07);
+    setTimeout(() => playTone(659, 0.17, 'sine', 0.07), 95);
   }
 }
 
@@ -1094,8 +1115,8 @@ function startTurnTimerUI() {
       return;
     }
     const remMs = Math.max(0, roomState.turnDeadline - (Date.now() + serverOffsetMs));
-    const remSec = Math.ceil(remMs / 1000);
-    const pct = Math.max(0, Math.min(100, (remMs / 15000) * 100));
+    const remSec = Math.min(20, Math.ceil(remMs / 1000));
+    const pct = Math.max(0, Math.min(100, (remMs / 20000) * 100));
     const urgent = remSec <= 5;
     if (pill) { pill.textContent = `${remSec}s`; pill.className = 'timer-pill' + (urgent ? ' urgent' : ''); }
     if (fill) { fill.style.width = `${pct}%`; fill.className = 'timer-fill' + (urgent ? ' urgent' : ''); }
@@ -1202,11 +1223,23 @@ function render() {
     document.getElementById('myLeaderPower').textContent = me.leader.power;
   }
 
-  const isMyTurn = s.currentPlayerId === s.meId && !s.pendingReaction && s.phase === 'playing';
-  const curName = s.players.find(p => p.id === s.currentPlayerId)?.name || '-';
+  const curPlayerObj = s.players.find(p => p.id === s.currentPlayerId);
+  const nowSrv = Date.now() + serverOffsetMs;
+  const unlockRemMs = s.actionUnlockAt ? Math.max(0, s.actionUnlockAt - nowSrv) : 0;
+  const isLocked = unlockRemMs > 0;
+  if (isLocked) {
+    clearTimeout(unlockTimeout);
+    unlockTimeout = setTimeout(() => { if (roomState) render(); }, unlockRemMs + 80);
+  }
+
+  const isMyTurn = s.currentPlayerId === s.meId && !curPlayerObj?.isBot && !s.pendingReaction && s.phase === 'playing';
+  const canActNow = isMyTurn && !isLocked;
+  const curName = curPlayerObj?.name || '-';
   const bar = document.getElementById('turnStatusBar');
   bar.className = 'turn-status' + (isMyTurn ? ' my-turn' : '');
-  document.getElementById('turnInfoText').textContent = isMyTurn ? '⭐ SENİN SIRAN!' : (s.pendingReaction ? `⚡ ${s.pendingReaction.reactorName} tepki veriyor...` : `Sıra: ${curName}`);
+  document.getElementById('turnInfoText').textContent = isMyTurn
+    ? (isLocked ? '⏳ TUR GEÇİYOR (2 sn bekle)...' : '⭐ SENİN SIRAN!')
+    : (s.pendingReaction ? `⚡ ${s.pendingReaction.reactorName} tepki veriyor...` : (curPlayerObj?.isBot ? `🤖 ${curName} düşünüyor...` : `Sıra: ${curName}`));
   document.getElementById('cardsLeftText').textContent = `${s.movesUsed}/2`;
 
   const hint = document.getElementById('hintChip');
@@ -1214,11 +1247,13 @@ function render() {
     if (hintMode && isMyTurn && me) {
       const tip = computeTurnCoach(s, me);
       hint.className = 'hint-chip' + (tip.tone ? ' ' + tip.tone : '');
-      hint.innerHTML = tip.html;
+      hint.innerHTML = isLocked ? '⏳ <strong>Yeni tur açılıyor...</strong> Yazı bitince kartlarını oynayabilirsin!' : tip.html;
       hint.style.display = 'block';
     } else if (hintMode && !isMyTurn && s.phase === 'playing') {
       hint.className = 'hint-chip';
-      hint.innerHTML = `👀 Sıra <strong>${curName}</strong>'da (15s süre). Kartlarındaki <strong style="color:#fcd34d;">?</strong> ile bilgi alabilirsin.`;
+      hint.innerHTML = curPlayerObj?.isBot
+        ? `🤖 <strong>${curName}</strong> sırasını oynuyor. Bekle, birazdan sıra sende!`
+        : `👀 Sıra <strong>${curName}</strong>'da (20s süre). Kartlarındaki <strong style="color:#fcd34d;">?</strong> ile bilgi alabilirsin.`;
       hint.style.display = 'block';
     } else {
       hint.style.display = 'none';
@@ -1231,7 +1266,7 @@ function render() {
   const minScore = Math.min(...s.players.map(p => p.score));
 
   const evals = myHand.map(c => {
-    const can = isMyTurn && s.movesUsed < 2 &&
+    const can = canActNow && s.movesUsed < 2 &&
       c.kind !== 'reaction_cancel' && c.kind !== 'reaction_reflect' &&
       !(c.type === 'vaat' && (me.score === 0 || me.banVaat)) &&
       !(c.type === 'kulis' && (me.banKulis || s.gundem?.type === 'no_kulis')) &&
@@ -1303,8 +1338,8 @@ function render() {
     grid.appendChild(wrap);
   });
 
-  document.getElementById('btnPassDraw').disabled = !isMyTurn || s.movesUsed > 0 || s.passed;
-  document.getElementById('btnEndTurn').disabled = !isMyTurn;
+  document.getElementById('btnPassDraw').disabled = !canActNow || s.movesUsed > 0 || s.passed;
+  document.getElementById('btnEndTurn').disabled = !canActNow;
   document.getElementById('logBox').innerHTML = (s.logs || []).map(l => `<div class="log-entry">${l}</div>`).join('');
 
   const ro = document.getElementById('overlayReaction');
@@ -1396,7 +1431,7 @@ function computeTurnCoach(s, me) {
   if (s.gundem?.type === 'no_kulis') return { tone: 'warn', html: `🤐 <strong>Seçim Yasakları!</strong> Sadece Yeşil Vaat oyna (${left} hamle).` };
   if (s.gundem?.type === 'half_vaat') return { tone: 'warn', html: `🏝️ <strong>Bayram Tatili:</strong> Vaatler yarı puan! Kulis veya Pas (+1 kart) mantıklı.` };
   if (top && top.score >= s.targetPts - 10) return { tone: 'danger', html: `🚨 <strong>${top.name} (${top.score} Oy) kazanmak üzere!</strong> Kulisle durdur!` };
-  if (s.movesUsed === 0) return { tone: '', html: `💡 Parlayan <strong>⭐ karta</strong> dokun (${left} hamle, 15s süre) veya <em>Pas Geç</em>.` };
+  if (s.movesUsed === 0) return { tone: '', html: `💡 Parlayan <strong>⭐ karta</strong> dokun (${left} hamle, 20s süre) veya <em>Pas Geç</em>.` };
   return { tone: '', html: `💡 <strong>${left} hamle hakkın kaldı!</strong> 1 kart daha oyna veya <em>Turu Bitir</em>.` };
 }
 function openCardInfo(card) {
@@ -1420,7 +1455,7 @@ let prevScreenBeforeBook = 'screenHome';
 let tutIdx = 0;
 const TUT_SLIDES = [
   { title: '🎯 Hedef: %50+1 Barajı', stage: `<div class="anim-float" style="font-size:44px;">🗳️🏆</div><div style="font-size:12.5px; font-weight:800; color:#fcd34d;">2–3 kişi: 45 Oy | 4–8 kişi: 50 Oy</div><div class="tut-bar"><div class="tut-bar-inner"></div></div>`, desc: 'Bu hedefe ilk ulaşan lider selfie kafasıyla <strong>Balkon Konuşması</strong> yapar!' },
-  { title: '⏱️ 15 Saniye Süre & Anlatıcı', stage: `<div class="tut-mini amber anim-float">📢<br>5. TUR<br><span style="font-size:10px;">⏱️ 15s</span></div>`, desc: 'Her tur ortada anons edilir. 15 saniyede hamle yapmazsan sıra otomatik geçer!' },
+  { title: '⏱️ 20 Saniye Süre & Anlatıcı', stage: `<div class="tut-mini amber anim-float">📢<br>5. TUR<br><span style="font-size:10px;">⏱️ 20s</span></div>`, desc: 'Her tur ortada anons edilir ve 2 sn bekleme olur. 20 saniyede hamle yapmazsan sıra otomatik geçer!' },
   { title: '🎁 Maks. 2 Kart Oyna', stage: `<div class="tut-pair"><div class="tut-mini green anim-float">🎁<br>VAAT<br>+5 OY</div><span style="font-weight:900; color:#94a3b8;">/</span><div class="tut-mini red anim-float" style="animation-delay:0.4s">🔥<br>KULİS<br>-5 OY</div></div>`, desc: 'Kartına dokununca ekranda canlı animasyonu patlar!' },
   { title: '⚡ Son Dakika İptali!', stage: `<div style="background:#991b1b; border:2px solid #fcd34d; border-radius:10px; padding:10px 14px; font-weight:900; font-size:12px;">SON DAKİKA İPTAL! 🛑</div>`, desc: 'Tepki kartın varsa, rakip oynadığı an kendi ekranında iptal butonu çıkar!' },
   { title: '📸 Selfie Kafanla Oyna', stage: `<div style="font-size:42px;" class="anim-float">📸 ➜ 🏛️</div>`, desc: 'Ana menüde selfie resmini ekle; lobide, skorlarda ve zafer balkonunda sen görün!' }
@@ -1441,12 +1476,11 @@ function closeTutorial(markSeen) { document.getElementById('overlayTutorial').cl
 function openRulebook() { const act = document.querySelector('.screen.active'); if (act && act.id !== 'screenRulebook') prevScreenBeforeBook = act.id; showScreen('screenRulebook'); }
 function closeRulebook() { showScreen(prevScreenBeforeBook || 'screenHome'); }
 
-// Başlangıç
+// Başlangıç — eski kalıcı avatar kaydını temizle (gizlilik!)
+try { localStorage.removeItem('ss_avatar'); } catch (_) {}
 updateHintBtn();
 document.getElementById('btnSound').textContent = soundEnabled ? '🔊' : '🔇';
 document.getElementById('inpName').value = localStorage.getItem('ss_player_name') || '';
-const savedAv = getSavedAvatar();
-if (savedAv) document.getElementById('homeAvatarPreview').innerHTML = renderAvatarInner(savedAv);
 const urlRoom = new URLSearchParams(location.search).get('room');
 if (urlRoom) document.getElementById('inpCode').value = urlRoom.toUpperCase();
 try { if (!localStorage.getItem('ss_tutorial_seen')) setTimeout(() => openTutorial(0), 350); } catch (_) {}
