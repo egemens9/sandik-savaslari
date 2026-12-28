@@ -324,21 +324,69 @@
     0% { transform: scale(0.96); opacity: 0.95; }
     100% { transform: scale(1.18); opacity: 0; }
   }
-  .cs-title { font-size: 18px; font-weight: 900; margin-bottom: 5px; }
+  .cs-title { font-size: 20px; font-weight: 900; margin-bottom: 6px; letter-spacing: 0.2px; }
   .cs-delta {
-    display: inline-block; background: rgba(0,0,0,0.4); border: 1.5px solid #fcd34d;
-    color: #fcd34d; font-size: 15px; font-weight: 900; padding: 3px 12px; border-radius: 999px; margin: 4px 0 6px 0;
+    display: inline-block; background: rgba(0,0,0,0.48); border: 2px solid #fcd34d;
+    color: #fcd34d; font-size: 16.5px; font-weight: 900; padding: 4px 14px; border-radius: 999px; margin: 4px 0 7px 0;
   }
   .cs-block-pill {
-    display: block; background: #fcd34d; color: #0f172a; font-size: 11px; font-weight: 900;
-    padding: 4px 9px; border-radius: 8px; margin: 6px auto 4px auto;
+    display: block; background: #fcd34d; color: #0f172a; font-size: 12px; font-weight: 900;
+    padding: 5px 10px; border-radius: 8px; margin: 6px auto 5px auto;
   }
-  .cs-desc { font-size: 12.2px; opacity: 0.96; font-weight: 700; line-height: 1.35; }
-  .cs-actor { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 9px; font-size: 11.5px; font-weight: 800; color: #fef3c7; flex-wrap: wrap; }
-  .cs-arrow { color: #fcd34d; font-size: 15px; font-weight: 900; }
+  .cs-desc { font-size: 13.5px; opacity: 0.98; font-weight: 800; line-height: 1.38; }
+  .cs-actor {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px;
+    font-size: 13px; font-weight: 900; color: #ffffff; flex-wrap: wrap;
+    background: rgba(2,6,23,0.58); border: 1.5px solid rgba(252,211,77,0.65);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .cs-arrow { color: #fcd34d; font-size: 17px; font-weight: 900; }
 
-  .card-splash.show { display: flex; animation: splashZoomLong 2.85s ease-out forwards; }
-  .card-splash.show.is-block { animation: splashZoomBlock 3.35s ease-out forwards; }
+  .card-splash.show { display: flex; animation: tableSlam 3.9s cubic-bezier(.14,1.1,.28,1) forwards; }
+  .card-splash.show.is-block { animation: tableSlamBlock 4.4s cubic-bezier(.14,1.15,.28,1) forwards; }
+  @keyframes tableSlam {
+    0% { opacity: 0; transform: scale(1.95) rotate(-7deg) translateY(-60px); }
+    8% { opacity: 1; transform: scale(0.92) rotate(1.5deg) translateY(4px); }
+    13% { opacity: 1; transform: scale(1.04) rotate(-0.8deg) translateY(-2px); }
+    18% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+    88% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+    100% { opacity: 0; transform: scale(0.92) translateY(-18px); }
+  }
+  @keyframes tableSlamBlock {
+    0% { opacity: 0; transform: scale(2.1) rotate(6deg) translateY(-70px); }
+    8% { opacity: 1; transform: scale(0.9) rotate(-2deg) translateY(5px); }
+    13% { opacity: 1; transform: scale(1.06) rotate(1deg) translateY(-2px); }
+    18% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+    89% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+    100% { opacity: 0; transform: scale(0.92) translateY(-16px); }
+  }
+
+  /* ZAR ATMA SIRALAMA OVERLAY (v1.0.21) */
+  .dice-overlay {
+    display: none; position: fixed; inset: 0; z-index: 139;
+    background: radial-gradient(circle at 50% 30%, #1e3a8a 0%, #0f172a 68%, #020617 100%);
+    align-items: center; justify-content: center; padding: 14px;
+  }
+  .dice-overlay.active { display: flex; animation: popIn 0.3s ease-out; }
+  .dice-card {
+    width: 100%; max-width: 410px; background: #1e293b; border: 3px solid #f59e0b;
+    border-radius: 22px; padding: 16px 14px; text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.85); max-height: 90vh; overflow-y: auto;
+  }
+  .dice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin: 10px 0; }
+  .dice-row {
+    background: #0f172a; border: 1.5px solid #334155; border-radius: 11px;
+    padding: 7px 9px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .dice-row.tied { border-color: #f59e0b; background: #3b2606; }
+  .dice-row.winner { border-color: #10b981; background: #064e3b; }
+  .die-face {
+    width: 34px; height: 34px; border-radius: 8px; background: #f8fafc; color: #0f172a;
+    font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    border: 2px solid #cbd5e1; flex-shrink: 0;
+  }
+  .die-face.rolling { animation: dieSpin 0.25s linear infinite; }
+  @keyframes dieSpin { 0% { transform: rotate(0deg) scale(1.08); } 100% { transform: rotate(360deg) scale(0.95); } }
 
   /* SKOR DEĞİŞİM BALONU */
   .sb-item { position: relative; }
@@ -853,7 +901,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.20</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.22</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -890,6 +938,21 @@
         <span id="introTicker">Tüm adaylara başarılar dileriz!</span>
         <span style="font-size:14px;">🎙️</span>
       </div>
+    </div>
+  </div>
+
+  <!-- ZAR ATMA SIRA BELİRLEME -->
+  <div class="dice-overlay" id="diceOverlay">
+    <div class="dice-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span id="diceRoundBadge" style="font-size:10.5px; font-weight:900; color:#fcd34d;">🎲 SIRA BELİRLEME ZARI</span>
+        <button class="icon-btn" onclick="closeDiceOverlay()" style="padding:3px 9px; font-size:10.5px;">Atla ▸</button>
+      </div>
+      <h2 id="diceTitle" style="margin:6px 0 3px 0; font-size:19px; color:#fff;">Kim İlk Başlayacak?</h2>
+      <p id="diceSub" style="margin:0; font-size:11.5px; color:#cbd5e1;">En yüksek zar atan oyuna başlar! Eşitlikte tekrar zar atılır.</p>
+      <div class="dice-grid" id="diceGrid"></div>
+      <div id="diceOrderBox" style="display:none; background:#0f172a; border:1.5px solid #10b981; border-radius:12px; padding:8px 10px; text-align:left; font-size:11.5px; margin-bottom:10px;"></div>
+      <button class="btn-primary" id="diceNextBtn" onclick="closeDiceOverlay()" style="display:none;">🚀 Devam Et (Joker Kurası)</button>
     </div>
   </div>
 
@@ -987,7 +1050,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.20</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.22</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="book-card">
@@ -1245,7 +1308,7 @@
 </div>
 
 <!-- ZAFER / BALKON KONUŞMASI -->
-<div class="overlay" id="overlayWin">
+<div class="overlay" id="overlayWin" style="z-index:135;">
   <div class="modal" style="border-color:#fcd34d;">
     <h2 id="winTitle" style="font-size:19px;">🏆 BALKON KONUŞMASI!</h2>
     <div class="balcony-scene" id="balconyScene">
@@ -1279,6 +1342,9 @@ let prevScores = {};
 let lastRoundBannerId = null;
 let lastPollId = null;
 let introShownForRound1Id = null;
+let diceShownId = null;
+let diceTimers = [];
+let winModalReady = false;
 let introTimers = [];
 let jdPhase = 'idle'; // idle | drawing | revealed
 let isConnecting = false;
@@ -1736,13 +1802,110 @@ function closeJokerDraw() {
   if (cb) cb();
 }
 
+function playTableThud() {
+  if (!soundEnabled) return;
+  playSweep(140, 48, 0.14, 'triangle', 0.15, 0);
+  playNoise(0.08, 420, 'lowpass', 0.12, 0, 1.0);
+}
+
+function showDiceOverlay(diceData, onDone) {
+  window._diceDoneCb = onDone || null;
+  diceTimers.forEach(clearTimeout); diceTimers = [];
+  const ov = document.getElementById('diceOverlay');
+  const grid = document.getElementById('diceGrid');
+  const orderBox = document.getElementById('diceOrderBox');
+  const nextBtn = document.getElementById('diceNextBtn');
+  const title = document.getElementById('diceTitle');
+  const sub = document.getElementById('diceSub');
+  const badge = document.getElementById('diceRoundBadge');
+  orderBox.style.display = 'none';
+  nextBtn.style.display = 'none';
+  ov.classList.add('active');
+
+  const rounds = diceData?.rounds || [];
+  let delay = 0;
+  rounds.forEach((r, idx) => {
+    diceTimers.push(setTimeout(() => {
+      badge.textContent = r.isTieBreak ? `⚖️ EŞİTLİK BOZMA (2 Zar • Tur ${r.round})` : '🎲 2 ZAR ATIŞI (2–12)';
+      title.textContent = r.isTieBreak ? 'Eşitlik! Tekrar 2 Zar Atılıyor!' : 'Çift Zarlar Atılıyor...';
+      sub.textContent = r.isTieBreak ? 'Sadece eşit atan oyuncular tekrar 2 zar atıyor!' : '2 zarın toplamı en yüksek olan ilk başlar!';
+      grid.innerHTML = r.rolls.map((rl) =>
+        `<div class="dice-row${r.isTieBreak ? ' tied' : ''}" data-did="${rl.id}">
+          <span style="display:flex; align-items:center; gap:5px; min-width:0;"><span class="avatar-circle xs">${renderAvatarInner(rl.avatar, rl.isBot ? '🤖' : '👤')}</span><span style="font-size:10.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${rl.name}</span></span>
+          <span style="display:flex; gap:3px; align-items:center; flex-shrink:0;">
+            <span class="die-face rolling" style="width:24px; height:24px; font-size:14px;" data-d="1">🎲</span>
+            <span class="die-face rolling" style="width:24px; height:24px; font-size:14px;" data-d="2">🎲</span>
+            <strong data-sum style="font-size:11px; color:#fcd34d; min-width:18px;"></strong>
+          </span>
+        </div>`
+      ).join('');
+      playSfx('bag', playPaperSlap);
+
+      // Zarlar 1.1 sn sonra gerçek sonuca kilitlenir!
+      diceTimers.push(setTimeout(() => {
+        const counts = {};
+        r.rolls.forEach(rl => { counts[rl.val] = (counts[rl.val] || 0) + 1; });
+        r.rolls.forEach(rl => {
+          const row = grid.querySelector(`[data-did="${rl.id}"]`);
+          if (!row) return;
+          const d1El = row.querySelector('[data-d="1"]');
+          const d2El = row.querySelector('[data-d="2"]');
+          const sumEl = row.querySelector('[data-sum]');
+          if (d1El) { d1El.classList.remove('rolling'); d1El.textContent = String(rl.d1 || ''); }
+          if (d2El) { d2El.classList.remove('rolling'); d2El.textContent = String(rl.d2 || ''); }
+          if (sumEl) sumEl.textContent = `=${rl.val}`;
+          if (counts[rl.val] > 1) row.classList.add('tied');
+        });
+        playTableThud();
+      }, 1150));
+    }, delay));
+    delay += 2650;
+  });
+
+  // Final sıralaması
+  diceTimers.push(setTimeout(() => {
+    const ord = diceData?.finalOrder || [];
+    title.textContent = `🏆 İlk Başlayan: ${ord[0]?.name || ''}!`;
+    sub.textContent = 'Zar sıralamasına göre oyun düzeni belirlendi:';
+    orderBox.innerHTML = ord.map(o =>
+      `<div style="display:flex; justify-content:space-between; padding:3px 4px; border-bottom:1px solid #1e293b;">
+        <span><strong>#${o.rank}</strong> ${o.isBot ? '🤖' : '👤'} ${o.name}</span>
+        <span style="color:#fcd34d;">🎲 ${o.d1}+${o.d2}=${o.firstVal}</span>
+      </div>`
+    ).join('');
+    orderBox.style.display = 'block';
+    nextBtn.style.display = 'block';
+    playSfx('cheer', playCrowdCheer);
+  }, delay));
+
+  diceTimers.push(setTimeout(() => closeDiceOverlay(), delay + 3600));
+}
+
+function closeDiceOverlay() {
+  diceTimers.forEach(clearTimeout); diceTimers = [];
+  document.getElementById('diceOverlay').classList.remove('active');
+  const cb = window._diceDoneCb; window._diceDoneCb = null;
+  if (cb) cb();
+}
+
 function processEventQueue() {
-  if (isPlayingSplash || eventQueue.length === 0) return;
+  if (isPlayingSplash || eventQueue.length === 0) {
+    // Tüm kart animasyonları bittiğinde zafer balkonunu aç!
+    if (!isPlayingSplash && eventQueue.length === 0 && roomState && roomState.phase === 'finished' && !winModalReady) {
+      winModalReady = true;
+      render();
+    }
+    return;
+  }
   const ev = eventQueue.shift();
   isPlayingSplash = true;
   if (roomState) render();
   if (ev._isIntro) {
     showStudioIntro(ev.players, () => { isPlayingSplash = false; if (roomState) render(); processEventQueue(); });
+    return;
+  }
+  if (ev._isDice) {
+    showDiceOverlay(ev.diceData, () => { isPlayingSplash = false; if (roomState) render(); processEventQueue(); });
     return;
   }
   if (ev._isJokerDraw) {
@@ -1765,13 +1928,14 @@ function processEventQueue() {
   }
   showCardSplash(ev);
   updateLastActionStrip(ev);
-  playCardSound(ev);
+  playTableThud();
+  setTimeout(() => playCardSound(ev), 110);
   showToast(`${ev.ico} <strong>${ev.title}</strong> — ${ev.desc}`);
   if (ev.shake) {
     const app = document.querySelector('.app');
     if (app) { app.classList.remove('shake-now'); void app.offsetWidth; app.classList.add('shake-now'); }
   }
-  const dur = ev.kind === 'block' ? 3200 : 2700;
+  const dur = ev.kind === 'block' ? 4400 : 3900;
   setTimeout(() => {
     isPlayingSplash = false;
     if (roomState) render();
@@ -1833,7 +1997,7 @@ function showCardSplash(ev) {
   el.classList.add('show');
   if (ev.kind === 'block') el.classList.add('is-block');
   clearTimeout(window._csTimer);
-  const dur = ev.kind === 'block' ? 3300 : 2800;
+  const dur = ev.kind === 'block' ? 4350 : 3850;
   window._csTimer = setTimeout(() => el.classList.remove('show', 'is-block'), dur);
 }
 
@@ -1950,8 +2114,9 @@ function sendWS(payload) {
 
 function leaveRoom() {
   closeSocketCleanly();
-  roomCode = null; roomState = null; lastEventId = null; lastEventSeq = 0; eventQueue = []; isPlayingSplash = false; prevScores = {}; lastRoundBannerId = null; lastPollId = null; introShownForRound1Id = null;
+  roomCode = null; roomState = null; lastEventId = null; lastEventSeq = 0; eventQueue = []; isPlayingSplash = false; prevScores = {}; lastRoundBannerId = null; lastPollId = null; introShownForRound1Id = null; diceShownId = null; winModalReady = false;
   closeIntro();
+  closeDiceOverlay();
   closeJokerDraw();
   setJoinButtonsBusy(false);
   stopTurnTimerUI();
@@ -2089,10 +2254,15 @@ function render() {
   }
   if (s.phase === 'playing' && s.roundBanner && s.roundBanner.id !== lastRoundBannerId) {
     lastRoundBannerId = s.roundBanner.id;
-    // 1. Tur başlangıcında sırayla: Stüdyo İntrosu -> Joker Torbası Kurası -> 1. Tur Anonsu!
+    // 1. Tur başlangıcında sırayla: Stüdyo İntrosu -> Zar Atma -> Joker Torbası Kurası -> 1. Tur Anonsu!
     if (s.round === 1 && introShownForRound1Id !== s.roundBanner.id) {
       introShownForRound1Id = s.roundBanner.id;
+      winModalReady = false;
       eventQueue.push({ _isIntro: true, players: s.players });
+      if (s.diceData && s.diceData.id !== diceShownId) {
+        diceShownId = s.diceData.id;
+        eventQueue.push({ _isDice: true, diceData: s.diceData });
+      }
       eventQueue.push({ _isJokerDraw: true });
     }
     eventQueue.push({ _isRoundBanner: true, ...s.roundBanner });
@@ -2393,36 +2563,41 @@ function render() {
   const wo = document.getElementById('overlayWin');
   if (s.phase === 'finished') {
     stopTurnTimerUI();
-    const w = s.players.find(p => p.id === s.winnerId);
-    document.getElementById('winTitle').textContent = `🏆 ${w?.name || ''} KAZANDI!`;
-    document.getElementById('winnerHead').innerHTML = renderAvatarInner(w?.avatar, w?.leader?.ico || '👑');
-    if (!wo.classList.contains('active')) {
-      const q = BALCONY_QUOTES[Math.floor(Math.random() * BALCONY_QUOTES.length)];
-      document.getElementById('balconyBubble').textContent = q;
-      playSfx('cheer', playCrowdCheer);
-    }
-    document.getElementById('balconyRail').textContent = `${(w?.name || '').toUpperCase()} • ${w?.score || 0} OY`;
-    document.getElementById('winDesc').textContent = `${w?.name || ''} %50+1 Barajını geçip balkon konuşmasına çıktı!`;
-    populateConfetti();
-    const awBox = document.getElementById('awardsGrid');
-    if (awBox) {
-      awBox.innerHTML = (s.awards || []).map(a =>
-        `<div class="award-pill"><strong>${a.ico} ${a.label}</strong>${a.name} (${a.count})</div>`
+    // Son oynanan kart animasyonu bitmeden Balkon Konuşmasını açma!
+    if (!winModalReady && (isPlayingSplash || eventQueue.length > 0)) {
+      wo.classList.remove('active');
+    } else {
+      winModalReady = true;
+      const w = s.players.find(p => p.id === s.winnerId);
+      document.getElementById('winTitle').textContent = `🏆 ${w?.name || ''} KAZANDI!`;
+      document.getElementById('winnerHead').innerHTML = renderAvatarInner(w?.avatar, w?.leader?.ico || '👑');
+      if (!wo.classList.contains('active')) {
+        const q = BALCONY_QUOTES[Math.floor(Math.random() * BALCONY_QUOTES.length)];
+        document.getElementById('balconyBubble').textContent = q;
+        playSfx('cheer', playCrowdCheer);
+        recordMatchIfNeeded(s, w);
+      }
+      document.getElementById('balconyRail').textContent = `${(w?.name || '').toUpperCase()} • ${w?.score || 0} OY`;
+      document.getElementById('winDesc').textContent = `${w?.name || ''} %50+1 Barajını geçip balkon konuşmasına çıktı!`;
+      populateConfetti();
+      const awBox = document.getElementById('awardsGrid');
+      if (awBox) {
+        awBox.innerHTML = (s.awards || []).map(a =>
+          `<div class="award-pill"><strong>${a.ico} ${a.label}</strong>${a.name} (${a.count})</div>`
+        ).join('');
+      }
+      const sorted = [...s.players].sort((a, b) => b.score - a.score);
+      document.getElementById('winTable').innerHTML = sorted.map((p, i) =>
+        `<div style="display:flex; justify-content:space-between; align-items:center; padding:4px 6px; border-bottom:1px solid #334155;">
+          <span style="display:flex; align-items:center; gap:6px;">#${i+1} <span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span> ${p.name}</span>
+          <strong style="color:#fcd34d">${p.score} Oy</strong>
+        </div>`
       ).join('');
+      document.getElementById('btnRematch').style.display = isHost ? 'block' : 'none';
+      wo.classList.add('active');
     }
-    const sorted = [...s.players].sort((a, b) => b.score - a.score);
-    document.getElementById('winTable').innerHTML = sorted.map((p, i) =>
-      `<div style="display:flex; justify-content:space-between; align-items:center; padding:4px 6px; border-bottom:1px solid #334155;">
-        <span style="display:flex; align-items:center; gap:6px;">#${i+1} <span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span> ${p.name}</span>
-        <strong style="color:#fcd34d">${p.score} Oy</strong>
-      </div>`
-    ).join('');
-    document.getElementById('btnRematch').style.display = isHost ? 'block' : 'none';
-    if (!wo.classList.contains('active')) {
-      recordMatchIfNeeded(s, w);
-    }
-    wo.classList.add('active');
   } else {
+    winModalReady = false;
     wo.classList.remove('active');
   }
 }

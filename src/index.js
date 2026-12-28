@@ -214,7 +214,7 @@ const GUNDEMLER = [
 const TURN_MS = 30000;
 const TURN_LOCK_MS = 2200;
 const ROUND_LOCK_MS = 4200;
-const INTRO_LOCK_MS = 12000;
+const INTRO_LOCK_MS = 19000;
 const BOT_STEP_MS = 3200;
 
 function shuffle(arr) {
@@ -367,6 +367,7 @@ export class GameRoom extends DurableObject {
         pollSnapshot: null,
         roundStartScores: {},
         awards: [],
+        diceData: null,
         turnDeadline: null,
         actionUnlockAt: null,
         botActionAt: null,
@@ -473,6 +474,7 @@ export class GameRoom extends DurableObject {
       allyRequest: s.allyRequest || null,
       pollSnapshot: s.pollSnapshot || null,
       awards: s.awards || [],
+      diceData: s.diceData || null,
       turnDeadline: s.turnDeadline,
       actionUnlockAt: s.actionUnlockAt || null,
       serverNow: Date.now(),
@@ -675,9 +677,76 @@ export class GameRoom extends DurableObject {
     return true;
   }
 
+  rollTurnOrderWithTieBreakers(players) {
+    // Her oyuncu 2 zar (2-12) atar; eşitlik ihtimali çok düşüktür! Eşitlikte sadece eşit kalanlar tekrar 2 zar atar.
+    const rounds = [];
+    const rollOne = () => 1 + Math.floor(Math.random() * 6);
+
+    function resolveGroup(group, depth) {
+      if (group.length <= 1) return group;
+      if (depth > 8) return shuffle(group);
+      const rIdx = depth;
+      if (!rounds[rIdx]) rounds[rIdx] = { round: rIdx + 1, isTieBreak: rIdx > 0, rolls: [] };
+
+      const entries = group.map((p) => {
+        const d1 = rollOne();
+        const d2 = rollOne();
+        return { p, d1, d2, val: d1 + d2 };
+      });
+      entries.forEach((e) => {
+        rounds[rIdx].rolls.push({
+          id: e.p.id,
+          name: e.p.name,
+          avatar: e.p.avatar || null,
+          isBot: !!e.p.isBot,
+          d1: e.d1,
+          d2: e.d2,
+          val: e.val,
+        });
+      });
+
+      const buckets = {};
+      entries.forEach((e) => {
+        if (!buckets[e.val]) buckets[e.val] = [];
+        buckets[e.val].push(e.p);
+      });
+      const vals = Object.keys(buckets).map(Number).sort((a, b) => b - a);
+      const out = [];
+      vals.forEach((v) => {
+        if (buckets[v].length > 1) {
+          out.push(...resolveGroup(buckets[v], depth + 1));
+        } else {
+          out.push(buckets[v][0]);
+        }
+      });
+      return out;
+    }
+
+    const ordered = resolveGroup(players.slice(), 0);
+    const firstRound = rounds[0]?.rolls || [];
+    const finalOrder = ordered.map((p, idx) => {
+      const r = firstRound.find((x) => x.id === p.id);
+      return {
+        rank: idx + 1,
+        id: p.id,
+        name: p.name,
+        avatar: p.avatar || null,
+        isBot: !!p.isBot,
+        d1: r?.d1 || 0,
+        d2: r?.d2 || 0,
+        firstVal: r?.val || 0,
+      };
+    });
+
+    return { ordered, diceData: { id: uid(), rounds, finalOrder } };
+  }
+
   startGame() {
     const s = this.state;
     if (s.players.length < 2) return "En az 2 oyuncu gerekli!";
+    const { ordered, diceData } = this.rollTurnOrderWithTieBreakers(s.players);
+    s.players = ordered;
+    s.diceData = diceData;
     const leaders = shuffle(LEADERS);
     const n = s.players.length;
     const startPts = 15;
@@ -724,6 +793,7 @@ export class GameRoom extends DurableObject {
       p.muhalefetUsed = false;
     });
 
+    this.addLog(`🎲 Zar sırası belirlendi! İlk başlayan: ${s.players[0].name} (kurucu değil, en yüksek zar!)`);
     this.addLog(`🚀 Seçim başladı! (${n} oyuncu, Hedef: ${s.targetPts} Oy, herkes torbadan 1 Joker çekti!)`);
     s.players.forEach((p) => { s.roundStartScores[p.id] = p.score; });
     this.openNewGundem();
