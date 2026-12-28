@@ -70,13 +70,13 @@ const VAATLER = [
   { id: 'taseron', title: 'Herkese Kadro Müjdesi', ico: '🪪', badge: '+5 OY', pts: 5, eff: 'Büyük alkış: +5 Oy.' },
   { id: 'eyt', title: 'Sürpriz Erken Emeklilik', ico: '🧓', badge: '+7 OY', pts: 7, eff: 'Tarihi vaat! +7 Oy al, sonraki tur -2 Oy.', debtNext: 2 },
   { id: 'dogalgaz_bulduk', title: 'Denizde Gaz Bulduk!', ico: '🔥', badge: '+5 OY', pts: 5, eff: 'Fatura müjdesi: +5 Oy!' },
-  { id: 'stadyum', title: 'Her İlçeye Süper Stadyum', ico: '🏟️', badge: '+4 OY', pts: 4, eff: 'Tribünler coştu: +4 Oy.', tag: 'proje' },
+  { id: 'stadyum', title: 'Her İlçeye Kapalı Yüzme Havuzu', ico: '🏊', badge: '+4 OY', pts: 4, eff: 'Yaz-kış spor keyfi: +4 Oy.', tag: 'proje' },
   { id: 'kres', title: 'Ücretsiz Kreş & Ulaşım', ico: '🧸', badge: '+4 OY', pts: 4, eff: 'Ailelerden güçlü destek: +4 Oy.' },
   { id: 'atama', title: '100 Bin Öğretmen Ataması', ico: '📚', badge: '+5 OY', pts: 5, eff: 'Eğitim camiası seninle: +5 Oy.' },
   { id: 'otoban', title: 'Tünel & Otoban Açılışı', ico: '🛣️', badge: '+4 ÇAL', pts: 4, eff: '+4 Oy ve sıradaki rakipten 1 Oy çek!', stealNext: 1, tag: 'proje' },
   // Yeni 10 Komik Vaat Kartı
   { id: 'pazartesi_iptal', title: 'Pazartesi Sendromuna Son', ico: '📅', badge: '+5 OY', pts: 5, eff: 'Hafta salıdan başlıyor! Çalışanlardan +5 Oy.' },
-  { id: 'baklava', title: 'Bayramda Bedava Baklava', ico: '🍯', badge: '+4 OY', pts: 4, eff: 'Şerbet gibi vaat: +4 Oy!' },
+  { id: 'baklava', title: 'Bayramda Ücretsiz Ulaşım', ico: '🚌', badge: '+4 OY', pts: 4, eff: 'Otobüs-metro 4 gün bedava: +4 Oy!' },
   { id: 'yaz_tatili', title: 'Okula 5 Ay Yaz Tatili', ico: '🏖️', badge: '+5 OY', pts: 5, eff: 'Öğrenciler sokakta bayram etti: +5 Oy!' },
   { id: 'mangal_alani', title: 'Her Balkona Mangal İzni', ico: '🍖', badge: '+4 OY', pts: 4, eff: 'Komşular kokuyu aldı, oy verdi: +4 Oy!' },
   { id: 'kasko_indirim', title: 'MTV & Kasko Affı', ico: '🚘', badge: '+5 OY', pts: 5, eff: 'Araç sahipleri kornaya bastı: +5 Oy!' },
@@ -87,20 +87,20 @@ const VAATLER = [
   { id: 'park_yeri', title: 'Her Eve 2 Otopark', ico: '🅿️', badge: '+4 OY', pts: 4, eff: 'Dörtlü yakmaya son: +4 Oy!', tag: 'proje' },
   // Yeni 20 Komik Vaat Kartı (v1.0.18 — Toplam 60 Vaat!)
   { id: 'dugun_altin', title: 'Düğünde Devlet Çeyreği', ico: '🪙', badge: '+5 OY', pts: 5, eff: 'Nikah şahidi biziz, çeyrek bizden: +5 Oy!' },
-  { id: 'komsu_gurultu', title: 'Matkap Saatleri Yasası', ico: '🔨', badge: '+3 OY', pts: 3, eff: 'Pazar sabahı 09:00 matkabına yasak: +3 Oy!' },
-  { id: 'cay_saati', title: 'Zorunlu 15:00 Çay Molası', ico: '🫖', badge: '+4 OY', pts: 4, eff: 'Tüm ofislerde ince belli zorunlu: +4 Oy!' },
+  { id: 'komsu_gurultu', title: 'Apartman Aidatına Tavan Fiyat', ico: '🏢', badge: '+4 OY', pts: 4, eff: 'Yönetici sürprizine son: +4 Oy!' },
+  { id: 'cay_saati', title: 'Öğle Arasını 2 Saat Yaptık', ico: '⏰', badge: '+4 OY', pts: 4, eff: 'Çalışanlardan tam destek: +4 Oy!' },
   { id: 'kargo_geldi', title: 'Evde Yoktunuz Cezası', ico: '📦', badge: '+4 OY', pts: 4, eff: 'Kargocu kapıyı çalmak zorunda: +4 Oy!' },
-  { id: 'bedava_lahmacun', title: 'Cuma Günü Lahmacun', ico: '🫓', badge: '+4 OY', pts: 4, eff: 'Acılı mı acısız mı? +4 Oy!' },
+  { id: 'bedava_lahmacun', title: 'Esnaf Lokantasında Yarı Fiyat', ico: '🍲', badge: '+4 OY', pts: 4, eff: 'Öğle yemeği derdi bitti: +4 Oy!' },
   { id: 'wifi_metro', title: 'Asansörde Çeken İnternet', ico: '📡', badge: '+3 +KART', pts: 3, eff: '+3 Oy al ve 1 Vaat kartı çek.', drawVaat: 1, tag: 'proje' },
   { id: 'berber_zam', title: 'Berber Tıraşı Sabit Fiyat', ico: '💈', badge: '+3 OY', pts: 3, eff: 'Sakal + ense dahil tek fiyat: +3 Oy!' },
-  { id: 'avm_klima', title: 'Her Sokağa Açık Klima', ico: '❄️', badge: '+5 OY', pts: 5, eff: 'Temmuz sıcağına kesin çözüm: +5 Oy!', tag: 'proje' },
+  { id: 'avm_klima', title: 'Her Meydana Serinleme Tüneli', ico: '🌬️', badge: '+5 OY', pts: 5, eff: 'Temmuz sıcağına kesin çözüm: +5 Oy!', tag: 'proje' },
   { id: 'sinav_iptal', title: 'Bütünlemeler Kolay Olsun', ico: '📝', badge: '+4 OY', pts: 4, eff: 'Çan eğrisi aşağı çekildi: +4 Oy!' },
-  { id: 'kahvalti_paketi', title: 'Pazar Serpme Kahvaltı', ico: '🧀', badge: '+3 OY', pts: 3, eff: 'Reçeller ücretsiz yenileniyor: +3 Oy!' },
+  { id: 'kahvalti_paketi', title: 'Yeni Evliye Çeyiz Desteği', ico: '💍', badge: '+4 OY', pts: 4, eff: 'Düğün masraflarına nefes: +4 Oy!' },
   { id: 'klima_kumanda', title: 'Ofis Klima Barış Yasası', ico: '🌡️', badge: '+3 OY', pts: 3, eff: '23 derecede uzlaşma sağlandı: +3 Oy!' },
   { id: 'sokak_kedi', title: 'Her Köşeye Kedi Evi', ico: '🐱', badge: '+4 +KART', pts: 4, eff: '+4 Oy ve 1 Kulis kartı çek.', drawKulis: 1 },
   { id: 'elektrik_fatura', title: 'Kışın Kombi Desteği', ico: '🔥', badge: '+5 OY', pts: 5, eff: '21 dereceden aşağı yok: +5 Oy!' },
   { id: 'tatil_koprusu', title: '3 Günlük Hafta Sonu', ico: '🗓️', badge: '+6 OY', pts: 6, eff: 'Büyük vaat! +6 Oy al, sonraki tur -2 Oy.', debtNext: 2 },
-  { id: 'dolmus_para', title: 'Dolmuşta Para Üstü App', ico: '🪙', badge: '+3 OY', pts: 3, eff: 'Arkalardan uzatmaya son: +3 Oy!', tag: 'proje' },
+  { id: 'dolmus_para', title: 'Akıllı Dolmuş & Kart Sistemi', ico: '🚐', badge: '+3 OY', pts: 3, eff: 'Bozuk para derdine son: +3 Oy!', tag: 'proje' },
   { id: 'kantin_tost', title: 'Kantinde Ucuz Tost & Ayran', ico: '🥪', badge: '+4 OY', pts: 4, eff: 'Köpüklü ayran garanti: +4 Oy!' },
   { id: 'gece_metro', title: '7/24 Gece Metrosu', ico: '🌙', badge: '+5 OY', pts: 5, eff: 'Son metroyu kaçırmaya son: +5 Oy!', tag: 'proje' },
   { id: 'eski_borc', title: 'KYK Faizine Silgi', ico: '🧽', badge: '+5 OY', pts: 5, eff: 'Mezunların yüzü güldü: +5 Oy!' },
@@ -217,10 +217,16 @@ const ROUND_LOCK_MS = 4200;
 const INTRO_LOCK_MS = 19000;
 const BOT_STEP_MS = 3200;
 
+function randInt(max) {
+  const buf = new Uint32Array(1);
+  crypto.getRandomValues(buf);
+  return buf[0] % max;
+}
+
 function shuffle(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = randInt(i + 1);
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
@@ -233,6 +239,13 @@ function uid() {
 function makeDeck(template, type) {
   const cards = [];
   template.forEach((c) => cards.push({ ...c, type, uid: uid() }));
+  // Kulis destesinde bloklama/tepki kartlarını dengeli artır (her oyunda aksiyon olsun!)
+  if (type === 'kulis') {
+    const cancel = template.find((c) => c.id === 'sondakika');
+    const reflect = template.find((c) => c.id === 'musahit');
+    if (cancel) { cards.push({ ...cancel, type, uid: uid() }, { ...cancel, type, uid: uid() }); }
+    if (reflect) { cards.push({ ...reflect, type, uid: uid() }); }
+  }
   return shuffle(cards);
 }
 
@@ -264,7 +277,24 @@ export class GameRoom extends DurableObject {
 
   async scheduleNextAlarm() {
     const s = this.state;
-    if (!s || s.phase !== "playing" || s.pendingReaction) {
+    if (!s) return;
+
+    // --- İNTERAKTİF ZAR ATMA AŞAMASI ---
+    if (s.phase === "dice" && s.diceState) {
+      const pendingPlayers = (s.diceState.pendingIds || [])
+        .map((id) => s.players.find((p) => p.id === id))
+        .filter(Boolean);
+      if (pendingPlayers.length === 0) {
+        await this.ctx.storage.deleteAlarm();
+        return;
+      }
+      const hasPendingBot = pendingPlayers.some((p) => p.isBot);
+      const when = hasPendingBot ? Date.now() + 1800 : (s.diceState.deadline || Date.now() + 20000);
+      await this.ctx.storage.setAlarm(when);
+      return;
+    }
+
+    if (s.phase !== "playing" || s.pendingReaction) {
       if (s) {
         s.turnDeadline = null;
         s.botActionAt = null;
@@ -291,7 +321,32 @@ export class GameRoom extends DurableObject {
 
   async alarm() {
     const s = this.state;
-    if (!s || s.phase !== "playing" || s.pendingReaction) return;
+    if (!s) return;
+
+    // --- İNTERAKTİF ZAR ATMA: BOT & ZAMAN AŞIMI ---
+    if (s.phase === "dice" && s.diceState) {
+      const pendingIds = s.diceState.pendingIds || [];
+      const pendingBot = pendingIds.map((id) => s.players.find((p) => p.id === id)).find((p) => p && p.isBot);
+      if (pendingBot) {
+        this.recordDiceRoll(pendingBot.id);
+        await this.scheduleNextAlarm();
+        this.save();
+        this.broadcast();
+        return;
+      }
+      // Süre dolduysa kalan oyunculara otomatik zar at
+      if (s.diceState.deadline && Date.now() + 100 >= s.diceState.deadline) {
+        [...pendingIds].forEach((id) => this.recordDiceRoll(id));
+        await this.scheduleNextAlarm();
+        this.save();
+        this.broadcast();
+        return;
+      }
+      await this.scheduleNextAlarm();
+      return;
+    }
+
+    if (s.phase !== "playing" || s.pendingReaction) return;
     const cur = s.players[s.currentIdx];
     if (!cur) return;
 
@@ -475,6 +530,7 @@ export class GameRoom extends DurableObject {
       pollSnapshot: s.pollSnapshot || null,
       awards: s.awards || [],
       diceData: s.diceData || null,
+      diceState: s.diceState || null,
       turnDeadline: s.turnDeadline,
       actionUnlockAt: s.actionUnlockAt || null,
       serverNow: Date.now(),
@@ -591,7 +647,13 @@ export class GameRoom extends DurableObject {
   drawCard(type) {
     const key = type === 'vaat' ? 'vaatDeck' : 'kulisDeck';
     if (this.state[key].length === 0) {
-      this.state[key] = makeDeck(type === 'vaat' ? VAATLER : KULISLER, type);
+      const template = type === 'vaat' ? VAATLER : KULISLER;
+      const inHands = new Set();
+      this.state.players.forEach((p) => p.hand.forEach((c) => { if (c.type === type) inHands.add(c.id); }));
+      let fresh = makeDeck(template, type);
+      const nonHeld = fresh.filter((c) => !inHands.has(c.id));
+      if (nonHeld.length >= 10) fresh = nonHeld;
+      this.state[key] = fresh;
       this.addLog(`🔄 ${type === 'vaat' ? 'Vaat' : 'Kulis'} destesi yeniden karıştırıldı.`);
     }
     return this.state[key].pop();
@@ -677,76 +739,95 @@ export class GameRoom extends DurableObject {
     return true;
   }
 
-  rollTurnOrderWithTieBreakers(players) {
-    // Her oyuncu 2 zar (2-12) atar; eşitlik ihtimali çok düşüktür! Eşitlikte sadece eşit kalanlar tekrar 2 zar atar.
-    const rounds = [];
-    const rollOne = () => 1 + Math.floor(Math.random() * 6);
+  initInteractiveDice() {
+    const s = this.state;
+    const allIds = s.players.map((p) => p.id);
+    s.diceState = {
+      id: uid(),
+      round: 1,
+      isTieBreak: false,
+      groupOrder: [allIds], // Sıralama grupları (eşitlik olanlar kendi alt grubunda kalır!)
+      pendingIds: [...allIds],
+      rolls: {}, // { playerId: { d1, d2, val } }
+      deadline: Date.now() + 25000,
+    };
+    s.diceData = null;
+    s.phase = "dice";
+    this.addLog('🎲 Sıra belirleme zarı başladı! Ekrana dokunup 2 zarını at!');
+  }
 
-    function resolveGroup(group, depth) {
-      if (group.length <= 1) return group;
-      if (depth > 8) return shuffle(group);
-      const rIdx = depth;
-      if (!rounds[rIdx]) rounds[rIdx] = { round: rIdx + 1, isTieBreak: rIdx > 0, rolls: [] };
+  recordDiceRoll(playerId) {
+    const s = this.state;
+    const ds = s.diceState;
+    if (!ds || s.phase !== "dice") return false;
+    if (!ds.pendingIds.includes(playerId)) return false;
 
-      const entries = group.map((p) => {
-        const d1 = rollOne();
-        const d2 = rollOne();
-        return { p, d1, d2, val: d1 + d2 };
-      });
-      entries.forEach((e) => {
-        rounds[rIdx].rolls.push({
-          id: e.p.id,
-          name: e.p.name,
-          avatar: e.p.avatar || null,
-          isBot: !!e.p.isBot,
-          d1: e.d1,
-          d2: e.d2,
-          val: e.val,
+    const d1 = 1 + randInt(6);
+    const d2 = 1 + randInt(6);
+    const val = d1 + d2;
+    ds.rolls[playerId] = { d1, d2, val };
+    ds.pendingIds = ds.pendingIds.filter((id) => id !== playerId);
+
+    const p = s.players.find((x) => x.id === playerId);
+    if (p) this.addLog(`🎲 ${p.name} zar attı: ${d1} + ${d2} = ${val}`);
+
+    // Bu turdaki herkes zar attıysa grupları çöz!
+    if (ds.pendingIds.length === 0) {
+      const nextGroups = [];
+      const nextPending = [];
+      ds.groupOrder.forEach((grp) => {
+        if (grp.length <= 1) { nextGroups.push(grp); return; }
+        const buckets = {};
+        grp.forEach((id) => {
+          const v = ds.rolls[id]?.val || 2;
+          if (!buckets[v]) buckets[v] = [];
+          buckets[v].push(id);
+        });
+        const vals = Object.keys(buckets).map(Number).sort((a, b) => b - a);
+        vals.forEach((v) => {
+          nextGroups.push(buckets[v]);
+          if (buckets[v].length > 1) nextPending.push(...buckets[v]);
         });
       });
 
-      const buckets = {};
-      entries.forEach((e) => {
-        if (!buckets[e.val]) buckets[e.val] = [];
-        buckets[e.val].push(e.p);
-      });
-      const vals = Object.keys(buckets).map(Number).sort((a, b) => b - a);
-      const out = [];
-      vals.forEach((v) => {
-        if (buckets[v].length > 1) {
-          out.push(...resolveGroup(buckets[v], depth + 1));
-        } else {
-          out.push(buckets[v][0]);
-        }
-      });
-      return out;
-    }
+      if (nextPending.length > 0 && ds.round < 6) {
+        // Eşitlik var! Sadece eşit kalanlar tekrar 2 zar atacak!
+        ds.groupOrder = nextGroups;
+        ds.pendingIds = nextPending;
+        ds.round++;
+        ds.isTieBreak = true;
+        ds.deadline = Date.now() + 20000;
+        // Tekrar atacakların eski zarını temizle ki yeni atışlarını görelim
+        nextPending.forEach((id) => { delete ds.rolls[id]; });
+        this.addLog(`⚖️ Eşitlik oldu! Sadece eşit kalanlar tekrar 2 zar atıyor.`);
+        return true;
+      }
 
-    const ordered = resolveGroup(players.slice(), 0);
-    const firstRound = rounds[0]?.rolls || [];
-    const finalOrder = ordered.map((p, idx) => {
-      const r = firstRound.find((x) => x.id === p.id);
-      return {
-        rank: idx + 1,
-        id: p.id,
-        name: p.name,
-        avatar: p.avatar || null,
-        isBot: !!p.isBot,
-        d1: r?.d1 || 0,
-        d2: r?.d2 || 0,
-        firstVal: r?.val || 0,
+      // Tüm sıra çözüldü! Oyuncuları yeniden diz ve maçı başlat!
+      const flatIds = nextGroups.flat();
+      const ordered = flatIds.map((id) => s.players.find((p) => p.id === id)).filter(Boolean);
+      s.players = ordered;
+      s.diceData = {
+        id: ds.id,
+        finalOrder: ordered.map((pl, idx) => ({
+          rank: idx + 1,
+          id: pl.id,
+          name: pl.name,
+          avatar: pl.avatar || null,
+          isBot: !!pl.isBot,
+          d1: ds.rolls[pl.id]?.d1 || 0,
+          d2: ds.rolls[pl.id]?.d2 || 0,
+          firstVal: ds.rolls[pl.id]?.val || 0,
+        })),
       };
-    });
-
-    return { ordered, diceData: { id: uid(), rounds, finalOrder } };
+      s.diceState = null;
+      this.finishStartAfterDice();
+    }
+    return true;
   }
 
-  startGame() {
+  finishStartAfterDice() {
     const s = this.state;
-    if (s.players.length < 2) return "En az 2 oyuncu gerekli!";
-    const { ordered, diceData } = this.rollTurnOrderWithTieBreakers(s.players);
-    s.players = ordered;
-    s.diceData = diceData;
     const leaders = shuffle(LEADERS);
     const n = s.players.length;
     const startPts = 15;
@@ -764,18 +845,16 @@ export class GameRoom extends DurableObject {
     s.passed = false;
     s.winnerId = null;
     s.pendingReaction = null;
-    s.recentEvents = [];
-    s.logs = [];
-    s.gundemDeck = shuffle(GUNDEMLER);
     s.vaatDeck = makeDeck(VAATLER, 'vaat');
     s.kulisDeck = makeDeck(KULISLER, 'kulis');
+    s.gundemDeck = shuffle(GUNDEMLER);
 
     s.players.forEach((p, i) => {
       p.score = startPts;
       p.leader = leaders[i % leaders.length];
-      p.joker = JOKERS[Math.floor(Math.random() * JOKERS.length)];
+      p.joker = JOKERS[randInt(JOKERS.length)];
       p.jokerUsed = false;
-      p.mission = MISSIONS[Math.floor(Math.random() * MISSIONS.length)];
+      p.mission = MISSIONS[randInt(MISSIONS.length)];
       p.missionProg = 0;
       p.missionDone = false;
       p.stats = { sabotages: 0, blocks: 0, vaats: 0, dmgTaken: 0 };
@@ -793,15 +872,22 @@ export class GameRoom extends DurableObject {
       p.muhalefetUsed = false;
     });
 
-    this.addLog(`🎲 Zar sırası belirlendi! İlk başlayan: ${s.players[0].name} (kurucu değil, en yüksek zar!)`);
-    this.addLog(`🚀 Seçim başladı! (${n} oyuncu, Hedef: ${s.targetPts} Oy, herkes torbadan 1 Joker çekti!)`);
+    this.addLog(`🎲 Sıra belirlendi! İlk başlayan: ${s.players[0].name}!`);
+    this.addLog(`🚀 Seçim başladı! (${n} oyuncu, Hedef: ${s.targetPts} Oy)`);
     s.players.forEach((p) => { s.roundStartScores[p.id] = p.score; });
     this.openNewGundem();
-    s.actionUnlockAt = Date.now() + INTRO_LOCK_MS;
+    s.actionUnlockAt = Date.now() + 14000;
     if (!s.players[s.currentIdx]?.isBot) {
       s.players[s.currentIdx]._turnStartDone = true;
       this.onTurnStartEffects();
     }
+  }
+
+  startGame() {
+    const s = this.state;
+    if (s.players.length < 2) return "En az 2 oyuncu gerekli!";
+    s.logs = [];
+    this.initInteractiveDice();
     return null;
   }
 
@@ -1459,6 +1545,17 @@ export class GameRoom extends DurableObject {
       }
       this.save();
       this.broadcast();
+      return;
+    }
+
+    if (msg.type === "roll_dice") {
+      if (s.phase !== "dice" || !s.diceState) return;
+      const ok = this.recordDiceRoll(pid);
+      if (ok) {
+        await this.scheduleNextAlarm();
+        this.save();
+        this.broadcast();
+      }
       return;
     }
 

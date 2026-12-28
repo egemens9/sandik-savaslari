@@ -901,7 +901,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.22</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.23</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -941,18 +941,18 @@
     </div>
   </div>
 
-  <!-- ZAR ATMA SIRA BELİRLEME -->
-  <div class="dice-overlay" id="diceOverlay">
+  <!-- ZAR ATMA SIRA BELİRLEME (İNTERAKTİF — v1.0.23) -->
+  <div class="dice-overlay" id="diceOverlay" onclick="if(event.target===this) tryRollMyDice()">
     <div class="dice-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span id="diceRoundBadge" style="font-size:10.5px; font-weight:900; color:#fcd34d;">🎲 SIRA BELİRLEME ZARI</span>
-        <button class="icon-btn" onclick="closeDiceOverlay()" style="padding:3px 9px; font-size:10.5px;">Atla ▸</button>
+        <span id="diceRoundBadge" style="font-size:10.5px; font-weight:900; color:#fcd34d;">🎲 SIRA BELİRLEME ZARI (2–12)</span>
       </div>
-      <h2 id="diceTitle" style="margin:6px 0 3px 0; font-size:19px; color:#fff;">Kim İlk Başlayacak?</h2>
-      <p id="diceSub" style="margin:0; font-size:11.5px; color:#cbd5e1;">En yüksek zar atan oyuna başlar! Eşitlikte tekrar zar atılır.</p>
-      <div class="dice-grid" id="diceGrid"></div>
+      <h2 id="diceTitle" style="margin:6px 0 3px 0; font-size:19px; color:#fff;">Ekrana Dokun &amp; Zar At!</h2>
+      <p id="diceSub" style="margin:0; font-size:11.5px; color:#cbd5e1;">En yüksek 2 zar toplamını atan oyuna ilk başlar! Eşitlikte sadece eşit kalanlar tekrar atar.</p>
+      <div class="dice-grid" id="diceGrid" onclick="tryRollMyDice()"></div>
       <div id="diceOrderBox" style="display:none; background:#0f172a; border:1.5px solid #10b981; border-radius:12px; padding:8px 10px; text-align:left; font-size:11.5px; margin-bottom:10px;"></div>
-      <button class="btn-primary" id="diceNextBtn" onclick="closeDiceOverlay()" style="display:none;">🚀 Devam Et (Joker Kurası)</button>
+      <button class="btn-primary" id="diceRollBtn" onclick="tryRollMyDice()">🎲 Ekrana Dokun &amp; 2 Zar At!</button>
+      <button class="btn-primary" id="diceNextBtn" onclick="closeDiceOverlay()" style="display:none;">🚀 Devam Et</button>
     </div>
   </div>
 
@@ -1050,7 +1050,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.22</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.23</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="book-card">
@@ -1808,77 +1808,99 @@ function playTableThud() {
   playNoise(0.08, 420, 'lowpass', 0.12, 0, 1.0);
 }
 
-function showDiceOverlay(diceData, onDone) {
+function tryRollMyDice() {
+  if (!roomState || roomState.phase !== 'dice' || !roomState.diceState) return;
+  const ds = roomState.diceState;
+  if (!(ds.pendingIds || []).includes(roomState.meId)) return;
+  playSfx('bag', playPaperSlap);
+  sendWS({ type: 'roll_dice' });
+}
+
+function renderInteractiveDice(s) {
+  const ds = s.diceState;
+  if (!ds) return;
+  const ov = document.getElementById('diceOverlay');
+  const grid = document.getElementById('diceGrid');
+  const orderBox = document.getElementById('diceOrderBox');
+  const rollBtn = document.getElementById('diceRollBtn');
+  const nextBtn = document.getElementById('diceNextBtn');
+  const title = document.getElementById('diceTitle');
+  const sub = document.getElementById('diceSub');
+  const badge = document.getElementById('diceRoundBadge');
+
+  ov.classList.add('active');
+  orderBox.style.display = 'none';
+  nextBtn.style.display = 'none';
+
+  const iAmPending = (ds.pendingIds || []).includes(s.meId);
+  badge.textContent = ds.isTieBreak ? `⚖️ EŞİTLİK BOZMA (2 Zar • Tur ${ds.round})` : '🎲 SIRA BELİRLEME (2 Zar • 2–12)';
+  title.textContent = ds.isTieBreak
+    ? (iAmPending ? 'Eşitlik! Tekrar 2 Zar At!' : 'Eşit kalanlar tekrar zar atıyor...')
+    : (iAmPending ? 'Ekrana Dokun & 2 Zar At!' : 'Diğer oyuncular zar atıyor...');
+  sub.textContent = iAmPending
+    ? 'Aşağıdaki butona veya zar ekranına dokunarak kendi 2 zarını at!'
+    : 'Tüm oyuncular zar attığında sıralama otomatik belirlenecek.';
+
+  grid.innerHTML = s.players.map((p) => {
+    const r = ds.rolls?.[p.id];
+    const pending = (ds.pendingIds || []).includes(p.id);
+    const cls = pending ? 'dice-row tied' : 'dice-row winner';
+    const diceHtml = r
+      ? `<span style="display:flex; gap:3px; align-items:center; flex-shrink:0;">
+           <span class="die-face" style="width:24px; height:24px; font-size:14px;">${r.d1}</span>
+           <span class="die-face" style="width:24px; height:24px; font-size:14px;">${r.d2}</span>
+           <strong style="font-size:11px; color:#fcd34d;">=${r.val}</strong>
+         </span>`
+      : `<span style="font-size:11px; color:#fcd34d; font-weight:800;">${pending ? (p.isBot ? '🤖 Atıyor...' : '👆 Bekleniyor') : '—'}</span>`;
+    return `<div class="${cls}">
+      <span style="display:flex; align-items:center; gap:5px; min-width:0;">
+        <span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span>
+        <span style="font-size:10.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</span>
+      </span>
+      ${diceHtml}
+    </div>`;
+  }).join('');
+
+  rollBtn.style.display = 'block';
+  rollBtn.disabled = !iAmPending;
+  rollBtn.textContent = iAmPending
+    ? (ds.isTieBreak ? '⚖️ Tekrar 2 Zar At!' : '🎲 Ekrana Dokun & 2 Zar At!')
+    : '✅ Zarını Attın — Bekleniyor...';
+}
+
+function showDiceFinalSummary(diceData, onDone) {
   window._diceDoneCb = onDone || null;
   diceTimers.forEach(clearTimeout); diceTimers = [];
   const ov = document.getElementById('diceOverlay');
   const grid = document.getElementById('diceGrid');
   const orderBox = document.getElementById('diceOrderBox');
+  const rollBtn = document.getElementById('diceRollBtn');
   const nextBtn = document.getElementById('diceNextBtn');
   const title = document.getElementById('diceTitle');
   const sub = document.getElementById('diceSub');
   const badge = document.getElementById('diceRoundBadge');
-  orderBox.style.display = 'none';
-  nextBtn.style.display = 'none';
+
   ov.classList.add('active');
+  rollBtn.style.display = 'none';
+  grid.innerHTML = '';
+  const ord = diceData?.finalOrder || [];
+  badge.textContent = '🎲 ZAR SIRALAMASI TAMAM';
+  title.textContent = `🏆 İlk Başlayan: ${ord[0]?.name || ''}!`;
+  sub.textContent = 'Oyun bu zar sırasına göre başlayacak:';
+  orderBox.innerHTML = ord.map(o =>
+    `<div style="display:flex; justify-content:space-between; padding:4px 5px; border-bottom:1px solid #1e293b;">
+      <span><strong>#${o.rank}</strong> ${o.isBot ? '🤖' : '👤'} ${o.name}</span>
+      <span style="color:#fcd34d;">🎲 ${o.d1}+${o.d2}=${o.firstVal}</span>
+    </div>`
+  ).join('');
+  orderBox.style.display = 'block';
+  nextBtn.style.display = 'block';
+  playSfx('cheer', playCrowdCheer);
+  diceTimers.push(setTimeout(() => closeDiceOverlay(), 3200));
+}
 
-  const rounds = diceData?.rounds || [];
-  let delay = 0;
-  rounds.forEach((r, idx) => {
-    diceTimers.push(setTimeout(() => {
-      badge.textContent = r.isTieBreak ? `⚖️ EŞİTLİK BOZMA (2 Zar • Tur ${r.round})` : '🎲 2 ZAR ATIŞI (2–12)';
-      title.textContent = r.isTieBreak ? 'Eşitlik! Tekrar 2 Zar Atılıyor!' : 'Çift Zarlar Atılıyor...';
-      sub.textContent = r.isTieBreak ? 'Sadece eşit atan oyuncular tekrar 2 zar atıyor!' : '2 zarın toplamı en yüksek olan ilk başlar!';
-      grid.innerHTML = r.rolls.map((rl) =>
-        `<div class="dice-row${r.isTieBreak ? ' tied' : ''}" data-did="${rl.id}">
-          <span style="display:flex; align-items:center; gap:5px; min-width:0;"><span class="avatar-circle xs">${renderAvatarInner(rl.avatar, rl.isBot ? '🤖' : '👤')}</span><span style="font-size:10.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${rl.name}</span></span>
-          <span style="display:flex; gap:3px; align-items:center; flex-shrink:0;">
-            <span class="die-face rolling" style="width:24px; height:24px; font-size:14px;" data-d="1">🎲</span>
-            <span class="die-face rolling" style="width:24px; height:24px; font-size:14px;" data-d="2">🎲</span>
-            <strong data-sum style="font-size:11px; color:#fcd34d; min-width:18px;"></strong>
-          </span>
-        </div>`
-      ).join('');
-      playSfx('bag', playPaperSlap);
-
-      // Zarlar 1.1 sn sonra gerçek sonuca kilitlenir!
-      diceTimers.push(setTimeout(() => {
-        const counts = {};
-        r.rolls.forEach(rl => { counts[rl.val] = (counts[rl.val] || 0) + 1; });
-        r.rolls.forEach(rl => {
-          const row = grid.querySelector(`[data-did="${rl.id}"]`);
-          if (!row) return;
-          const d1El = row.querySelector('[data-d="1"]');
-          const d2El = row.querySelector('[data-d="2"]');
-          const sumEl = row.querySelector('[data-sum]');
-          if (d1El) { d1El.classList.remove('rolling'); d1El.textContent = String(rl.d1 || ''); }
-          if (d2El) { d2El.classList.remove('rolling'); d2El.textContent = String(rl.d2 || ''); }
-          if (sumEl) sumEl.textContent = `=${rl.val}`;
-          if (counts[rl.val] > 1) row.classList.add('tied');
-        });
-        playTableThud();
-      }, 1150));
-    }, delay));
-    delay += 2650;
-  });
-
-  // Final sıralaması
-  diceTimers.push(setTimeout(() => {
-    const ord = diceData?.finalOrder || [];
-    title.textContent = `🏆 İlk Başlayan: ${ord[0]?.name || ''}!`;
-    sub.textContent = 'Zar sıralamasına göre oyun düzeni belirlendi:';
-    orderBox.innerHTML = ord.map(o =>
-      `<div style="display:flex; justify-content:space-between; padding:3px 4px; border-bottom:1px solid #1e293b;">
-        <span><strong>#${o.rank}</strong> ${o.isBot ? '🤖' : '👤'} ${o.name}</span>
-        <span style="color:#fcd34d;">🎲 ${o.d1}+${o.d2}=${o.firstVal}</span>
-      </div>`
-    ).join('');
-    orderBox.style.display = 'block';
-    nextBtn.style.display = 'block';
-    playSfx('cheer', playCrowdCheer);
-  }, delay));
-
-  diceTimers.push(setTimeout(() => closeDiceOverlay(), delay + 3600));
+function showDiceOverlay(diceData, onDone) {
+  showDiceFinalSummary(diceData, onDone);
 }
 
 function closeDiceOverlay() {
@@ -2269,7 +2291,15 @@ function render() {
     processEventQueue();
   }
 
+  if (s.phase === 'dice') {
+    stopTurnTimerUI();
+    showScreen('screenLobby');
+    renderInteractiveDice(s);
+    return;
+  }
+
   if (s.phase === 'lobby') {
+    closeDiceOverlay();
     stopTurnTimerUI();
     showScreen('screenLobby');
     document.getElementById('lobbyCode').textContent = s.code;
