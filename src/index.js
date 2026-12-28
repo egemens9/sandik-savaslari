@@ -85,6 +85,27 @@ const VAATLER = [
   { id: 'metrobus', title: 'Metrobüs Koltuk Garantisi', ico: '🚌', badge: '+5 OY', pts: 5, eff: 'Ayakta gitmeye son: +5 Oy!', tag: 'proje' },
   { id: 'dron_kargo', title: 'Drone ile Sıcak Börek', ico: '🚁', badge: '+4 +KART', pts: 4, eff: '+4 Oy ve 1 Vaat kartı daha çek.', drawVaat: 1, tag: 'proje' },
   { id: 'park_yeri', title: 'Her Eve 2 Otopark', ico: '🅿️', badge: '+4 OY', pts: 4, eff: 'Dörtlü yakmaya son: +4 Oy!', tag: 'proje' },
+  // Yeni 20 Komik Vaat Kartı (v1.0.18 — Toplam 60 Vaat!)
+  { id: 'dugun_altin', title: 'Düğünde Devlet Çeyreği', ico: '🪙', badge: '+5 OY', pts: 5, eff: 'Nikah şahidi biziz, çeyrek bizden: +5 Oy!' },
+  { id: 'komsu_gurultu', title: 'Matkap Saatleri Yasası', ico: '🔨', badge: '+3 OY', pts: 3, eff: 'Pazar sabahı 09:00 matkabına yasak: +3 Oy!' },
+  { id: 'cay_saati', title: 'Zorunlu 15:00 Çay Molası', ico: '🫖', badge: '+4 OY', pts: 4, eff: 'Tüm ofislerde ince belli zorunlu: +4 Oy!' },
+  { id: 'kargo_geldi', title: 'Evde Yoktunuz Cezası', ico: '📦', badge: '+4 OY', pts: 4, eff: 'Kargocu kapıyı çalmak zorunda: +4 Oy!' },
+  { id: 'bedava_lahmacun', title: 'Cuma Günü Lahmacun', ico: '🫓', badge: '+4 OY', pts: 4, eff: 'Acılı mı acısız mı? +4 Oy!' },
+  { id: 'wifi_metro', title: 'Asansörde Çeken İnternet', ico: '📡', badge: '+3 +KART', pts: 3, eff: '+3 Oy al ve 1 Vaat kartı çek.', drawVaat: 1, tag: 'proje' },
+  { id: 'berber_zam', title: 'Berber Tıraşı Sabit Fiyat', ico: '💈', badge: '+3 OY', pts: 3, eff: 'Sakal + ense dahil tek fiyat: +3 Oy!' },
+  { id: 'avm_klima', title: 'Her Sokağa Açık Klima', ico: '❄️', badge: '+5 OY', pts: 5, eff: 'Temmuz sıcağına kesin çözüm: +5 Oy!', tag: 'proje' },
+  { id: 'sinav_iptal', title: 'Bütünlemeler Kolay Olsun', ico: '📝', badge: '+4 OY', pts: 4, eff: 'Çan eğrisi aşağı çekildi: +4 Oy!' },
+  { id: 'kahvalti_paketi', title: 'Pazar Serpme Kahvaltı', ico: '🧀', badge: '+3 OY', pts: 3, eff: 'Reçeller ücretsiz yenileniyor: +3 Oy!' },
+  { id: 'klima_kumanda', title: 'Ofis Klima Barış Yasası', ico: '🌡️', badge: '+3 OY', pts: 3, eff: '23 derecede uzlaşma sağlandı: +3 Oy!' },
+  { id: 'sokak_kedi', title: 'Her Köşeye Kedi Evi', ico: '🐱', badge: '+4 +KART', pts: 4, eff: '+4 Oy ve 1 Kulis kartı çek.', drawKulis: 1 },
+  { id: 'elektrik_fatura', title: 'Kışın Kombi Desteği', ico: '🔥', badge: '+5 OY', pts: 5, eff: '21 dereceden aşağı yok: +5 Oy!' },
+  { id: 'tatil_koprusu', title: '3 Günlük Hafta Sonu', ico: '🗓️', badge: '+6 OY', pts: 6, eff: 'Büyük vaat! +6 Oy al, sonraki tur -2 Oy.', debtNext: 2 },
+  { id: 'dolmus_para', title: 'Dolmuşta Para Üstü App', ico: '🪙', badge: '+3 OY', pts: 3, eff: 'Arkalardan uzatmaya son: +3 Oy!', tag: 'proje' },
+  { id: 'kantin_tost', title: 'Kantinde Ucuz Tost & Ayran', ico: '🥪', badge: '+4 OY', pts: 4, eff: 'Köpüklü ayran garanti: +4 Oy!' },
+  { id: 'gece_metro', title: '7/24 Gece Metrosu', ico: '🌙', badge: '+5 OY', pts: 5, eff: 'Son metroyu kaçırmaya son: +5 Oy!', tag: 'proje' },
+  { id: 'eski_borc', title: 'KYK Faizine Silgi', ico: '🧽', badge: '+5 OY', pts: 5, eff: 'Mezunların yüzü güldü: +5 Oy!' },
+  { id: 'halisaha', title: 'Her Mahalleye Halısaha', ico: '⚽', badge: '+4 OY', pts: 4, eff: 'Kaleci de bizden: +4 Oy!', tag: 'proje' },
+  { id: 'komsuluk_yasa', title: 'Ücretsiz Aşure Günü', ico: '🥣', badge: '+3 ÇAL', pts: 3, eff: '+3 Oy ve sıradaki rakipten 1 Oy çek!', stealNext: 1 },
 ];
 
 const KULISLER = [
@@ -131,6 +152,27 @@ const KULISLER = [
   { id: 'yeni_logo', title: 'Logo Değiştirdik', ico: '🎨', badge: '+2 OY', kind: 'self_boost', amt: 2, eff: 'Yeni imaj tuttu: +2 Oy!' },
   { id: 'eski_video', title: '2009 Röportajı Hortladı', ico: '📼', badge: '-4 OY', kind: 'target_dmg', dmg: 4, social: true, eff: 'Kendi sözleriyle vuruldu: -4 Oy.' },
   { id: 'anket_cicek', title: 'Sokak Röportajı Şoku', ico: '🎤', badge: '2 OY ÇAL', kind: 'target_steal_pts', amt: 2, eff: 'Hedeften 2 Oy çekip kendine al!' },
+  // Yeni 20 Komik Kulis / Sabotaj Kartı (v1.0.18 — Toplam 60 Kulis!)
+  { id: 'ses_ekosu', title: 'Zoom’da Ses Açık Kaldı', ico: '💻', badge: '-3 OY', kind: 'target_dmg', dmg: 3, social: true, eff: '“Hocam sesiniz geliyor mu?” gafı: -3 Oy!' },
+  { id: 'otobus_kacti', title: 'Miting Otobüsü Yanlış İl', ico: '🧭', badge: '-4 OY', kind: 'target_dmg', dmg: 4, eff: 'Navigasyon şaşırdı! Hedef -4 Oy.' },
+  { id: 'mikrofon_dustu', title: 'Kürsü Mikrofonu Düştü', ico: '🎤', badge: '-2 OY', kind: 'target_dmg', dmg: 2, eff: 'Canlı yayında çınlama: Hedef -2 Oy.' },
+  { id: 'yanlis_slayt', title: 'Yanlış Sunum Açıldı!', ico: '📊', badge: '-3 OY', kind: 'target_dmg', dmg: 3, eff: 'Ekranda tatil fotoları çıktı: -3 Oy!' },
+  { id: 'bot_takipci', title: 'Sahte Takipçi İfşası', ico: '🤖', badge: 'LİDER -3', kind: 'top_dmg_3', social: true, eff: 'Liderin takipçileri bot çıktı: -3 Oy!' },
+  { id: 'kapi_kilit', title: 'Balkon Kapısı Kilitlendi', ico: '🔐', badge: 'ENGEL', kind: 'target_ban_vaat', eff: 'Hedef sonraki tur Vaat oynayamaz!' },
+  { id: 'stajyer_tweet', title: 'Stajyer Yanlış Hesap', ico: '😅', badge: '-4 OY', kind: 'target_dmg', dmg: 4, social: true, eff: '“Hesabımız hacklendi” bahanesi: -4 Oy.' },
+  { id: 'bozuk_klima', title: 'Stüdyoda Klima Bozuldu', ico: '🥵', badge: '-2 OY', kind: 'target_dmg', dmg: 2, eff: 'Alnında terler aktı: Hedef -2 Oy.' },
+  { id: 'cay_seker', title: 'Şekersiz Çay Krizi', ico: '🍵', badge: 'HEPSİ -1', kind: 'all_others_dmg', dmg: 1, eff: 'Stres arttı! Diğer herkes -1 Oy.' },
+  { id: 'sira_kavgasi', title: 'Protokol Koltuğu Krizi', ico: '🪑', badge: 'KAOS', kind: 'top2_dmg', eff: 'İlk sıradaki iki lider -2 Oy kaybetti!' },
+  { id: 'yazi_tura_gaf', title: 'Canlıda Dil Sürçmesi', ico: '👅', badge: '-3 OY', kind: 'target_dmg', dmg: 3, eff: 'Caps oldu, 2 milyon izlendi: -3 Oy.' },
+  { id: 'korsan_yayin', title: 'Yayın Kesildi Reklama', ico: '📺', badge: 'ENGEL', kind: 'target_ban_kulis', eff: 'Hedef sonraki tur Kulis oynayamaz!' },
+  { id: 'bos_sandik', title: 'Mitingde 12 Kişi Vardı', ico: '🪑', badge: '-4 OY', kind: 'target_dmg', dmg: 4, eff: 'Kuş bakışı yakalandı: -4 Oy!' },
+  { id: 'tost_krizi', title: 'Kuliste Tost Kavgası', ico: '🥪', badge: 'ÇAL', kind: 'target_steal_card', eff: 'Karışıklıkta hedeften 1 kart çal!' },
+  { id: 'gizli_kayit', title: 'Asansör Kaydı Sızdı', ico: '🛗', badge: '3 OY ÇAL', kind: 'target_steal_pts', amt: 3, eff: 'Hedeften 3 Oy kendine çek!' },
+  { id: 'fiyat_etiket', title: 'Market Fişi Viral Oldu', ico: '🧾', badge: 'LİDER -3', kind: 'top_dmg_3', eff: 'Ekonomi soruldu, lider -3 Oy!' },
+  { id: 'sahte_anket', title: 'Kendi Kendine Birinci', ico: '📈', badge: '+2 OY', kind: 'self_boost', amt: 2, eff: '“Bizim ankette öndeyiz”: +2 Oy!' },
+  { id: 'uzak_komsu', title: 'Akraba Açıklaması Şoku', ico: '🧓', badge: '-3 OY', kind: 'target_dmg', dmg: 3, eff: 'Amcası canlıya bağlandı: -3 Oy!' },
+  { id: 'logo_calinti', title: 'Slogan Çalıntı Çıktı', ico: '©️', badge: '-3 OY', kind: 'target_dmg', dmg: 3, eff: '2012 afişiyle aynıymış: -3 Oy!' },
+  { id: 'surpriz_destek', title: 'Ünlü Berber Destekledi', ico: '✂️', badge: '+2 +KART', kind: 'self_boost_draw', amt: 2, eff: '+2 Oy ve 1 ekstra Vaat çek!' },
 ];
 
 const GUNDEMLER = [
@@ -156,6 +198,17 @@ const GUNDEMLER = [
   { id: 'influencer', title: 'Ünlü Yorumcu Paylaştı', ico: '🌟', eff: 'En düşük oylu oyuncu viral oldu: +4 Oy!', type: 'underdog' },
   { id: 'simit_zam', title: 'Simite Zam Geldi!', ico: '🥯', eff: 'Kahvaltı krizi! Herkes -2 Oy (Teknokrat -1).', type: 'fuel_loss' },
   { id: 'kisa_secim', title: 'Anket Patlaması!', ico: '📊', eff: 'Herkes heyecandan 1 ekstra Kulis kartı çekti!', type: 'free_kulis' },
+  // Yeni 10 Komik Gündem Kartı (v1.0.18 — Toplam 30 Gündem!)
+  { id: 'cay_zam', title: 'Çay Bardağına Zam!', ico: '🫖', eff: 'Kahvehaneler karıştı! Herkes -2 Oy (Teknokrat -1).', type: 'fuel_loss' },
+  { id: 'dolu_yagdi', title: 'Arabaları Halıyla Örttük', ico: '🧊', eff: 'Dolu uyarısı! Herkes 1 kartı yanındakine devreder.', type: 'blackout' },
+  { id: 'avrupa_mac', title: 'Milli Maç Galibiyeti!', ico: '🇹🇷', eff: 'Herkes sokakta kutluyor: Tüm oyuncular +1 Oy!', type: 'all_plus_1' },
+  { id: 'yeni_meme', title: 'Viral Dans Videosu!', ico: '🕺', eff: 'En düşük oylu oyuncu bir anda trend oldu: +4 Oy!', type: 'underdog' },
+  { id: 'sıcak_hava', title: 'Asfalt Eridi!', ico: '☀️', eff: 'Kimse mitinge çıkmıyor! Vaat kartları yarı puan.', type: 'half_vaat' },
+  { id: 'youtube_yayin', title: '3 Saatlik YouTube Yayını', ico: '▶️', eff: 'Rastgele bir aday harika konuştu: +4 Oy!', type: 'tv' },
+  { id: 'internet_yavas', title: 'Kablo Koptu, Ağ Yavaş!', ico: '🐢', eff: 'Sosyal medya ve Tweet kartları bu tur çalışmaz.', type: 'no_social' },
+  { id: 'sepet_indirim', title: 'Büyük Zincir İndirimi!', ico: '🛒', eff: 'Herkes +2 Oy! En gerideki +5 Oy alır.', type: 'boom' },
+  { id: 'karar_gece', title: 'Sabah Karar Değişti', ico: '🌅', eff: 'Herkes desteden 1 ekstra Vaat kartı çekti!', type: 'free_vaat' },
+  { id: 'final_duello', title: 'Seçim Yasağına 2 Saat!', ico: '⏳', eff: 'Bu tur Kulis yasak! Sadece Vaat oynanabilir.', type: 'no_kulis' },
 ];
 
 const TURN_MS = 30000;

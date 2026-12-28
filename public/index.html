@@ -781,13 +781,82 @@
   .hand-grid.compact-6 .card-info-btn { width: 18px; height: 18px; font-size: 9.5px; line-height: 16px; bottom: 21px; right: 3px; }
   .hand-grid.compact-6 .card-badge-tip { font-size: 7.2px; padding: 1px 5px; }
   .turn-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+
+  /* TEMA SEÇİCİ: GÜNDÜZ & RETRO TV (v1.0.19) */
+  body[data-theme="light"] {
+    --bg: #f1f5f9;
+    --bg-card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    background: #f1f5f9; color: #0f172a;
+  }
+  body[data-theme="light"] .topbar { background: rgba(255,255,255,0.96); border-bottom-color: #cbd5e1; }
+  body[data-theme="light"] .brand { color: #b45309; }
+  body[data-theme="light"] .icon-btn { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
+  body[data-theme="light"] .panel { background: #ffffff; border-color: #cbd5e1; }
+  body[data-theme="light"] .panel h3 { color: #b45309; }
+  body[data-theme="light"] .field { background: #f8fafc; color: #0f172a; border-color: #94a3b8; }
+  body[data-theme="light"] .btn-secondary { background: #e2e8f0; color: #0f172a; }
+  body[data-theme="light"] .sb-item { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+  body[data-theme="light"] .sb-item.current { background: #fef3c7; border-color: #d97706; }
+  body[data-theme="light"] .sb-score { color: #b45309; }
+  body[data-theme="light"] .sb-bar { background: #e2e8f0; }
+  body[data-theme="light"] .last-action-strip { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
+  body[data-theme="light"] .turn-status { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
+  body[data-theme="light"] .turn-status.my-turn { background: #d1fae5; color: #064e3b; border-color: #059669; }
+  body[data-theme="light"] .log-box { background: #f8fafc; color: #334155; border-color: #cbd5e1; }
+  body[data-theme="light"] .modal { background: #ffffff; color: #0f172a; }
+  body[data-theme="light"] .modal p { color: #334155; }
+  body[data-theme="light"] .book-card { background: #ffffff; color: #0f172a; }
+  body[data-theme="light"] .book-item { background: #f8fafc; color: #1e293b; border-color: #cbd5e1; }
+  body[data-theme="light"] .room-code-big { background: #fef3c7; }
+  body[data-theme="light"] .lobby-player { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+  body[data-theme="light"] .hint-chip { background: #ecfdf5; color: #065f46; }
+  body[data-theme="light"] .hint-chip.warn { background: #fffbeb; color: #92400e; }
+  body[data-theme="light"] .hint-chip.danger { background: #fef2f2; color: #991b1b; }
+
+  body[data-theme="retro"] {
+    --bg: #07191c;
+    --bg-card: #0d2b30;
+    --text: #fef3c7;
+    --muted: #99f6e4;
+    background: #07191c; color: #fef3c7;
+  }
+  body[data-theme="retro"]::after {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 200;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.09) 0px, rgba(0,0,0,0.09) 1px, transparent 1px, transparent 3px);
+  }
+  body[data-theme="retro"] .topbar { background: rgba(7,25,28,0.96); border-bottom: 2px solid #fbbf24; }
+  body[data-theme="retro"] .brand { color: #fbbf24; font-family: 'Courier New', monospace; }
+  body[data-theme="retro"] .panel, body[data-theme="retro"] .sb-item, body[data-theme="retro"] .modal {
+    background: #0d2b30; border-color: #14b8a6;
+  }
+  body[data-theme="retro"] .hero { background: linear-gradient(145deg, #134e4a 0%, #07191c 65%, #78350f 100%); border-color: #fbbf24; }
+  body[data-theme="retro"] .gundem-box { background: linear-gradient(135deg, #92400e 0%, #451a03 100%); border-color: #fde68a; }
+  body[data-theme="retro"] .game-card.vaat .gc-top { background: #0f766e; }
+  body[data-theme="retro"] .game-card.kulis .gc-top { background: #9f1239; }
+
+  .stat-row {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(15,23,42,0.55); border: 1px solid #334155; border-radius: 9px;
+    padding: 7px 10px; margin-bottom: 6px; font-size: 12px;
+  }
+  body[data-theme="light"] .stat-row { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+  .theme-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+  .theme-pill {
+    padding: 10px 6px; border-radius: 11px; border: 1.5px solid #475569;
+    background: #0f172a; color: #f8fafc; font-weight: 800; font-size: 12px;
+  }
+  .theme-pill.active { border-color: #f59e0b; background: #78350f; color: #fef3c7; }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.17</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.20</span></div>
     <div class="topbar-actions">
+      <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
+      <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
       <button class="icon-btn hint-on" id="btnHintToggle" onclick="toggleHintMode()" title="Yardımcılı El">💡</button>
       <button class="icon-btn" onclick="openTutorial(0)">🎬</button>
       <button class="icon-btn" onclick="openRulebook()">📖</button>
@@ -870,7 +939,7 @@
   <!-- ANA MENÜ -->
   <div class="screen active" id="screenHome">
     <div class="hero">
-      <div class="hero-badge">🌐 CANLI ÇOK OYUNCULU • 2–8 TELEFON • 100+ KART</div>
+      <div class="hero-badge">🌐 CANLI ÇOK OYUNCULU • 2–8 TELEFON • 150 KART</div>
       <h1>SANDIK SAVAŞLARI</h1>
       <p class="sub">HERKES KENDİ TELEFONUNDAN AYNI ANDA!</p>
       <p class="desc">Torbadan Joker çek, selfie kafanı ekle, 30 saniyelik turlarla yarış ve balkon konuşmasına çık!</p>
@@ -904,9 +973,13 @@
 
     <div class="panel" style="font-size:12px;">
       <h3>📖 İlk Defa mı Oynuyorsun?</h3>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <button class="btn-secondary" onclick="openTutorial(0)" style="background:#1e3a8a; border:1px solid #60a5fa; font-size:12px;">🎬 Animasyonlu Tur</button>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:7px;">
+        <button class="btn-secondary" onclick="openTutorial(0)" style="background:#1e3a8a; border:1px solid #60a5fa; font-size:12px; color:#fff;">🎬 Animasyonlu Tur</button>
         <button class="btn-secondary" onclick="openRulebook()" style="font-size:12px;">📖 Kural Kitapçığı</button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="btn-secondary" onclick="openStatsModal()" style="font-size:12px;">📊 Maç Geçmişi</button>
+        <button class="btn-secondary" onclick="openThemeModal()" style="font-size:12px;">🎨 Tema Seç</button>
       </div>
     </div>
   </div>
@@ -914,12 +987,12 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.17</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.20</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="book-card">
       <h4>🎯 Amaç &amp; Oyun Modları</h4>
-      Herkes <strong>15 Oy</strong> ile başlar! Oda kurucusu lobiden modu seçer: <strong>🏛️ Normal (50 Oy)</strong> veya <strong>🏁 Maraton (70 Oy)</strong>. 100 oyun kartı: 40 Vaat + 40 Kulis + 20 Gündem + 8 Lider + 10 Joker!
+      Herkes <strong>15 Oy</strong> ile başlar! Oda kurucusu lobiden modu seçer: <strong>🏛️ Normal (50 Oy)</strong> veya <strong>🏁 Maraton (70 Oy)</strong>. <strong>150 oyun kartı:</strong> 60 Vaat + 60 Kulis + 30 Gündem + 8 Lider + 10 Joker! *(Bir oyuncunun kutusuna dokunarak Lider özelliğini görebilirsin.)*
     </div>
     <div class="book-card" style="border-left-color:#10b981;">
       <h4>⏱️ 30 Saniye Tur Kuralı, Anket &amp; Koalisyon</h4>
@@ -1061,6 +1134,54 @@
       <button class="btn-secondary" id="tutPrev" onclick="stepTutorial(-1)">← Geri</button>
       <button class="btn-primary" id="tutNext" style="padding:11px; font-size:14px;" onclick="stepTutorial(1)">İleri →</button>
     </div>
+  </div>
+</div>
+
+<!-- TEMA SEÇİCİ MODALI -->
+<div class="overlay" id="overlayTheme" onclick="if(event.target===this) closeThemeModal()">
+  <div class="modal anim-pop">
+    <div style="font-size:34px;">🎨</div>
+    <h2>Tema Seç</h2>
+    <p>Bu ayar yalnızca senin telefonunda uygulanır.</p>
+    <div class="theme-pills">
+      <button class="theme-pill" data-theme-opt="dark" onclick="applyTheme('dark')">🌙<br>Gece</button>
+      <button class="theme-pill" data-theme-opt="light" onclick="applyTheme('light')">☀️<br>Gündüz</button>
+      <button class="theme-pill" data-theme-opt="retro" onclick="applyTheme('retro')">📺<br>Retro TV</button>
+    </div>
+    <button class="btn-primary" style="margin-top:8px;" onclick="closeThemeModal()">👍 Tamam</button>
+  </div>
+</div>
+
+<!-- MAÇ GEÇMİŞİ / LİDERLİK TABLOSU -->
+<div class="overlay" id="overlayStats" onclick="if(event.target===this) closeStatsModal()">
+  <div class="modal anim-pop">
+    <div style="font-size:34px;">📊</div>
+    <h2>Maç Geçmişi &amp; Liderlik</h2>
+    <p id="statsSummary" style="margin-bottom:8px;">-</p>
+    <div style="text-align:left; font-size:11.5px; font-weight:800; color:#fcd34d; margin:6px 0 4px 0;">🏆 En Çok Kazananlar</div>
+    <div id="statsLeaderboard"></div>
+    <div style="text-align:left; font-size:11.5px; font-weight:800; color:#38bdf8; margin:10px 0 4px 0;">🕒 Son Maçlar</div>
+    <div id="statsRecent" style="max-height:140px; overflow-y:auto;"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+      <button class="btn-secondary" onclick="clearMatchHistory()">🗑️ Temizle</button>
+      <button class="btn-primary" style="padding:10px; font-size:13.5px;" onclick="closeStatsModal()">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<!-- OYUNCU LİDER ÖZELLİĞİ MODALI (DOKUNARAK GÖR) -->
+<div class="overlay" id="overlayPlayerInfo" onclick="if(event.target===this) closePlayerInfo()">
+  <div class="modal anim-pop" style="border-color:#60a5fa;">
+    <div style="display:flex; justify-content:center; margin-bottom:6px;">
+      <div class="avatar-circle lg" id="piAvatar">👤</div>
+    </div>
+    <h2 id="piName" style="color:#dbeafe;">-</h2>
+    <div id="piMeta" style="font-size:12px; color:#fcd34d; font-weight:800; margin-bottom:10px;">-</div>
+    <div style="background:#0f172a; border:1.5px solid #3b82f6; border-radius:12px; padding:11px; text-align:left;">
+      <div style="font-size:13px; font-weight:900; color:#93c5fd; margin-bottom:4px;" id="piLeaderTitle">-</div>
+      <div style="font-size:12px; color:#e2e8f0; line-height:1.4;" id="piLeaderPower">-</div>
+    </div>
+    <button class="btn-primary" style="margin-top:12px;" onclick="closePlayerInfo()">👍 Kapat</button>
   </div>
 </div>
 
@@ -1416,46 +1537,74 @@ function playMicFeedback() {
   playSweep(1680, 980, 0.18, 'sine', 0.04, 0.15);
 }
 
+// ============ GERÇEK MP3 SES PAKETİ + YEDEK WEB AUDIO (v1.0.20) ============
+const SFX_CACHE = {};
+let activeAudioEl = null;
+
+function playSfx(name, fallbackFn) {
+  if (!soundEnabled) return;
+  try {
+    if (activeAudioEl && !activeAudioEl.paused) {
+      activeAudioEl.pause();
+      activeAudioEl.currentTime = 0;
+    }
+    let a = SFX_CACHE[name];
+    if (!a) {
+      a = new Audio(`./audio/${name}.mp3`);
+      a.preload = 'auto';
+      SFX_CACHE[name] = a;
+    }
+    a.volume = 0.72;
+    a.currentTime = 0;
+    activeAudioEl = a;
+    const p = a.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => { if (fallbackFn) fallbackFn(); });
+    }
+  } catch (_) {
+    if (fallbackFn) fallbackFn();
+  }
+}
+
 function playCardSound(ev) {
   if (!soundEnabled) return;
   const k = (ev.soundKey || ev.cardId || ev.kind || '').toLowerCase();
-  if (ev.kind === 'block' || ['block','sondakika','musahit','shield','mirror','istifa'].includes(k)) {
-    playNewsSting();
-  } else if (['trafik','otoban','otobus','metrobus','kasko_indirim','park_yeri','taksici'].includes(k)) {
-    playCarHorn();
-  } else if (['toki','metro','kopru','stadyum','tarim'].includes(k)) {
-    playConstruction();
+  if (ev.kind === 'block' || ['block','sondakika','musahit','shield','mirror','istifa','korsan_yayin','final_duello'].includes(k)) {
+    playSfx('news', playNewsSting);
+  } else if (['trafik','otoban','otobus','metrobus','kasko_indirim','park_yeri','taksici','otobus_kacti'].includes(k)) {
+    playSfx('horn', playCarHorn);
+  } else if (['toki','metro','kopru','stadyum','tarim','komsu_gurultu','avm_klima','gece_metro','halisaha'].includes(k)) {
+    playSfx('construction', playConstruction);
   } else if (['uzay','ucak','rocket_win','dron_kargo'].includes(k)) {
-    playRocket();
-  } else if (['cay','simit_cay','corba','halk_ekmek','baklava','mangal_alani','ucuz_et'].includes(k)) {
-    playTeaClink();
+    playSfx('rocket', playRocket);
+  } else if (['cay','simit_cay','corba','halk_ekmek','baklava','mangal_alani','ucuz_et','cay_saati','bedava_lahmacun','kahvalti_paketi','kantin_tost','komsuluk_yasa','cay_zam'].includes(k)) {
+    playSfx('tea', playTeaClink);
   } else if (['cay_dokuldu','sise','yagmur'].includes(k)) {
-    playWaterSplash();
-  } else if (['ikramiye','asgari','vergi','dolar','benzin','self_boost','tutanak','simit_zam','esnaf'].includes(k)) {
-    playCashRegister();
-  } else if (['fotomontaj','kuyruk_krizi','diploma','eski_video','kaset'].includes(k)) {
-    playCameraShutter();
-  } else if (['yurt','atama','yaz_tatili','pazartesi_iptal','kres'].includes(k)) {
-    playSchoolBell();
-  } else if (['imza','mulakat','taseron','manset','gizli_anket','anket','eyt','yeni_logo','uyku','yanlis_il','uzaktan_is','dortgun','tatil_koy'].includes(k)) {
-    playPaperSlap();
-  } else if (['mikrofon','kulaklik','ses_kis','anket_cicek','yorumcu','dogalgaz_bulduk'].includes(k)) {
-    playMicFeedback();
-  } else if (['catlak','secmen_kaydi','elektrik','kar_tatili','yaz_saati'].includes(k)) {
-    playThunder();
-  } else if (['miting','balkon','festival','win','derbi','influencer','yeni_parti','enflasyon'].includes(k)) {
-    playCrowdCheer();
-  } else if (['tweet','telefon','wifi','troll','drone','whatsapp_sizmasi','rtuk'].includes(k)) {
-    playTweetPop();
+    playSfx('splash', playWaterSplash);
+  } else if (['ikramiye','asgari','vergi','dolar','benzin','self_boost','tutanak','simit_zam','esnaf','dugun_altin','eski_borc','dolmus_para','fiyat_etiket'].includes(k)) {
+    playSfx('cash', playCashRegister);
+  } else if (['fotomontaj','kuyruk_krizi','diploma','eski_video','kaset','bos_sandik'].includes(k)) {
+    playSfx('camera', playCameraShutter);
+  } else if (['yurt','atama','yaz_tatili','pazartesi_iptal','kres','sinav_iptal','tatil_koprusu'].includes(k)) {
+    playSfx('school_bell', playSchoolBell);
+  } else if (['imza','mulakat','taseron','manset','gizli_anket','anket','eyt','yeni_logo','uyku','yanlis_il','uzaktan_is','dortgun','tatil_koy','yanlis_slayt','sahte_anket','logo_calinti'].includes(k)) {
+    playSfx('paper', playPaperSlap);
+  } else if (['mikrofon','kulaklik','ses_kis','anket_cicek','yorumcu','dogalgaz_bulduk','mikrofon_dustu','yazi_tura_gaf'].includes(k)) {
+    playSfx('mic', playMicFeedback);
+  } else if (['catlak','secmen_kaydi','elektrik','kar_tatili','yaz_saati','dolu_yagdi','bozuk_klima'].includes(k)) {
+    playSfx('thunder', playThunder);
+  } else if (['miting','balkon','festival','win','derbi','influencer','yeni_parti','enflasyon','avrupa_mac','yeni_meme'].includes(k)) {
+    playSfx('cheer', playCrowdCheer);
+  } else if (['tweet','telefon','wifi','troll','drone','whatsapp_sizmasi','rtuk','ses_ekosu','bot_takipci','stajyer_tweet','youtube_yayin','internet_yavas'].includes(k)) {
+    playSfx('tweet', playTweetPop);
   } else if (['pazarlik','ittifak_davet'].includes(k)) {
-    playSweep(440, 554, 0.14, 'sine', 0.07, 0);
-    playSweep(659, 880, 0.22, 'sine', 0.07, 0.13);
+    playSfx('handshake', () => { playSweep(440, 554, 0.14, 'sine', 0.07, 0); playSweep(659, 880, 0.22, 'sine', 0.07, 0.13); });
   } else if (k === 'timeout') {
-    playSweep(420, 260, 0.25, 'triangle', 0.07, 0);
+    playSfx('timeout', () => playSweep(420, 260, 0.25, 'triangle', 0.07, 0));
   } else if (k === 'bad_loss' || ev.kind === 'kulis') {
-    playSweep(320, 140, 0.28, 'triangle', 0.08, 0);
+    playSfx('news', () => playSweep(320, 140, 0.28, 'triangle', 0.08, 0));
   } else {
-    playSweep(523, 784, 0.18, 'sine', 0.07, 0);
+    playSfx('cheer', () => playSweep(523, 784, 0.18, 'sine', 0.07, 0));
   }
 }
 
@@ -1498,7 +1647,7 @@ function showStudioIntro(players, onDone) {
   });
 
   ov.classList.add('active');
-  playNewsSting();
+  playSfx('news', playNewsSting);
 
   introTimers.push(setTimeout(() => {
     ledTitle.textContent = '✨ İŞTE ADAYLARIMIZ!';
@@ -1509,7 +1658,7 @@ function showStudioIntro(players, onDone) {
   introTimers.push(setTimeout(() => {
     bubble.textContent = '“Tüm adaylara başarılar dileriz!” 👏';
     ticker.textContent = 'Seçim yarışı resmen başlıyor!';
-    playCrowdCheer();
+    playSfx('cheer', playCrowdCheer);
   }, 4100));
 
   window._introDoneCb = onDone || null;
@@ -1553,10 +1702,11 @@ function triggerJokerBagDraw() {
   btn.textContent = '⏳ Torbadan çekiliyor...';
   document.getElementById('jdSub').textContent = 'El torbaya girdi... bakalım ne çıkacak?';
 
-  // Torba karıştırma sesi
-  playNoise(0.28, 850, 'bandpass', 0.08, 0, 1.3);
-  playNoise(0.24, 1200, 'bandpass', 0.07, 0.35, 1.5);
-  playSweep(330, 587, 0.35, 'triangle', 0.06, 0.72);
+  // Gerçek torba karıştırma sesi (bag.mp3)
+  playSfx('bag', () => {
+    playNoise(0.28, 850, 'bandpass', 0.08, 0, 1.3);
+    playNoise(0.24, 1200, 'bandpass', 0.07, 0.35, 1.5);
+  });
 
   clearTimeout(window._jdTimer);
   window._jdTimer = setTimeout(() => {
@@ -1565,7 +1715,7 @@ function triggerJokerBagDraw() {
     document.getElementById('jdSub').textContent = 'Kağıt açıldı! Bu Jokeri oyun boyunca 1 kez kullanabilirsin.';
     btn.disabled = false;
     btn.textContent = '🚀 Seçime Başla!';
-    playCashRegister();
+    playSfx('cash', playCashRegister);
   }, 1150);
 }
 
@@ -2005,11 +2155,16 @@ function render() {
     }
     if (!isHidden) prevScores[p.id] = p.score;
     const allyMark = p.allyId ? ' 🤝' : '';
+    const isCompact = s.players.length > 4;
+    const scoreLine = isCompact ? `${p.leader.ico} ${isHidden ? '???' : p.score}` : (isHidden ? '???' : p.score);
+    el.style.cursor = 'pointer';
+    el.title = `${p.name} — Lider özelliğini görmek için dokun`;
+    el.onclick = () => openPlayerInfo(p.id);
     el.innerHTML = `
       ${popHtml}
       <div class="sb-top">
         <span class="sb-left"><span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span><span class="sb-name">${p.name}${allyMark}</span></span>
-        <span class="sb-score">${isHidden ? '???' : p.score}</span>
+        <span class="sb-score">${scoreLine}</span>
       </div>
       <div class="sb-bar"><div class="sb-bar-fill" style="width:${pct}%${isHidden ? '; background:#475569;' : ''}"></div></div>
       <div class="sb-meta">${p.leader.ico} ${p.leader.name} • ${status}${bans}</div>
@@ -2244,8 +2399,7 @@ function render() {
     if (!wo.classList.contains('active')) {
       const q = BALCONY_QUOTES[Math.floor(Math.random() * BALCONY_QUOTES.length)];
       document.getElementById('balconyBubble').textContent = q;
-      playCrowdCheer();
-      playRoundJingle();
+      playSfx('cheer', playCrowdCheer);
     }
     document.getElementById('balconyRail').textContent = `${(w?.name || '').toUpperCase()} • ${w?.score || 0} OY`;
     document.getElementById('winDesc').textContent = `${w?.name || ''} %50+1 Barajını geçip balkon konuşmasına çıktı!`;
@@ -2264,6 +2418,9 @@ function render() {
       </div>`
     ).join('');
     document.getElementById('btnRematch').style.display = isHost ? 'block' : 'none';
+    if (!wo.classList.contains('active')) {
+      recordMatchIfNeeded(s, w);
+    }
     wo.classList.add('active');
   } else {
     wo.classList.remove('active');
@@ -2352,6 +2509,24 @@ function computeTurnCoach(s, me) {
   if (s.movesUsed === 0) return { tone: '', html: `💡 Parlayan <strong>⭐ karta</strong> dokun (${left} hamle, 30s süre) veya <em>Pas Geç</em>.` };
   return { tone: '', html: `💡 <strong>${left} hamle hakkın kaldı!</strong> 1 kart daha oyna veya <em>Turu Bitir</em>.` };
 }
+function openPlayerInfo(pid) {
+  if (!roomState) return;
+  const p = roomState.players.find(x => x.id === pid);
+  if (!p) return;
+  document.getElementById('piAvatar').innerHTML = renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤');
+  document.getElementById('piName').textContent = p.name;
+  const scoreTxt = p.score === null ? '🤫 Gizli Sandık' : `${p.score} Oy`;
+  const bans = (p.banKulis ? ' · 🚫 Kulis Yasağı' : '') + (p.banVaat ? ' · 🚫 Vaat Yasağı' : '');
+  const ally = p.allyId ? ' · 🤝 İttifakta' : '';
+  document.getElementById('piMeta').textContent = `${scoreTxt} · ${p.handCount} kart${ally}${bans}`;
+  document.getElementById('piLeaderTitle').textContent = `${p.leader.ico} ${p.leader.name}`;
+  document.getElementById('piLeaderPower').textContent = p.leader.power;
+  document.getElementById('overlayPlayerInfo').classList.add('active');
+}
+function closePlayerInfo() {
+  document.getElementById('overlayPlayerInfo').classList.remove('active');
+}
+
 function openCardInfo(card) {
   document.getElementById('ciIco').textContent = card.ico;
   document.getElementById('ciTitle').textContent = card.title;
@@ -2374,7 +2549,7 @@ let tutIdx = 0;
 const TUT_SLIDES = [
   { title: '🎯 Modunu Seç: 15 ➔ 50 / 70 Oy', stage: `<div class="anim-float" style="font-size:42px;">🗳️🏆</div><div style="font-size:12px; font-weight:800; color:#fcd34d;">🏛️ Normal 50 Oy | 🏁 Maraton 70 Oy</div><div class="tut-bar"><div class="tut-bar-inner"></div></div>`, desc: 'Herkes <strong>15 Oy</strong> ile başlar! Hedefe ilk ulaşan balkon konuşmasına çıkar!' },
   { title: '⏱️ 30 Saniye & Canlı Anket', stage: `<div class="tut-mini amber anim-float">📊<br>ANKET &amp; TUR<br><span style="font-size:10px;">⏱️ 30s</span></div>`, desc: 'Her tur sonunda <strong>Anket Grafiği</strong> çıkar; ardından yeni tur anonsu ve 2 sn bekleme gelir.' },
-  { title: '🎁 100+ Komik Kart &amp; Özel Ses', stage: `<div class="tut-pair"><div class="tut-mini green anim-float">🎁<br>40 VAAT</div><span style="font-weight:900; color:#94a3b8;">/</span><div class="tut-mini red anim-float" style="animation-delay:0.4s">🔥<br>40 KULİS</div></div><div style="font-size:10.5px; color:#fde68a; margin-top:6px;">+ 20 Gündem • 8 Lider • Gerçekçi Ses &amp; Animasyon</div>`, desc: 'Korna, inşaat matkabı, çay bardağı, kasa sesi ve özel animasyonlarla her hamle canlı oynar!' },
+  { title: '🎁 150 Komik Kart &amp; Özel Ses', stage: `<div class="tut-pair"><div class="tut-mini green anim-float">🎁<br>60 VAAT</div><span style="font-weight:900; color:#94a3b8;">/</span><div class="tut-mini red anim-float" style="animation-delay:0.4s">🔥<br>60 KULİS</div></div><div style="font-size:10.5px; color:#fde68a; margin-top:6px;">+ 30 Gündem • 8 Lider • Oyuncuya Dokun Özelliğini Gör!</div>`, desc: 'Her oyuncunun üstüne dokunarak Lider gücünü görebilirsin. Korna, çay, kasa ve kamera sesleriyle!' },
   { title: '🎟️ 10 Joker &amp; 🕵️ Gizli Görev', stage: `<div style="font-size:26px;" class="anim-float">✨ 💥 🛡️ 🪞 🎭 📺 🤫 🧲</div>`, desc: 'Oyun başında herkese <strong>1 Joker</strong> ve <strong>1 Gizli Görev</strong> (+3/+4 Oy bonus) verilir!' },
   { title: '🤝 Resmi Koalisyon &amp; Blok', stage: `<div style="background:#065f46; border:2px solid #34d399; border-radius:10px; padding:10px 14px; font-weight:900; font-size:12px;">🤝 İTTİFAK • İHANET -3 OY!</div>`, desc: '4–8 kişide ittifak kurabilir, <em>Son Dakika / Müşahit / Ayna / Kalkan</em> ile hamle bozabilirsin!' },
   { title: '🏆 Maç Sonu Ödülleri &amp; Balkon', stage: `<div style="font-size:40px;" class="anim-float">📸 ➜ 🏛️</div>`, desc: 'Oyun sonunda selfie kafanla balkon konuşması ve <strong>4 özel ünvan rozeti</strong> dağıtılır!' }
@@ -2395,8 +2570,75 @@ function closeTutorial(markSeen) { document.getElementById('overlayTutorial').cl
 function openRulebook() { const act = document.querySelector('.screen.active'); if (act && act.id !== 'screenRulebook') prevScreenBeforeBook = act.id; showScreen('screenRulebook'); }
 function closeRulebook() { showScreen(prevScreenBeforeBook || 'screenHome'); }
 
+// ============ TEMA SEÇİCİ & MAÇ GEÇMİŞİ (v1.0.19) ============
+function applyTheme(theme) {
+  const valid = ['dark', 'light', 'retro'].includes(theme) ? theme : 'dark';
+  if (valid === 'dark') document.body.removeAttribute('data-theme');
+  else document.body.setAttribute('data-theme', valid);
+  try { localStorage.setItem('ss_theme', valid); } catch (_) {}
+  document.querySelectorAll('.theme-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.themeOpt === valid);
+  });
+}
+function openThemeModal() {
+  applyTheme(localStorage.getItem('ss_theme') || 'dark');
+  document.getElementById('overlayTheme').classList.add('active');
+}
+function closeThemeModal() {
+  document.getElementById('overlayTheme').classList.remove('active');
+}
+
+function getMatchHistory() {
+  try { return JSON.parse(localStorage.getItem('ss_match_history') || '[]'); } catch (_) { return []; }
+}
+function recordMatchIfNeeded(s, winner) {
+  if (!s || !winner) return;
+  const key = `${s.code}_${winner.id}_${s.round}`;
+  const hist = getMatchHistory();
+  if (hist.some(h => h.key === key)) return;
+  hist.unshift({
+    key,
+    date: new Date().toLocaleDateString('tr-TR') + ' ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }),
+    mode: s.mode === 'marathon' ? 'Maraton' : 'Normal',
+    winner: winner.name,
+    score: winner.score,
+    players: s.players.map(p => ({ name: p.name, score: p.score })),
+  });
+  try { localStorage.setItem('ss_match_history', JSON.stringify(hist.slice(0, 25))); } catch (_) {}
+}
+function openStatsModal() {
+  const hist = getMatchHistory();
+  document.getElementById('statsSummary').textContent = hist.length
+    ? `Bu telefonda kaydedilen toplam ${hist.length} maç:`
+    : 'Henüz bitmiş bir maç kaydı yok. İlk maçını oyna!';
+  const wins = {};
+  const games = {};
+  hist.forEach(h => {
+    wins[h.winner] = (wins[h.winner] || 0) + 1;
+    (h.players || []).forEach(p => { games[p.name] = (games[p.name] || 0) + 1; });
+  });
+  const lb = Object.keys(games).map(name => ({ name, w: wins[name] || 0, g: games[name] }))
+    .sort((a, b) => b.w - a.w || b.g - a.g);
+  document.getElementById('statsLeaderboard').innerHTML = lb.length
+    ? lb.slice(0, 8).map((r, i) => `<div class="stat-row"><span>#${i+1} <strong>${r.name}</strong></span><span style="color:#fcd34d; font-weight:800;">${r.w} 🏆 / ${r.g} maç</span></div>`).join('')
+    : '<div style="font-size:11px; color:#94a3b8;">Kayıt yok.</div>';
+  document.getElementById('statsRecent').innerHTML = hist.length
+    ? hist.slice(0, 10).map(h => `<div class="stat-row"><span>🏆 <strong>${h.winner}</strong> (${h.score} Oy)<br><span style="font-size:10px; color:#94a3b8;">${h.date} · ${h.mode} · ${h.players.length} kişi</span></span></div>`).join('')
+    : '<div style="font-size:11px; color:#94a3b8;">Henüz maç yok.</div>';
+  document.getElementById('overlayStats').classList.add('active');
+}
+function closeStatsModal() {
+  document.getElementById('overlayStats').classList.remove('active');
+}
+function clearMatchHistory() {
+  if (!confirm('Bu telefondaki tüm maç geçmişi silinsin mi?')) return;
+  try { localStorage.removeItem('ss_match_history'); } catch (_) {}
+  openStatsModal();
+}
+
 // Başlangıç — eski kalıcı avatar kaydını temizle (gizlilik!)
 try { localStorage.removeItem('ss_avatar'); } catch (_) {}
+applyTheme(localStorage.getItem('ss_theme') || 'dark');
 updateHintBtn();
 document.getElementById('btnSound').textContent = soundEnabled ? '🔊' : '🔇';
 document.getElementById('inpName').value = localStorage.getItem('ss_player_name') || '';
