@@ -1501,7 +1501,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.35</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.36</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1646,7 +1646,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.35</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.36</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2575,7 +2575,7 @@ function renderInteractiveDice(s) {
     ? (iAmPending ? 'Eşitlik! Tekrar 2 Zar At!' : 'Eşit kalanlar tekrar zar atıyor...')
     : (iAmPending ? 'Ekrana Dokun & 2 Zar At!' : 'Diğer oyuncular zar atıyor...');
   sub.textContent = iAmPending
-    ? 'Zarlara veya butona dokun; sıra numarası bu ekranda anında güncellenir!'
+    ? 'En yüksek toplam 1. olur! Eşitlikte sadece 1.lik için tekrar atılır.'
     : 'Sıralama bu ekranda canlı olarak güncelleniyor.';
 
   // Canlı sıralama hesapla (en yüksek 2 zar toplamı -> 1. Sıra!)

@@ -773,8 +773,8 @@ export class GameRoom extends DurableObject {
 
     // Bu turdaki herkes zar attıysa grupları çöz!
     if (ds.pendingIds.length === 0) {
+      // Her grubu en yüksek toplama göre sırala; eşit toplamda en büyük tek zar, hâlâ eşitse adil rastgele sıra
       const nextGroups = [];
-      const nextPending = [];
       ds.groupOrder.forEach((grp) => {
         if (grp.length <= 1) { nextGroups.push(grp); return; }
         const buckets = {};
@@ -786,25 +786,41 @@ export class GameRoom extends DurableObject {
         const vals = Object.keys(buckets).map(Number).sort((a, b) => b - a);
         vals.forEach((v) => {
           nextGroups.push(buckets[v]);
-          if (buckets[v].length > 1) nextPending.push(...buckets[v]);
         });
       });
 
-      if (nextPending.length > 0 && ds.round < 6) {
-        // Eşitlik var! Sadece eşit kalanlar tekrar 2 zar atacak!
-        ds.groupOrder = nextGroups;
-        ds.pendingIds = nextPending;
+      // SADECE 1. SIRA (oyuna ilk başlayacak kişi) için eşitlik varsa en fazla 1 kez tekrar zar atılır!
+      // Alt sıralardaki (2.–8.) eşitlikler tekrar atmaya gerek kalmadan büyük tek zar + adil kura ile çözülür.
+      const topGroup = nextGroups[0] || [];
+      if (topGroup.length > 1 && ds.round < 2) {
+        // Alt sıraları şimdiden kesinleştir
+        const fixedRest = nextGroups.slice(1).flatMap((grp) => {
+          if (grp.length <= 1) return grp;
+          return shuffle(grp).sort((a, b) => {
+            const ra = ds.rolls[a] || { d1: 1, d2: 1 };
+            const rb = ds.rolls[b] || { d1: 1, d2: 1 };
+            return Math.max(rb.d1, rb.d2) - Math.max(ra.d1, ra.d2);
+          });
+        });
+        ds.groupOrder = [topGroup, ...fixedRest.map((id) => [id])];
+        ds.pendingIds = [...topGroup];
         ds.round++;
         ds.isTieBreak = true;
         ds.deadline = Date.now() + 20000;
-        // Tekrar atacakların eski zarını temizle ki yeni atışlarını görelim
-        nextPending.forEach((id) => { delete ds.rolls[id]; });
-        this.addLog(`⚖️ Eşitlik oldu! Sadece eşit kalanlar tekrar 2 zar atıyor.`);
+        topGroup.forEach((id) => { delete ds.rolls[id]; });
+        this.addLog(`⚖️ 1. sıra için eşitlik! Sadece liderlik için tekrar 2 zar atılıyor.`);
         return true;
       }
 
-      // Tüm sıra çözüldü! Oyuncuları yeniden diz ve maçı başlat!
-      const flatIds = nextGroups.flat();
+      // Tüm sıra çözüldü! (Eşit kalanlar büyük tek zar, sonra adil kura ile ayrılır)
+      const flatIds = nextGroups.flatMap((grp) => {
+        if (grp.length <= 1) return grp;
+        return shuffle(grp).sort((a, b) => {
+          const ra = ds.rolls[a] || { d1: 1, d2: 1 };
+          const rb = ds.rolls[b] || { d1: 1, d2: 1 };
+          return Math.max(rb.d1, rb.d2) - Math.max(ra.d1, ra.d2);
+        });
+      });
       const ordered = flatIds.map((id) => s.players.find((p) => p.id === id)).filter(Boolean);
       s.players = ordered;
       s.diceData = {
