@@ -728,38 +728,37 @@
     overflow: hidden; margin-bottom: 12px;
   }
   .jd-deck {
-    position: relative; width: 210px; height: 152px;
-    display: flex; align-items: center; justify-content: center;
+    position: relative; width: 100%; height: 174px;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 18px;
   }
   .jd-back-card {
-    position: absolute; width: 92px; height: 134px; border-radius: 12px;
+    position: absolute; bottom: 18px; width: 66px; height: 102px; border-radius: 10px;
     background: linear-gradient(155deg, #4c1d95 0%, #2e1065 55%, #1e1b4b 100%);
-    border: 2.5px solid #fbbf24;
-    box-shadow: 0 10px 22px rgba(0,0,0,0.58), inset 0 0 0 4px rgba(251,191,36,0.2);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-    color: #fde68a; font-size: 32px; font-weight: 900;
+    border: 2px solid #fbbf24;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.58), inset 0 0 0 3px rgba(251,191,36,0.2);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    color: #fde68a; font-size: 24px; font-weight: 900;
     transform-origin: bottom center;
-    transition: transform 0.35s cubic-bezier(.2,1.2,.3,1), opacity 0.25s ease;
+    transform: translateX(var(--tx, 0px)) translateY(var(--ty, 0px)) rotate(var(--rot, 0deg));
+    transition: transform 0.28s cubic-bezier(.2,1.2,.3,1), opacity 0.25s ease, box-shadow 0.2s ease;
+    cursor: pointer;
   }
-  .jd-back-card span { font-size: 8.5px; letter-spacing: 1px; color: #f5d78e; }
-  .jd-back-card.c1 { transform: translateX(-42px) rotate(-14deg) translateY(6px); z-index: 1; }
-  .jd-back-card.c2 { transform: translateX(0px) rotate(0deg) translateY(-6px); z-index: 3; box-shadow: 0 0 18px rgba(251,191,36,0.4), 0 12px 26px rgba(0,0,0,0.65); }
-  .jd-back-card.c3 { transform: translateX(42px) rotate(14deg) translateY(6px); z-index: 2; }
-  .jd-stage.drawing .jd-back-card.c1 { animation: cardShuffleL 0.45s ease-in-out 2; }
-  .jd-stage.drawing .jd-back-card.c2 { animation: cardShuffleC 0.45s ease-in-out 2; }
-  .jd-stage.drawing .jd-back-card.c3 { animation: cardShuffleR 0.45s ease-in-out 2; }
+  .jd-back-card span { font-size: 7px; letter-spacing: 0.6px; color: #f5d78e; font-weight: 900; }
+  .jd-back-card:hover { z-index: 20 !important; box-shadow: 0 0 16px rgba(251,191,36,0.65), 0 10px 22px rgba(0,0,0,0.7); }
+  .jd-stage.drawing .jd-back-card {
+    animation: jdFanShuffle 0.55s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .jd-stage.drawing .jd-back-card.picked {
+    z-index: 25 !important;
+    border-color: #fef08a;
+    box-shadow: 0 0 22px rgba(253,224,71,0.85), 0 12px 26px rgba(0,0,0,0.75);
+  }
   .jd-stage.revealed .jd-deck { opacity: 0; transform: scale(0.75); pointer-events: none; transition: all 0.22s ease; }
-  @keyframes cardShuffleL {
-    0%, 100% { transform: translateX(-42px) rotate(-14deg) translateY(6px); }
-    50% { transform: translateX(-6px) rotate(-3deg) translateY(-10px); }
-  }
-  @keyframes cardShuffleC {
-    0%, 100% { transform: translateX(0px) rotate(0deg) translateY(-6px); }
-    50% { transform: translateX(0px) rotate(4deg) translateY(-20px) scale(1.06); }
-  }
-  @keyframes cardShuffleR {
-    0%, 100% { transform: translateX(42px) rotate(14deg) translateY(6px); }
-    50% { transform: translateX(6px) rotate(3deg) translateY(-10px); }
+  @keyframes jdFanShuffle {
+    0%, 100% { transform: translateX(var(--tx, 0px)) translateY(var(--ty, 0px)) rotate(var(--rot, 0deg)); }
+    50% { transform: translateX(0px) translateY(-18px) rotate(var(--rot-alt, 0deg)) scale(1.06); }
   }
   .jd-auto-wrap {
     width: 100%; max-width: 240px; height: 5px; border-radius: 999px;
@@ -1502,7 +1501,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.34</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.35</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1566,11 +1565,7 @@
       <div class="jd-title">🃏 Joker Kartını Seç!</div>
       <p class="jd-sub" id="jdSub">Kartlardan birine dokun; kendi özel Joker kartını ve özelliğini gör!</p>
       <div class="jd-stage" id="jdStage" onclick="triggerJokerBagDraw()">
-        <div class="jd-deck" id="jdDeck">
-          <div class="jd-back-card c1">🃏<span>JOKER</span></div>
-          <div class="jd-back-card c2">🃏<span>JOKER</span></div>
-          <div class="jd-back-card c3">🃏<span>JOKER</span></div>
-        </div>
+        <div class="jd-deck" id="jdDeck"></div>
         <div class="jd-paper" id="jdPaper">
           <div class="jd-paper-tag">🃏 SENİN JOKER KARTIN</div>
           <div class="jd-paper-ico" id="jdPaperIco">✨</div>
@@ -1651,7 +1646,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.34</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.35</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2401,16 +2396,49 @@ function closeIntro() {
   if (cb) cb();
 }
 
+function buildJokerDeckFan() {
+  const deck = document.getElementById('jdDeck');
+  if (!deck) return;
+  const total = (typeof CARD_CATALOG !== 'undefined' && Array.isArray(CARD_CATALOG.joker) && CARD_CATALOG.joker.length)
+    ? CARD_CATALOG.joker.length
+    : 10;
+  deck.innerHTML = '';
+  const mid = (total - 1) / 2;
+  for (let i = 0; i < total; i++) {
+    const off = i - mid;
+    const tx = Math.round(off * 24);
+    const ty = Math.round(Math.abs(off) * Math.abs(off) * 0.9);
+    const rot = (off * 6.2).toFixed(1);
+    const rotAlt = ((i % 2 === 0 ? -1 : 1) * 14).toFixed(1);
+    const el = document.createElement('div');
+    el.className = 'jd-back-card';
+    el.style.setProperty('--tx', `${tx}px`);
+    el.style.setProperty('--ty', `${ty}px`);
+    el.style.setProperty('--rot', `${rot}deg`);
+    el.style.setProperty('--rot-alt', `${rotAlt}deg`);
+    el.style.setProperty('--d', `${(i * 0.045).toFixed(3)}s`);
+    el.style.zIndex = String(10 + i);
+    el.innerHTML = `🃏<span>#${i + 1}</span>`;
+    el.onclick = (e) => {
+      e.stopPropagation();
+      triggerJokerBagDraw(i);
+    };
+    deck.appendChild(el);
+  }
+  return total;
+}
+
 function showJokerDrawModal(joker, onDone) {
   window._jdDoneCb = onDone || null;
   jdPhase = 'idle';
   clearTimeout(window._jdTimer);
   clearTimeout(window._jdAutoTimer);
+  const total = buildJokerDeckFan() || 10;
   const stage = document.getElementById('jdStage');
   stage.className = 'jd-stage';
-  document.getElementById('jdSub').textContent = 'Kartlardan birine dokun; kendi özel Joker kartını ve özelliğini gör!';
+  document.getElementById('jdSub').textContent = `Masada ${total} Joker kartı var! Birine dokun, karışsın ve senin kartın açılsın!`;
   const btn = document.getElementById('jdActionBtn');
-  btn.textContent = '🃏 Kart Seç & Aç!';
+  btn.textContent = `🃏 ${total} Karttan Birini Çek!`;
   btn.disabled = false;
 
   document.getElementById('jdPaperIco').textContent = joker?.ico || '🃏';
@@ -2420,15 +2448,20 @@ function showJokerDrawModal(joker, onDone) {
   document.getElementById('jokerDrawOverlay').classList.add('active');
 }
 
-function triggerJokerBagDraw() {
+function triggerJokerBagDraw(pickedIdx) {
   if (jdPhase !== 'idle') return;
   jdPhase = 'drawing';
   const stage = document.getElementById('jdStage');
   const btn = document.getElementById('jdActionBtn');
+  const cards = document.querySelectorAll('#jdDeck .jd-back-card');
+  const idx = (typeof pickedIdx === 'number' && pickedIdx >= 0 && pickedIdx < cards.length)
+    ? pickedIdx
+    : Math.floor(Math.random() * Math.max(1, cards.length));
+  if (cards[idx]) cards[idx].classList.add('picked');
   stage.className = 'jd-stage drawing';
   btn.disabled = true;
-  btn.textContent = '⏳ Kart karıştırılıyor...';
-  document.getElementById('jdSub').textContent = 'Joker kartları karıştırılıyor...';
+  btn.textContent = `⏳ ${cards.length || 10} Joker kartı karışıyor...`;
+  document.getElementById('jdSub').textContent = 'Tüm Joker kartları karıştırılıyor...';
 
   playSfx('paper', () => {
     playNoise(0.18, 1200, 'bandpass', 0.08, 0, 1.4);
