@@ -1342,7 +1342,7 @@
   }
   .modal-safe-toast.show { transform: translateX(-50%) translateY(0); }
 
-  /* ===== v1.0.29: KÜÇÜK GÜNLÜK, BÜYÜK MASA YIĞINI, ORTAYA SABİT KART SPLASH & KART TABLOSU ===== */
+  /* ===== v1.0.30: KÜÇÜK GÜNLÜK, BÜYÜK MASA YIĞINI, ORTAYA SABİT KART SPLASH & KART TABLOSU ===== */
   #screenGame .log-box {
     max-height: 44px;
     padding: 4px 7px;
@@ -1460,7 +1460,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.29</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.30</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1515,7 +1515,7 @@
     </div>
   </div>
 
-  <!-- JOKER KARTLARI KURASI (v1.0.29) -->
+  <!-- JOKER KARTLARI KURASI (v1.0.30) -->
   <div class="joker-draw-overlay" id="jokerDrawOverlay">
     <div class="jd-card">
       <div style="display:flex; justify-content:flex-end;">
@@ -1551,9 +1551,7 @@
     </div>
   </div>
 
-  <!-- OYNANAN KART ANİMASYONU -->
-  
-  </div>
+  <!-- OYNANAN KART ANİMASYONU ARTIK #playedPileZone İÇİNDE (v1.0.30) -->
 
   <!-- ANA MENÜ — HABER BÜLTENİ (TV TARZI — v1.0.25) -->
   <div class="screen active" id="screenHome">
@@ -1611,7 +1609,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.29</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.30</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -1729,7 +1727,7 @@
         <div class="eff" id="gundemEffect">-</div>
       </div>
     </div>
-    <!-- ORTADA BİRİKEN SON 3 KART ALANI (2B-2 — BÜYÜTÜLDÜ, v1.0.29) -->
+    <!-- ORTADA BİRİKEN SON 3 KART ALANI (2B-2 — BÜYÜTÜLDÜ, v1.0.30) -->
     <div class="pile-zone" id="playedPileZone" onclick="openPileHistory()" title="Tüm oynanan kartları görmek için dokun">
       <div class="pz-lbl">📌 MASADAKİ SON 3 KART (ESKİ → YENİ)</div>
       <div id="playedPileInner"><div class="pile-empty">🃏 Henüz masaya kart atılmadı. İlk hamleni yap!</div></div>
@@ -2331,7 +2329,7 @@ function showStudioIntro(players, onDone) {
     card.innerHTML = `
       <div class="avatar-circle sm" style="margin:0 auto;">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</div>
       <div class="intro-cand-name">${p.name}</div>
-      <div class="intro-cand-role">${p.leader?.ico || '🗳️'}</div>
+      <div class="intro-cand-role" style="font-size:9px; font-weight:800; color:#fde68a; line-height:1.15; margin-top:2px;">${p.leader?.ico || '🗳️'} ${p.leader?.name || 'Aday'}</div>
     `;
     grid.appendChild(card);
   });
@@ -2570,12 +2568,48 @@ function renderInteractiveDice(s) {
 }
 
 function showDiceFinalSummary(diceData, onDone) {
-  // Tekrar ayrı ekran açma! Doğrudan devam et.
-  if (onDone) onDone();
+  window._diceDoneCb = onDone || null;
+  diceTimers.forEach(clearTimeout); diceTimers = [];
+  clearInterval(diceSpinInterval);
+  isMyDiceSpinning = false;
+  const ov = document.getElementById('diceOverlay');
+  const grid = document.getElementById('diceGrid');
+  const orderBox = document.getElementById('diceOrderBox');
+  const rollBtn = document.getElementById('diceRollBtn');
+  const nextBtn = document.getElementById('diceNextBtn');
+  const title = document.getElementById('diceTitle');
+  const sub = document.getElementById('diceSub');
+  const badge = document.getElementById('diceRoundBadge');
+
+  ov.classList.add('active');
+  rollBtn.style.display = 'none';
+  const ord = diceData?.finalOrder || [];
+  badge.textContent = '🎲 ZAR SIRALAMASI TAMAMLANDI';
+  title.textContent = `🏆 1. Sıra: ${ord[0]?.name || ''}!`;
+  sub.textContent = 'Oyun sırası belli oldu! Birazdan Joker kartı seçimi başlayacak.';
+  grid.innerHTML = ord.map((o, idx) => {
+    const rk = o.rank || (idx + 1);
+    const rkCls = rk === 1 ? 'r1' : (rk === 2 ? 'r2' : (rk === 3 ? 'r3' : ''));
+    return `<div class="dice-row winner">
+      <span style="display:flex; align-items:center; gap:5px; min-width:0;">
+        <span class="dice-rank-pill ${rkCls}">${rk}. Sıra</span>
+        <span style="font-size:10.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${o.isBot ? '🤖' : '👤'} ${o.name}</span>
+      </span>
+      <span style="display:flex; gap:3px; align-items:center; flex-shrink:0;">
+        <span class="die-face" style="width:22px; height:22px; font-size:13px;">${o.d1}</span>
+        <span class="die-face" style="width:22px; height:22px; font-size:13px;">${o.d2}</span>
+        <strong style="font-size:11px; color:#fcd34d;">=${o.firstVal}</strong>
+      </span>
+    </div>`;
+  }).join('');
+  orderBox.style.display = 'none';
+  nextBtn.style.display = 'block';
+  nextBtn.textContent = '🃏 Joker Seçimine Geç ▸';
+  diceTimers.push(setTimeout(() => closeDiceOverlay(), 4500));
 }
 
 function showDiceOverlay(diceData, onDone) {
-  if (onDone) onDone();
+  showDiceFinalSummary(diceData, onDone);
 }
 
 function closeDiceOverlay() {
@@ -3071,9 +3105,13 @@ function render() {
     if (s.round === 1 && introShownForRound1Id !== s.roundBanner.id) {
       introShownForRound1Id = s.roundBanner.id;
       winModalReady = false;
-      closeDiceOverlay();
-      eventQueue.push({ _isIntro: true, players: s.players });
+      // Sıralama: 1. Zar (sonucu 4.5 sn görünür!) -> 2. Joker -> 3. Aday Tanıtımı -> 4. Tur Anonsu
+      if (s.diceData && s.diceData.id !== diceShownId) {
+        diceShownId = s.diceData.id;
+        eventQueue.push({ _isDice: true, diceData: s.diceData });
+      }
       eventQueue.push({ _isJokerDraw: true });
+      eventQueue.push({ _isIntro: true, players: s.players });
     }
     eventQueue.push({ _isRoundBanner: true, ...s.roundBanner });
     processEventQueue();
