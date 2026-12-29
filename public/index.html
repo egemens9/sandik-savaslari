@@ -1341,12 +1341,126 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .modal-safe-toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ===== v1.0.29: KÜÇÜK GÜNLÜK, BÜYÜK MASA YIĞINI, ORTAYA SABİT KART SPLASH & KART TABLOSU ===== */
+  #screenGame .log-box {
+    max-height: 44px;
+    padding: 4px 7px;
+    font-size: 9.5px;
+    line-height: 1.32;
+  }
+  #screenGame .panel {
+    padding: 6px 8px !important;
+  }
+  #screenGame .panel h3 {
+    margin-bottom: 3px !important;
+    font-size: 10.5px !important;
+  }
+  #screenGame .pile-zone {
+    min-height: 162px;
+    padding: 15px 7px 14px 7px;
+    margin-bottom: 8px;
+  }
+  #screenGame .pile-row {
+    min-height: 138px;
+    gap: 6px;
+  }
+  #screenGame .pile-card { height: 126px; }
+  #screenGame .pile-card.mid { height: 132px; }
+  #screenGame .pile-card.newest { height: 140px; }
+  #screenGame .pc-ico { font-size: 24px; }
+  #screenGame .pc-t { font-size: 9.5px; -webkit-line-clamp: 3; }
+
+  /* Card splash DOCKED cleanly inside #playedPileZone — NEVER covers HUD or hand! */
+  .pile-splash {
+    display: none;
+    position: absolute;
+    inset: 4px;
+    z-index: 25;
+    border-radius: 11px;
+    overflow: hidden;
+    align-items: stretch;
+    justify-content: center;
+  }
+  .pile-splash.show {
+    display: flex;
+    animation: pileSplashIn 0.34s cubic-bezier(.22,1.25,.36,1) forwards;
+  }
+  @keyframes pileSplashIn {
+    0% { opacity: 0; transform: scale(1.16) translateY(-10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .ps-box {
+    width: 100%; height: 100%;
+    border-radius: 11px;
+    padding: 10px 12px;
+    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+    border: 2.5px solid #fcd34d;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.65);
+    background: linear-gradient(155deg, #1e293b 0%, #0f172a 100%);
+    color: #fff;
+  }
+  .ps-box.vaat { background: linear-gradient(155deg, #065f46 0%, #064e3b 100%); border-color: #6ee7b7; }
+  .ps-box.kulis { background: linear-gradient(155deg, #991b1b 0%, #7f1d1d 100%); border-color: #fca5a5; }
+  .ps-box.block { background: linear-gradient(155deg, #6d28d9 0%, #4c1d95 100%); border-color: #e9d5ff; }
+  .ps-box.gundem { background: linear-gradient(155deg, #b45309 0%, #78350f 100%); border-color: #fde68a; }
+  .ps-top { display: flex; align-items: center; gap: 9px; }
+  .ps-ico { font-size: 36px; line-height: 1; flex-shrink: 0; }
+  .ps-title { font-size: 16px; font-weight: 900; line-height: 1.15; color: #fff; }
+  .ps-delta {
+    display: inline-block; margin-top: 3px;
+    background: rgba(0,0,0,0.45); border: 1.5px solid #fcd34d; color: #fde68a;
+    font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+  }
+  .ps-block { font-size: 11px; padding: 3px 8px; margin: 0; }
+  .ps-desc { font-size: 12px; font-weight: 700; color: #f1f5f9; line-height: 1.25; text-align: left; }
+  .ps-actor {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-size: 11px; font-weight: 800; color: #fef3c7;
+    background: rgba(0,0,0,0.32); border-radius: 8px; padding: 4px 8px;
+  }
+
+  /* Kurallar & Kartlar Tabs + Searchable Card Catalog Table */
+  .rb-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .rb-tab {
+    background: #1e293b; border: 1.5px solid #334155; color: #cbd5e1;
+    border-radius: 10px; padding: 9px 8px; font-size: 12.5px; font-weight: 900; cursor: pointer;
+  }
+  .rb-tab.active {
+    background: linear-gradient(180deg, #fbbf24, #d97706); color: #111827; border-color: #fef08a;
+  }
+  .cc-filters { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .cc-fbtn {
+    background: #1e293b; border: 1px solid #475569; color: #e2e8f0;
+    border-radius: 999px; padding: 4px 9px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+  }
+  .cc-fbtn.active { background: #10b981; border-color: #6ee7b7; color: #052e16; }
+  .cc-table-wrap {
+    max-height: 58vh; overflow-y: auto; border-radius: 12px;
+    border: 1px solid #334155; background: rgba(15,23,42,0.8);
+  }
+  .cc-row {
+    display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: start;
+    padding: 7px 9px; border-bottom: 1px solid #1e293b; font-size: 11px;
+  }
+  .cc-row:last-child { border-bottom: none; }
+  .cc-row-t { font-weight: 900; color: #f8fafc; font-size: 11.5px; }
+  .cc-row-d { color: #cbd5e1; font-size: 10.5px; margin-top: 1px; line-height: 1.25; }
+  .cc-tag {
+    font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 6px; white-space: nowrap;
+  }
+  .cc-tag.vaat { background: #065f46; color: #a7f3d0; }
+  .cc-tag.kulis { background: #7f1d1d; color: #fecaca; }
+  .cc-tag.gundem { background: #78350f; color: #fde68a; }
+  .cc-tag.leader { background: #1e3a8a; color: #bfdbfe; }
+  .cc-tag.joker { background: #581c87; color: #e9d5ff; }
+  .cc-tag.mission { background: #334155; color: #f8fafc; }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.28</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.29</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1401,7 +1515,7 @@
     </div>
   </div>
 
-  <!-- JOKER KARTLARI KURASI (v1.0.28) -->
+  <!-- JOKER KARTLARI KURASI (v1.0.29) -->
   <div class="joker-draw-overlay" id="jokerDrawOverlay">
     <div class="jd-card">
       <div style="display:flex; justify-content:flex-end;">
@@ -1438,15 +1552,7 @@
   </div>
 
   <!-- OYNANAN KART ANİMASYONU -->
-  <div class="card-splash" id="cardSplash">
-    <div class="cs-box vaat" id="csBox">
-      <div class="cs-ico" id="csIco">🎁</div>
-      <div class="cs-title" id="csTitle">-</div>
-      <div class="cs-delta" id="csDelta" style="display:none"></div>
-      <div class="cs-block-pill" id="csBlock" style="display:none"></div>
-      <div class="cs-desc" id="csDesc">-</div>
-      <div class="cs-actor" id="csActor"></div>
-    </div>
+  
   </div>
 
   <!-- ANA MENÜ — HABER BÜLTENİ (TV TARZI — v1.0.25) -->
@@ -1489,7 +1595,7 @@
       </button>
       <button class="tv-util-card" onclick="openRulebook()">
         <span class="u-ico">📖</span>
-        <span>Kurallar</span>
+        <span>Kurallar &amp; Kartlar</span>
       </button>
       <button class="tv-util-card" onclick="openStatsModal()">
         <span class="u-ico">🏆</span>
@@ -1505,9 +1611,14 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.28</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.29</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
+    <div class="rb-tabs">
+      <button class="rb-tab active" id="rbTabRules" onclick="switchRulebookTab('rules')">📖 Kurallar</button>
+      <button class="rb-tab" id="rbTabCards" onclick="switchRulebookTab('cards')">🃏 Tüm Kartlar (173)</button>
+    </div>
+    <div id="rbPaneRules">
     <div class="book-card">
       <h4>🎯 Amaç &amp; Oyun Modları</h4>
       Herkes <strong>15 Oy</strong> ile başlar! Oda kurucusu lobiden modu seçer: <strong>🏛️ Normal (50 Oy)</strong> veya <strong>🏁 Maraton (70 Oy)</strong>. <strong>150 oyun kartı:</strong> 60 Vaat + 60 Kulis + 30 Gündem + 8 Lider + 10 Joker! *(Bir oyuncunun kutusuna dokunarak Lider özelliğini görebilirsin.)*
@@ -1551,6 +1662,22 @@
         <div class="book-item"><b>🃏 Sürpriz Bağımsız:</b> En düşük puandayken oynadığı her Vaat +2 Oy.</div>
       </div>
     </div>
+    </div>
+    <div id="rbPaneCards" style="display:none;">
+      <div class="cc-filters" id="ccFilters">
+        <button class="cc-fbtn active" data-cat="all" onclick="setCardFilter('all')">Tümü (173)</button>
+        <button class="cc-fbtn" data-cat="vaat" onclick="setCardFilter('vaat')">Vaat (60)</button>
+        <button class="cc-fbtn" data-cat="kulis" onclick="setCardFilter('kulis')">Kulis (60)</button>
+        <button class="cc-fbtn" data-cat="gundem" onclick="setCardFilter('gundem')">Gündem (30)</button>
+        <button class="cc-fbtn" data-cat="leader" onclick="setCardFilter('leader')">Lider (8)</button>
+        <button class="cc-fbtn" data-cat="joker" onclick="setCardFilter('joker')">Joker (10)</button>
+        <button class="cc-fbtn" data-cat="mission" onclick="setCardFilter('mission')">Görev (5)</button>
+      </div>
+      <input class="field" id="ccSearch" oninput="renderCardCatalog()" placeholder="🔍 Kart adı veya etki ara..." style="margin:0 0 8px 0; padding:8px 10px; font-size:12.5px;">
+      <div id="ccCount" style="font-size:11px; color:#94a3b8; font-weight:700; margin-bottom:6px;"></div>
+      <div class="cc-table-wrap" id="ccTableWrap"></div>
+    </div>
+    <div style="height:8px"></div>
     <button class="btn-primary" onclick="openTutorial(0)">🎬 Animasyonlu Anlatımı İzle</button>
     <div style="height:8px"></div>
     <button class="btn-secondary" onclick="closeRulebook()">👍 Oyuna Dön</button>
@@ -1580,6 +1707,7 @@
     </div>
     <button class="btn-primary" id="btnStartGame" onclick="sendWS({type:'start'})">🚀 SEÇİMİ BAŞLAT</button>
     <p id="lobbyWaitMsg" style="text-align:center; font-size:12px; color:#94a3b8; display:none;">Oda sahibinin oyunu başlatması bekleniyor...</p>
+    <button class="btn-secondary" onclick="leaveRoom()" style="margin-top:8px;">← Geri Dön (Ana Menü)</button>
   </div>
 
   <!-- OYUN EKRANI — 2B-2 KART YELPAZELİ KUTU MASASI (v1.0.27) -->
@@ -1601,11 +1729,25 @@
         <div class="eff" id="gundemEffect">-</div>
       </div>
     </div>
-    <!-- ORTADA BİRİKEN SON 3 KART ALANI (2B-2) -->
+    <!-- ORTADA BİRİKEN SON 3 KART ALANI (2B-2 — BÜYÜTÜLDÜ, v1.0.29) -->
     <div class="pile-zone" id="playedPileZone" onclick="openPileHistory()" title="Tüm oynanan kartları görmek için dokun">
       <div class="pz-lbl">📌 MASADAKİ SON 3 KART (ESKİ → YENİ)</div>
       <div id="playedPileInner"><div class="pile-empty">🃏 Henüz masaya kart atılmadı. İlk hamleni yap!</div></div>
       <div class="pile-count-badge" id="pileCountBadge">0 kart</div>
+      <div class="pile-splash" id="cardSplash" onclick="event.stopPropagation()">
+        <div class="ps-box" id="csBox">
+          <div class="ps-top">
+            <span class="cs-ico ps-ico" id="csIco">🃏</span>
+            <div style="min-width:0; flex:1; text-align:left;">
+              <div class="ps-title" id="csTitle">-</div>
+              <div class="ps-delta" id="csDelta" style="display:none"></div>
+            </div>
+          </div>
+          <div class="cs-block-banner ps-block" id="csBlock" style="display:none"></div>
+          <div class="ps-desc" id="csDesc">-</div>
+          <div class="ps-actor" id="csActor"></div>
+        </div>
+      </div>
     </div>
     <!-- 1 SATIRLIK DİKİŞLİ DERİ KONTROL PANELİ (2B-2) -->
     <div class="hud-dock" id="hudDock">
@@ -2612,7 +2754,7 @@ function showCardSplash(ev) {
   const el = document.getElementById('cardSplash');
   const box = document.getElementById('csBox');
   const cls = ev.kind === 'block' ? 'block' : ev.kind === 'kulis' ? 'kulis' : ev.kind === 'vaat' ? 'vaat' : 'gundem';
-  box.className = 'cs-box ' + cls;
+  box.className = 'ps-box ' + cls;
   const icoEl = document.getElementById('csIco');
   icoEl.textContent = ev.ico || '🃏';
   const cid = (ev.cardId || ev.soundKey || '').toLowerCase();
@@ -3501,6 +3643,52 @@ if (urlRoom) document.getElementById('inpCode').value = urlRoom.toUpperCase();
 try { if (!localStorage.getItem('ss_tutorial_seen')) setTimeout(() => openTutorial(0), 350); } catch (_) {}
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+
+const CARD_CATALOG = {"vaat": [{"ico": "🍵", "title": "Bedava Doğalgaz & Çay", "eff": "+4 Oy Puanı kazanırsın.", "badge": "+4 OY"}, {"ico": "🚇", "title": "Her Mahalleye Metro", "eff": "+5 Oy (Müteahhit Dostu: +7!).", "badge": "+5 OY", "tag": "proje"}, {"ico": "💸", "title": "Çift Bayram İkramiyesi", "eff": "Emekliden dev destek: +6 Oy.", "badge": "+6 OY"}, {"ico": "📲", "title": "Vergisiz Telefon & Net", "eff": "Genç seçmen coştu: +4 Oy.", "badge": "+4 OY"}, {"ico": "📈", "title": "Asgari Ücrete Ara Zam", "eff": "+5 Oy al; diğer tüm rakipler -1 Oy.", "badge": "+5 OY"}, {"ico": "🚀", "title": "Çılgın Uzay & Kanal Projesi", "eff": "Yazı-Tura: Tura +8 Oy, Yazı -2 Oy!", "badge": "+8 / -2", "tag": "proje"}, {"ico": "🎓", "title": "Öğrenciye Ücretsiz Yurt", "eff": "Üniversite şehirlerinden +4 Oy.", "badge": "+4 OY"}, {"ico": "🏪", "title": "Esnafa Faizsiz Kredi", "eff": "Çarşı pazardan +4 Oy.", "badge": "+4 OY"}, {"ico": "🏛️", "title": "Balkon Konuşması Provası", "eff": "Masa alkışladı: +4 Oy!", "badge": "+4 OY"}, {"ico": "🚗", "title": "Trafiksiz Büyük Şehir", "eff": "+7 Oy al ama sonraki tur başında -3 Oy!", "badge": "+7 OY", "tag": "proje"}, {"ico": "🎸", "title": "Ücretsiz Kültür Festivali", "eff": "+3 Oy ve 1 Kulis kartı çek.", "badge": "+3 +KART"}, {"ico": "🚜", "title": "Köye Dönüş & Tarım", "eff": "Kırsaldan güçlü destek: +5 Oy.", "badge": "+5 OY"}, {"ico": "🚩", "title": "Mitingde Kalabalık Şov", "eff": "+3 Oy ve sıradaki rakibinden 2 Oy çek!", "badge": "+3 ÇAL"}, {"ico": "📝", "title": "Mülakatları Kaldırıyoruz", "eff": "Atama bekleyenlerden +5 Oy.", "badge": "+5 OY"}, {"ico": "🏖️", "title": "4 Gün Çalışma Haftası", "eff": "Çalışanlardan +6 Oy.", "badge": "+6 OY"}, {"ico": "📶", "title": "Her Parka Bedava Wi-Fi", "eff": "+3 Oy ve 1 Vaat kartı çek.", "badge": "+3 +KART"}, {"ico": "☀️", "title": "Emekliye Tatil Köyü", "eff": "Yazlık bölgelerden +4 Oy.", "badge": "+4 OY"}, {"ico": "📉", "title": "Tek Haneli Enflasyon", "eff": "Büyük ekonomik müjde: +6 Oy.", "badge": "+6 OY"}, {"ico": "🌉", "title": "Boğaza 5. Köprü", "eff": "Dev geçiş garantili köprü: +5 Oy.", "badge": "+5 OY", "tag": "proje"}, {"ico": "✈️", "title": "Yerli Uçak Pistte!", "eff": "Test uçuşu: %50 +6 Oy, %50 -1 Oy!", "badge": "+6 / -1", "tag": "proje"}, {"ico": "🥖", "title": "Her Köşeye Halk Ekmek", "eff": "Mahallelerden sıcak destek: +3 Oy.", "badge": "+3 OY"}, {"ico": "🥯", "title": "Ücretsiz Simit & Çay", "eff": "+2 Oy al ve 1 Vaat kartı daha çek.", "badge": "+2 +KART"}, {"ico": "🏢", "title": "100 Bin Sosyal Konut", "eff": "Kura heyecanı: +6 Oy (Müteahhit: +8!).", "badge": "+6 OY", "tag": "proje"}, {"ico": "🪪", "title": "Herkese Kadro Müjdesi", "eff": "Büyük alkış: +5 Oy.", "badge": "+5 OY"}, {"ico": "🧓", "title": "Sürpriz Erken Emeklilik", "eff": "Tarihi vaat! +7 Oy al, sonraki tur -2 Oy.", "badge": "+7 OY"}, {"ico": "🔥", "title": "Denizde Gaz Bulduk!", "eff": "Fatura müjdesi: +5 Oy!", "badge": "+5 OY"}, {"ico": "🏊", "title": "Her İlçeye Kapalı Yüzme Havuzu", "eff": "Yaz-kış spor keyfi: +4 Oy.", "badge": "+4 OY", "tag": "proje"}, {"ico": "🧸", "title": "Ücretsiz Kreş & Ulaşım", "eff": "Ailelerden güçlü destek: +4 Oy.", "badge": "+4 OY"}, {"ico": "📚", "title": "100 Bin Öğretmen Ataması", "eff": "Eğitim camiası seninle: +5 Oy.", "badge": "+5 OY"}, {"ico": "🛣️", "title": "Tünel & Otoban Açılışı", "eff": "+4 Oy ve sıradaki rakipten 1 Oy çek!", "badge": "+4 ÇAL", "tag": "proje"}, {"ico": "📅", "title": "Pazartesi Sendromuna Son", "eff": "Hafta salıdan başlıyor! Çalışanlardan +5 Oy.", "badge": "+5 OY"}, {"ico": "🚌", "title": "Bayramda Ücretsiz Ulaşım", "eff": "Otobüs-metro 4 gün bedava: +4 Oy!", "badge": "+4 OY"}, {"ico": "🏖️", "title": "Okula 5 Ay Yaz Tatili", "eff": "Öğrenciler sokakta bayram etti: +5 Oy!", "badge": "+5 OY"}, {"ico": "🍖", "title": "Her Balkona Mangal İzni", "eff": "Komşular kokuyu aldı, oy verdi: +4 Oy!", "badge": "+4 OY"}, {"ico": "🚘", "title": "MTV & Kasko Affı", "eff": "Araç sahipleri kornaya bastı: +5 Oy!", "badge": "+5 OY"}, {"ico": "🛋️", "title": "Pijamayla Mesai Yasası", "eff": "+4 Oy al ve 1 Kulis kartı çek.", "badge": "+4 +KART"}, {"ico": "🥩", "title": "Et Kuyruğuna Son Projesi", "eff": "Büyük müjde! +6 Oy al ama sonraki tur -2 Oy.", "badge": "+6 OY"}, {"ico": "🚌", "title": "Metrobüs Koltuk Garantisi", "eff": "Ayakta gitmeye son: +5 Oy!", "badge": "+5 OY", "tag": "proje"}, {"ico": "🚁", "title": "Drone ile Sıcak Börek", "eff": "+4 Oy ve 1 Vaat kartı daha çek.", "badge": "+4 +KART", "tag": "proje"}, {"ico": "🅿️", "title": "Her Eve 2 Otopark", "eff": "Dörtlü yakmaya son: +4 Oy!", "badge": "+4 OY", "tag": "proje"}, {"ico": "🪙", "title": "Düğünde Devlet Çeyreği", "eff": "Nikah şahidi biziz, çeyrek bizden: +5 Oy!", "badge": "+5 OY"}, {"ico": "🏢", "title": "Apartman Aidatına Tavan Fiyat", "eff": "Yönetici sürprizine son: +4 Oy!", "badge": "+4 OY"}, {"ico": "⏰", "title": "Öğle Arasını 2 Saat Yaptık", "eff": "Çalışanlardan tam destek: +4 Oy!", "badge": "+4 OY"}, {"ico": "📦", "title": "Evde Yoktunuz Cezası", "eff": "Kargocu kapıyı çalmak zorunda: +4 Oy!", "badge": "+4 OY"}, {"ico": "🍲", "title": "Esnaf Lokantasında Yarı Fiyat", "eff": "Öğle yemeği derdi bitti: +4 Oy!", "badge": "+4 OY"}, {"ico": "📡", "title": "Asansörde Çeken İnternet", "eff": "+3 Oy al ve 1 Vaat kartı çek.", "badge": "+3 +KART", "tag": "proje"}, {"ico": "💈", "title": "Berber Tıraşı Sabit Fiyat", "eff": "Sakal + ense dahil tek fiyat: +3 Oy!", "badge": "+3 OY"}, {"ico": "🌬️", "title": "Her Meydana Serinleme Tüneli", "eff": "Temmuz sıcağına kesin çözüm: +5 Oy!", "badge": "+5 OY", "tag": "proje"}, {"ico": "📝", "title": "Bütünlemeler Kolay Olsun", "eff": "Çan eğrisi aşağı çekildi: +4 Oy!", "badge": "+4 OY"}, {"ico": "💍", "title": "Yeni Evliye Çeyiz Desteği", "eff": "Düğün masraflarına nefes: +4 Oy!", "badge": "+4 OY"}, {"ico": "🌡️", "title": "Ofis Klima Barış Yasası", "eff": "23 derecede uzlaşma sağlandı: +3 Oy!", "badge": "+3 OY"}, {"ico": "🐱", "title": "Her Köşeye Kedi Evi", "eff": "+4 Oy ve 1 Kulis kartı çek.", "badge": "+4 +KART"}, {"ico": "🔥", "title": "Kışın Kombi Desteği", "eff": "21 dereceden aşağı yok: +5 Oy!", "badge": "+5 OY"}, {"ico": "🗓️", "title": "3 Günlük Hafta Sonu", "eff": "Büyük vaat! +6 Oy al, sonraki tur -2 Oy.", "badge": "+6 OY"}, {"ico": "🚐", "title": "Akıllı Dolmuş & Kart Sistemi", "eff": "Bozuk para derdine son: +3 Oy!", "badge": "+3 OY", "tag": "proje"}, {"ico": "🥪", "title": "Kantinde Ucuz Tost & Ayran", "eff": "Köpüklü ayran garanti: +4 Oy!", "badge": "+4 OY"}, {"ico": "🌙", "title": "7/24 Gece Metrosu", "eff": "Son metroyu kaçırmaya son: +5 Oy!", "badge": "+5 OY", "tag": "proje"}, {"ico": "🧽", "title": "KYK Faizine Silgi", "eff": "Mezunların yüzü güldü: +5 Oy!", "badge": "+5 OY"}, {"ico": "⚽", "title": "Her Mahalleye Halısaha", "eff": "Kaleci de bizden: +4 Oy!", "badge": "+4 OY", "tag": "proje"}, {"ico": "🥣", "title": "Ücretsiz Aşure Günü", "eff": "+3 Oy ve sıradaki rakipten 1 Oy çek!", "badge": "+3 ÇAL"}], "kulis": [{"ico": "📺", "title": "Son Dakika Altyazısı!", "eff": "Bir rakibin oynadığı kartı anında iptal eder!", "badge": "ANLIK/İPTAL"}, {"ico": "🐦", "title": "Eski Tweetleri Çıktı!", "eff": "Hedef oyuncu -5 Oy kaybeder.", "badge": "-5 OY"}, {"ico": "🎙️", "title": "Mikrofon Açık Kaldı!", "eff": "Hedef oyuncu -3 Oy kaybeder.", "badge": "-3 OY"}, {"ico": "📊", "title": "Anket Operasyonu", "eff": "Hedef oyuncudan 4 Oy alıp kendine eklersin!", "badge": "+4 / -4"}, {"ico": "⚡", "title": "İttifak Çatlağı", "eff": "En yüksek oylu iki oyuncu -2 Oy kaybeder.", "badge": "KAOS"}, {"ico": "🍾", "title": "Mecliste Su Şişesi!", "eff": "Herkes 1 kartı yanındaki oyuncuya verir!", "badge": "KAOS"}, {"ico": "🕵️", "title": "Kulis Sızıntısı", "eff": "Hedef oyuncudan rastgele 1 kart çalarsın.", "badge": "ÇAL"}, {"ico": "🚫", "title": "RTÜK Yayın Yasağı", "eff": "Hedef sonraki tur Kulis kartı oynayamaz.", "badge": "ENGEL"}, {"ico": "🚌", "title": "Seçim Otobüsü Arızalı", "eff": "Hedef sonraki tur Vaat kartı oynayamaz.", "badge": "ENGEL"}, {"ico": "🤝", "title": "Bakanlık Pazarlığı", "eff": "Hedefle ikiniz de +3 Oy alırsınız.", "badge": "+3 / +3"}, {"ico": "🤖", "title": "Troll Ordusu Saldırısı", "eff": "En yüksek oylu oyuncuya -4 Oy vurur!", "badge": "LİDER -4"}, {"ico": "📦", "title": "Sandık Müşahidi İtirazı", "eff": "Sana gelen Sabotajı bozup oynayana -2 Oy yansıtır!", "badge": "SAVUNMA"}, {"ico": "😴", "title": "Canlı Yayında Uyudu", "eff": "Hedef oyuncu -3 Oy kaybeder.", "badge": "-3 OY"}, {"ico": "🆕", "title": "Sürpriz Parti Kurdu!", "eff": "Elini yenile ve +2 Oy kazan.", "badge": "YENİ EL"}, {"ico": "🌧️", "title": "Mitingde Yağmur", "eff": "Hedef oyuncunun mitingi dağıldı: -3 Oy.", "badge": "-3 OY"}, {"ico": "📼", "title": "Montaj Tartışması", "eff": "Hedef oyuncudan 3 Oy çalarsın.", "badge": "3 OY ÇAL"}, {"ico": "🥣", "title": "Büyükşehir Çorba İkramı", "eff": "Kendine +2 Oy, diğer herkese +1 Oy ver.", "badge": "+2 OY"}, {"ico": "📁", "title": "Gizli Anket Raporu", "eff": "1 Vaat ve 1 Kulis kartı çek.", "badge": "+2 KART"}, {"ico": "📜", "title": "Gece Yarısı Kararnamesi", "eff": "Senden başka tüm rakipler -2 Oy kaybeder!", "badge": "HEPSİ -2"}, {"ico": "🎓", "title": "Diploma Tartışması", "eff": "Hedef oyuncu -4 Oy kaybeder.", "badge": "-4 OY"}, {"ico": "✉️", "title": "Sürpriz İstifa Mektubu", "eff": "Zirvedeki lidere -5 Oy şoku!", "badge": "LİDER -5"}, {"ico": "🛸", "title": "Mitingde Drone Sayımı", "eff": "Alan boş çıktı! Hedef -3 Oy.", "badge": "-3 OY"}, {"ico": "🧾", "title": "Özel İletişim Vergisi", "eff": "Hedef oyuncudan 3 Oy kesip kendine al.", "badge": "3 OY ÇAL"}, {"ico": "📰", "title": "Manşetten Gönderme", "eff": "Sabah gazetesi bombası: Hedef -4 Oy.", "badge": "-4 OY"}, {"ico": "👻", "title": "Hayalet Seçmen İddiası", "eff": "En yüksek oylu iki lider -2 Oy kaybeder.", "badge": "KAOS"}, {"ico": "🔄", "title": "Sürpriz Vekil Transferi", "eff": "Büyük transfer! Hedeften 5 Oy kap.", "badge": "5 OY ÇAL"}, {"ico": "🔇", "title": "Kürsüde Ses Kesildi", "eff": "Hedef sonraki tur Vaat oynayamaz.", "badge": "ENGEL"}, {"ico": "✅", "title": "Islak İmzalı Tutanak", "eff": "Oyların garanti altına alındı: +3 Oy!", "badge": "+3 OY"}, {"ico": "🪑", "title": "Altılı Masa Daveti", "eff": "Hedefle ikiniz de +3 Oy kazanırsınız.", "badge": "+3 / +3"}, {"ico": "📺", "title": "TV Yorumcusu Övdü", "eff": "+2 Oy kazan ve 1 ekstra Vaat çek!", "badge": "+2 +KART"}, {"ico": "☕", "title": "Canlı Yayında Çay Döküldü", "eff": "Evraklar ıslandı! Hedef -2 Oy.", "badge": "-2 OY"}, {"ico": "🗺️", "title": "Yanlış İl Adını Söyledi", "eff": "“Hoş geldiniz...” gafı! Hedef -4 Oy.", "badge": "-4 OY"}, {"ico": "🖼️", "title": "Kötü Photoshop Mitingi", "eff": "Klonlanmış kalabalık yakalandı: -3 Oy.", "badge": "-3 OY"}, {"ico": "📟", "title": "Prompter Bozuldu!", "eff": "5 saniye sessizlik... Hedef -3 Oy.", "badge": "-3 OY"}, {"ico": "💬", "title": "Grup Mesajı Yanlış Gitti", "eff": "Hedeften rastgele 1 kart kap!", "badge": "ÇAL"}, {"ico": "🚕", "title": "Taksici Röportajda Gömdü", "eff": "“Abi bu iş böyle olmaz” dedi: -3 Oy.", "badge": "-3 OY"}, {"ico": "📸", "title": "Eski Kuyruk Fotoğrafı", "eff": "Zirvedeki lidere -3 Oy nostalji şoku!", "badge": "LİDER -3"}, {"ico": "🎨", "title": "Logo Değiştirdik", "eff": "Yeni imaj tuttu: +2 Oy!", "badge": "+2 OY"}, {"ico": "📼", "title": "2009 Röportajı Hortladı", "eff": "Kendi sözleriyle vuruldu: -4 Oy.", "badge": "-4 OY"}, {"ico": "🎤", "title": "Sokak Röportajı Şoku", "eff": "Hedeften 2 Oy çekip kendine al!", "badge": "2 OY ÇAL"}, {"ico": "💻", "title": "Zoom’da Ses Açık Kaldı", "eff": "“Hocam sesiniz geliyor mu?” gafı: -3 Oy!", "badge": "-3 OY"}, {"ico": "🧭", "title": "Miting Otobüsü Yanlış İl", "eff": "Navigasyon şaşırdı! Hedef -4 Oy.", "badge": "-4 OY"}, {"ico": "🎤", "title": "Kürsü Mikrofonu Düştü", "eff": "Canlı yayında çınlama: Hedef -2 Oy.", "badge": "-2 OY"}, {"ico": "📊", "title": "Yanlış Sunum Açıldı!", "eff": "Ekranda tatil fotoları çıktı: -3 Oy!", "badge": "-3 OY"}, {"ico": "🤖", "title": "Sahte Takipçi İfşası", "eff": "Liderin takipçileri bot çıktı: -3 Oy!", "badge": "LİDER -3"}, {"ico": "🔐", "title": "Balkon Kapısı Kilitlendi", "eff": "Hedef sonraki tur Vaat oynayamaz!", "badge": "ENGEL"}, {"ico": "😅", "title": "Stajyer Yanlış Hesap", "eff": "“Hesabımız hacklendi” bahanesi: -4 Oy.", "badge": "-4 OY"}, {"ico": "🥵", "title": "Stüdyoda Klima Bozuldu", "eff": "Alnında terler aktı: Hedef -2 Oy.", "badge": "-2 OY"}, {"ico": "🍵", "title": "Şekersiz Çay Krizi", "eff": "Stres arttı! Diğer herkes -1 Oy.", "badge": "HEPSİ -1"}, {"ico": "🪑", "title": "Protokol Koltuğu Krizi", "eff": "İlk sıradaki iki lider -2 Oy kaybetti!", "badge": "KAOS"}, {"ico": "👅", "title": "Canlıda Dil Sürçmesi", "eff": "Caps oldu, 2 milyon izlendi: -3 Oy.", "badge": "-3 OY"}, {"ico": "📺", "title": "Yayın Kesildi Reklama", "eff": "Hedef sonraki tur Kulis oynayamaz!", "badge": "ENGEL"}, {"ico": "🪑", "title": "Mitingde 12 Kişi Vardı", "eff": "Kuş bakışı yakalandı: -4 Oy!", "badge": "-4 OY"}, {"ico": "🥪", "title": "Kuliste Tost Kavgası", "eff": "Karışıklıkta hedeften 1 kart çal!", "badge": "ÇAL"}, {"ico": "🛗", "title": "Asansör Kaydı Sızdı", "eff": "Hedeften 3 Oy kendine çek!", "badge": "3 OY ÇAL"}, {"ico": "🧾", "title": "Market Fişi Viral Oldu", "eff": "Ekonomi soruldu, lider -3 Oy!", "badge": "LİDER -3"}, {"ico": "📈", "title": "Kendi Kendine Birinci", "eff": "“Bizim ankette öndeyiz”: +2 Oy!", "badge": "+2 OY"}, {"ico": "🧓", "title": "Akraba Açıklaması Şoku", "eff": "Amcası canlıya bağlandı: -3 Oy!", "badge": "-3 OY"}, {"ico": "©️", "title": "Slogan Çalıntı Çıktı", "eff": "2012 afişiyle aynıymış: -3 Oy!", "badge": "-3 OY"}, {"ico": "✂️", "title": "Ünlü Berber Destekledi", "eff": "+2 Oy ve 1 ekstra Vaat çek!", "badge": "+2 +KART"}], "gundem": [{"ico": "💵", "title": "Dolar Kuru Rekor Kırdı!", "eff": "Herkes -3 Oy (Teknokrat: -1, Fenomen: etkilenmez).", "type": "dolar"}, {"ico": "🤐", "title": "Seçim Yasakları Başladı!", "eff": "Bu tur Kulis kartı oynanamaz. Sadece Vaat!", "type": "no_kulis"}, {"ico": "🎙️", "title": "Canlı TV Tartışma Programı!", "eff": "Rastgele en ikna edici lider (+4 Oy) seçildi!", "type": "tv"}, {"ico": "🕯️", "title": "Sandıkta Elektrikler Kesildi!", "eff": "Herkes 1 kartı yanındaki oyuncuya devreder.", "type": "blackout"}, {"ico": "🏝️", "title": "9 Günlük Bayram Tatili!", "eff": "Bu tur Vaat kartları yarı puan (aşağı yuvarla) verir.", "type": "half_vaat"}, {"ico": "⏰", "title": "Erken Seçim Kararı!", "eff": "Bu tur boyunca Zafer Barajı 5 puan düşer!", "type": "early"}, {"ico": "🌐", "title": "Sosyal Medya Çöktü!", "eff": "Bu tur Tweet/Troll kartları etkisizdir.", "type": "no_social"}, {"ico": "🚀", "title": "Ekonomi Şahlandı (!)", "eff": "Herkes +2 Oy! En düşük puanlı +5 Oy alır.", "type": "boom"}, {"ico": "🕊️", "title": "Büyük Af & Barış Paketi", "eff": "Baraj Altındaki (0 puan) herkes 10 Oy olur!", "type": "amnesty"}, {"ico": "🏟️", "title": "Geniş Katılımlı Miting!", "eff": "Herkes heyecanlandı: Tüm oyuncular +1 Oy!", "type": "all_plus_1"}, {"ico": "⛽", "title": "Akaryakıta Zam Geldi!", "eff": "Seçim otobüsleri pahalılandı! Herkes -2 Oy.", "type": "fuel_loss"}, {"ico": "📈", "title": "Anketler Şaşırttı!", "eff": "En düşük oylu oyuncu sürpriz çıkış yaptı: +4 Oy!", "type": "underdog"}, {"ico": "🔥", "title": "Kulisler Kaynıyor!", "eff": "Herkes desteden 1 ekstra Kulis kartı çekti!", "type": "free_kulis"}, {"ico": "🌧️", "title": "Vaat Yağmuru!", "eff": "Herkes desteden 1 ekstra Vaat kartı çekti!", "type": "free_vaat"}, {"ico": "⚽", "title": "Derbi Akşamı!", "eff": "Herkes maç izliyor; lider oyuncu -2 Oy kaybetti.", "type": "leader_drop"}, {"ico": "❄️", "title": "Ani Kar Tatili!", "eff": "Herkes evde sıcak çay içiyor: Tüm oyuncular +1 Oy!", "type": "all_plus_1"}, {"ico": "🕰️", "title": "Saatler İleri Alınmadı", "eff": "Herkes uykusuz kaldı! Lider -2 Oy kaybetti.", "type": "leader_drop"}, {"ico": "🌟", "title": "Ünlü Yorumcu Paylaştı", "eff": "En düşük oylu oyuncu viral oldu: +4 Oy!", "type": "underdog"}, {"ico": "🥯", "title": "Simite Zam Geldi!", "eff": "Kahvaltı krizi! Herkes -2 Oy (Teknokrat -1).", "type": "fuel_loss"}, {"ico": "📊", "title": "Anket Patlaması!", "eff": "Herkes heyecandan 1 ekstra Kulis kartı çekti!", "type": "free_kulis"}, {"ico": "🫖", "title": "Çay Bardağına Zam!", "eff": "Kahvehaneler karıştı! Herkes -2 Oy (Teknokrat -1).", "type": "fuel_loss"}, {"ico": "🧊", "title": "Arabaları Halıyla Örttük", "eff": "Dolu uyarısı! Herkes 1 kartı yanındakine devreder.", "type": "blackout"}, {"ico": "🇹🇷", "title": "Milli Maç Galibiyeti!", "eff": "Herkes sokakta kutluyor: Tüm oyuncular +1 Oy!", "type": "all_plus_1"}, {"ico": "🕺", "title": "Viral Dans Videosu!", "eff": "En düşük oylu oyuncu bir anda trend oldu: +4 Oy!", "type": "underdog"}, {"ico": "☀️", "title": "Asfalt Eridi!", "eff": "Kimse mitinge çıkmıyor! Vaat kartları yarı puan.", "type": "half_vaat"}, {"ico": "▶️", "title": "3 Saatlik YouTube Yayını", "eff": "Rastgele bir aday harika konuştu: +4 Oy!", "type": "tv"}, {"ico": "🐢", "title": "Kablo Koptu, Ağ Yavaş!", "eff": "Sosyal medya ve Tweet kartları bu tur çalışmaz.", "type": "no_social"}, {"ico": "🛒", "title": "Büyük Zincir İndirimi!", "eff": "Herkes +2 Oy! En gerideki +5 Oy alır.", "type": "boom"}, {"ico": "🌅", "title": "Sabah Karar Değişti", "eff": "Herkes desteden 1 ekstra Vaat kartı çekti!", "type": "free_vaat"}, {"ico": "⏳", "title": "Seçim Yasağına 2 Saat!", "eff": "Bu tur Kulis yasak! Sadece Vaat oynanabilir.", "type": "no_kulis"}], "leader": [{"ico": "📢", "name": "Daimi Ana Muhalefet"}, {"ico": "🏗️", "name": "Müteahhit Dostu"}, {"ico": "📱", "name": "Sosyal Medya Fenomeni"}, {"ico": "🦊", "name": "Kulis Kurdu"}, {"ico": "🎤", "name": "Popülist Karizma"}, {"ico": "📊", "name": "Teknokrat Ekonomist"}, {"ico": "🚇", "name": "Belediye Yıldızı"}, {"ico": "🃏", "name": "Sürpriz Bağımsız"}], "joker": [{"ico": "✨", "title": "2X Vaat Çarpanı", "desc": "Bir sonraki Vaat kartından 2 kat puan al!"}, {"ico": "💥", "title": "-2X Sabotaj Çarpanı", "desc": "Bir sonraki Kulis saldırın rakibe 2 kat hasar vurur!"}, {"ico": "🛡️", "title": "Dokunulmazlık Kalkanı", "desc": "Sana gelecek 1 sabotaj saldırısını tamamen engeller!"}, {"ico": "🔄", "title": "Acil Kabine Değişikliği", "desc": "Elindeki tüm kartları at, taze kart çek +1 Oy!"}, {"ico": "⚡", "title": "Ekstra Hamle Hakkı", "desc": "Bu tur toplam 3 kart oynama hakkı kazan!"}, {"ico": "🪞", "title": "Ayna Jokeri", "desc": "Sana atılan 1 sabotajı oynayana birebir geri yansıtır!"}, {"ico": "🎭", "title": "Takas Jokeri", "desc": "Seçtiğin rakiple elindeki tüm kartları değiştirir!"}, {"ico": "📺", "title": "Canlı Yayın Baskını", "desc": "Gündem kartını iptal edip yeniden Gündem çeker!"}, {"ico": "🤫", "title": "Gizli Sandık", "desc": "Puanını 1 tur herkesten gizler (lider hedeflerine yakalanmazsın)!"}, {"ico": "🧲", "title": "Oy Mıknatısı", "desc": "En yüksek 2 rakipten 1’er Oy çekip kendine ekler!"}], "mission": [{"ico": "🔥", "title": "Kulis Ustası", "desc": "3 Kulis kartı oyna → +4 Oy bonus!"}, {"ico": "🎁", "title": "Vaat Makinesi", "desc": "3 Vaat kartı oyna → +4 Oy bonus!"}, {"ico": "🎟️", "title": "Stratejist", "desc": "Joker kartını kullan → +3 Oy bonus!"}, {"ico": "🚀", "title": "Hızlı Çıkış", "desc": "25 Oy puanına ulaş → +3 Oy bonus!"}, {"ico": "🕵️", "title": "Gölge Hamlesi", "desc": "Bir rakipten kart veya Oy çal → +3 Oy bonus!"}]};
+let currentCardCat = 'all';
+
+function switchRulebookTab(tab) {
+  const isCards = tab === 'cards';
+  document.getElementById('rbPaneRules').style.display = isCards ? 'none' : 'block';
+  document.getElementById('rbPaneCards').style.display = isCards ? 'block' : 'none';
+  document.getElementById('rbTabRules').classList.toggle('active', !isCards);
+  document.getElementById('rbTabCards').classList.toggle('active', isCards);
+  if (isCards) renderCardCatalog();
+}
+
+function setCardFilter(cat) {
+  currentCardCat = cat;
+  document.querySelectorAll('#ccFilters .cc-fbtn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  renderCardCatalog();
+}
+
+function renderCardCatalog() {
+  const wrap = document.getElementById('ccTableWrap');
+  const cnt = document.getElementById('ccCount');
+  if (!wrap) return;
+  const q = (document.getElementById('ccSearch')?.value || '').trim().toLowerCase();
+  const labels = { vaat: 'VAAT', kulis: 'KULİS', gundem: 'GÜNDEM', leader: 'LİDER', joker: 'JOKER', mission: 'GÖREV' };
+  const cats = currentCardCat === 'all' ? ['vaat','kulis','gundem','leader','joker','mission'] : [currentCardCat];
+  const rows = [];
+  cats.forEach(cat => {
+    (CARD_CATALOG[cat] || []).forEach(item => {
+      const name = item.title || item.name || '-';
+      const desc = item.eff || item.desc || '';
+      const badge = item.badge || labels[cat];
+      if (q && !(name.toLowerCase().includes(q) || desc.toLowerCase().includes(q) || badge.toLowerCase().includes(q))) return;
+      rows.push(`<div class="cc-row">
+        <span style="font-size:18px; text-align:center;">${item.ico || '🃏'}</span>
+        <div style="min-width:0;">
+          <div class="cc-row-t">${name}</div>
+          <div class="cc-row-d">${desc}</div>
+        </div>
+        <span class="cc-tag ${cat}">${badge}</span>
+      </div>`);
+    });
+  });
+  if (cnt) cnt.textContent = `Gösterilen: ${rows.length} kart`;
+  wrap.innerHTML = rows.length ? rows.join('') : '<div style="padding:16px; text-align:center; color:#94a3b8; font-size:12px;">Aramaya uygun kart bulunamadı.</div>';
 }
 </script>
 </body>
