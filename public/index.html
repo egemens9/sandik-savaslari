@@ -896,12 +896,60 @@
     background: #0f172a; color: #f8fafc; font-weight: 800; font-size: 12px;
   }
   .theme-pill.active { border-color: #f59e0b; background: #78350f; color: #fef3c7; }
+
+  /* 2x2 OYUNCU KONTROL PANELİ — HUD DOCK (v1.0.24) */
+  .hud-dock {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+    background: rgba(15,23,42,0.72); border: 1.5px solid #334155;
+    border-radius: 13px; padding: 5px; margin-bottom: 6px;
+  }
+  .hud-dock.my-turn { border-color: #10b981; box-shadow: 0 0 0 1px rgba(16,185,129,0.28); }
+  .hud-cell {
+    background: #1e293b; border: 1px solid #334155; border-radius: 9px;
+    padding: 5px 7px; min-height: 44px; display: flex; align-items: center; gap: 6px; min-width: 0;
+  }
+  .hud-cell.leader-cell { background: linear-gradient(135deg, #172554, #1e293b); border-color: #3b82f6; cursor: pointer; }
+  .hud-cell.turn-cell { justify-content: space-between; background: #0f172a; border-color: #475569; }
+  .hud-dock.my-turn .hud-cell.turn-cell { background: #064e3b; border-color: #10b981; }
+  .hud-cell.mission-cell { flex-direction: column; align-items: stretch; justify-content: center; gap: 4px; cursor: pointer; }
+  .hud-cell.mission-cell.done { background: rgba(6,78,59,0.5); border-color: #10b981; }
+  .hud-cell.joker-cell { justify-content: space-between; background: linear-gradient(135deg, #2e1065, #1e1b4b); border-color: #7c3aed; }
+  .hud-name { font-size: 11px; font-weight: 800; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hud-sub { font-size: 9px; color: #93c5fd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hud-turn-label { font-size: 10.5px; font-weight: 900; color: #34d399; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hud-dock:not(.my-turn) .hud-turn-label { color: #e2e8f0; }
+  .timer-ring-wrap { position: relative; width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .timer-ring-svg { transform: rotate(-90deg); width: 32px; height: 32px; }
+  .timer-ring-bg { fill: none; stroke: rgba(255,255,255,0.14); stroke-width: 3; }
+  .timer-ring-fg { fill: none; stroke: #f59e0b; stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset 0.2s linear, stroke 0.2s ease; }
+  .timer-ring-fg.urgent { stroke: #ef4444; }
+  .timer-ring-txt { position: absolute; font-size: 9.5px; font-weight: 900; color: #fcd34d; }
+  .timer-ring-txt.urgent { color: #fca5a5; }
+  .hud-moves { background: rgba(255,255,255,0.12); color: #f8fafc; font-size: 9.5px; font-weight: 800; padding: 2px 5px; border-radius: 6px; flex-shrink: 0; }
+  .hud-m-top { display: flex; justify-content: space-between; align-items: center; font-size: 9.8px; font-weight: 800; color: #e2e8f0; gap: 4px; }
+  .hud-m-track { height: 5px; background: #0f172a; border-radius: 999px; overflow: hidden; }
+  .hud-m-fill { height: 100%; background: linear-gradient(90deg, #10b981, #38bdf8); border-radius: 999px; transition: width 0.35s ease; }
+  .hud-j-pill { font-size: 9.5px; font-weight: 800; color: #ede9fe; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .hud-j-btn {
+    background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a;
+    font-size: 9.5px; font-weight: 900; padding: 5px 8px; border-radius: 999px; flex-shrink: 0;
+  }
+  body[data-theme="light"] .hud-dock { background: #e2e8f0; border-color: #94a3b8; }
+  body[data-theme="light"] .hud-cell { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+  body[data-theme="light"] .hud-cell.leader-cell { background: #eff6ff; border-color: #3b82f6; }
+  body[data-theme="light"] .hud-name, body[data-theme="light"] .hud-m-top { color: #0f172a; }
+  body[data-theme="light"] .hud-sub { color: #1d4ed8; }
+  body[data-theme="light"] .hud-dock:not(.my-turn) .hud-turn-label { color: #0f172a; }
+  body[data-theme="light"] .hud-moves { background: rgba(15,23,42,0.1); color: #0f172a; }
+  body[data-theme="light"] .hud-m-track { background: #e2e8f0; }
+  body[data-theme="light"] .hud-cell.joker-cell { background: #f3e8ff; border-color: #7c3aed; }
+  body[data-theme="light"] .hud-j-pill { color: #4c1d95; }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.23</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.24</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1050,7 +1098,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.23</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.24</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="book-card">
@@ -1146,27 +1194,36 @@
       </div>
     </div>
     <div class="scoreboard" id="scoreboard"></div>
-    <div class="leader-banner">
-      <div class="avatar-circle sm" id="myLeaderAvatar">👤</div>
-      <div>
-        <div class="leader-title" id="myLeaderTitle">-</div>
-        <div class="leader-power" id="myLeaderPower">-</div>
+    <!-- 2x2 OYUNCU KONTROL PANELİ (v1.0.24) -->
+    <div class="hud-dock" id="hudDock">
+      <div class="hud-cell leader-cell" id="hudLeaderCell" onclick="if(roomState?.meId) openPlayerInfo(roomState.meId)" title="Lider özelliğini gör">
+        <div class="avatar-circle sm" id="myLeaderAvatar">👤</div>
+        <div style="min-width:0; flex:1;">
+          <div class="hud-name" id="myLeaderName">-</div>
+          <div class="hud-sub" id="myLeaderRole">-</div>
+        </div>
       </div>
-    </div>
-    <div class="mission-bar" id="missionBar" style="display:none"></div>
-    <div class="joker-bar" id="jokerBar" style="display:none">
-      <div class="joker-info" id="jokerInfo"></div>
-      <button class="joker-btn" id="btnUseJoker" onclick="onClickUseJoker()">KULLAN</button>
-    </div>
-    <div class="turn-status" id="turnStatusBar">
-      <div class="ts-row">
-        <span id="turnInfoText">-</span>
-        <span style="display:flex; gap:6px; align-items:center;">
-          <span class="timer-pill" id="timerText">30s</span>
-          <span id="cardsLeftText" style="font-size:11px;">0/2</span>
+      <div class="hud-cell turn-cell" id="turnStatusBar">
+        <span class="hud-turn-label" id="turnInfoText">-</span>
+        <span style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
+          <span class="timer-ring-wrap">
+            <svg class="timer-ring-svg" viewBox="0 0 36 36">
+              <circle class="timer-ring-bg" cx="18" cy="18" r="14"></circle>
+              <circle class="timer-ring-fg" id="timerRingFg" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="0"></circle>
+            </svg>
+            <span class="timer-ring-txt" id="timerText">30s</span>
+          </span>
+          <span class="hud-moves" id="cardsLeftText">0/2</span>
         </span>
       </div>
-      <div class="timer-bar"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>
+      <div class="hud-cell mission-cell" id="missionBar" onclick="showMissionDetail()">
+        <div class="hud-m-top"><span id="missionTitle">🕵️ Görev</span><span id="missionProgTxt" style="color:#7dd3fc;">0/0</span></div>
+        <div class="hud-m-track"><div class="hud-m-fill" id="missionFill" style="width:0%"></div></div>
+      </div>
+      <div class="hud-cell joker-cell" id="jokerBar">
+        <span class="hud-j-pill" id="jokerInfo" onclick="showJokerDetail()">🎟️ Joker</span>
+        <button class="hud-j-btn" id="btnUseJoker" onclick="onClickUseJoker()">KULLAN</button>
+      </div>
     </div>
     <div class="hint-chip" id="hintChip" style="display:none"></div>
     <div class="hand-grid" id="handGrid"></div>
@@ -2167,23 +2224,39 @@ function stopTurnTimerUI() {
 
 function startTurnTimerUI() {
   stopTurnTimerUI();
+  const CIRC = 87.96;
   const update = () => {
-    const pill = document.getElementById('timerText');
-    const fill = document.getElementById('timerFill');
+    const txt = document.getElementById('timerText');
+    const ring = document.getElementById('timerRingFg');
     if (!roomState || roomState.phase !== 'playing' || !roomState.turnDeadline || roomState.pendingReaction) {
-      if (pill) { pill.textContent = '⏸'; pill.className = 'timer-pill'; }
-      if (fill) { fill.style.width = '100%'; fill.className = 'timer-fill'; }
+      if (txt) { txt.textContent = '⏸'; txt.className = 'timer-ring-txt'; }
+      if (ring) { ring.style.strokeDashoffset = '0'; ring.classList.remove('urgent'); }
       return;
     }
     const remMs = Math.max(0, roomState.turnDeadline - (Date.now() + serverOffsetMs));
     const remSec = Math.min(30, Math.ceil(remMs / 1000));
-    const pct = Math.max(0, Math.min(100, (remMs / 30000) * 100));
+    const frac = Math.max(0, Math.min(1, remMs / 30000));
     const urgent = remSec <= 5;
-    if (pill) { pill.textContent = `${remSec}s`; pill.className = 'timer-pill' + (urgent ? ' urgent' : ''); }
-    if (fill) { fill.style.width = `${pct}%`; fill.className = 'timer-fill' + (urgent ? ' urgent' : ''); }
+    if (txt) { txt.textContent = `${remSec}s`; txt.className = 'timer-ring-txt' + (urgent ? ' urgent' : ''); }
+    if (ring) {
+      ring.style.strokeDashoffset = String(CIRC * (1 - frac));
+      ring.classList.toggle('urgent', urgent);
+    }
   };
   update();
   timerInterval = setInterval(update, 200);
+}
+
+function showMissionDetail() {
+  const me = roomState?.players?.find(p => p.id === roomState.meId);
+  if (!me?.mission) return;
+  showToast(`${me.mission.ico} <strong>Gizli Görev (${me.mission.title}):</strong> ${me.mission.desc} (${me.missionDone ? '✅ Tamamlandı' : `${me.missionProg || 0}/${me.mission.goal}`})`);
+}
+
+function showJokerDetail() {
+  const me = roomState?.players?.find(p => p.id === roomState.meId);
+  if (!me?.joker) return;
+  showToast(`${me.joker.ico} <strong>Joker (${me.joker.title}):</strong> ${me.joker.desc}`);
 }
 
 function populateConfetti() {
@@ -2374,8 +2447,8 @@ function render() {
 
   if (me) {
     document.getElementById('myLeaderAvatar').innerHTML = renderAvatarInner(me.avatar, me.leader.ico);
-    document.getElementById('myLeaderTitle').textContent = `${me.name} — ${me.leader.ico} ${me.leader.name}`;
-    document.getElementById('myLeaderPower').textContent = me.leader.power;
+    document.getElementById('myLeaderName').textContent = me.name;
+    document.getElementById('myLeaderRole').textContent = `${me.leader.ico} ${me.leader.name}`;
   }
 
   const curPlayerObj = s.players.find(p => p.id === s.currentPlayerId);
@@ -2391,15 +2464,16 @@ function render() {
   const canActNow = isMyTurn && !isLocked && !isPlayingSplash;
   const maxM = me?.maxMoves || 2;
 
-  // GİZLİ GÖREV ÇUBUĞU
+  // GİZLİ GÖREV HÜCRESİ (2x2 HUD)
   const mBar = document.getElementById('missionBar');
   if (mBar && me && me.mission) {
-    mBar.style.display = 'flex';
-    mBar.className = 'mission-bar' + (me.missionDone ? ' done' : '');
-    const progTxt = me.missionDone ? '✅ TAMAMLANDI' : `${me.missionProg || 0} / ${me.mission.goal}`;
-    mBar.innerHTML = `<span>${me.mission.ico} <strong>Gizli Görev:</strong> ${me.mission.desc}</span><strong style="color:${me.missionDone ? '#34d399' : '#7dd3fc'}; white-space:nowrap;">${progTxt}</strong>`;
-  } else if (mBar) {
-    mBar.style.display = 'none';
+    mBar.classList.toggle('done', !!me.missionDone);
+    const prog = me.missionDone ? me.mission.goal : (me.missionProg || 0);
+    const pct = Math.min(100, Math.round((prog / Math.max(1, me.mission.goal)) * 100));
+    document.getElementById('missionTitle').textContent = `${me.mission.ico} ${me.mission.title}`;
+    document.getElementById('missionProgTxt').textContent = me.missionDone ? '✅' : `${prog}/${me.mission.goal}`;
+    document.getElementById('missionProgTxt').style.color = me.missionDone ? '#34d399' : '#7dd3fc';
+    document.getElementById('missionFill').style.width = `${pct}%`;
   }
 
   // KOALİSYON BUTONU (4–8 kişide, SADECE kendi sıranızdayken ve animasyon yokken aktif!)
@@ -2418,40 +2492,36 @@ function render() {
     }
   }
 
-  // JOKER KARTI ÇUBUĞU
-  const jBar = document.getElementById('jokerBar');
+  // JOKER HÜCRESİ (2x2 HUD)
   const jInfo = document.getElementById('jokerInfo');
   const jBtn = document.getElementById('btnUseJoker');
-  if (jBar && me && me.joker) {
-    jBar.style.display = 'flex';
+  if (jInfo && jBtn && me && me.joker) {
     const actTags = [];
-    if (me.activeDoubleVaat) actTags.push('✨ 2X Vaat');
-    if (me.activeDoubleDmg) actTags.push('💥 -2X Hasar');
+    if (me.activeDoubleVaat) actTags.push('✨ 2X');
+    if (me.activeDoubleDmg) actTags.push('💥 -2X');
     if (me.activeShield) actTags.push('🛡️ Kalkan');
     if (me.activeMirror) actTags.push('🪞 Ayna');
-    if (me.hiddenScore) actTags.push('🤫 Gizli Sandık');
+    if (me.hiddenScore) actTags.push('🤫 Gizli');
     if ((me.maxMoves || 2) > 2) actTags.push('⚡ 3 Hamle');
     if (actTags.length) {
-      jInfo.innerHTML = `<strong>Aktif Joker: ${actTags.join(' · ')}</strong>Hamleni yapabilirsin!`;
+      jInfo.textContent = actTags.join(' · ');
       jBtn.style.display = 'none';
     } else if (me.jokerUsed) {
-      jInfo.innerHTML = `<strong>🎟️ ${me.joker.title}</strong>Kullanıldı.`;
+      jInfo.textContent = `${me.joker.ico} Kullanıldı`;
       jBtn.style.display = 'none';
     } else {
-      jInfo.innerHTML = `<strong>${me.joker.ico} JOKER: ${me.joker.title}</strong>${me.joker.desc}`;
+      jInfo.textContent = `${me.joker.ico} ${me.joker.title}`;
       jBtn.style.display = 'inline-block';
       jBtn.disabled = !canActNow;
     }
-  } else if (jBar) {
-    jBar.style.display = 'none';
   }
 
   const curName = curPlayerObj?.name || '-';
-  const bar = document.getElementById('turnStatusBar');
-  bar.className = 'turn-status' + (isMyTurn ? ' my-turn' : '');
+  const dock = document.getElementById('hudDock');
+  if (dock) dock.classList.toggle('my-turn', isMyTurn);
   document.getElementById('turnInfoText').textContent = isMyTurn
-    ? (isLocked ? '⏳ TUR GEÇİYOR (2 sn bekle)...' : '⭐ SENİN SIRAN!')
-    : (s.pendingReaction ? `⚡ ${s.pendingReaction.reactorName} tepki veriyor...` : (curPlayerObj?.isBot ? `🤖 ${curName} düşünüyor...` : `Sıra: ${curName}`));
+    ? (isLocked ? '⏳ Bekle...' : 'SENİN SIRAN!')
+    : (s.pendingReaction ? `⚡ ${s.pendingReaction.reactorName}` : (curPlayerObj?.isBot ? `🤖 ${curName}` : curName));
   document.getElementById('cardsLeftText').textContent = `${s.movesUsed}/${maxM}`;
 
   const hint = document.getElementById('hintChip');
