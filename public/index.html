@@ -369,21 +369,23 @@
   }
   .dice-overlay.active { display: flex; animation: popIn 0.3s ease-out; }
   .dice-card {
-    width: 100%; max-width: 410px; background: #1e293b; border: 3px solid #f59e0b;
-    border-radius: 22px; padding: 16px 14px; text-align: center;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.85); max-height: 90vh; overflow-y: auto;
+    width: 100%; max-width: 420px; background: #1e293b; border: 3px solid #f59e0b;
+    border-radius: 22px; padding: 14px 12px; text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.85); max-height: 90vh; overflow-y: auto; overflow-x: hidden;
   }
-  .dice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin: 10px 0; }
+  .dice-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 10px 0; max-height: 56vh; overflow-y: auto; overflow-x: hidden; }
   .dice-row {
     background: #0f172a; border: 1.5px solid #334155; border-radius: 11px;
-    padding: 7px 9px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    padding: 6px 9px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    min-width: 0; overflow: hidden;
   }
   .dice-row.tied { border-color: #f59e0b; background: #3b2606; }
   .dice-row.winner { border-color: #10b981; background: #064e3b; }
   .dice-rank-pill {
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 999px;
+    font-size: 9.5px; font-weight: 900; padding: 2px 6px; border-radius: 999px;
     background: #1e293b; color: #cbd5e1; border: 1px solid #475569; flex-shrink: 0;
+    min-width: 48px;
   }
   .dice-rank-pill.r1 { background: #f59e0b; color: #111827; border-color: #fef08a; }
   .dice-rank-pill.r2 { background: #94a3b8; color: #0f172a; border-color: #e2e8f0; }
@@ -1500,7 +1502,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.33</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.34</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1649,7 +1651,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.33</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.34</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2574,22 +2576,22 @@ function renderInteractiveDice(s) {
     const rkCls = rk === 1 ? 'r1' : (rk === 2 ? 'r2' : (rk === 3 ? 'r3' : ''));
     const rankBadge = rk ? `<span class="dice-rank-pill ${rkCls}">${rk}. Sıra</span>` : '';
     const diceHtml = r
-      ? `<span style="display:flex; gap:3px; align-items:center; flex-shrink:0;">
-           ${rankBadge}
+      ? `<span style="display:flex; gap:4px; align-items:center; flex-shrink:0;">
            <span class="die-face" style="width:24px; height:24px; font-size:14px;">${r.d1}</span>
            <span class="die-face" style="width:24px; height:24px; font-size:14px;">${r.d2}</span>
-           <strong style="font-size:11px; color:#fcd34d;">=${r.val}</strong>
+           <strong style="font-size:12px; color:#fcd34d; min-width:24px; text-align:right;">=${r.val}</strong>
          </span>`
       : (isMe && pending
-          ? `<span style="display:flex; gap:3px; align-items:center; flex-shrink:0;">
+          ? `<span style="display:flex; gap:4px; align-items:center; flex-shrink:0;">
                <span class="die-face ${isMyDiceSpinning ? 'rolling' : ''}" id="myDieSpin1" style="width:24px; height:24px; font-size:14px;">⚀</span>
                <span class="die-face ${isMyDiceSpinning ? 'rolling' : ''}" id="myDieSpin2" style="width:24px; height:24px; font-size:14px;">⚅</span>
              </span>`
-          : `<span style="font-size:10.5px; color:#fcd34d; font-weight:800;">${pending ? (p.isBot ? '🤖 Atıyor...' : '👆 Bekleniyor') : '—'}</span>`);
+          : `<span style="font-size:11px; color:#fcd34d; font-weight:800; flex-shrink:0;">${pending ? (p.isBot ? '🤖 Atıyor...' : '👆 Bekleniyor') : '—'}</span>`);
     return `<div class="${cls}">
-      <span style="display:flex; align-items:center; gap:5px; min-width:0;">
+      <span style="display:flex; align-items:center; gap:6px; min-width:0; flex:1;">
+        ${rankBadge}
         <span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span>
-        <span style="font-size:10.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</span>
+        <span style="font-size:12px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</span>
       </span>
       ${diceHtml}
     </div>`;
