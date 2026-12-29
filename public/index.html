@@ -1095,8 +1095,28 @@
     min-width: 0;
   }
   #screenGame .sb-item.current {
-    border-color: #fbbf24;
-    box-shadow: 0 0 8px rgba(251,191,36,0.5);
+    background: linear-gradient(135deg, #422b08 0%, #5c3a0a 60%, #3b2606 100%);
+    border: 2px solid #fde047;
+    box-shadow: 0 0 12px rgba(253,224,71,0.68), inset 0 1px 0 rgba(255,255,255,0.22);
+    animation: sbTurnPulse 1.4s ease-in-out infinite;
+    position: relative;
+  }
+  @keyframes sbTurnPulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(253,224,71,0.45), inset 0 1px 0 rgba(255,255,255,0.18); }
+    50% { box-shadow: 0 0 16px rgba(253,224,71,0.9), inset 0 1px 0 rgba(255,255,255,0.32); }
+  }
+  .sb-turn-badge {
+    position: absolute; top: -8px; right: 4px;
+    background: linear-gradient(180deg, #fde047, #d97706);
+    color: #111827; font-size: 8.5px; font-weight: 900;
+    padding: 1px 5px; border-radius: 999px;
+    border: 1px solid #fef9c3;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    z-index: 4; white-space: nowrap;
+  }
+  .sb-turn-badge.urgent {
+    background: linear-gradient(180deg, #ef4444, #991b1b);
+    color: #fff; border-color: #fecaca;
   }
   #screenGame .sb-item.baraj { border-color: #ef4444; }
   #screenGame .sb-top { gap: 2px; margin-bottom: 2px; }
@@ -1573,7 +1593,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.39</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.40</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1717,7 +1737,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.39</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.40</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -3165,6 +3185,8 @@ function startTurnTimerUI() {
     if (!roomState || roomState.phase !== 'playing' || !roomState.turnDeadline || roomState.pendingReaction) {
       if (txt) { txt.textContent = '⏸'; txt.className = 'timer-ring-txt'; }
       if (ring) { ring.style.strokeDashoffset = '0'; ring.classList.remove('urgent'); }
+      const sbT0 = document.getElementById('sbActiveTimer');
+      if (sbT0) { sbT0.textContent = '⏸'; sbT0.classList.remove('urgent'); }
       return;
     }
     const remMs = Math.max(0, roomState.turnDeadline - (Date.now() + serverOffsetMs));
@@ -3172,6 +3194,11 @@ function startTurnTimerUI() {
     const frac = Math.max(0, Math.min(1, remMs / 30000));
     const urgent = remSec <= 5;
     if (txt) { txt.textContent = `${remSec}s`; txt.className = 'timer-ring-txt' + (urgent ? ' urgent' : ''); }
+    const sbT = document.getElementById('sbActiveTimer');
+    if (sbT) {
+      sbT.textContent = `⏱ ${remSec}s`;
+      sbT.classList.toggle('urgent', urgent);
+    }
     if (ring) {
       ring.style.strokeDashoffset = String(CIRC * (1 - frac));
       ring.classList.toggle('urgent', urgent);
@@ -3368,7 +3395,9 @@ function render() {
     el.style.cursor = 'pointer';
     el.title = `${p.name} — Lider özelliğini görmek için dokun`;
     el.onclick = () => openPlayerInfo(p.id);
+    const turnBadgeHtml = p.isCurrent ? `<span class="sb-turn-badge" id="sbActiveTimer">⏱ 30s</span>` : '';
     el.innerHTML = `
+      ${turnBadgeHtml}
       ${popHtml}
       <div class="sb-top">
         <span class="sb-left"><span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span><span class="sb-name">${p.name}${allyMark}</span></span>
