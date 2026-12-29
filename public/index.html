@@ -1362,62 +1362,70 @@
     margin-bottom: 8px;
   }
   #screenGame .pile-row {
-    min-height: 138px;
-    gap: 6px;
+    min-height: 146px;
+    gap: 8px;
+    justify-items: center;
+    align-items: center;
   }
-  #screenGame .pile-card { height: 126px; }
-  #screenGame .pile-card.mid { height: 132px; }
-  #screenGame .pile-card.newest { height: 140px; }
+  #screenGame .pile-card { width: 100%; max-width: 112px; height: 128px; }
+  #screenGame .pile-card.mid { max-width: 118px; height: 134px; }
+  #screenGame .pile-card.newest { max-width: 128px; height: 144px; }
   #screenGame .pc-ico { font-size: 24px; }
   #screenGame .pc-t { font-size: 9.5px; -webkit-line-clamp: 3; }
 
-  /* Card splash DOCKED cleanly inside #playedPileZone — NEVER covers HUD or hand! */
+  /* Card splash DOCKED cleanly inside #playedPileZone — compact centered CARD shape! */
   .pile-splash {
     display: none;
     position: absolute;
-    inset: 4px;
+    inset: 0;
     z-index: 25;
-    border-radius: 11px;
+    border-radius: 12px;
     overflow: hidden;
-    align-items: stretch;
+    align-items: center;
     justify-content: center;
+    background: rgba(5,20,13,0.52);
+    backdrop-filter: blur(2px);
+    padding: 8px;
   }
   .pile-splash.show {
     display: flex;
     animation: pileSplashIn 0.34s cubic-bezier(.22,1.25,.36,1) forwards;
   }
   @keyframes pileSplashIn {
-    0% { opacity: 0; transform: scale(1.16) translateY(-10px); }
+    0% { opacity: 0; transform: scale(1.14) translateY(-10px); }
     100% { opacity: 1; transform: scale(1) translateY(0); }
   }
   .ps-box {
-    width: 100%; height: 100%;
-    border-radius: 11px;
-    padding: 10px 12px;
-    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 196px; max-width: 92%;
+    min-height: 146px;
+    border-radius: 13px;
+    padding: 10px 10px 9px 10px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; gap: 4px;
     border: 2.5px solid #fcd34d;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.65);
-    background: linear-gradient(155deg, #1e293b 0%, #0f172a 100%);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.72), 0 0 14px rgba(251,191,36,0.28);
+    background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
     color: #fff;
+    transform-origin: center center;
   }
-  .ps-box.vaat { background: linear-gradient(155deg, #065f46 0%, #064e3b 100%); border-color: #6ee7b7; }
-  .ps-box.kulis { background: linear-gradient(155deg, #991b1b 0%, #7f1d1d 100%); border-color: #fca5a5; }
-  .ps-box.block { background: linear-gradient(155deg, #6d28d9 0%, #4c1d95 100%); border-color: #e9d5ff; }
-  .ps-box.gundem { background: linear-gradient(155deg, #b45309 0%, #78350f 100%); border-color: #fde68a; }
-  .ps-top { display: flex; align-items: center; gap: 9px; }
-  .ps-ico { font-size: 36px; line-height: 1; flex-shrink: 0; }
-  .ps-title { font-size: 16px; font-weight: 900; line-height: 1.15; color: #fff; }
+  .ps-box.vaat { background: linear-gradient(160deg, #065f46 0%, #064e3b 100%); border-color: #6ee7b7; }
+  .ps-box.kulis { background: linear-gradient(160deg, #991b1b 0%, #7f1d1d 100%); border-color: #fca5a5; }
+  .ps-box.block { background: linear-gradient(160deg, #6d28d9 0%, #4c1d95 100%); border-color: #e9d5ff; }
+  .ps-box.gundem { background: linear-gradient(160deg, #b45309 0%, #78350f 100%); border-color: #fde68a; }
+  .ps-ico { font-size: 32px; line-height: 1; display: inline-block; margin: 0 auto; }
+  .ps-title { font-size: 13px; font-weight: 900; line-height: 1.15; color: #fff; text-align: center; }
   .ps-delta {
-    display: inline-block; margin-top: 3px;
+    display: inline-block;
     background: rgba(0,0,0,0.45); border: 1.5px solid #fcd34d; color: #fde68a;
-    font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+    font-size: 10px; font-weight: 900; padding: 1.5px 8px; border-radius: 999px;
   }
-  .ps-block { font-size: 11px; padding: 3px 8px; margin: 0; }
-  .ps-desc { font-size: 12px; font-weight: 700; color: #f1f5f9; line-height: 1.25; text-align: left; }
+  .ps-block { font-size: 9.5px; padding: 2px 7px; margin: 0; text-align: center; }
+  .ps-desc { font-size: 10.5px; font-weight: 700; color: #f1f5f9; line-height: 1.22; text-align: center; }
   .ps-actor {
-    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    font-size: 11px; font-weight: 800; color: #fef3c7;
-    background: rgba(0,0,0,0.32); border-radius: 8px; padding: 4px 8px;
+    display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap;
+    font-size: 9.5px; font-weight: 800; color: #fef3c7;
+    background: rgba(0,0,0,0.34); border-radius: 999px; padding: 3px 8px;
+    max-width: 100%;
   }
 
   /* Kurallar & Kartlar Tabs + Searchable Card Catalog Table */
@@ -1460,7 +1468,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.30</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.31</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1609,7 +1617,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.30</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.31</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -1734,13 +1742,9 @@
       <div class="pile-count-badge" id="pileCountBadge">0 kart</div>
       <div class="pile-splash" id="cardSplash" onclick="event.stopPropagation()">
         <div class="ps-box" id="csBox">
-          <div class="ps-top">
-            <span class="cs-ico ps-ico" id="csIco">🃏</span>
-            <div style="min-width:0; flex:1; text-align:left;">
-              <div class="ps-title" id="csTitle">-</div>
-              <div class="ps-delta" id="csDelta" style="display:none"></div>
-            </div>
-          </div>
+          <div class="cs-ico ps-ico" id="csIco">🃏</div>
+          <div class="ps-title" id="csTitle">-</div>
+          <div class="ps-delta" id="csDelta" style="display:none"></div>
           <div class="cs-block-banner ps-block" id="csBlock" style="display:none"></div>
           <div class="ps-desc" id="csDesc">-</div>
           <div class="ps-actor" id="csActor"></div>
