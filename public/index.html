@@ -1389,19 +1389,19 @@
     font-size: 10.5px !important;
   }
   #screenGame .pile-zone {
-    min-height: 176px;
-    padding: 16px 7px 14px 7px;
+    min-height: 204px;
+    padding: 18px 8px 16px 8px;
     margin-bottom: 8px;
   }
   #screenGame .pile-row {
-    min-height: 146px;
+    min-height: 168px;
     gap: 8px;
     justify-items: center;
     align-items: center;
   }
-  #screenGame .pile-card { width: 100%; max-width: 112px; height: 128px; }
-  #screenGame .pile-card.mid { max-width: 118px; height: 134px; }
-  #screenGame .pile-card.newest { max-width: 128px; height: 144px; }
+  #screenGame .pile-card { width: 100%; max-width: 116px; height: 146px; }
+  #screenGame .pile-card.mid { max-width: 122px; height: 152px; }
+  #screenGame .pile-card.newest { max-width: 132px; height: 162px; }
   #screenGame .pc-ico { font-size: 24px; }
   #screenGame .pc-t { font-size: 9.5px; -webkit-line-clamp: 3; }
 
@@ -1428,15 +1428,15 @@
     100% { opacity: 1; transform: scale(1) translateY(0); }
   }
   .ps-box {
-    width: 204px; max-width: 92%;
-    max-height: calc(100% - 8px);
+    width: 214px; max-width: 92%;
+    max-height: calc(100% - 10px);
     overflow: hidden;
-    border-radius: 12px;
-    padding: 7px 9px 6px 9px;
+    border-radius: 13px;
+    padding: 10px 11px 9px 11px;
     display: flex; flex-direction: column;
-    align-items: center; justify-content: center; text-align: center; gap: 3px;
-    border: 2px solid #fcd34d;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.72), 0 0 12px rgba(251,191,36,0.28);
+    align-items: center; justify-content: center; text-align: center; gap: 5px;
+    border: 2.5px solid #fcd34d;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.72), 0 0 14px rgba(251,191,36,0.32);
     background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
     color: #fff;
     transform-origin: center center;
@@ -1445,19 +1445,19 @@
   .ps-box.kulis { background: linear-gradient(160deg, #991b1b 0%, #7f1d1d 100%); border-color: #fca5a5; }
   .ps-box.block { background: linear-gradient(160deg, #6d28d9 0%, #4c1d95 100%); border-color: #e9d5ff; }
   .ps-box.gundem { background: linear-gradient(160deg, #b45309 0%, #78350f 100%); border-color: #fde68a; }
-  .ps-box .ps-ico { font-size: 28px !important; line-height: 1 !important; display: inline-block; margin: 0 auto !important; }
-  .ps-title { font-size: 12px; font-weight: 900; line-height: 1.12; color: #fff; text-align: center; }
+  .ps-box .ps-ico, .ps-box .cs-ico { font-size: 32px !important; line-height: 1 !important; display: inline-block; margin: 0 auto !important; }
+  .ps-title { font-size: 13px; font-weight: 900; line-height: 1.15; color: #fff; text-align: center; }
   .ps-delta {
     display: inline-block;
     background: rgba(0,0,0,0.45); border: 1.5px solid #fcd34d; color: #fde68a;
-    font-size: 9.5px; font-weight: 900; padding: 1px 7px; border-radius: 999px;
+    font-size: 10px; font-weight: 900; padding: 1.5px 8px; border-radius: 999px;
   }
-  .ps-block { font-size: 9px; padding: 2px 6px; margin: 0; text-align: center; }
-  .ps-desc { font-size: 9.5px; font-weight: 700; color: #f1f5f9; line-height: 1.18; text-align: center; }
+  .ps-block { font-size: 9.5px; padding: 2px 7px; margin: 0; text-align: center; }
+  .ps-desc { font-size: 10.5px; font-weight: 700; color: #f1f5f9; line-height: 1.22; text-align: center; }
   .ps-actor {
-    display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: nowrap;
-    font-size: 9px; font-weight: 800; color: #fef3c7;
-    background: rgba(0,0,0,0.34); border-radius: 999px; padding: 2px 7px;
+    display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: nowrap;
+    font-size: 9.5px; font-weight: 800; color: #fef3c7;
+    background: rgba(0,0,0,0.34); border-radius: 999px; padding: 3px 9px;
     max-width: 100%; overflow: hidden; white-space: nowrap;
   }
 
@@ -1501,7 +1501,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.36</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.37</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1646,7 +1646,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.36</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.37</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -1747,10 +1747,6 @@
 
   <!-- OYUN EKRANI — 2B-2 KART YELPAZELİ KUTU MASASI (v1.0.27) -->
   <div class="screen" id="screenGame">
-    <div class="ticker">
-      <span class="ticker-tag">SON DAKİKA</span>
-      <span id="tickerText" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</span>
-    </div>
     <div class="last-action-strip" id="lastActionStrip" style="display:none">
       <div class="las-left" id="lasLeft"></div>
       <span class="las-pill" id="lasPill"></span>
@@ -2874,7 +2870,7 @@ function showCardSplash(ev) {
   else if (['tweet','telefon','wifi','troll','drone','whatsapp_sizmasi','kulaklik','ses_kis','mikrofon','fotomontaj'].includes(cid)) icoAnim = 'ico-glitch';
   else if (['yagmur','catlak','secmen_kaydi','elektrik','eski_video','yanlis_il','kuyruk_krizi','sise'].includes(cid)) icoAnim = 'ico-thunder';
   else if (['pazarlik','ittifak_davet','imza','mulakat','taseron','manset','gizli_anket','anket','yeni_logo','uyku','uzaktan_is','dortgun','tatil_koy','yaz_tatili','pazartesi_iptal'].includes(cid)) icoAnim = 'ico-float-spin';
-  icoEl.className = 'cs-ico ' + icoAnim;
+  icoEl.className = 'cs-ico ps-ico ' + icoAnim;
   document.getElementById('csTitle').textContent = ev.title || '';
   const dEl = document.getElementById('csDelta');
   if (ev.deltaText) { dEl.textContent = ev.deltaText; dEl.style.display = 'inline-block'; } else { dEl.style.display = 'none'; }
@@ -3230,7 +3226,7 @@ function render() {
   showScreen('screenGame');
   startTurnTimerUI();
   document.getElementById('gameRoomCode').textContent = s.code;
-  document.getElementById('tickerText').textContent = s.ticker;
+  const _tk = document.getElementById('tickerText'); if (_tk) _tk.textContent = s.ticker;
   document.getElementById('gundemIco').textContent = s.gundem?.ico || '📺';
   document.getElementById('gundemRound').textContent = `TUR ${s.round} • HEDEF: ${s.targetPts} OY`;
   document.getElementById('gundemTitle').textContent = s.gundem?.title || '-';
