@@ -1003,12 +1003,93 @@
   body[data-theme="light"] .tv-actions-card,
   body[data-theme="light"] .tv-util-card { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
   body[data-theme="light"] .tv-name-inp { background: #f8fafc; color: #0f172a; border-color: #94a3b8; }
+
+  /* OYUN EKRANI MODERNİZASYONU — TV NEWS COHESIVE THEME (v1.0.26) */
+  .topbar { padding: 7px 8px; gap: 6px; }
+  .brand { font-size: 12px; gap: 4px; white-space: nowrap; flex-shrink: 0; }
+  .topbar-actions { gap: 3px; flex-shrink: 0; }
+  .topbar-actions .icon-btn { padding: 4px 6px; font-size: 11px; border-radius: 8px; }
+
+  /* Dengeli oyuncu ızgarası: 5 kişi = tek sıra, 6 kişi = 3x2, 7-8 kişi = 4x2! */
+  .scoreboard.cols-5 { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .scoreboard.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .scoreboard.cols-4 { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .scoreboard.cols-5 .sb-name { max-width: 56px; font-size: 8.5px; }
+  .scoreboard.cols-5 .sb-score { font-size: 10.5px; }
+
+  /* Modern Ticker & Gündem Stüdyo Bantları */
+  .ticker {
+    background: linear-gradient(90deg, #7f1d1d 0%, #b91c1c 55%, #7f1d1d 100%);
+    border: 1px solid #ef4444; box-shadow: 0 3px 10px rgba(185,28,28,0.28);
+  }
+  .gundem-box {
+    background: linear-gradient(125deg, #78350f 0%, #451a03 55%, #1e293b 100%);
+    border: 1.5px solid #f59e0b; box-shadow: 0 4px 14px rgba(245,158,11,0.18);
+  }
+  .last-action-strip {
+    background: linear-gradient(90deg, #0f172a, #1e293b);
+    border: 1px solid #334155;
+  }
+
+  /* Modern Koyu Cam Kart Tasarımı (Gece Modunda Harika Uyum!) */
+  .game-card {
+    background: linear-gradient(170deg, #1e293b 0%, #0f172a 100%);
+    color: #f8fafc;
+    border-width: 2px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.42);
+  }
+  .game-card.vaat {
+    background: linear-gradient(170deg, #064e3b 0%, #0f172a 92%);
+    border-color: #10b981;
+  }
+  .game-card.kulis {
+    background: linear-gradient(170deg, #7f1d1d 0%, #0f172a 92%);
+    border-color: #ef4444;
+  }
+  .gc-top { padding: 5px 7px; letter-spacing: 0.4px; }
+  .game-card.vaat .gc-top { background: linear-gradient(90deg, #047857, #059669); }
+  .game-card.kulis .gc-top { background: linear-gradient(90deg, #991b1b, #dc2626); }
+  .gc-title { color: #ffffff; font-size: 11.4px; }
+  .gc-effect { color: #cbd5e1; font-size: 9.7px; }
+  .gc-footer {
+    background: rgba(255,255,255,0.08);
+    border-top: 1px solid rgba(255,255,255,0.12);
+    color: #fcd34d;
+    letter-spacing: 0.4px;
+  }
+  .game-card.disabled-card .gc-footer { color: #94a3b8; }
+
+  /* Gündüz temasında kartlar temiz beyaz kalsın */
+  body[data-theme="light"] .game-card.vaat { background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 65%); color: #0f172a; }
+  body[data-theme="light"] .game-card.kulis { background: linear-gradient(180deg, #fef2f2 0%, #ffffff 65%); color: #0f172a; }
+  body[data-theme="light"] .gc-title { color: #0f172a; }
+  body[data-theme="light"] .gc-effect { color: #334155; }
+  body[data-theme="light"] .gc-footer { background: #f1f5f9; border-top-color: #cbd5e1; color: #0f172a; }
+
+  /* Aksiyon Butonları & Kulis Günlüğü */
+  .turn-actions .btn-secondary {
+    background: linear-gradient(135deg, #334155, #1e293b);
+    border: 1px solid #475569; padding: 10px;
+  }
+  .turn-actions .btn-primary {
+    box-shadow: 0 4px 14px rgba(245,158,11,0.3);
+  }
+  #btnProposeAlly {
+    background: linear-gradient(90deg, #065f46, #047857) !important;
+    border: 1px solid #34d399 !important;
+    box-shadow: 0 4px 12px rgba(16,185,129,0.25);
+  }
+  .log-box {
+    scrollbar-width: thin; scrollbar-color: #475569 #0f172a;
+    border-radius: 9px;
+  }
+  .log-entry { font-size: 10.6px; padding: 3px 0; line-height: 1.3; }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.25</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9px; color:#10b981;">ONLINE</span> <span style="font-size:9px; color:#94a3b8; font-weight:700;">v1.0.26</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1162,7 +1243,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.25</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.26</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="book-card">
@@ -2476,7 +2557,9 @@ function render() {
   document.getElementById('gundemEffect').textContent = s.gundem?.eff || '-';
 
   const sb = document.getElementById('scoreboard');
-  sb.className = 'scoreboard' + (s.players.length > 4 ? ' many-players' : '');
+  const pn = s.players.length;
+  const gridCls = pn === 5 ? ' many-players cols-5' : (pn === 6 ? ' many-players cols-3' : (pn >= 7 ? ' many-players cols-4' : ''));
+  sb.className = 'scoreboard' + gridCls;
   sb.innerHTML = '';
   s.players.forEach(p => {
     const isHidden = p.score === null;
