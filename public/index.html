@@ -944,12 +944,71 @@
   body[data-theme="light"] .hud-m-track { background: #e2e8f0; }
   body[data-theme="light"] .hud-cell.joker-cell { background: #f3e8ff; border-color: #7c3aed; }
   body[data-theme="light"] .hud-j-pill { color: #4c1d95; }
+
+  /* HABER BÜLTENİ (TV TARZI) ANA EKRAN (v1.0.25) */
+  .tv-hero {
+    border-radius: 16px; overflow: hidden; border: 2px solid #dc2626;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.45); margin-bottom: 12px;
+    background: linear-gradient(125deg, #7f1d1d 0%, #0f172a 48%, #1e3a8a 100%);
+  }
+  .tv-hero-top {
+    background: linear-gradient(90deg, #991b1b, #dc2626, #991b1b);
+    color: #fff; text-align: center; padding: 6px 10px;
+    font-size: 11px; font-weight: 900; letter-spacing: 1.5px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    border-bottom: 2px solid #fcd34d;
+  }
+  .tv-hero-body {
+    padding: 20px 14px 16px 14px; text-align: center; position: relative;
+    background: repeating-linear-gradient(-25deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 12px, transparent 12px, transparent 24px);
+  }
+  .tv-hero-body h1 {
+    margin: 0; font-size: 30px; font-weight: 900; color: #fff;
+    letter-spacing: 1px; line-height: 1.06; text-shadow: 0 4px 14px rgba(0,0,0,0.6);
+  }
+  .tv-hero-bar {
+    margin: 10px auto 0 auto; max-width: 240px; height: 6px; border-radius: 999px;
+    background: linear-gradient(90deg, #dc2626 0%, #fcd34d 50%, #2563eb 100%);
+  }
+  .tv-hero-sub { font-size: 11px; color: #fde68a; font-weight: 800; margin-top: 7px; letter-spacing: 0.4px; }
+  .tv-profile-strip {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg-card); border: 1.5px solid #334155;
+    border-radius: 14px; padding: 8px 10px; margin-bottom: 4px;
+  }
+  .tv-name-inp {
+    flex: 1; min-width: 0; background: #0f172a; border: 1.5px solid #475569;
+    color: #fff; padding: 9px 10px; border-radius: 10px; font-size: 14px; font-weight: 800;
+  }
+  .tv-selfie-pill {
+    background: #1e3a8a; border: 1px solid #60a5fa; color: #fff;
+    padding: 9px 10px; border-radius: 10px; font-size: 11px; font-weight: 800;
+    white-space: nowrap; cursor: pointer; flex-shrink: 0;
+  }
+  .tv-actions-card {
+    background: var(--bg-card); border: 1.5px solid #334155;
+    border-radius: 14px; padding: 11px; margin-bottom: 12px;
+  }
+  .tv-util-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+  }
+  .tv-util-card {
+    background: var(--bg-card); border: 1.5px solid #334155; border-radius: 14px;
+    padding: 13px 10px; text-align: center; color: var(--text);
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    font-size: 12.5px; font-weight: 800;
+  }
+  .tv-util-card span.u-ico { font-size: 24px; line-height: 1; }
+  body[data-theme="light"] .tv-profile-strip,
+  body[data-theme="light"] .tv-actions-card,
+  body[data-theme="light"] .tv-util-card { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+  body[data-theme="light"] .tv-name-inp { background: #f8fafc; color: #0f172a; border-color: #94a3b8; }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.24</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.25</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1047,58 +1106,63 @@
     </div>
   </div>
 
-  <!-- ANA MENÜ -->
+  <!-- ANA MENÜ — HABER BÜLTENİ (TV TARZI — v1.0.25) -->
   <div class="screen active" id="screenHome">
-    <div class="hero">
-      <div class="hero-badge">🌐 CANLI ÇOK OYUNCULU • 2–8 TELEFON • 150 KART</div>
-      <h1>SANDIK SAVAŞLARI</h1>
-      <p class="sub">HERKES KENDİ TELEFONUNDAN AYNI ANDA!</p>
-      <p class="desc">Torbadan Joker çek, selfie kafanı ekle, 30 saniyelik turlarla yarış ve balkon konuşmasına çık!</p>
+    <div class="tv-hero">
+      <div class="tv-hero-top">
+        <span class="live-dot"></span>
+        <span>SEÇİM ÖZEL</span>
+      </div>
+      <div class="tv-hero-body">
+        <h1>SANDIK<br>SAVAŞLARI</h1>
+        <div class="tv-hero-bar"></div>
+        <div class="tv-hero-sub">2–8 OYUNCU • 150 KART • CANLI ONLINE</div>
+      </div>
     </div>
 
-    <div class="panel">
-      <h3>👤 Oyuncu Profilin</h3>
-      <div class="selfie-row">
-        <div class="avatar-circle" id="homeAvatarPreview">👤</div>
-        <div style="flex:1;">
-          <div style="display:flex; gap:6px; align-items:center;">
-            <label class="btn-secondary" style="flex:1; display:block; text-align:center; padding:9px; font-size:12px; cursor:pointer; background:#1e3a8a; border:1px solid #60a5fa;">
-              📸 Selfie Ekle
-              <input type="file" accept="image/*" capture="user" style="display:none" onchange="handleAvatarFile(event)">
-            </label>
-            <button class="icon-btn" id="btnClearAvatar" onclick="clearAvatar()" style="display:none; padding:9px 10px;" title="Resmi Kaldır">🗑️</button>
-          </div>
-          <div style="font-size:10px; color:#94a3b8; margin-top:4px;">Cihazına kaydedilmez; sayfa kapanınca silinir.</div>
-        </div>
-      </div>
+    <div class="tv-profile-strip">
+      <div class="avatar-circle sm" id="homeAvatarPreview" style="width:40px; height:40px; font-size:20px;">👤</div>
+      <input class="tv-name-inp" id="inpName" maxlength="18" placeholder="Adın (Örn: ECA)">
+      <label class="tv-selfie-pill">
+        📸 Selfie Ekle
+        <input type="file" accept="image/*" capture="user" style="display:none" onchange="handleAvatarFile(event)">
+      </label>
+      <button class="icon-btn" id="btnClearAvatar" onclick="clearAvatar()" style="display:none; padding:8px;" title="Resmi Kaldır">🗑️</button>
+    </div>
+    <div style="font-size:9.5px; color:#94a3b8; text-align:right; margin:0 4px 10px 0;">Selfie cihazına kaydedilmez; sayfa kapanınca silinir.</div>
 
-      <input class="field" id="inpName" maxlength="18" placeholder="Adın (Örn: Egemen, Ayşe, Can...)">
-      <button class="btn-primary" id="btnCreateRoom" onclick="createRoom()">🚀 YENİ ODA KUR</button>
-
-      <div style="text-align:center; color:#94a3b8; font-size:11px; margin:9px 0;">— veya var olan odaya katıl —</div>
+    <div class="tv-actions-card">
+      <button class="btn-primary" id="btnCreateRoom" onclick="createRoom()" style="margin-bottom:9px;">🚀 YENİ ODA KUR</button>
       <div class="join-row">
-        <input class="field" id="inpCode" maxlength="6" placeholder="Oda Kodu" style="margin:0; text-align:center; letter-spacing:3px; text-transform:uppercase;">
+        <input class="field" id="inpCode" maxlength="6" placeholder="ODA KODU" style="margin:0; text-align:center; letter-spacing:3px; text-transform:uppercase;">
         <button class="btn-green" id="btnJoinRoom" onclick="joinRoomFromInput()">Katıl</button>
       </div>
     </div>
 
-    <div class="panel" style="font-size:12px;">
-      <h3>📖 İlk Defa mı Oynuyorsun?</h3>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:7px;">
-        <button class="btn-secondary" onclick="openTutorial(0)" style="background:#1e3a8a; border:1px solid #60a5fa; font-size:12px; color:#fff;">🎬 Animasyonlu Tur</button>
-        <button class="btn-secondary" onclick="openRulebook()" style="font-size:12px;">📖 Kural Kitapçığı</button>
-      </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <button class="btn-secondary" onclick="openStatsModal()" style="font-size:12px;">📊 Maç Geçmişi</button>
-        <button class="btn-secondary" onclick="openThemeModal()" style="font-size:12px;">🎨 Tema Seç</button>
-      </div>
+    <div class="tv-util-grid">
+      <button class="tv-util-card" onclick="openTutorial(0)">
+        <span class="u-ico">❓</span>
+        <span>Nasıl?</span>
+      </button>
+      <button class="tv-util-card" onclick="openRulebook()">
+        <span class="u-ico">📖</span>
+        <span>Kurallar</span>
+      </button>
+      <button class="tv-util-card" onclick="openStatsModal()">
+        <span class="u-ico">🏆</span>
+        <span>Liderlik</span>
+      </button>
+      <button class="tv-util-card" onclick="openThemeModal()">
+        <span class="u-ico">🎨</span>
+        <span>Tema</span>
+      </button>
     </div>
   </div>
 
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.24</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.25</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="book-card">
