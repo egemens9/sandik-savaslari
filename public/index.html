@@ -1496,12 +1496,84 @@
   .cc-tag.leader { background: #1e3a8a; color: #bfdbfe; }
   .cc-tag.joker { background: #581c87; color: #e9d5ff; }
   .cc-tag.mission { background: #334155; color: #f8fafc; }
+
+  /* ===== v1.0.39: B1 KUTU MASASI — DOSYA KARTLARI (ADAY TANITIMI) ===== */
+  #introOverlay .intro-studio.b1-theme {
+    width: 100%; max-width: 410px;
+    background: radial-gradient(ellipse at 50% 35%, #236c47 0%, #103d29 58%, #071f14 100%);
+    border: 4px solid #c69a50;
+    box-shadow: inset 0 0 0 5px #3f2514, 0 24px 60px rgba(0,0,0,0.8);
+    border-radius: 22px; padding: 14px 14px 12px 14px;
+    max-height: 92vh; overflow-y: auto;
+  }
+  .b1-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .b1-pill {
+    background: #3f2514; border: 1.5px solid #c69a50; color: #fde68a;
+    font-size: 10px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+  }
+  .b1-head {
+    background: linear-gradient(180deg, #5c361d, #361e0f);
+    border: 2px solid #c69a50; border-radius: 12px; padding: 8px 10px;
+    text-align: center; margin-bottom: 12px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.45);
+  }
+  .b1-head h2 { margin: 0; font-size: 18px; font-weight: 900; color: #fde68a; }
+  .b1-head p { margin: 2px 0 0 0; font-size: 10.5px; color: #f5d78e; font-weight: 700; }
+  .b1-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px; margin-bottom: 12px;
+  }
+  .b1-card {
+    background: linear-gradient(180deg, #fffdf4, #f0dfb0); color: #1c1917;
+    border: 2px solid #9c6c24; border-radius: 12px; padding: 10px 7px 8px;
+    text-align: center; position: relative;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.42);
+    opacity: 0; animation: b1Pop 0.45s cubic-bezier(.22,1.25,.36,1) forwards;
+  }
+  .b1-card.me { border-color: #fde047; box-shadow: 0 0 14px rgba(253,224,71,0.55), 0 6px 12px rgba(0,0,0,0.45); }
+  .b1-card.solo-last { grid-column: span 2; max-width: 196px; justify-self: center; width: 100%; }
+  @keyframes b1Pop {
+    0% { opacity: 0; transform: scale(0.84) translateY(10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .b1-rank {
+    position: absolute; top: 5px; left: 5px;
+    background: #5c361d; color: #fde68a; font-size: 8.5px; font-weight: 900;
+    padding: 1px 6px; border-radius: 5px;
+  }
+  .b1-pin {
+    position: absolute; top: -6px; right: 12px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #b91c1c; border: 1.5px solid #fef3c7;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+  }
+  .b1-name { font-size: 12px; font-weight: 900; color: #1c1917; margin-top: 4px; }
+  .b1-role {
+    display: inline-block; margin-top: 4px;
+    background: #3f2514; color: #fde68a; font-size: 9.5px; font-weight: 800;
+    padding: 2px 6px; border-radius: 6px; line-height: 1.18;
+  }
+  .b1-leather {
+    background: linear-gradient(180deg, #52301b, #361e0f);
+    border: 1.5px solid #c69a50;
+    outline: 1px dashed rgba(254,243,199,0.3); outline-offset: -3px;
+    border-radius: 12px; padding: 9px 10px;
+  }
+  .b1-quote { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; color: #fef3c7; margin-bottom: 6px; }
+  .b1-bar { height: 6px; border-radius: 999px; background: rgba(0,0,0,0.4); overflow: hidden; }
+  .b1-bar i {
+    display: block; height: 100%; width: 100%;
+    background: linear-gradient(90deg, #fbbf24, #34d399);
+    transform-origin: left center;
+  }
+  #introOverlay.active .b1-bar i { animation: b1Drain 6.3s linear forwards; }
+  @keyframes b1Drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.38</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.39</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1515,29 +1587,26 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- SEÇİM STÜDYOSU AÇILIŞ İNTROSU -->
+  <!-- B1. KUTU MASASI — DOSYA KARTLARI (ADAY TANITIMI — v1.0.39) -->
   <div class="intro-overlay" id="introOverlay">
-    <div class="intro-studio">
-      <div class="intro-topbar">
-        <span><span class="live-dot"></span>CANLI YAYIN • SEÇİM ÖZEL</span>
-        <button class="icon-btn" onclick="closeIntro()" style="padding:3px 9px; font-size:10.5px;">Atla ▸</button>
+    <div class="intro-studio b1-theme">
+      <div class="b1-topbar">
+        <span class="b1-pill">🗳️ SEÇİM ÖZEL</span>
+        <button class="b1-pill" onclick="closeIntro()" style="cursor:pointer;">Atla ▸</button>
       </div>
-      <div class="intro-led">
-        <div class="intro-led-title" id="introLedTitle">📺 SANDIK SAVAŞLARI BAŞLIYOR!</div>
-        <div class="intro-candidates" id="introCandidates"></div>
+      <div class="b1-head">
+        <h2 id="introLedTitle">ADAYLAR MASADA!</h2>
+        <p id="introSubMeta">Zar sırası belli oldu • Hedef 50 Oy</p>
       </div>
-      <div class="intro-anchor-stage">
-        <div class="intro-bubble" id="introBubble">“İyi akşamlar! Seçim başlıyor!” 🎙️</div>
-        <div class="anchor-char">
-          <div class="anchor-head">🧑‍💼</div>
-          <div class="anchor-torso"><div class="anchor-tie"></div></div>
+      <div class="b1-grid" id="introCandidates"></div>
+      <div class="b1-leather">
+        <div class="b1-quote">
+          <span style="font-size:22px;">🧑‍💼</span>
+          <span id="introBubble">“İyi akşamlar! Seçim başlıyor!” 🎙️</span>
         </div>
+        <div class="b1-bar"><i id="introProgFill"></i></div>
       </div>
-      <div class="intro-desk">
-        <span style="background:#fcd34d; color:#0f172a; padding:2px 6px; border-radius:4px; font-size:9.5px;">SON DAKİKA</span>
-        <span id="introTicker">Tüm adaylara başarılar dileriz!</span>
-        <span style="font-size:14px;">🎙️</span>
-      </div>
+      <span id="introTicker" style="display:none;">Tüm adaylara başarılar dileriz!</span>
     </div>
   </div>
 
@@ -1648,7 +1717,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.38</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.39</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -1816,10 +1885,7 @@
       <button class="btn-primary" id="btnEndTurn" style="padding:10px; font-size:13.5px;" onclick="sendWS({type:'end_turn'})">⏭️ Turu Bitir</button>
     </div>
     <button class="btn-secondary" id="btnProposeAlly" style="display:none; margin-bottom:8px; background:#065f46; border:1px solid #34d399;" onclick="openAllyPicker()">🤝 Resmi Koalisyon Kur (İhanet -3 Oy)</button>
-    <div class="panel" style="padding:9px;">
-      <h3 style="margin-bottom:5px; font-size:11.5px;"><span>📰 Kulis Günlüğü</span><span style="color:#94a3b8; font-weight:700;">Oda: <span id="gameRoomCode" style="color:#fcd34d;">----</span></span></h3>
-      <div class="log-box" id="logBox"></div>
-    </div>
+    <div style="text-align:center; font-size:10px; color:#a7f3d0; font-weight:800; opacity:0.85; margin-top:2px;">Oda Kodu: <span id="gameRoomCode" style="color:#fcd34d; letter-spacing:1.2px;">----</span></div>
   </div>
 </div>
 
@@ -2349,22 +2415,33 @@ function showStudioIntro(players, onDone) {
   introTimers.forEach(clearTimeout);
   introTimers = [];
 
-  ledTitle.textContent = '📺 SEÇİM GECESİ • ADAYLAR SAHNEDE';
+  ledTitle.textContent = 'ADAYLAR MASADA!';
+  const subMeta = document.getElementById('introSubMeta');
+  if (subMeta) subMeta.textContent = `Zar sırası belli oldu • Hedef ${roomState?.targetPts || 50} Oy`;
   bubble.textContent = '“İyi akşamlar! Seçim başlıyor!” 🎙️';
-  ticker.textContent = 'Sandıklar açılıyor, heyecan dorukta!';
+  if (ticker) ticker.textContent = 'Sandıklar açılıyor, heyecan dorukta!';
   grid.innerHTML = '';
 
-  (players || []).forEach((p, i) => {
+  const pArr = players || [];
+  pArr.forEach((p, i) => {
+    const isMe = roomState && p.id === roomState.meId;
+    const isSoloLast = (pArr.length % 2 === 1) && (i === pArr.length - 1);
     const card = document.createElement('div');
-    card.className = 'intro-cand';
-    card.style.animationDelay = (0.9 + i * 0.35) + 's';
+    card.className = 'b1-card' + (isMe ? ' me' : '') + (isSoloLast ? ' solo-last' : '');
+    card.style.animationDelay = (0.25 + i * 0.25) + 's';
     card.innerHTML = `
-      <div class="avatar-circle sm" style="margin:0 auto;">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</div>
-      <div class="intro-cand-name">${p.name}</div>
-      <div class="intro-cand-role" style="font-size:9px; font-weight:800; color:#fde68a; line-height:1.15; margin-top:2px;">${p.leader?.ico || '🗳️'} ${p.leader?.name || 'Aday'}</div>
+      <span class="b1-rank">#${i + 1}</span>
+      <div class="b1-pin"></div>
+      <div class="avatar-circle sm" style="margin:4px auto 4px; background:#fff; border-color:#92400e;">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</div>
+      <div class="b1-name">${p.name}</div>
+      <div class="b1-role">${p.leader?.ico || '🗳️'} ${p.leader?.name || 'Aday'}</div>
     `;
     grid.appendChild(card);
   });
+
+  // Reset progress bar animation cleanly
+  const fill = document.getElementById('introProgFill');
+  if (fill) { fill.style.animation = 'none'; void fill.offsetWidth; fill.style.animation = ''; }
 
   ov.classList.add('active');
   playSfx('news', playNewsSting);
@@ -3262,7 +3339,7 @@ function render() {
 
   showScreen('screenGame');
   startTurnTimerUI();
-  document.getElementById('gameRoomCode').textContent = s.code;
+  const _grc = document.getElementById('gameRoomCode'); if (_grc) _grc.textContent = s.code;
   const _tk = document.getElementById('tickerText'); if (_tk) _tk.textContent = s.ticker;
   document.getElementById('gundemIco').textContent = s.gundem?.ico || '📺';
   document.getElementById('gundemRound').textContent = `TUR ${s.round} • HEDEF: ${s.targetPts} OY`;
@@ -3506,7 +3583,7 @@ function render() {
 
   document.getElementById('btnPassDraw').disabled = !canActNow || s.movesUsed > 0 || s.passed;
   document.getElementById('btnEndTurn').disabled = !canActNow;
-  document.getElementById('logBox').innerHTML = (s.logs || []).map(l => `<div class="log-entry">${l}</div>`).join('');
+  const _lb = document.getElementById('logBox'); if (_lb) _lb.innerHTML = (s.logs || []).map(l => `<div class="log-entry">${l}</div>`).join('');
 
   const ro = document.getElementById('overlayReaction');
   if (s.pendingReaction && s.pendingReaction.reactorId === s.meId) {
