@@ -1216,10 +1216,10 @@
   .pile-hist-item.kulis { border-left: 4px solid #ef4444; }
   .pile-hist-item.block { border-left: 4px solid #a855f7; }
 
-  /* 1-Row Stitched Leather HUD Dock (2B-2) */
+  /* Stitched Leather HUD Dock — Row 1: Lider | Görev | Timer, Row 2: Full-width Joker ribbon (v1.0.32) */
   #screenGame .hud-dock {
     display: grid;
-    grid-template-columns: 1.05fr 0.9fr auto auto;
+    grid-template-columns: 1.2fr 1fr auto;
     align-items: center;
     gap: 5px;
     background: linear-gradient(180deg, #52301b, #361e0f);
@@ -1239,11 +1239,11 @@
     background: rgba(0,0,0,0.22);
     border: 1px solid rgba(254,243,199,0.14);
     border-radius: 8px;
-    padding: 4px 5px;
+    padding: 4px 6px;
     min-height: 38px;
   }
   #screenGame .hud-cell.turn-cell {
-    padding: 3px 5px;
+    padding: 2px 3px;
     flex-direction: column;
     justify-content: center;
     gap: 0;
@@ -1253,14 +1253,45 @@
   #screenGame .hud-cell.turn-cell .hud-turn-label { display: none; }
   #screenGame .hud-cell.turn-cell .hud-moves { display: none; }
   #screenGame .hud-cell.joker-cell {
-    padding: 3px 5px;
-    flex-direction: column;
-    gap: 2px;
-    background: rgba(88,28,135,0.42);
-    border-color: #c084fc;
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 32px;
+    padding: 5px 9px;
+    background: linear-gradient(90deg, #4c1d95 0%, #6d28d9 60%, #581c87 100%);
+    border: 1.5px solid #c084fc;
+    border-radius: 9px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 2px 6px rgba(0,0,0,0.32);
   }
-  #screenGame .hud-j-pill { font-size: 8px; max-width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #screenGame .hud-j-btn { font-size: 8.5px; padding: 2px 6px; border-radius: 5px; }
+  #screenGame .hud-cell.joker-cell.active-state {
+    background: linear-gradient(90deg, #065f46 0%, #047857 60%, #065f46 100%);
+    border-color: #6ee7b7;
+  }
+  #screenGame .hud-cell.joker-cell.used-state {
+    background: rgba(30,27,75,0.68);
+    border-color: #64748b;
+    opacity: 0.78;
+  }
+  #screenGame .hud-j-pill {
+    font-size: 11px; font-weight: 800; color: #f5f3ff;
+    max-width: none; flex: 1; min-width: 0; text-align: left;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #screenGame .hud-j-btn {
+    font-size: 10px; font-weight: 900; padding: 4px 11px; border-radius: 7px;
+    background: linear-gradient(180deg, #fbbf24, #d97706); color: #111827;
+    border: 1px solid #fef08a; box-shadow: 0 2px 0 #92400e;
+    flex-shrink: 0;
+  }
+  #screenGame .hud-j-status {
+    font-size: 9.5px; font-weight: 900; padding: 2.5px 8px; border-radius: 999px;
+    background: rgba(0,0,0,0.38); color: #a7f3d0; border: 1px solid rgba(110,231,183,0.45);
+    flex-shrink: 0; letter-spacing: 0.3px;
+  }
+  #screenGame .hud-j-status.used { color: #cbd5e1; border-color: #64748b; }
   #screenGame .hud-name { font-size: 10px; color: #fef3c7; }
   #screenGame .hud-sub { font-size: 8.5px; color: #fde68a; }
   #screenGame .hud-m-top { font-size: 8.5px; color: #fef3c7; }
@@ -1468,7 +1499,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.31</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.32</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1617,7 +1648,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.31</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.32</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -1777,6 +1808,7 @@
       </div>
       <div class="hud-cell joker-cell" id="jokerBar">
         <span class="hud-j-pill" id="jokerInfo" onclick="showJokerDetail()">🎟️ Joker</span>
+        <span class="hud-j-status" id="jokerStatusBadge" style="display:none;">AKTİF</span>
         <button class="hud-j-btn" id="btnUseJoker" onclick="onClickUseJoker()">KULLAN</button>
       </div>
     </div>
@@ -3249,25 +3281,33 @@ function render() {
     }
   }
 
-  // JOKER HÜCRESİ (2x2 HUD)
+  // JOKER ŞERİDİ (tam genişlik alt satır — v1.0.32)
+  const jBar = document.getElementById('jokerBar');
   const jInfo = document.getElementById('jokerInfo');
+  const jStatus = document.getElementById('jokerStatusBadge');
   const jBtn = document.getElementById('btnUseJoker');
-  if (jInfo && jBtn && me && me.joker) {
+  if (jBar && jInfo && jBtn && me && me.joker) {
     const actTags = [];
-    if (me.activeDoubleVaat) actTags.push('✨ 2X');
-    if (me.activeDoubleDmg) actTags.push('💥 -2X');
+    if (me.activeDoubleVaat) actTags.push('✨ 2X Vaat');
+    if (me.activeDoubleDmg) actTags.push('💥 -2X Sabotaj');
     if (me.activeShield) actTags.push('🛡️ Kalkan');
     if (me.activeMirror) actTags.push('🪞 Ayna');
-    if (me.hiddenScore) actTags.push('🤫 Gizli');
+    if (me.hiddenScore) actTags.push('🤫 Gizli Sandık');
     if ((me.maxMoves || 2) > 2) actTags.push('⚡ 3 Hamle');
+    jBar.classList.remove('active-state', 'used-state');
     if (actTags.length) {
-      jInfo.textContent = actTags.join(' · ');
+      jBar.classList.add('active-state');
+      jInfo.textContent = `JOKER: ${actTags.join(' · ')}`;
+      if (jStatus) { jStatus.textContent = 'AKTİF'; jStatus.className = 'hud-j-status'; jStatus.style.display = 'inline-block'; }
       jBtn.style.display = 'none';
     } else if (me.jokerUsed) {
-      jInfo.textContent = `${me.joker.ico} Kullanıldı`;
+      jBar.classList.add('used-state');
+      jInfo.textContent = `JOKER: ${me.joker.ico} ${me.joker.title}`;
+      if (jStatus) { jStatus.textContent = 'KULLANILDI'; jStatus.className = 'hud-j-status used'; jStatus.style.display = 'inline-block'; }
       jBtn.style.display = 'none';
     } else {
-      jInfo.textContent = `${me.joker.ico} ${me.joker.title}`;
+      jInfo.textContent = `JOKER: ${me.joker.ico} ${me.joker.title}`;
+      if (jStatus) jStatus.style.display = 'none';
       jBtn.style.display = 'inline-block';
       jBtn.disabled = !canActNow;
     }
