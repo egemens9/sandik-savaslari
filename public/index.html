@@ -380,6 +380,27 @@
   }
   .dice-row.tied { border-color: #f59e0b; background: #3b2606; }
   .dice-row.winner { border-color: #10b981; background: #064e3b; }
+  .dice-rank-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 999px;
+    background: #1e293b; color: #cbd5e1; border: 1px solid #475569; flex-shrink: 0;
+  }
+  .dice-rank-pill.r1 { background: #f59e0b; color: #111827; border-color: #fef08a; }
+  .dice-rank-pill.r2 { background: #94a3b8; color: #0f172a; border-color: #e2e8f0; }
+  .dice-rank-pill.r3 { background: #b45309; color: #fef3c7; border-color: #fcd34d; }
+  .die-face.rolling {
+    animation: dieTumble 0.22s linear infinite;
+    background: #fef3c7 !important; color: #111827 !important;
+    border-color: #f59e0b !important;
+    box-shadow: 0 0 10px rgba(251,191,36,0.65);
+  }
+  @keyframes dieTumble {
+    0% { transform: rotate(0deg) scale(1.08); }
+    25% { transform: rotate(90deg) scale(0.95); }
+    50% { transform: rotate(180deg) scale(1.1); }
+    75% { transform: rotate(270deg) scale(0.95); }
+    100% { transform: rotate(360deg) scale(1.08); }
+  }
   .die-face {
     width: 34px; height: 34px; border-radius: 8px; background: #f8fafc; color: #0f172a;
     font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center;
@@ -698,32 +719,59 @@
   .jd-title { font-size: 20px; font-weight: 900; color: #fcd34d; margin: 2px 0 4px 0; }
   .jd-sub { font-size: 12px; color: #ddd6fe; margin: 0 0 12px 0; }
   .jd-stage {
-    position: relative; height: 220px; display: flex; flex-direction: column;
-    align-items: center; justify-content: flex-end; cursor: pointer;
-    background: rgba(15,23,42,0.55); border: 1.5px dashed #a855f7; border-radius: 16px;
-    overflow: hidden; margin-bottom: 12px; padding-bottom: 16px;
+    position: relative; height: 236px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; cursor: pointer;
+    background: radial-gradient(ellipse at 50% 45%, rgba(88,28,135,0.42), rgba(15,23,42,0.72));
+    border: 1.5px dashed #c084fc; border-radius: 16px;
+    overflow: hidden; margin-bottom: 12px;
   }
-  .jd-hand {
-    position: absolute; top: 8px; left: 50%; margin-left: -26px; font-size: 52px;
-    z-index: 5; transform-origin: top center; pointer-events: none;
-    transition: opacity 0.2s ease;
+  .jd-deck {
+    position: relative; width: 210px; height: 152px;
+    display: flex; align-items: center; justify-content: center;
   }
-  .jd-stage.drawing .jd-hand { animation: handDip 1.15s ease-in-out forwards; }
-  .jd-bag {
-    position: relative; z-index: 4; width: 120px; height: 112px;
-    background: linear-gradient(145deg, #9333ea 0%, #581c87 100%);
-    border: 3px solid #f59e0b; border-radius: 26px 26px 46px 46px;
-    display: flex; align-items: center; justify-content: center; font-size: 46px;
-    box-shadow: 0 10px 24px rgba(0,0,0,0.5); animation: bagWiggle 2s ease-in-out infinite;
+  .jd-back-card {
+    position: absolute; width: 92px; height: 134px; border-radius: 12px;
+    background: linear-gradient(155deg, #4c1d95 0%, #2e1065 55%, #1e1b4b 100%);
+    border: 2.5px solid #fbbf24;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.58), inset 0 0 0 4px rgba(251,191,36,0.2);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    color: #fde68a; font-size: 32px; font-weight: 900;
+    transform-origin: bottom center;
+    transition: transform 0.35s cubic-bezier(.2,1.2,.3,1), opacity 0.25s ease;
   }
-  .jd-bag::before {
-    content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-    width: 78px; height: 16px; background: #7e22ce; border: 2.5px solid #f59e0b;
-    border-radius: 999px;
+  .jd-back-card span { font-size: 8.5px; letter-spacing: 1px; color: #f5d78e; }
+  .jd-back-card.c1 { transform: translateX(-42px) rotate(-14deg) translateY(6px); z-index: 1; }
+  .jd-back-card.c2 { transform: translateX(0px) rotate(0deg) translateY(-6px); z-index: 3; box-shadow: 0 0 18px rgba(251,191,36,0.4), 0 12px 26px rgba(0,0,0,0.65); }
+  .jd-back-card.c3 { transform: translateX(42px) rotate(14deg) translateY(6px); z-index: 2; }
+  .jd-stage.drawing .jd-back-card.c1 { animation: cardShuffleL 0.45s ease-in-out 2; }
+  .jd-stage.drawing .jd-back-card.c2 { animation: cardShuffleC 0.45s ease-in-out 2; }
+  .jd-stage.drawing .jd-back-card.c3 { animation: cardShuffleR 0.45s ease-in-out 2; }
+  .jd-stage.revealed .jd-deck { opacity: 0; transform: scale(0.75); pointer-events: none; transition: all 0.22s ease; }
+  @keyframes cardShuffleL {
+    0%, 100% { transform: translateX(-42px) rotate(-14deg) translateY(6px); }
+    50% { transform: translateX(-6px) rotate(-3deg) translateY(-10px); }
   }
-  .jd-stage.drawing .jd-bag { animation: bagShake 0.26s ease-in-out 4; }
-  .jd-stage.revealed .jd-bag { transform: scale(0.84) translateY(20px); opacity: 0.45; animation: none; }
-  .jd-stage.revealed .jd-hand { opacity: 0; }
+  @keyframes cardShuffleC {
+    0%, 100% { transform: translateX(0px) rotate(0deg) translateY(-6px); }
+    50% { transform: translateX(0px) rotate(4deg) translateY(-20px) scale(1.06); }
+  }
+  @keyframes cardShuffleR {
+    0%, 100% { transform: translateX(42px) rotate(14deg) translateY(6px); }
+    50% { transform: translateX(6px) rotate(3deg) translateY(-10px); }
+  }
+  .jd-auto-wrap {
+    width: 100%; max-width: 240px; height: 5px; border-radius: 999px;
+    background: rgba(15,23,42,0.18); overflow: hidden; margin-top: 10px;
+  }
+  .jd-auto-fill {
+    height: 100%; width: 100%; background: linear-gradient(90deg, #7e22ce, #d97706);
+    transform-origin: left center;
+  }
+  .jd-stage.revealed .jd-auto-fill { animation: jdAutoDrain 3.2s linear forwards; }
+  @keyframes jdAutoDrain {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
   .jd-paper {
     display: none; position: absolute; inset: 12px; z-index: 8;
     background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
@@ -1298,7 +1346,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.27</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.28</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1353,25 +1401,30 @@
     </div>
   </div>
 
-  <!-- JOKER KURASI TORBASI -->
+  <!-- JOKER KARTLARI KURASI (v1.0.28) -->
   <div class="joker-draw-overlay" id="jokerDrawOverlay">
     <div class="jd-card">
       <div style="display:flex; justify-content:flex-end;">
         <button class="icon-btn" onclick="closeJokerDraw()" style="padding:3px 9px; font-size:10.5px;">Atla ▸</button>
       </div>
-      <div class="jd-title">🎟️ Joker Kurası!</div>
-      <p class="jd-sub" id="jdSub">Torbaya dokun, elini daldır ve bu oyundaki gizli Jokerini çek!</p>
+      <div class="jd-title">🃏 Joker Kartını Seç!</div>
+      <p class="jd-sub" id="jdSub">Kartlardan birine dokun; kendi özel Joker kartını ve özelliğini gör!</p>
       <div class="jd-stage" id="jdStage" onclick="triggerJokerBagDraw()">
-        <div class="jd-hand" id="jdHand">🤚</div>
-        <div class="jd-bag" id="jdBag">🎲</div>
+        <div class="jd-deck" id="jdDeck">
+          <div class="jd-back-card c1">🃏<span>JOKER</span></div>
+          <div class="jd-back-card c2">🃏<span>JOKER</span></div>
+          <div class="jd-back-card c3">🃏<span>JOKER</span></div>
+        </div>
         <div class="jd-paper" id="jdPaper">
-          <div class="jd-paper-tag">🎟️ JOKER KARTIN ÇIKTI!</div>
+          <div class="jd-paper-tag">🃏 SENİN JOKER KARTIN</div>
           <div class="jd-paper-ico" id="jdPaperIco">✨</div>
           <div class="jd-paper-name" id="jdPaperName">-</div>
           <div class="jd-paper-desc" id="jdPaperDesc">-</div>
+          <div class="jd-auto-wrap"><div class="jd-auto-fill"></div></div>
+          <div style="font-size:9.5px; font-weight:800; color:#78350f; margin-top:4px;">Birazdan oyun başlıyor...</div>
         </div>
       </div>
-      <button class="btn-primary" id="jdActionBtn" onclick="onJokerDrawButton()">👆 Torbaya Dokun &amp; Çek!</button>
+      <button class="btn-primary" id="jdActionBtn" onclick="onJokerDrawButton()">🃏 Kart Seç &amp; Aç!</button>
     </div>
   </div>
 
@@ -1452,7 +1505,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.27</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kural Kitapçığı <span style="font-size:11px; color:#10b981;">v1.0.28</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="book-card">
@@ -2172,15 +2225,16 @@ function closeIntro() {
 function showJokerDrawModal(joker, onDone) {
   window._jdDoneCb = onDone || null;
   jdPhase = 'idle';
+  clearTimeout(window._jdTimer);
+  clearTimeout(window._jdAutoTimer);
   const stage = document.getElementById('jdStage');
   stage.className = 'jd-stage';
-  document.getElementById('jdHand').textContent = '🤚';
-  document.getElementById('jdSub').textContent = 'Torbaya dokun, elini daldır ve bu oyundaki gizli Jokerini çek!';
+  document.getElementById('jdSub').textContent = 'Kartlardan birine dokun; kendi özel Joker kartını ve özelliğini gör!';
   const btn = document.getElementById('jdActionBtn');
-  btn.textContent = '👆 Torbaya Dokun & Çek!';
+  btn.textContent = '🃏 Kart Seç & Aç!';
   btn.disabled = false;
 
-  document.getElementById('jdPaperIco').textContent = joker?.ico || '🎟️';
+  document.getElementById('jdPaperIco').textContent = joker?.ico || '🃏';
   document.getElementById('jdPaperName').textContent = joker?.title || 'Joker';
   document.getElementById('jdPaperDesc').textContent = joker?.desc || '';
 
@@ -2194,24 +2248,26 @@ function triggerJokerBagDraw() {
   const btn = document.getElementById('jdActionBtn');
   stage.className = 'jd-stage drawing';
   btn.disabled = true;
-  btn.textContent = '⏳ Torbadan çekiliyor...';
-  document.getElementById('jdSub').textContent = 'El torbaya girdi... bakalım ne çıkacak?';
+  btn.textContent = '⏳ Kart karıştırılıyor...';
+  document.getElementById('jdSub').textContent = 'Joker kartları karıştırılıyor...';
 
-  // Gerçek torba karıştırma sesi (bag.mp3)
-  playSfx('bag', () => {
-    playNoise(0.28, 850, 'bandpass', 0.08, 0, 1.3);
-    playNoise(0.24, 1200, 'bandpass', 0.07, 0.35, 1.5);
+  playSfx('paper', () => {
+    playNoise(0.18, 1200, 'bandpass', 0.08, 0, 1.4);
+    playNoise(0.16, 1500, 'bandpass', 0.07, 0.22, 1.6);
   });
 
   clearTimeout(window._jdTimer);
   window._jdTimer = setTimeout(() => {
     jdPhase = 'revealed';
     stage.className = 'jd-stage revealed';
-    document.getElementById('jdSub').textContent = 'Kağıt açıldı! Bu Jokeri oyun boyunca 1 kez kullanabilirsin.';
+    document.getElementById('jdSub').textContent = 'Bu Joker kartını oyun boyunca 1 kez kullanabilirsin!';
     btn.disabled = false;
-    btn.textContent = '🚀 Seçime Başla!';
-    playSfx('cash', playCashRegister);
-  }, 1150);
+    btn.textContent = '🚀 Hemen Başla!';
+    playSfx('paper', playPaperSlap);
+
+    clearTimeout(window._jdAutoTimer);
+    window._jdAutoTimer = setTimeout(() => closeJokerDraw(), 3200);
+  }, 850);
 }
 
 function onJokerDrawButton() {
@@ -2224,6 +2280,7 @@ function onJokerDrawButton() {
 
 function closeJokerDraw() {
   clearTimeout(window._jdTimer);
+  clearTimeout(window._jdAutoTimer);
   document.getElementById('jokerDrawOverlay').classList.remove('active');
   jdPhase = 'idle';
   const cb = window._jdDoneCb;
@@ -2237,12 +2294,51 @@ function playTableThud() {
   playNoise(0.08, 420, 'lowpass', 0.12, 0, 1.0);
 }
 
+function playDiceRollSfx() {
+  if (!soundEnabled) return;
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const taps = [0, 0.07, 0.14, 0.22, 0.31, 0.42, 0.56];
+  taps.forEach((t, i) => {
+    const vol = i === taps.length - 1 ? 0.18 : 0.08 + Math.random() * 0.06;
+    const freq = i === taps.length - 1 ? 650 : 1100 + Math.random() * 900;
+    playNoise(0.04, freq, 'bandpass', vol, t, 2.2);
+    playSweep(240 + Math.random() * 140, 95, 0.045, 'triangle', vol * 0.55, t);
+  });
+}
+
+let isMyDiceSpinning = false;
+let diceSpinInterval = null;
+const DIE_GLYPHS = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+
 function tryRollMyDice() {
-  if (!roomState || roomState.phase !== 'dice' || !roomState.diceState) return;
+  if (!roomState || roomState.phase !== 'dice' || !roomState.diceState || isMyDiceSpinning) return;
   const ds = roomState.diceState;
   if (!(ds.pendingIds || []).includes(roomState.meId)) return;
-  playSfx('bag', playPaperSlap);
-  sendWS({ type: 'roll_dice' });
+
+  isMyDiceSpinning = true;
+  playDiceRollSfx();
+
+  const btn = document.getElementById('diceRollBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '🎲 Zarlar dönüyor...'; }
+
+  const d1El = document.getElementById('myDieSpin1');
+  const d2El = document.getElementById('myDieSpin2');
+  if (d1El && d2El) {
+    d1El.classList.add('rolling');
+    d2El.classList.add('rolling');
+    clearInterval(diceSpinInterval);
+    diceSpinInterval = setInterval(() => {
+      d1El.textContent = DIE_GLYPHS[Math.floor(Math.random() * 6)];
+      d2El.textContent = DIE_GLYPHS[Math.floor(Math.random() * 6)];
+    }, 90);
+  }
+
+  setTimeout(() => {
+    clearInterval(diceSpinInterval);
+    isMyDiceSpinning = false;
+    sendWS({ type: 'roll_dice' });
+  }, 750);
 }
 
 function renderInteractiveDice(s) {
@@ -2267,20 +2363,52 @@ function renderInteractiveDice(s) {
     ? (iAmPending ? 'Eşitlik! Tekrar 2 Zar At!' : 'Eşit kalanlar tekrar zar atıyor...')
     : (iAmPending ? 'Ekrana Dokun & 2 Zar At!' : 'Diğer oyuncular zar atıyor...');
   sub.textContent = iAmPending
-    ? 'Aşağıdaki butona veya zar ekranına dokunarak kendi 2 zarını at!'
-    : 'Tüm oyuncular zar attığında sıralama otomatik belirlenecek.';
+    ? 'Zarlara veya butona dokun; sıra numarası bu ekranda anında güncellenir!'
+    : 'Sıralama bu ekranda canlı olarak güncelleniyor.';
 
-  grid.innerHTML = s.players.map((p) => {
+  // Canlı sıralama hesapla (en yüksek 2 zar toplamı -> 1. Sıra!)
+  const rolledScores = s.players
+    .map(p => ({ id: p.id, val: ds.rolls?.[p.id]?.val ?? null }))
+    .filter(x => x.val !== null)
+    .sort((a, b) => b.val - a.val);
+  const rankMap = {};
+  let curRank = 0, lastVal = null;
+  rolledScores.forEach((x, idx) => {
+    if (x.val !== lastVal) { curRank = idx + 1; lastVal = x.val; }
+    rankMap[x.id] = curRank;
+  });
+
+  // Satırları atanlar üstte (sıralı), bekleyenler altta göster
+  const sortedPlayers = [...s.players].sort((a, b) => {
+    const ra = ds.rolls?.[a.id]?.val;
+    const rb = ds.rolls?.[b.id]?.val;
+    if (ra !== undefined && rb !== undefined) return rb - ra;
+    if (ra !== undefined) return -1;
+    if (rb !== undefined) return 1;
+    return 0;
+  });
+
+  grid.innerHTML = sortedPlayers.map((p) => {
     const r = ds.rolls?.[p.id];
     const pending = (ds.pendingIds || []).includes(p.id);
+    const isMe = p.id === s.meId;
     const cls = pending ? 'dice-row tied' : 'dice-row winner';
+    const rk = rankMap[p.id];
+    const rkCls = rk === 1 ? 'r1' : (rk === 2 ? 'r2' : (rk === 3 ? 'r3' : ''));
+    const rankBadge = rk ? `<span class="dice-rank-pill ${rkCls}">${rk}. Sıra</span>` : '';
     const diceHtml = r
       ? `<span style="display:flex; gap:3px; align-items:center; flex-shrink:0;">
+           ${rankBadge}
            <span class="die-face" style="width:24px; height:24px; font-size:14px;">${r.d1}</span>
            <span class="die-face" style="width:24px; height:24px; font-size:14px;">${r.d2}</span>
            <strong style="font-size:11px; color:#fcd34d;">=${r.val}</strong>
          </span>`
-      : `<span style="font-size:11px; color:#fcd34d; font-weight:800;">${pending ? (p.isBot ? '🤖 Atıyor...' : '👆 Bekleniyor') : '—'}</span>`;
+      : (isMe && pending
+          ? `<span style="display:flex; gap:3px; align-items:center; flex-shrink:0;">
+               <span class="die-face ${isMyDiceSpinning ? 'rolling' : ''}" id="myDieSpin1" style="width:24px; height:24px; font-size:14px;">⚀</span>
+               <span class="die-face ${isMyDiceSpinning ? 'rolling' : ''}" id="myDieSpin2" style="width:24px; height:24px; font-size:14px;">⚅</span>
+             </span>`
+          : `<span style="font-size:10.5px; color:#fcd34d; font-weight:800;">${pending ? (p.isBot ? '🤖 Atıyor...' : '👆 Bekleniyor') : '—'}</span>`);
     return `<div class="${cls}">
       <span style="display:flex; align-items:center; gap:5px; min-width:0;">
         <span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span>
@@ -2291,49 +2419,27 @@ function renderInteractiveDice(s) {
   }).join('');
 
   rollBtn.style.display = 'block';
-  rollBtn.disabled = !iAmPending;
-  rollBtn.textContent = iAmPending
-    ? (ds.isTieBreak ? '⚖️ Tekrar 2 Zar At!' : '🎲 Ekrana Dokun & 2 Zar At!')
-    : '✅ Zarını Attın — Bekleniyor...';
+  rollBtn.disabled = !iAmPending || isMyDiceSpinning;
+  rollBtn.textContent = isMyDiceSpinning
+    ? '🎲 Zarlar dönüyor...'
+    : (iAmPending
+        ? (ds.isTieBreak ? '⚖️ Tekrar 2 Zar At!' : '🎲 Ekrana Dokun & 2 Zar At!')
+        : '✅ Zarını Attın — Bekleniyor...');
 }
 
 function showDiceFinalSummary(diceData, onDone) {
-  window._diceDoneCb = onDone || null;
-  diceTimers.forEach(clearTimeout); diceTimers = [];
-  const ov = document.getElementById('diceOverlay');
-  const grid = document.getElementById('diceGrid');
-  const orderBox = document.getElementById('diceOrderBox');
-  const rollBtn = document.getElementById('diceRollBtn');
-  const nextBtn = document.getElementById('diceNextBtn');
-  const title = document.getElementById('diceTitle');
-  const sub = document.getElementById('diceSub');
-  const badge = document.getElementById('diceRoundBadge');
-
-  ov.classList.add('active');
-  rollBtn.style.display = 'none';
-  grid.innerHTML = '';
-  const ord = diceData?.finalOrder || [];
-  badge.textContent = '🎲 ZAR SIRALAMASI TAMAM';
-  title.textContent = `🏆 İlk Başlayan: ${ord[0]?.name || ''}!`;
-  sub.textContent = 'Oyun bu zar sırasına göre başlayacak:';
-  orderBox.innerHTML = ord.map(o =>
-    `<div style="display:flex; justify-content:space-between; padding:4px 5px; border-bottom:1px solid #1e293b;">
-      <span><strong>#${o.rank}</strong> ${o.isBot ? '🤖' : '👤'} ${o.name}</span>
-      <span style="color:#fcd34d;">🎲 ${o.d1}+${o.d2}=${o.firstVal}</span>
-    </div>`
-  ).join('');
-  orderBox.style.display = 'block';
-  nextBtn.style.display = 'block';
-  playSfx('cheer', playCrowdCheer);
-  diceTimers.push(setTimeout(() => closeDiceOverlay(), 3200));
+  // Tekrar ayrı ekran açma! Doğrudan devam et.
+  if (onDone) onDone();
 }
 
 function showDiceOverlay(diceData, onDone) {
-  showDiceFinalSummary(diceData, onDone);
+  if (onDone) onDone();
 }
 
 function closeDiceOverlay() {
   diceTimers.forEach(clearTimeout); diceTimers = [];
+  clearInterval(diceSpinInterval);
+  isMyDiceSpinning = false;
   document.getElementById('diceOverlay').classList.remove('active');
   const cb = window._diceDoneCb; window._diceDoneCb = null;
   if (cb) cb();
@@ -2823,11 +2929,8 @@ function render() {
     if (s.round === 1 && introShownForRound1Id !== s.roundBanner.id) {
       introShownForRound1Id = s.roundBanner.id;
       winModalReady = false;
+      closeDiceOverlay();
       eventQueue.push({ _isIntro: true, players: s.players });
-      if (s.diceData && s.diceData.id !== diceShownId) {
-        diceShownId = s.diceData.id;
-        eventQueue.push({ _isDice: true, diceData: s.diceData });
-      }
       eventQueue.push({ _isJokerDraw: true });
     }
     eventQueue.push({ _isRoundBanner: true, ...s.roundBanner });
