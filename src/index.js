@@ -662,7 +662,17 @@ export class GameRoom extends DurableObject {
   openNewGundem() {
     const s = this.state;
     if (s.gundemDeck.length === 0) s.gundemDeck = shuffle(GUNDEMLER);
-    s.gundem = s.gundemDeck.pop();
+    const unfairRound1Types = new Set(['leader_drop', 'underdog', 'boom', 'amnesty']);
+    if (s.round === 1) {
+      const fairIdx = s.gundemDeck.findIndex((g) => !unfairRound1Types.has(g.type));
+      if (fairIdx >= 0) {
+        s.gundem = s.gundemDeck.splice(fairIdx, 1)[0];
+      } else {
+        s.gundem = s.gundemDeck.pop();
+      }
+    } else {
+      s.gundem = s.gundemDeck.pop();
+    }
     s.roundBanner = {
       id: uid(),
       round: s.round,
@@ -674,43 +684,54 @@ export class GameRoom extends DurableObject {
     this.addLog(`📺 GÜNDEM: ${s.gundem.title}`);
 
     const g = s.gundem;
+    const min = Math.min(...s.players.map((p) => p.score));
+    const max = Math.max(...s.players.map((p) => p.score));
+    const allTied = min === max;
+
     if (g.type === 'dolar') {
       s.players.forEach((p) => {
         if (p.leader.id === 'fenomen') return;
-        this.changeScore(p, p.leader.id === 'teknokrat' ? -1 : -3, 'Dolar Krizi');
+        this.changeScore(p, p.leader.id === 'teknokrat' ? -1 : -3, g.title);
       });
     } else if (g.type === 'boom') {
-      const min = Math.min(...s.players.map((p) => p.score));
-      s.players.forEach((p) => this.changeScore(p, p.score === min ? 5 : 2, 'Ekonomi Şahlandı'));
+      s.players.forEach((p) => this.changeScore(p, (!allTied && p.score === min) ? 5 : 2, g.title));
     } else if (g.type === 'amnesty') {
-      s.players.forEach((p) => { if (p.score === 0) this.changeScore(p, 10, 'Büyük Af'); });
+      let helped = 0;
+      s.players.forEach((p) => { if (p.score === 0) { this.changeScore(p, 10, g.title); helped++; } });
+      if (!helped) this.addLog(`🕊️ Baraj altında kimse yok, ${g.title} pas geçildi.`);
     } else if (g.type === 'tv') {
       const lucky = s.players[Math.floor(Math.random() * s.players.length)];
-      this.changeScore(lucky, 4, 'TV Tartışma Yıldızı');
+      this.changeScore(lucky, 4, g.title);
     } else if (g.type === 'all_plus_1') {
-      s.players.forEach((p) => this.changeScore(p, 1, 'Geniş Miting'));
+      s.players.forEach((p) => this.changeScore(p, 1, g.title));
     } else if (g.type === 'fuel_loss') {
       s.players.forEach((p) => {
         if (p.leader.id === 'fenomen') return;
-        this.changeScore(p, p.leader.id === 'teknokrat' ? -1 : -2, 'Akaryakıt Zammı');
+        this.changeScore(p, p.leader.id === 'teknokrat' ? -1 : -2, g.title);
       });
     } else if (g.type === 'underdog') {
-      const min = Math.min(...s.players.map((p) => p.score));
-      s.players.forEach((p) => { if (p.score === min) this.changeScore(p, 4, 'Sürpriz Çıkış'); });
+      if (allTied) {
+        this.addLog(`📈 Herkes eşit puanda olduğu için ${g.title} kimseye bonus vermedi.`);
+      } else {
+        s.players.forEach((p) => { if (p.score === min) this.changeScore(p, 4, g.title); });
+      }
     } else if (g.type === 'free_kulis') {
       s.players.forEach((p) => { if (p.hand.length < 7) p.hand.push(this.drawCard('kulis')); });
     } else if (g.type === 'free_vaat') {
       s.players.forEach((p) => { if (p.hand.length < 7) p.hand.push(this.drawCard('vaat')); });
     } else if (g.type === 'leader_drop') {
-      const max = Math.max(...s.players.map((p) => p.score));
-      s.players.forEach((p) => { if (p.score === max && p.leader.id !== 'fenomen') this.changeScore(p, -2, 'Derbi Akşamı'); });
+      if (allTied) {
+        this.addLog(`⚖️ Herkes eşit puanda — lider yok, ${g.title} cezası uygulanmadı.`);
+      } else {
+        s.players.forEach((p) => { if (p.score === max && p.leader.id !== 'fenomen') this.changeScore(p, -2, g.title); });
+      }
     } else if (g.type === 'blackout') {
       const taken = s.players.map((p) => (p.hand.length ? p.hand.splice(Math.floor(Math.random() * p.hand.length), 1)[0] : null));
       s.players.forEach((p, idx) => {
         const gift = taken[(idx - 1 + s.players.length) % s.players.length];
         if (gift) p.hand.push(gift);
       });
-      this.addLog('🕯️ Elektrikler kesildi, herkes 1 kartı yanındakine devretti!');
+      this.addLog(`🕯️ ${g.title} — herkes 1 kartı yanındakine devretti!`);
     }
     s.players.forEach((p) => { p.muhalefetUsed = false; });
   }
@@ -749,7 +770,7 @@ export class GameRoom extends DurableObject {
       groupOrder: [allIds], // Sıralama grupları (eşitlik olanlar kendi alt grubunda kalır!)
       pendingIds: [...allIds],
       rolls: {}, // { playerId: { d1, d2, val } }
-      deadline: Date.now() + 25000,
+      deadline: Date.now() + 15000,
     };
     s.diceData = null;
     s.phase = "dice";
@@ -806,7 +827,7 @@ export class GameRoom extends DurableObject {
         ds.pendingIds = [...topGroup];
         ds.round++;
         ds.isTieBreak = true;
-        ds.deadline = Date.now() + 20000;
+        ds.deadline = Date.now() + 15000;
         topGroup.forEach((id) => { delete ds.rolls[id]; });
         this.addLog(`⚖️ 1. sıra için eşitlik! Sadece liderlik için tekrar 2 zar atılıyor.`);
         return true;

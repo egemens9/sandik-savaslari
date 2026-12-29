@@ -1501,7 +1501,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.37</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.38</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1546,6 +1546,7 @@
     <div class="dice-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <span id="diceRoundBadge" style="font-size:10.5px; font-weight:900; color:#fcd34d;">🎲 SIRA BELİRLEME ZARI (2–12)</span>
+        <span id="diceTimerBadge" style="font-size:10.5px; font-weight:900; color:#fef3c7; background:#7c2d12; border:1px solid #fbbf24; padding:2px 8px; border-radius:999px;">⏱ 15s</span>
       </div>
       <h2 id="diceTitle" style="margin:6px 0 3px 0; font-size:19px; color:#fff;">Ekrana Dokun &amp; Zar At!</h2>
       <p id="diceSub" style="margin:0; font-size:11.5px; color:#cbd5e1;">En yüksek 2 zar toplamını atan oyuna ilk başlar! Eşitlikte sadece eşit kalanlar tekrar atar.</p>
@@ -1559,7 +1560,8 @@
   <!-- JOKER KARTLARI KURASI (v1.0.30) -->
   <div class="joker-draw-overlay" id="jokerDrawOverlay">
     <div class="jd-card">
-      <div style="display:flex; justify-content:flex-end;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span id="jdTimerBadge" style="font-size:10.5px; font-weight:900; color:#fef3c7; background:#581c87; border:1px solid #fcd34d; padding:2px 8px; border-radius:999px;">⏱ 15s</span>
         <button class="icon-btn" onclick="closeJokerDraw()" style="padding:3px 9px; font-size:10.5px;">Atla ▸</button>
       </div>
       <div class="jd-title">🃏 Joker Kartını Seç!</div>
@@ -1646,7 +1648,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.37</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.38</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2429,10 +2431,11 @@ function showJokerDrawModal(joker, onDone) {
   jdPhase = 'idle';
   clearTimeout(window._jdTimer);
   clearTimeout(window._jdAutoTimer);
+  clearInterval(window._jdCountdown);
   const total = buildJokerDeckFan() || 10;
   const stage = document.getElementById('jdStage');
   stage.className = 'jd-stage';
-  document.getElementById('jdSub').textContent = `Masada ${total} Joker kartı var! Birine dokun, karışsın ve senin kartın açılsın!`;
+  document.getElementById('jdSub').textContent = `Masada ${total} Joker kartı var! 15 saniye içinde birini seç, yoksa otomatik çekilir.`;
   const btn = document.getElementById('jdActionBtn');
   btn.textContent = `🃏 ${total} Karttan Birini Çek!`;
   btn.disabled = false;
@@ -2441,12 +2444,31 @@ function showJokerDrawModal(joker, onDone) {
   document.getElementById('jdPaperName').textContent = joker?.title || 'Joker';
   document.getElementById('jdPaperDesc').textContent = joker?.desc || '';
 
+  const tBadge = document.getElementById('jdTimerBadge');
+  let rem = 15;
+  if (tBadge) { tBadge.textContent = `⏱ ${rem}s`; tBadge.style.background = '#581c87'; tBadge.style.display = 'inline-block'; }
+  window._jdCountdown = setInterval(() => {
+    if (jdPhase !== 'idle') { clearInterval(window._jdCountdown); return; }
+    rem--;
+    if (tBadge) {
+      tBadge.textContent = `⏱ ${Math.max(0, rem)}s`;
+      if (rem <= 5) tBadge.style.background = '#991b1b';
+    }
+    if (rem <= 0) {
+      clearInterval(window._jdCountdown);
+      triggerJokerBagDraw();
+    }
+  }, 1000);
+
   document.getElementById('jokerDrawOverlay').classList.add('active');
 }
 
 function triggerJokerBagDraw(pickedIdx) {
   if (jdPhase !== 'idle') return;
   jdPhase = 'drawing';
+  clearInterval(window._jdCountdown);
+  const tBadge = document.getElementById('jdTimerBadge');
+  if (tBadge) tBadge.style.display = 'none';
   const stage = document.getElementById('jdStage');
   const btn = document.getElementById('jdActionBtn');
   const cards = document.querySelectorAll('#jdDeck .jd-back-card');
@@ -2489,6 +2511,7 @@ function onJokerDrawButton() {
 function closeJokerDraw() {
   clearTimeout(window._jdTimer);
   clearTimeout(window._jdAutoTimer);
+  clearInterval(window._jdCountdown);
   document.getElementById('jokerDrawOverlay').classList.remove('active');
   jdPhase = 'idle';
   const cb = window._jdDoneCb;
@@ -2564,6 +2587,19 @@ function renderInteractiveDice(s) {
   ov.classList.add('active');
   orderBox.style.display = 'none';
   nextBtn.style.display = 'none';
+
+  // Canlı 15s zar sayacı
+  clearInterval(window._diceCountdown);
+  const updateDiceTimer = () => {
+    const tb = document.getElementById('diceTimerBadge');
+    if (!tb || !ds.deadline) return;
+    const rem = Math.max(0, Math.ceil((ds.deadline - (Date.now() + serverOffsetMs)) / 1000));
+    tb.textContent = `⏱ ${Math.min(15, rem)}s`;
+    tb.style.background = rem <= 5 ? '#991b1b' : '#7c2d12';
+    tb.style.display = 'inline-block';
+  };
+  updateDiceTimer();
+  window._diceCountdown = setInterval(updateDiceTimer, 300);
 
   const iAmPending = (ds.pendingIds || []).includes(s.meId);
   badge.textContent = ds.isTieBreak ? `⚖️ EŞİTLİK BOZMA (2 Zar • Tur ${ds.round})` : '🎲 SIRA BELİRLEME (2 Zar • 2–12)';
@@ -2683,6 +2719,7 @@ function showDiceOverlay(diceData, onDone) {
 function closeDiceOverlay() {
   diceTimers.forEach(clearTimeout); diceTimers = [];
   clearInterval(diceSpinInterval);
+  clearInterval(window._diceCountdown);
   isMyDiceSpinning = false;
   document.getElementById('diceOverlay').classList.remove('active');
   const cb = window._diceDoneCb; window._diceDoneCb = null;
