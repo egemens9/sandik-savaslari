@@ -1595,12 +1595,47 @@
   }
   #introOverlay.active .b1-bar i { animation: b1Drain 6.3s linear forwards; }
   @keyframes b1Drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+  /* ===== v1.0.42: KOMPAKT MOBİL EKRAN SIĞDIRMA (100dvh & KISA TELEFONLAR) ===== */
+  body { min-height: 100dvh; }
+  #screenGame.active { padding: 6px 6px 7px 6px; margin-top: 0; }
+  #screenGame .last-action-strip { padding: 3px 7px; margin-bottom: 4px; font-size: 10.5px; }
+  #screenGame .scoreboard { gap: 3px; margin-bottom: 4px; }
+  #screenGame .sb-item { padding: 2px 4px; }
+  #screenGame .gundem-box { padding: 4px 7px; margin-bottom: 6px; }
+  #screenGame .pile-zone { min-height: 162px; padding: 14px 6px 10px 6px; margin-bottom: 5px; }
+  #screenGame .pile-row { min-height: 138px; gap: 6px; }
+  #screenGame .pile-card { height: 122px; }
+  #screenGame .pile-card.mid { height: 128px; }
+  #screenGame .pile-card.newest { height: 136px; }
+  #screenGame .hud-dock { padding: 4px 6px; margin-bottom: 4px; gap: 4px; }
+  #screenGame .hud-cell { min-height: 34px; padding: 3px 5px; }
+  #screenGame .hud-cell.joker-cell { min-height: 28px; padding: 4px 8px; }
+  #screenGame .turn-banner-mini { font-size: 10px; margin: 1px 0 2px 0; }
+  #screenGame .hint-chip { padding: 4px 8px; font-size: 10px; margin-bottom: 3px; }
+  #screenGame .hand-grid { padding: 10px 6px 5px 6px; margin-bottom: 4px; }
+  #screenGame .game-card { min-height: 132px; }
+  #screenGame .turn-actions { gap: 6px; margin-bottom: 3px; }
+  #screenGame .turn-actions button { padding: 8px 6px; font-size: 12px; }
+  @media (max-height: 760px) {
+    .topbar { padding: 4px 7px; margin-bottom: 3px; }
+    #screenGame .pile-zone { min-height: 142px; padding: 12px 5px 8px 5px; }
+    #screenGame .pile-row { min-height: 120px; }
+    #screenGame .pile-card { height: 108px; }
+    #screenGame .pile-card.mid { height: 114px; }
+    #screenGame .pile-card.newest { height: 120px; }
+    #screenGame .pc-ico { font-size: 18px; }
+    #screenGame .game-card { min-height: 116px; }
+    #screenGame .game-card .gc-ico { font-size: 18px; }
+    #screenGame .game-card .gc-effect { font-size: 7.5px; }
+    #screenGame .hint-chip { display: none !important; }
+  }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.41</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.42</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1744,7 +1779,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.41</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.42</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2084,6 +2119,8 @@ let lastEventId = null;
 let lastEventSeq = 0;
 let eventQueue = [];
 let playedPile = [];
+let needsLiveSync = false;
+let lastRoomName = '';
 let isPlayingSplash = false;
 let prevScores = {};
 let lastRoundBannerId = null;
@@ -3096,6 +3133,8 @@ function joinRoomFromInput() {
 function connectRoom(code, name) {
   closeSocketCleanly();
   roomCode = code;
+  lastRoomName = name || localStorage.getItem('ss_player_name') || '';
+  needsLiveSync = true;
   lastEventId = null;
   lastEventSeq = 0;
   eventQueue = [];
@@ -3304,6 +3343,51 @@ function render() {
   if (!s) return;
   const me = s.players.find(p => p.id === s.meId);
   const isHost = s.hostId === s.meId;
+
+  // Yeniden bağlanan/düşüp geri giren oyuncu için eski animasyonları atla, anında canlı duruma geç!
+  if (needsLiveSync) {
+    needsLiveSync = false;
+    const isMidGame = (s.phase === 'playing' || s.phase === 'finished') && (
+      s.round > 1 || (s.movesUsed || 0) > 0 || (s.recentEvents && s.recentEvents.length > 0) || s.phase === 'finished'
+    );
+    if (isMidGame) {
+      if (Array.isArray(s.recentEvents) && s.recentEvents.length) {
+        s.recentEvents.forEach(ev => {
+          if ((ev.seq || 0) > lastEventSeq) lastEventSeq = ev.seq;
+          if (['vaat', 'kulis', 'block'].includes(ev.kind)) {
+            playedPile.push({
+              ico: ev.ico || '🃏',
+              title: ev.title || 'Kart',
+              kind: ev.kind,
+              deltaText: ev.deltaText || (ev.blockText ? 'BLOK' : ''),
+              actorName: ev.actorName || '',
+              targetName: ev.targetName || '',
+              desc: ev.desc || '',
+              blockText: ev.blockText || ''
+            });
+          }
+        });
+        if (playedPile.length > 40) playedPile = playedPile.slice(-40);
+        renderPlayedPile();
+        const newestEv = s.recentEvents[s.recentEvents.length - 1];
+        if (newestEv) updateLastActionStrip(newestEv);
+      }
+      if (s.lastEvent) lastEventId = s.lastEvent.id;
+      if (s.pollSnapshot) lastPollId = s.pollSnapshot.id;
+      if (s.roundBanner) {
+        lastRoundBannerId = s.roundBanner.id;
+        introShownForRound1Id = s.roundBanner.id;
+      }
+      if (s.diceData) diceShownId = s.diceData.id;
+      eventQueue = [];
+      isPlayingSplash = false;
+      closeDiceOverlay();
+      closeJokerDraw();
+      closeIntro();
+      // İlk skorları sessizce doldur ki yeniden bağlanınca sahte +15 pop-up çıkmasın
+      s.players.forEach(p => { if (p.score !== null) prevScores[p.id] = p.score; });
+    }
+  }
 
   if (s.recentEvents && s.recentEvents.length) {
     enqueueEvents(s.recentEvents);
@@ -3957,6 +4041,19 @@ function renderCardCatalog() {
   if (cnt) cnt.textContent = `Gösterilen: ${rows.length} kart`;
   wrap.innerHTML = rows.length ? rows.join('') : '<div style="padding:16px; text-align:center; color:#94a3b8; font-size:12px;">Aramaya uygun kart bulunamadı.</div>';
 }
+// Arka plandan dönünce veya internet gelince odaya otomatik yeniden bağlan (v1.0.42)
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && roomCode && lastRoomName) {
+    if (!ws || ws.readyState === WebSocket.CLOSED || ws.readyState === WebSocket.CLOSING) {
+      connectRoom(roomCode, lastRoomName);
+    }
+  }
+});
+window.addEventListener('online', () => {
+  if (roomCode && lastRoomName && (!ws || ws.readyState !== WebSocket.OPEN)) {
+    connectRoom(roomCode, lastRoomName);
+  }
+});
 </script>
 </body>
 </html>
