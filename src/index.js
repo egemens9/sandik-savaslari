@@ -19,6 +19,14 @@ const MISSIONS = [
   { id: 'use_joker_1', title: 'Stratejist', ico: '🎟️', desc: 'Joker kartını kullan → +3 Oy bonus!', goal: 1, reward: 3 },
   { id: 'reach_25', title: 'Hızlı Çıkış', ico: '🚀', desc: '25 Oy puanına ulaş → +3 Oy bonus!', goal: 25, reward: 3 },
   { id: 'steal_1', title: 'Gölge Hamlesi', ico: '🕵️', desc: 'Bir rakipten kart veya Oy çal → +3 Oy bonus!', goal: 1, reward: 3 },
+  // Yeni 7 Gizli Görev (v1.0.45 — Toplam 12!)
+  { id: 'play_kulis_6', title: 'Sabotaj Ustası', ico: '🔥', desc: '6 Kulis kartı oyna → +5 Oy bonus!', goal: 6, reward: 5 },
+  { id: 'play_vaat_8', title: 'Büyük Vaatçi', ico: '📢', desc: '8 Vaat kartı oyna → +5 Oy bonus!', goal: 8, reward: 5 },
+  { id: 'first_30', title: 'Hızlı Başkan', ico: '🚀', desc: 'Masada 30 Oy’a ilk ulaşan ol → +4 Oy bonus!', goal: 30, reward: 4 },
+  { id: 'reach_35', title: 'İktidar Yürüyüşü', ico: '🏛️', desc: '35 Oy puanına ulaş → +3 Oy bonus!', goal: 35, reward: 3 },
+  { id: 'double_play_2', title: 'Tam Mesai', ico: '🃏', desc: '2 ayrı turda 2’şer kart hakkını da kullan → +3 Oy bonus!', goal: 2, reward: 3 },
+  { id: 'survive_sabotage_2', title: 'Krize Dayanıklı', ico: '🛡️', desc: 'Sabotajdan etkilenmeden 2 tur bitir → +3 Oy bonus!', goal: 2, reward: 3 },
+  { id: 'kulis_hit_3', title: 'İlk Vuruş', ico: '🎯', desc: 'Rakiplere toplam 3 kez Kulis hasarı vur → +4 Oy bonus!', goal: 3, reward: 4 },
 ];
 
 const GAME_MODES = {
@@ -106,6 +114,17 @@ const VAATLER = [
   { id: 'eski_borc', title: 'KYK Faizine Silgi', ico: '🧽', badge: '+5 OY', pts: 5, eff: 'Mezunların yüzü güldü: +5 Oy!' },
   { id: 'halisaha', title: 'Her Mahalleye Halısaha', ico: '⚽', badge: '+4 OY', pts: 4, eff: 'Kaleci de bizden: +4 Oy!', tag: 'proje' },
   { id: 'komsuluk_yasa', title: 'Ücretsiz Aşure Günü', ico: '🥣', badge: '+3 ÇAL', pts: 3, eff: '+3 Oy ve sıradaki rakipten 1 Oy çek!', stealNext: 1 },
+  // Yeni 10 Vaat Kartı (v1.0.45 — Toplam 70!)
+  { id: 'kdv_indirim', title: 'Faturada KDV İndirimi', ico: '⚡', badge: '+4 OY', pts: 4, eff: 'Faturalar rahatladı: +4 Oy!' },
+  { id: 'oyun_kodu', title: 'Gence Ücretsiz Oyun Kodu', ico: '🎮', badge: '+3 +KART', pts: 3, eff: '+3 Oy al ve 1 ekstra Vaat çek!', drawVaat: 1 },
+  { id: 'kentsel_mujde', title: 'Kentsel Dönüşüm Müjdesi', ico: '🏙️', badge: '+4 OY', pts: 4, eff: 'Yeni binalar yükseliyor: +4 Oy!', tag: 'proje' },
+  { id: 'emekli_kamp', title: 'Emekliye Yazlık Kampı', ico: '🏖️', badge: '+5 / -1', pts: 5, eff: '+5 Oy al, diğer tüm rakipler -1 Oy!', othersMinus: 1 },
+  { id: 'ucretsiz_sinema', title: 'Hafta Sonu Ücretsiz Sinema', ico: '🍿', badge: '+3 OY', pts: 3, eff: 'Salonlar doldu taştı: +3 Oy!' },
+  { id: 'gabar_petrol', title: "Gabar'da Petrol Bulundu", ico: '🛢️', badge: '+6 / -1', pts: 6, gamble: true, gambleWin: 6, gambleLose: -1, eff: 'Yazı-Tura: Tura +6 Oy, Yazı -1 Oy!' },
+  { id: 'metro_5g', title: 'Metroda Tam Çeken 5G', ico: '📶', badge: '+4 OY', pts: 4, eff: 'Yerin altında bile full sinyal: +4 Oy!', tag: 'proje' },
+  { id: 'taksit_affi', title: 'Kredi Kartı Taksit Affı', ico: '🧾', badge: '+5 OY', pts: 5, eff: 'Ekstreler sıfırlandı: +5 Oy!' },
+  { id: 'millet_bahcesi', title: 'Her Mahallede Millet Bahçesi', ico: '🌳', badge: '+3 / +1', pts: 3, eff: '+3 Oy al, en gerideki rakip +1 Oy.', giveAll: 1 },
+  { id: 'okul_kahvalti', title: 'Sabah Bedava Okul Kahvaltısı', ico: '🏫', badge: '+4 OY', pts: 4, eff: 'Velilerden tam destek: +4 Oy!' },
 ];
 
 const KULISLER = [
@@ -173,6 +192,17 @@ const KULISLER = [
   { id: 'uzak_komsu', title: 'Akraba Açıklaması Şoku', ico: '🧓', badge: '-3 OY', kind: 'target_dmg', dmg: 3, eff: 'Amcası canlıya bağlandı: -3 Oy!' },
   { id: 'logo_calinti', title: 'Slogan Çalıntı Çıktı', ico: '©️', badge: '-3 OY', kind: 'target_dmg', dmg: 3, eff: '2012 afişiyle aynıymış: -3 Oy!' },
   { id: 'surpriz_destek', title: 'Ünlü Berber Destekledi', ico: '✂️', badge: '+2 +KART', kind: 'self_boost_draw', amt: 2, eff: '+2 Oy ve 1 ekstra Vaat çek!' },
+  // Yeni 10 Kulis Kartı (v1.0.45 — Toplam 70!)
+  { id: 'miting_elektrik', title: 'Mitingde Elektrik Gitti!', ico: '🔌', badge: '-3 OY', kind: 'target_dmg', dmg: 3, eff: 'Karanlıkta kaldı: Hedef -3 Oy!' },
+  { id: 'reyting_coktu', title: 'Canlı Yayında Reyting Çöktü', ico: '📺', badge: 'LİDER -4', kind: 'top_dmg', eff: 'Zirvedeki lidere -4 Oy şoku!' },
+  { id: 'otel_faturasi', title: 'Otel Faturası Sızdı!', ico: '🧾', badge: '±3 OY', kind: 'target_steal_pts', amt: 3, eff: 'Hedeften 3 Oy alıp kendine ekle!' },
+  { id: 'gizli_fis', title: 'Gizli Kaset Değil, Fiş Çıktı', ico: '💼', badge: 'ÇAL', kind: 'target_steal_card', eff: 'Hedeften rastgele 1 kart çal!' },
+  { id: 'ysk_uyari', title: 'Yüksek Seçim Uyarısı!', ico: '📢', badge: 'VAAT YASAK', kind: 'target_ban_vaat', eff: 'Hedef sonraki tur Vaat oynayamaz!' },
+  { id: 'danisman_itiraf', title: 'Eski Danışman İtirafı!', ico: '🐍', badge: '-4 OY', kind: 'target_dmg', dmg: 4, eff: 'Açıklama ortalığı karıştırdı: -4 Oy!' },
+  { id: 'sarki_telif', title: 'Seçim Şarkısı Telif Yedi', ico: '🥁', badge: 'İLK 2 -2', kind: 'top2_dmg', dmg: 2, eff: 'İlk sıradaki 2 lider -2 Oy kaybeder!' },
+  { id: 'konfeti_patladi', title: 'Konfeti Makinesi Patladı', ico: '💨', badge: 'HEPSİ -1', kind: 'all_others_dmg', dmg: 1, eff: 'Sahne duman altı: Diğer herkes -1 Oy!' },
+  { id: 'etiket_sovu', title: 'Fiyat Etiketi Şovu Tutmadı', ico: '🏷️', badge: '+2 +KART', kind: 'target_steal_pts_draw', amt: 2, eff: 'Hedeften 2 Oy çal + 1 Vaat çek!' },
+  { id: 'whatsapp_sizmasi_yeni', title: 'İttifaktan Sızan WhatsApp Grubu', ico: '🤫', badge: 'KULİS YASAK', kind: 'target_ban_kulis', eff: 'Hedef sonraki tur Kulis oynayamaz!' },
 ];
 
 const GUNDEMLER = [
@@ -606,7 +636,7 @@ export class GameRoom extends DurableObject {
   trackMission(p, kind, value = 1) {
     if (!p || p.missionDone || !p.mission || this.state.phase !== 'playing') return;
     if (p.mission.id !== kind) return;
-    if (kind === 'reach_25') p.missionProg = Math.min(25, value);
+    if (kind === 'reach_25' || kind === 'reach_35' || kind === 'first_30') p.missionProg = Math.min(p.mission.goal, value);
     else p.missionProg = (p.missionProg || 0) + value;
     if (p.missionProg >= p.mission.goal) {
       p.missionDone = true;
@@ -640,7 +670,14 @@ export class GameRoom extends DurableObject {
     const diff = p.score - old;
     if (diff < 0 && p.stats) p.stats.dmgTaken = (p.stats.dmgTaken || 0) + (-diff);
     if (reason) this.addLog(`${p.name} ${diff >= 0 ? '+' : ''}${diff} Oy (${reason}) → ${p.score}`);
-    if (diff > 0) this.trackMission(p, 'reach_25', p.score);
+    if (diff > 0) {
+      this.trackMission(p, 'reach_25', p.score);
+      this.trackMission(p, 'reach_35', p.score);
+      if (!this.state.first30Claimed && p.score >= 30) {
+        this.state.first30Claimed = p.id;
+        this.trackMission(p, 'first_30', p.score);
+      }
+    }
     return diff;
   }
 
@@ -877,6 +914,7 @@ export class GameRoom extends DurableObject {
     s.roundStartScores = {};
     s.phase = "playing";
     s.round = 1;
+    s.first30Claimed = null;
     s.currentIdx = 0;
     s.movesUsed = 0;
     s.passed = false;
@@ -894,6 +932,7 @@ export class GameRoom extends DurableObject {
       p.mission = MISSIONS[randInt(MISSIONS.length)];
       p.missionProg = 0;
       p.missionDone = false;
+      p.gotSabotagedThisCycle = false;
       p.stats = { sabotages: 0, blocks: 0, vaats: 0, dmgTaken: 0 };
       p.activeDoubleVaat = false;
       p.activeDoubleDmg = false;
@@ -1134,6 +1173,7 @@ export class GameRoom extends DurableObject {
     if (card.type === 'vaat') {
       if (p.stats) p.stats.vaats = (p.stats.vaats || 0) + 1;
       this.trackMission(p, 'play_vaat_3', 1);
+      this.trackMission(p, 'play_vaat_8', 1);
       let pts = card.pts;
       let notes = [];
       if (card.gamble) {
@@ -1209,13 +1249,15 @@ export class GameRoom extends DurableObject {
     } else {
       if (p.stats) p.stats.sabotages = (p.stats.sabotages || 0) + 1;
       this.trackMission(p, 'play_kulis_3', 1);
+      this.trackMission(p, 'play_kulis_6', 1);
       const t = targetIdx !== null && targetIdx >= 0 ? s.players[targetIdx] : null;
-      const dmgMult = (p.activeDoubleDmg && ['target_dmg','target_swap_shift','target_steal_pts','top_dmg','top_dmg_5','all_others_dmg','top2_dmg'].includes(card.kind)) ? 2 : 1;
+      const dmgMult = (p.activeDoubleDmg && ['target_dmg','target_swap_shift','target_steal_pts','target_steal_pts_draw','top_dmg','top_dmg_5','all_others_dmg','top2_dmg'].includes(card.kind)) ? 2 : 1;
       if (dmgMult === 2) { p.activeDoubleDmg = false; blockText = '💥 -2X JOKER AKTİF!'; }
       targetObj = t;
       switch (card.kind) {
         case 'target_dmg': {
           const loss = this.changeScore(t, -(card.dmg * dmgMult), `${card.title} (${p.name})`);
+          if (loss < 0) { t.gotSabotagedThisCycle = true; this.trackMission(p, 'kulis_hit_3', 1); }
           deltaText = `${loss} OY`;
           summary = `${p.name}, ${t.name}'ya ${loss} Oy vurdu!` + (dmgMult === 2 ? ' (-2X Joker!)' : '');
           shake = true;
@@ -1232,9 +1274,21 @@ export class GameRoom extends DurableObject {
         case 'target_steal_pts': {
           const taken = -this.changeScore(t, -(card.amt * dmgMult), `${card.title} (${p.name})`);
           const gained = this.changeScore(p, taken, card.title);
+          if (taken > 0) { t.gotSabotagedThisCycle = true; this.trackMission(p, 'kulis_hit_3', 1); }
           if (gained > 0) this.trackMission(p, 'steal_1', 1);
           deltaText = `±${gained} OY`;
           summary = `${p.name}, ${t.name}'dan ${gained} Oy çaldı!`;
+          shake = true;
+          break;
+        }
+        case 'target_steal_pts_draw': {
+          const taken = -this.changeScore(t, -(card.amt * dmgMult), `${card.title} (${p.name})`);
+          const gained = this.changeScore(p, taken, card.title);
+          if (taken > 0) { t.gotSabotagedThisCycle = true; this.trackMission(p, 'kulis_hit_3', 1); }
+          if (gained > 0) this.trackMission(p, 'steal_1', 1);
+          if (p.hand.length < 7) p.hand.push(this.drawCard('vaat'));
+          deltaText = `+${gained} +KART`;
+          summary = `${p.name}, ${t.name}'dan ${gained} Oy çaldı + 1 Vaat çekti!`;
           shake = true;
           break;
         }
@@ -1385,6 +1439,9 @@ export class GameRoom extends DurableObject {
     const s = this.state;
     if (s.phase !== "playing" || s.pendingReaction) return;
     const me = s.players[s.currentIdx];
+    if ((s.movesUsed || 0) >= 2) this.trackMission(me, 'double_play_2', 1);
+    if (!me.gotSabotagedThisCycle && s.round >= 1) this.trackMission(me, 'survive_sabotage_2', 1);
+    me.gotSabotagedThisCycle = false;
     if (me.leader.id === 'populist' && me.hand.length <= 2) {
       this.changeScore(me, 3, 'Popülist Kürsü Şovu');
       if (this.checkWinner()) return;
