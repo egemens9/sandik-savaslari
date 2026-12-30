@@ -1757,6 +1757,28 @@
     transition: transform 0.16s ease, border-color 0.16s ease;
   }
   .tv-util-card:active { transform: scale(0.96); }
+  .tut-card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
+  .tut-chip-box {
+    background: rgba(15,23,42,0.82); border: 1.5px solid #475569; border-radius: 11px;
+    padding: 8px 7px; font-size: 11px; font-weight: 800; color: #f8fafc; line-height: 1.25;
+  }
+  .tut-chip-box.green { border-color: #10b981; background: rgba(6,78,59,0.55); }
+  .tut-chip-box.red { border-color: #ef4444; background: rgba(127,29,29,0.55); }
+  .tut-chip-box.purple { border-color: #a855f7; background: rgba(88,28,135,0.55); }
+  .tut-chip-box.gold { border-color: #f59e0b; background: rgba(120,53,15,0.55); }
+  .tut-step-line {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    flex-wrap: wrap; font-size: 12px; font-weight: 900; color: #fef3c7;
+  }
+  .tut-pill {
+    background: #1e293b; border: 1.5px solid #fbbf24; border-radius: 999px;
+    padding: 4px 10px; font-size: 11px; font-weight: 800; color: #fde68a;
+  }
+  @keyframes musicWaitPulse {
+    0%, 100% { box-shadow: 0 0 6px rgba(52,211,153,0.3); }
+    50% { box-shadow: 0 0 14px rgba(52,211,153,0.85); }
+  }
+  #btnMusic.waiting-unlock { animation: musicWaitPulse 1.5s ease-in-out infinite; }
 </style>
 </head>
 <body>
@@ -1766,7 +1788,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.48</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.49</span></span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -1915,7 +1937,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.48</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.49</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -4044,12 +4066,64 @@ function closeCardInfo() { document.getElementById('overlayCardInfo').classList.
 let prevScreenBeforeBook = 'screenHome';
 let tutIdx = 0;
 const TUT_SLIDES = [
-  { title: '🎯 Modunu Seç: 15 ➔ 50 / 70 Oy', stage: `<div class="anim-float" style="font-size:42px;">🗳️🏆</div><div style="font-size:12px; font-weight:800; color:#fcd34d;">🏛️ Normal 50 Oy | 🏁 Maraton 70 Oy</div><div class="tut-bar"><div class="tut-bar-inner"></div></div>`, desc: 'Herkes <strong>15 Oy</strong> ile başlar! Hedefe ilk ulaşan balkon konuşmasına çıkar!' },
-  { title: '⏱️ 30 Saniye & Canlı Anket', stage: `<div class="tut-mini amber anim-float">📊<br>ANKET &amp; TUR<br><span style="font-size:10px;">⏱️ 30s</span></div>`, desc: 'Her tur sonunda <strong>Anket Grafiği</strong> çıkar; ardından yeni tur anonsu ve 2 sn bekleme gelir.' },
-  { title: '🎁 150 Komik Kart &amp; Özel Ses', stage: `<div class="tut-pair"><div class="tut-mini green anim-float">🎁<br>60 VAAT</div><span style="font-weight:900; color:#94a3b8;">/</span><div class="tut-mini red anim-float" style="animation-delay:0.4s">🔥<br>60 KULİS</div></div><div style="font-size:10.5px; color:#fde68a; margin-top:6px;">+ 30 Gündem • 8 Lider • Oyuncuya Dokun Özelliğini Gör!</div>`, desc: 'Her oyuncunun üstüne dokunarak Lider gücünü görebilirsin. Korna, çay, kasa ve kamera sesleriyle!' },
-  { title: '🎟️ 10 Joker &amp; 🕵️ Gizli Görev', stage: `<div style="font-size:26px;" class="anim-float">✨ 💥 🛡️ 🪞 🎭 📺 🤫 🧲</div>`, desc: 'Oyun başında herkese <strong>1 Joker</strong> ve <strong>1 Gizli Görev</strong> (+3/+4 Oy bonus) verilir!' },
-  { title: '🤝 Resmi Koalisyon &amp; Blok', stage: `<div style="background:#065f46; border:2px solid #34d399; border-radius:10px; padding:10px 14px; font-weight:900; font-size:12px;">🤝 İTTİFAK • İHANET -3 OY!</div>`, desc: '4–8 kişide ittifak kurabilir, <em>Son Dakika / Müşahit / Ayna / Kalkan</em> ile hamle bozabilirsin!' },
-  { title: '🏆 Maç Sonu Ödülleri &amp; Balkon', stage: `<div style="font-size:40px;" class="anim-float">📸 ➜ 🏛️</div>`, desc: 'Oyun sonunda selfie kafanla balkon konuşması ve <strong>4 özel ünvan rozeti</strong> dağıtılır!' }
+  {
+    title: '🎯 Amaç & Oyun Modları',
+    stage: `<div class="anim-float" style="font-size:40px; margin-bottom:6px;">🗳️🏆</div>
+      <div class="tut-card-grid">
+        <div class="tut-chip-box green">🏛️ Normal Mod<br><span style="color:#a7f3d0;">15 → 50 Oy</span></div>
+        <div class="tut-chip-box gold">🏁 Maraton Modu<br><span style="color:#fde68a;">15 → 70 Oy</span></div>
+      </div>
+      <div class="tut-bar" style="margin-top:8px;"><div class="tut-bar-inner"></div></div>`,
+    desc: 'Herkes <strong>15 Oy</strong> ile başlar. Seçilen hedefe ilk ulaşan oyuncu kazanır ve <strong>balkon konuşmasına</strong> çıkar!'
+  },
+  {
+    title: '🎲 Oyun Başlangıcı (Sıra & Joker)',
+    stage: `<div class="tut-step-line anim-float">
+        <span class="tut-pill">🎲 1. Zar At (15s)</span>
+        <span>➔</span>
+        <span class="tut-pill">🃏 2. Joker Seç (15s)</span>
+        <span>➔</span>
+        <span class="tut-pill">🏛️ 3. Aday Tanıtımı</span>
+      </div>
+      <div style="font-size:10.5px; color:#cbd5e1; margin-top:8px; font-weight:700;">Süre dolarsa zar otomatik atılır, Joker otomatik seçilir.</div>`,
+    desc: 'En yüksek 2 zar toplamını atan oyuna ilk başlar. Ardından <strong>10 Joker kartından</strong> birini seçer ve adayların ünvanlarıyla tanışırsınız.'
+  },
+  {
+    title: '🃏 170 Kart & 30 Saniyelik Tur',
+    stage: `<div class="tut-card-grid">
+        <div class="tut-chip-box green">🎁 70 Vaat<br><span style="font-size:9.5px;color:#d1fae5;">Kendi oyunu artır</span></div>
+        <div class="tut-chip-box red">🔥 70 Kulis<br><span style="font-size:9.5px;color:#fee2e2;">Rakibe saldır / çal</span></div>
+        <div class="tut-chip-box gold" style="grid-column:span 2;">📺 30 Gündem • Her tur tüm masaya yeni kural!</div>
+      </div>`,
+    desc: 'Sıran geldiğinde <strong>30 saniye</strong> içinde en fazla <strong>2 kart</strong> oynayabilir veya <em>Pas Geç (+1 Kart)</em> diyebilirsin. Oynanan son 3 kart masanın ortasında birikir.'
+  },
+  {
+    title: '🛡️ Bloklama, Mor Kart & Baraj Altı',
+    stage: `<div class="tut-card-grid">
+        <div class="tut-chip-box purple">🟣 Mor Kart = BLOK<br><span style="font-size:9.5px;color:#e9d5ff;">İptal edilen hamle</span></div>
+        <div class="tut-chip-box gold">⚠️ Baraj Altı (0 Oy)<br><span style="font-size:9.5px;color:#fef3c7;">5 Oy’a çıkınca açılır</span></div>
+      </div>
+      <div style="font-size:10.5px; color:#e9d5ff; margin-top:6px; font-weight:700;">Son Dakika • Müşahit • Kalkan • Ayna Jokeri</div>`,
+    desc: '<strong>Mor renkli kartlar</strong> bloklanan veya iptal edilen hamleleri gösterir. 0 Oya düşen elenmez; 5 Oya çıkınca Vaat kartları tekrar açılır.'
+  },
+  {
+    title: '🕵️ Görev, Koalisyon & Lider Gücü',
+    stage: `<div class="tut-card-grid">
+        <div class="tut-chip-box gold">🕵️ 12 Gizli Görev<br><span style="font-size:9.5px;color:#fef3c7;">+3 / +5 Oy bonus</span></div>
+        <div class="tut-chip-box green">🤝 Resmi Koalisyon<br><span style="font-size:9.5px;color:#a7f3d0;">İhanet: -3 Oy ceza</span></div>
+        <div class="tut-chip-box" style="grid-column:span 2;">👤 8 Lider • Her oyuncunun kutusuna dokunup gücünü gör!</div>
+      </div>`,
+    desc: '4–8 kişilik oyunlarda bir oyuncuyla <strong>Resmi Koalisyon</strong> kurabilirsin. Ortaklarına sabotaj atarsan sözleşme bozulur ve <strong>-3 Oy ceza</strong> yersin.'
+  },
+  {
+    title: '🏆 Anket, Kurallar & Hızlı İpuçları',
+    stage: `<div class="tut-card-grid">
+        <div class="tut-chip-box">📖 Kurallar &amp; Kartlar<br><span style="font-size:9.5px;color:#cbd5e1;">200 kartı ara / filtrele</span></div>
+        <div class="tut-chip-box green">🎵 Müzik &amp; 🔊 Ses<br><span style="font-size:9.5px;color:#d1fae5;">Üst bardan aç / kapat</span></div>
+        <div class="tut-chip-box gold" style="grid-column:span 2;">📱 Telefonunda “Ana Ekrana Ekle” ile tam ekran oyna!</div>
+      </div>`,
+    desc: 'Oyun sonunda <strong>selfie kafanla balkon konuşması</strong> ve <strong>4 ödül rozeti</strong> verilir. Düşüp geri girersen oyun kaldığı yerden anında açılır!'
+  }
 ];
 function renderTutorial() {
   const s = TUT_SLIDES[tutIdx];
@@ -4280,13 +4354,33 @@ function toggleLobbyMusic() {
 }
 
 updateMusicBtnUI();
-document.addEventListener('pointerdown', () => {
+function tryUnlockLobbyMusic() {
+  const b = document.getElementById('btnMusic');
   try {
     const ctx = ensureAudio();
-    if (ctx && ctx.state === 'suspended') ctx.resume();
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().then(() => {
+        if (ctx.state === 'running' && b) b.classList.remove('waiting-unlock');
+        syncLobbyMusicForScreen(lobbyMusicActiveScreen);
+      }).catch(() => {});
+    } else if (ctx && ctx.state === 'running') {
+      if (b) b.classList.remove('waiting-unlock');
+      syncLobbyMusicForScreen(lobbyMusicActiveScreen);
+    }
   } catch (_) {}
-  syncLobbyMusicForScreen(lobbyMusicActiveScreen);
-}, { once: true });
+}
+// Sayfa açıldığında hemen dene; tarayıcı engellerse ilk dokunuşta/tıklamada/tuşta anında başlasın
+try {
+  const c0 = ensureAudio();
+  if (c0 && c0.state === 'running') {
+    syncLobbyMusicForScreen(lobbyMusicActiveScreen);
+  } else if (lobbyMusicOn) {
+    document.getElementById('btnMusic')?.classList.add('waiting-unlock');
+  }
+} catch (_) {}
+['pointerdown', 'click', 'touchstart', 'keydown'].forEach(evt => {
+  document.addEventListener(evt, tryUnlockLobbyMusic, { once: true, passive: true });
+});
 </script>
 </body>
 </html>
