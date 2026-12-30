@@ -1820,6 +1820,17 @@
     50% { transform: rotate(-2deg) translateY(-3px) scale(1.04); }
     75% { transform: rotate(2deg) translateY(-5px) scale(1.05); }
   }
+  /* Kilitli kartlarda belirgin kilit rozeti & sosyal medya 🌐 etiketi (v1.0.53) */
+  .card-lock-overlay {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    z-index: 9; pointer-events: none;
+    background: rgba(15,23,42,0.92); color: #fef08a;
+    border: 1.5px solid #ef4444; border-radius: 9px;
+    padding: 4px 7px; font-size: 9px; font-weight: 900;
+    text-align: center; line-height: 1.18; white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.65);
+  }
+  .gc-net-ico { font-size: 9px; margin-left: 3px; opacity: 0.9; }
 </style>
 </head>
 <body>
@@ -1829,7 +1840,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.52</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.53</span></span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -1978,7 +1989,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.52</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.53</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -3931,12 +3942,27 @@ function render() {
     else if (s.gundem?.type === 'no_kulis' && c.type === 'kulis') footerText = '🤐 Seçim Yasağı';
     else if (s.gundem?.type === 'no_social' && c.social) footerText = '🌐 Ağ Çöktü';
     else if (isLocked && isMyTurn) footerText = '⏳ 2 sn bekle...';
+    const socialTag = c.social ? '<span class="gc-net-ico" title="Sosyal Medya / İnternet Kartı">🌐</span>' : '';
+    let lockReason = '';
+    if (!ev.reactCard && !ev.can) {
+      if (me && me.banVaat && c.type === 'vaat') lockReason = '🔒<br>Vaat Yasağı';
+      else if (me && me.banKulis && c.type === 'kulis') lockReason = '🔒<br>Kulis Yasağı';
+      else if (me && me.score === 0 && s.round > 1 && c.type === 'vaat') lockReason = '🔒<br>Baraj Altı';
+      else if (s.gundem?.type === 'no_kulis' && c.type === 'kulis') lockReason = '🔒<br>Seçim Yasağı';
+      else if (s.gundem?.type === 'no_social' && c.social) lockReason = '🔒<br>Ağ Çöktü';
+    }
     b.innerHTML = `
-      <div class="gc-top"><span>${c.type === 'vaat' ? 'VAAT' : 'KULİS'}</span><span class="gc-pill">${c.badge}</span></div>
+      <div class="gc-top"><span>${c.type === 'vaat' ? 'VAAT' : 'KULİS'}${socialTag}</span><span class="gc-pill">${c.badge}</span></div>
       <div class="gc-body"><div class="gc-ico">${c.ico}</div><div class="gc-title">${c.title}</div><div class="gc-effect">${c.eff}</div></div>
       <div class="gc-footer">${footerText}</div>
     `;
     wrap.appendChild(b);
+    if (lockReason) {
+      const lk = document.createElement('div');
+      lk.className = 'card-lock-overlay';
+      lk.innerHTML = lockReason;
+      wrap.appendChild(lk);
+    }
 
     const infoBtn = document.createElement('button');
     infoBtn.className = 'card-info-btn';
