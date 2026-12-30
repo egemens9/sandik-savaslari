@@ -1455,13 +1455,13 @@
     100% { opacity: 1; transform: scale(1) translateY(0); }
   }
   .ps-box {
-    width: 214px; max-width: 92%;
-    max-height: calc(100% - 10px);
+    width: 248px; max-width: 94%;
+    max-height: calc(100% - 4px);
     overflow: hidden;
-    border-radius: 13px;
-    padding: 10px 11px 9px 11px;
+    border-radius: 12px;
+    padding: 7px 10px 6px 10px;
     display: flex; flex-direction: column;
-    align-items: center; justify-content: center; text-align: center; gap: 5px;
+    align-items: center; justify-content: center; text-align: center; gap: 2.5px;
     border: 2.5px solid #fcd34d;
     box-shadow: 0 10px 24px rgba(0,0,0,0.72), 0 0 14px rgba(251,191,36,0.32);
     background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
@@ -1472,20 +1472,23 @@
   .ps-box.kulis { background: linear-gradient(160deg, #991b1b 0%, #7f1d1d 100%); border-color: #fca5a5; }
   .ps-box.block { background: linear-gradient(160deg, #6d28d9 0%, #4c1d95 100%); border-color: #e9d5ff; }
   .ps-box.gundem { background: linear-gradient(160deg, #b45309 0%, #78350f 100%); border-color: #fde68a; }
-  .ps-box .ps-ico, .ps-box .cs-ico { font-size: 32px !important; line-height: 1 !important; display: inline-block; margin: 0 auto !important; }
-  .ps-title { font-size: 13px; font-weight: 900; line-height: 1.15; color: #fff; text-align: center; }
+  .ps-box .ps-ico, .ps-box .cs-ico { font-size: 24px !important; line-height: 1 !important; display: inline-block; margin: 0 auto !important; flex-shrink: 0; }
+  .ps-title { font-size: 11.5px; font-weight: 900; line-height: 1.1; color: #fff; text-align: center; flex-shrink: 0; }
   .ps-delta {
-    display: inline-block;
+    display: inline-block; flex-shrink: 0;
     background: rgba(0,0,0,0.45); border: 1.5px solid #fcd34d; color: #fde68a;
-    font-size: 10px; font-weight: 900; padding: 1.5px 8px; border-radius: 999px;
+    font-size: 9.5px; font-weight: 900; padding: 1px 7px; border-radius: 999px;
   }
-  .ps-block { font-size: 9.5px; padding: 2px 7px; margin: 0; text-align: center; }
-  .ps-desc { font-size: 10.5px; font-weight: 700; color: #f1f5f9; line-height: 1.22; text-align: center; }
+  .ps-block { font-size: 8.5px; padding: 1.5px 6px; margin: 0; line-height: 1.1; text-align: center; flex-shrink: 0; }
+  .ps-desc {
+    font-size: 9px; font-weight: 700; color: #f1f5f9; line-height: 1.15; text-align: center;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
   .ps-actor {
-    display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: nowrap;
-    font-size: 9.5px; font-weight: 800; color: #fef3c7;
-    background: rgba(0,0,0,0.34); border-radius: 999px; padding: 3px 9px;
-    max-width: 100%; overflow: hidden; white-space: nowrap;
+    display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: nowrap;
+    font-size: 8.5px; font-weight: 800; color: #fef3c7;
+    background: rgba(0,0,0,0.34); border-radius: 999px; padding: 2px 7px;
+    max-width: 100%; overflow: hidden; white-space: nowrap; flex-shrink: 0;
   }
 
   /* Kurallar & Kartlar Tabs + Searchable Card Catalog Table */
@@ -1603,7 +1606,7 @@
   #screenGame .scoreboard { gap: 3px; margin-bottom: 4px; }
   #screenGame .sb-item { padding: 2px 4px; }
   #screenGame .gundem-box { padding: 4px 7px; margin-bottom: 6px; }
-  #screenGame .pile-zone { min-height: 162px; padding: 14px 6px 10px 6px; margin-bottom: 5px; }
+  #screenGame .pile-zone { min-height: 174px; padding: 16px 6px 10px 6px; margin-bottom: 5px; }
   #screenGame .pile-row { min-height: 138px; gap: 6px; }
   #screenGame .pile-card { height: 122px; }
   #screenGame .pile-card.mid { height: 128px; }
@@ -1649,7 +1652,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.45</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.46</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1794,7 +1797,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.45</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.46</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
