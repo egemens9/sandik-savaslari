@@ -1217,6 +1217,13 @@
     font-size: 9px; font-weight: 900; line-height: 1.12; margin-top: 2px;
     color: #0f172a; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
+  .pc-desc {
+    font-size: 7.5px; font-weight: 700; line-height: 1.16; margin-top: 3px;
+    color: #334155; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    word-break: break-word;
+  }
+  .pile-card.block .pc-desc { color: #5b21b6; }
+  .pile-card.kulis .pc-desc { color: #7f1d1d; }
   .pc-who {
     background: #fef3c7; color: #78350f;
     font-size: 7.5px; font-weight: 900; text-align: center;
@@ -1593,7 +1600,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.40</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.41</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1737,7 +1744,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.40</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.41</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2917,7 +2924,8 @@ function recordPlayedCard(ev) {
     deltaText: ev.deltaText || (ev.blockText ? 'BLOK' : ''),
     actorName: ev.actorName || '',
     targetName: ev.targetName || '',
-    desc: ev.desc || ''
+    desc: ev.desc || '',
+    blockText: ev.blockText || ''
   });
   if (playedPile.length > 40) playedPile = playedPile.slice(-40);
   renderPlayedPile();
@@ -2944,9 +2952,11 @@ function renderPlayedPile() {
     card.className = `pile-card ${c.kind}` + (isNewest ? ' newest' : (isMid ? ' mid' : ''));
     const kindLbl = isNewest ? 'YENİ!' : (c.kind === 'block' ? 'BLOK' : (c.kind === 'kulis' ? 'KULİS' : 'VAAT'));
     const whoText = c.actorName && c.targetName ? `${c.actorName} → ${c.targetName}` : (c.actorName || '-');
+    const detailText = c.blockText || c.desc || '';
+    const detailHtml = detailText ? `<div class="pc-desc">${detailText}</div>` : '';
     card.innerHTML = `
       <div class="pc-h"><span>${kindLbl}</span><span>${c.deltaText || ''}</span></div>
-      <div class="pc-b"><div class="pc-ico">${c.ico}</div><div class="pc-t">${c.title}</div></div>
+      <div class="pc-b"><div class="pc-ico">${c.ico}</div><div class="pc-t">${c.title}</div>${detailHtml}</div>
       <div class="pc-who">${whoText}</div>
     `;
     row.appendChild(card);
