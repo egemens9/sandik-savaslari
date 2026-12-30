@@ -14,17 +14,17 @@ const LEADERS = [
 
 // ============ GİZLİ GÖREV KARTLARI (v1.0.12) ============
 const MISSIONS = [
-  { id: 'play_kulis_3', title: 'Kulis Ustası', ico: '🔥', desc: '3 Kulis kartı oyna → +4 Oy bonus!', goal: 3, reward: 4 },
-  { id: 'play_vaat_3', title: 'Vaat Makinesi', ico: '🎁', desc: '3 Vaat kartı oyna → +4 Oy bonus!', goal: 3, reward: 4 },
-  { id: 'use_joker_1', title: 'Stratejist', ico: '🎟️', desc: 'Joker kartını kullan → +3 Oy bonus!', goal: 1, reward: 3 },
-  { id: 'reach_25', title: 'Hızlı Çıkış', ico: '🚀', desc: '25 Oy puanına ulaş → +3 Oy bonus!', goal: 25, reward: 3 },
+  { id: 'play_kulis_3', title: 'Kulis Ustası', ico: '🔥', desc: '3 Kulis kartı oyna → +3 Oy bonus!', goal: 3, reward: 3 },
+  { id: 'play_vaat_3', title: 'Vaat Makinesi', ico: '🎁', desc: '3 Vaat kartı oyna → +3 Oy bonus!', goal: 3, reward: 3 },
+  { id: 'use_joker_1', title: 'Stratejist', ico: '🎟️', desc: 'Joker kartını kullan → +2 Oy bonus!', goal: 1, reward: 2 },
+  { id: 'reach_25', title: 'Hızlı Çıkış', ico: '🚀', desc: '25 Oy puanına ulaş → +2 Oy bonus!', goal: 25, reward: 2 },
   { id: 'steal_1', title: 'Gölge Hamlesi', ico: '🕵️', desc: 'Bir rakipten kart veya Oy çal → +3 Oy bonus!', goal: 1, reward: 3 },
   // Yeni 7 Gizli Görev (v1.0.45 — Toplam 12!)
   { id: 'play_kulis_6', title: 'Sabotaj Ustası', ico: '🔥', desc: '6 Kulis kartı oyna → +5 Oy bonus!', goal: 6, reward: 5 },
   { id: 'play_vaat_8', title: 'Büyük Vaatçi', ico: '📢', desc: '8 Vaat kartı oyna → +5 Oy bonus!', goal: 8, reward: 5 },
   { id: 'first_30', title: 'Hızlı Başkan', ico: '🚀', desc: 'Masada 30 Oy’a ilk ulaşan ol → +4 Oy bonus!', goal: 30, reward: 4 },
   { id: 'reach_35', title: 'İktidar Yürüyüşü', ico: '🏛️', desc: '35 Oy puanına ulaş → +3 Oy bonus!', goal: 35, reward: 3 },
-  { id: 'double_play_2', title: 'Tam Mesai', ico: '🃏', desc: '2 ayrı turda 2’şer kart hakkını da kullan → +3 Oy bonus!', goal: 2, reward: 3 },
+  { id: 'double_play_2', title: 'Tam Mesai', ico: '🃏', desc: '2 ayrı turda 2’şer kart hakkını da kullan → +2 Oy bonus!', goal: 2, reward: 2 },
   { id: 'survive_sabotage_2', title: 'Krize Dayanıklı', ico: '🛡️', desc: 'Sabotajdan etkilenmeden 2 tur bitir → +3 Oy bonus!', goal: 2, reward: 3 },
   { id: 'kulis_hit_3', title: 'İlk Vuruş', ico: '🎯', desc: 'Rakiplere toplam 3 kez Kulis hasarı vur → +4 Oy bonus!', goal: 3, reward: 4 },
 ];
