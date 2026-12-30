@@ -1779,6 +1779,47 @@
     50% { box-shadow: 0 0 14px rgba(52,211,153,0.85); }
   }
   #btnMusic.waiting-unlock { animation: musicWaitPulse 1.5s ease-in-out infinite; }
+
+  /* ===== v1.0.52: ELDE ORTADA TİTREYEN ANLIK TEPKİ KARTI (SON DAKİKA / MÜŞAHİT) ===== */
+  .react-mini-strip {
+    display: none; align-items: center; justify-content: space-between; gap: 6px;
+    background: linear-gradient(90deg, #7f1d1d 0%, #b91c1c 60%, #7f1d1d 100%);
+    border: 1.5px solid #fde047; border-radius: 10px;
+    padding: 5px 8px; margin-bottom: 4px;
+    font-size: 10px; font-weight: 800; color: #fff;
+    box-shadow: 0 4px 12px rgba(239,68,68,0.4);
+  }
+  .react-mini-strip.show { display: flex; }
+  .react-skip-btn {
+    background: rgba(15,23,42,0.8); color: #f8fafc;
+    border: 1px solid #94a3b8; border-radius: 7px;
+    font-size: 10px; font-weight: 900; padding: 3px 9px;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .card-wrap.react-ready .game-card {
+    border: 2.5px solid #a855f7 !important;
+    box-shadow: 0 0 12px rgba(168,85,247,0.45), 0 6px 14px rgba(0,0,0,0.5);
+    opacity: 1 !important;
+  }
+  .card-wrap.react-active {
+    z-index: 16 !important;
+  }
+  .card-wrap.react-active .game-card {
+    border: 2.5px solid #fde047 !important;
+    box-shadow: 0 0 20px rgba(239,68,68,0.9), 0 0 10px rgba(253,224,71,0.85) !important;
+    opacity: 1 !important;
+    animation: reactCardShake 0.42s ease-in-out infinite;
+  }
+  .card-wrap.react-active .gc-footer {
+    background: linear-gradient(180deg, #dc2626, #991b1b) !important;
+    color: #fff !important;
+  }
+  @keyframes reactCardShake {
+    0%, 100% { transform: rotate(-2.5deg) translateY(-4px) scale(1.04); }
+    25% { transform: rotate(2.5deg) translateY(-6px) scale(1.05); }
+    50% { transform: rotate(-2deg) translateY(-3px) scale(1.04); }
+    75% { transform: rotate(2deg) translateY(-5px) scale(1.05); }
+  }
 </style>
 </head>
 <body>
@@ -1788,7 +1829,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.51</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.52</span></span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -1937,7 +1978,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.51</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.52</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2099,6 +2140,10 @@
     </div>
     <div class="turn-banner-mini" id="turnBannerMini">-</div>
     <div class="hint-chip" id="hintChip" style="display:none"></div>
+    <div class="react-mini-strip" id="reactMiniStrip">
+      <span id="reactMiniText" style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">⚡ Tepki hakkın var!</span>
+      <button class="react-skip-btn" onclick="sendWS({type:'react', use:false})">Geç</button>
+    </div>
     <div class="hand-grid" id="handGrid"></div>
     <div class="turn-actions">
       <button class="btn-secondary" id="btnPassDraw" onclick="sendWS({type:'pass_draw'})">🃏 Pas Geç (+1 Kart)</button>
@@ -3784,20 +3829,37 @@ function render() {
     }
   }
 
-  const myHand = me?.hand || [];
+  const rawHand = (me?.hand || []).slice();
+  const isReactCard = (c) => c.kind === 'reaction_cancel' || c.kind === 'reaction_reflect';
+  // Anlık Tepki kartlarını (Son Dakika Altyazısı / Müşahit) her zaman elin ORTASINA yerleştir!
+  const normalCards = rawHand.filter(c => !isReactCard(c));
+  const reactCards = rawHand.filter(c => isReactCard(c));
+  const midInsert = Math.floor(normalCards.length / 2);
+  const myHand = [
+    ...normalCards.slice(0, midInsert),
+    ...reactCards,
+    ...normalCards.slice(midInsert)
+  ];
+  const openingBusyForReact = ['diceOverlay', 'jokerDrawOverlay', 'introOverlay'].some(id => document.getElementById(id)?.classList.contains('active'))
+    || document.getElementById('roundBannerOverlay')?.classList.contains('show');
+  const myPendingReact = !openingBusyForReact && s.phase === 'playing' && s.pendingReaction && s.pendingReaction.reactorId === s.meId;
   const opps = s.players.filter(p => p.id !== s.meId);
   const topOpp = opps.slice().sort((a, b) => b.score - a.score)[0];
   const minScore = Math.min(...s.players.map(p => p.score));
 
   const evals = myHand.map(c => {
-    const can = canActNow && s.movesUsed < maxM &&
-      c.kind !== 'reaction_cancel' && c.kind !== 'reaction_reflect' &&
+    const reactMatch = isReactCard(c) && myPendingReact && (c.title === s.pendingReaction.reactCardTitle || c.kind === 'reaction_cancel' || c.kind === 'reaction_reflect');
+    const can = reactMatch || (canActNow && s.movesUsed < maxM &&
+      !isReactCard(c) &&
       !(c.type === 'vaat' && ((me.score === 0 && s.round > 1) || me.banVaat)) &&
       !(c.type === 'kulis' && (me.banKulis || s.gundem?.type === 'no_kulis')) &&
-      !(s.gundem?.type === 'no_social' && c.social);
+      !(s.gundem?.type === 'no_social' && c.social));
 
     let priority = 0, tipText = '', tipClass = '';
-    if (c.kind === 'reaction_cancel' || c.kind === 'reaction_reflect') { tipText = '⚡ ANLIK TEPKİ'; }
+    if (isReactCard(c)) {
+      tipText = myPendingReact ? '⚡ DOKUN: İPTAL!' : '⚡ HER AN HAZIR';
+      tipClass = myPendingReact ? 'bonus' : '';
+    }
     else if (me && me.banVaat && c.type === 'vaat') { tipText = '🚫 Vaat Yasağı'; tipClass = 'lock'; }
     else if (me && me.banKulis && c.type === 'kulis') { tipText = '🚫 Kulis Yasağı'; tipClass = 'lock'; }
     else if (me && me.score === 0 && s.round > 1 && c.type === 'vaat') { tipText = '🔒 5 Oy’da açılır'; tipClass = 'lock'; }
@@ -3818,7 +3880,7 @@ function render() {
         }
       }
     }
-    return { can, priority, tipText, tipClass };
+    return { can, reactCard: isReactCard(c), reactMatch, priority, tipText, tipClass };
   });
 
   let bestIdx = -1, bestPri = 0;
@@ -3832,7 +3894,10 @@ function render() {
     const isBest = idx === bestIdx;
     const isFirstGuide = hintMode && isMyTurn && s.round === 1 && s.movesUsed === 0 && isBest;
     const wrap = document.createElement('div');
-    wrap.className = 'card-wrap' + (isBest ? ' recommended' : '') + (isFirstGuide ? ' first-bounce' : '');
+    wrap.className = 'card-wrap'
+      + (isBest ? ' recommended' : '')
+      + (isFirstGuide ? ' first-bounce' : '')
+      + (ev.reactCard ? (ev.reactMatch ? ' react-active' : ' react-ready') : '');
 
     if (hintMode) {
       let badgeLabel = ev.tipText, badgeCls = ev.tipClass;
@@ -3847,12 +3912,19 @@ function render() {
     }
 
     const b = document.createElement('button');
-    b.className = `game-card ${c.type}` + (ev.can ? '' : ' disabled-card');
-    b.disabled = !ev.can;
-    b.onclick = () => onCardClick(c);
+    b.className = `game-card ${c.type}` + (ev.can || ev.reactCard ? '' : ' disabled-card');
+    b.disabled = !(ev.can || ev.reactCard);
+    b.onclick = () => {
+      if (ev.reactCard) {
+        if (ev.reactMatch) sendWS({ type: 'react', use: true });
+        else showToast('⚡ <strong>Hazır!</strong> Bir rakip kart oynadığında bu kart titreyecek; dokunup iptal edebilirsin!');
+        return;
+      }
+      onCardClick(c);
+    };
     let footerText = 'Bekle';
-    if (ev.can) footerText = 'OYNA ▸';
-    else if (c.kind?.startsWith('reaction_')) footerText = '⚡ Anlık Tepki';
+    if (ev.reactCard) footerText = ev.reactMatch ? '⚡ İPTAL ET ▸' : '⚡ Hazır';
+    else if (ev.can) footerText = 'OYNA ▸';
     else if (me && me.banVaat && c.type === 'vaat') footerText = '🚫 Vaat Yasağı (1 tur)';
     else if (me && me.banKulis && c.type === 'kulis') footerText = '🚫 Kulis Yasağı (1 tur)';
     else if (me && me.score === 0 && s.round > 1 && c.type === 'vaat') footerText = '🔒 Baraj Altı (5 Oy)';
@@ -3878,17 +3950,21 @@ function render() {
   document.getElementById('btnEndTurn').disabled = !canActNow;
   const _lb = document.getElementById('logBox'); if (_lb) _lb.innerHTML = (s.logs || []).map(l => `<div class="log-entry">${l}</div>`).join('');
 
+  // Artık ekranı karartan modal YOK! Elde ortada titreyen kart + ince üst şerit (v1.0.52)
   const ro = document.getElementById('overlayReaction');
-  const openingBusy = ['diceOverlay', 'jokerDrawOverlay', 'introOverlay'].some(id => document.getElementById(id)?.classList.contains('active'))
-    || document.getElementById('roundBannerOverlay')?.classList.contains('show');
-  if (!openingBusy && s.phase === 'playing' && s.pendingReaction && s.pendingReaction.reactorId === s.meId) {
-    document.getElementById('reactionDesc').innerHTML =
-      `<strong>${s.pendingReaction.actorName}</strong>, <em>"${s.pendingReaction.cardTitle}"</em> oynadı!<br><br>` +
-      `Elindeki <strong>"${s.pendingReaction.reactCardTitle}"</strong> kartını kullanmak istiyor musun?`;
-    ro.classList.add('active');
-    playTone(680, 0.16, 'triangle', 0.1);
+  if (ro) ro.classList.remove('active');
+  const rms = document.getElementById('reactMiniStrip');
+  const rmt = document.getElementById('reactMiniText');
+  if (myPendingReact) {
+    if (rmt) rmt.textContent = `⚡ ${s.pendingReaction.actorName}: "${s.pendingReaction.cardTitle}" — Ortadaki karta dokun veya Geç!`;
+    if (rms) rms.classList.add('show');
+    if (window._lastReactKey !== s.pendingReaction.cardTitle + '_' + s.pendingReaction.actorName) {
+      window._lastReactKey = s.pendingReaction.cardTitle + '_' + s.pendingReaction.actorName;
+      playTone(720, 0.12, 'triangle', 0.1);
+    }
   } else {
-    ro.classList.remove('active');
+    window._lastReactKey = null;
+    if (rms) rms.classList.remove('show');
   }
 
   const BALCONY_QUOTES = [
