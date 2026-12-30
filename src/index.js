@@ -998,13 +998,13 @@ export class GameRoom extends DurableObject {
     s.movesUsed++;
 
     const targetObj = targetIdx !== null && targetIdx >= 0 ? s.players[targetIdx] : null;
-    // Koalisyon / İttifak İhanet Kontrolü (-3 Oy Ceza!)
+    // Koalisyon / İttifak İhanet Kontrolü (-6 Oy Ceza!)
     if (card.type === 'kulis' && targetObj && card.kind !== 'target_deal' && this.getAllyId(actor.id) === targetObj.id) {
       s.alliances = (s.alliances || []).filter((a) => !(a.includes(actor.id) && a.includes(targetObj.id)));
-      this.changeScore(actor, -3, 'Koalisyon İhanet Cezası');
-      this.addLog(`💔 ${actor.name}, ittifak ortağı ${targetObj.name}'ya saldırıp -3 Oy ihanet cezası yedi!`);
-      this.setLastEvent('💔', 'KOALİSYON İHANETİ!', `${actor.name} sözünü bozdu ve -3 Oy İhanet Cezası yedi!`, 'block', actor.name, actor.avatar || null, {
-        targetName: targetObj.name, targetAvatar: targetObj.avatar || null, deltaText: '-3 OY CEZA!', blockText: '💔 İTTİFAK BOZULDU', soundKey: 'block', shake: true
+      this.changeScore(actor, -6, 'Koalisyon İhanet Cezası');
+      this.addLog(`💔 ${actor.name}, ittifak ortağı ${targetObj.name}'ya saldırıp -6 Oy ihanet cezası yedi!`);
+      this.setLastEvent('💔', 'KOALİSYON İHANETİ!', `${actor.name} sözünü bozdu ve -6 Oy İhanet Cezası yedi!`, 'block', actor.name, actor.avatar || null, {
+        targetName: targetObj.name, targetAvatar: targetObj.avatar || null, deltaText: '-6 OY CEZA!', blockText: '💔 İTTİFAK BOZULDU', soundKey: 'block', shake: true
       });
     }
     if (card.type === 'kulis' && targetObj && targetObj.activeShield) {
@@ -1633,7 +1633,7 @@ export class GameRoom extends DurableObject {
       if (msg.accept && !this.getAllyId(req.fromId) && !this.getAllyId(req.toId)) {
         s.alliances.push([req.fromId, req.toId]);
         this.addLog(`🤝 ${req.fromName} ile ${req.toName} Resmi Koalisyon imzaladı!`);
-        this.setLastEvent('🤝', 'KOALİSYON KURULDU!', `${req.fromName} ve ${req.toName} ittifak kurdu! İhanet cezası -3 Oy!`, 'gundem', req.fromName, null, { targetName: req.toName, deltaText: '🤝 İTTİFAK', soundKey: 'pazarlik' });
+        this.setLastEvent('🤝', 'KOALİSYON KURULDU!', `${req.fromName} ve ${req.toName} ittifak kurdu! İhanet cezası -6 Oy!`, 'gundem', req.fromName, null, { targetName: req.toName, deltaText: '🤝 İTTİFAK', soundKey: 'pazarlik' });
       } else {
         this.addLog(`🚫 ${req.toName}, ${req.fromName}'nın ittifak teklifini reddetti.`);
       }

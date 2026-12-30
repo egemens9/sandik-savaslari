@@ -1788,7 +1788,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.50</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.51</span></span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -1937,7 +1937,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.50</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.51</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -1954,7 +1954,7 @@
       <div class="book-list">
         <div class="book-item"><b>1. Anlatıcı &amp; Anket Grafiği:</b> Her tur sonunda <em>“Anketler Şu An Ne Diyor?”</em> çubuk grafiğiyle yükseliş/düşüşler gösterilir, ardından yeni tur ve Gündem açılır.</div>
         <div class="book-item"><b>2. 30 Saniye Süre:</b> Tur geçişinde 2 sn bekleme sonrası maks. <strong>2 kart</strong> oynanır (Ekstra Hamle Jokeri ile 3!) veya <em>Pas (+1 Kart)</em> geçilir.</div>
-        <div class="book-item"><b>3. 🤝 Resmi Koalisyon (4–8 Kişi):</b> Bir oyuncuyla ittifak kur! İttifak ortağına sabotaj atarsan sözleşme bozulur ve <strong>-3 Oy İhanet Cezası</strong> yersin.</div>
+        <div class="book-item"><b>3. 🤝 Resmi Koalisyon (4–8 Kişi):</b> Bir oyuncuyla ittifak kur! İttifak ortağına sabotaj atarsan sözleşme bozulur ve <strong>-6 Oy İhanet Cezası</strong> yersin.</div>
         <div class="book-item"><b>4. 🕵️ Gizli Görev:</b> Oyun başında herkese 1 gizli görev verilir (ör. <em>3 Kulis oyna → +4 Oy</em>).</div>
         <div class="book-item"><b>5. Bloklama &amp; Baraj Altı:</b> <em>Son Dakika Altyazısı</em>, <em>Müşahit</em>, <em>Kalkan</em> ve <em>Ayna</em> hamleleri bozar! 0'a düşen elenmez; 5 Oy'a çıkınca geri döner.</div>
         <div class="book-item"><b>6. Maç Sonu Ödülleri &amp; Gizlilik:</b> Oyun sonunda ünvan rozetleri dağıtılır. Selfie resmin cihazına <strong>kaydedilmez</strong>.</div>
@@ -2104,7 +2104,7 @@
       <button class="btn-secondary" id="btnPassDraw" onclick="sendWS({type:'pass_draw'})">🃏 Pas Geç (+1 Kart)</button>
       <button class="btn-primary" id="btnEndTurn" style="padding:10px; font-size:13.5px;" onclick="sendWS({type:'end_turn'})">⏭️ Turu Bitir</button>
     </div>
-    <button class="btn-secondary" id="btnProposeAlly" style="display:none; margin-bottom:8px; background:#065f46; border:1px solid #34d399;" onclick="openAllyPicker()">🤝 Resmi Koalisyon Kur (İhanet -3 Oy)</button>
+    <button class="btn-secondary" id="btnProposeAlly" style="display:none; margin-bottom:8px; background:#065f46; border:1px solid #34d399;" onclick="openAllyPicker()">🤝 Resmi Koalisyon Kur (İhanet -6 Oy)</button>
     <div style="text-align:center; font-size:10px; color:#a7f3d0; font-weight:800; opacity:0.85; margin-top:2px;">Oda Kodu: <span id="gameRoomCode" style="color:#fcd34d; letter-spacing:1.2px;">----</span></div>
   </div>
 </div>
@@ -3713,7 +3713,7 @@ function render() {
   const ar = document.getElementById('overlayAllyReq');
   if (ar) {
     if (s.allyRequest && s.allyRequest.toId === s.meId) {
-      document.getElementById('allyReqDesc').innerHTML = `<strong>${s.allyRequest.fromName}</strong> sana Resmi Koalisyon teklif ediyor!<br><br>Kabul edersen birbirinize saldıramazsınız (ihanet cezası <strong>-3 Oy</strong>!).`;
+      document.getElementById('allyReqDesc').innerHTML = `<strong>${s.allyRequest.fromName}</strong> sana Resmi Koalisyon teklif ediyor!<br><br>Kabul edersen birbirinize saldıramazsınız (ihanet cezası <strong>-6 Oy</strong>!).`;
       ar.classList.add('active');
     } else {
       ar.classList.remove('active');
@@ -4110,10 +4110,10 @@ const TUT_SLIDES = [
     title: '🕵️ Görev, Koalisyon & Lider Gücü',
     stage: `<div class="tut-card-grid">
         <div class="tut-chip-box gold">🕵️ 12 Gizli Görev<br><span style="font-size:9.5px;color:#fef3c7;">+3 / +5 Oy bonus</span></div>
-        <div class="tut-chip-box green">🤝 Resmi Koalisyon<br><span style="font-size:9.5px;color:#a7f3d0;">İhanet: -3 Oy ceza</span></div>
+        <div class="tut-chip-box green">🤝 Resmi Koalisyon<br><span style="font-size:9.5px;color:#a7f3d0;">İhanet: -6 Oy ceza</span></div>
         <div class="tut-chip-box" style="grid-column:span 2;">👤 8 Lider • Her oyuncunun kutusuna dokunup gücünü gör!</div>
       </div>`,
-    desc: '4–8 kişilik oyunlarda bir oyuncuyla <strong>Resmi Koalisyon</strong> kurabilirsin. Ortaklarına sabotaj atarsan sözleşme bozulur ve <strong>-3 Oy ceza</strong> yersin.'
+    desc: '4–8 kişilik oyunlarda bir oyuncuyla <strong>Resmi Koalisyon</strong> kurabilirsin. Ortaklarına sabotaj atarsan sözleşme bozulur ve <strong>-6 Oy ceza</strong> yersin.'
   },
   {
     title: '🏆 Anket, Kurallar & Hızlı İpuçları',
