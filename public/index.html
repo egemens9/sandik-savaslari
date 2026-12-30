@@ -1198,7 +1198,7 @@
     animation: pileDrop 0.36s cubic-bezier(.22,1.25,.36,1);
   }
   @keyframes pileDrop {
-    0% { transform: scale(1.2) translateY(-16px) rotate(-4deg); opacity: 0.4; }
+    0% { transform: scale(1.06) translateY(-4px) rotate(-2deg); opacity: 0.45; }
     100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
   }
   .pc-h {
@@ -1451,7 +1451,7 @@
     animation: pileSplashIn 0.34s cubic-bezier(.22,1.25,.36,1) forwards;
   }
   @keyframes pileSplashIn {
-    0% { opacity: 0; transform: scale(1.14) translateY(-10px); }
+    0% { opacity: 0; transform: scale(1.05) translateY(-3px); }
     100% { opacity: 1; transform: scale(1) translateY(0); }
   }
   .ps-box {
@@ -1616,7 +1616,11 @@
   #screenGame .hud-cell.joker-cell { min-height: 28px; padding: 4px 8px; }
   #screenGame .turn-banner-mini { font-size: 10px; margin: 1px 0 2px 0; }
   #screenGame .hint-chip { padding: 4px 8px; font-size: 10px; margin-bottom: 3px; }
-  #screenGame .hand-grid { padding: 10px 6px 5px 6px; margin-bottom: 4px; }
+  #screenGame .hand-grid { padding: 24px 6px 6px 6px; margin-bottom: 4px; }
+  #screenGame .card-wrap.recommended { z-index: 6; transform: rotate(0deg) translateY(-4px) scale(1.02); }
+  #screenGame .card-wrap:hover,
+  #screenGame .card-wrap:active { z-index: 12; transform: rotate(0deg) translateY(-4px) scale(1.03); }
+  #screenGame .card-info-btn { width: 17px; height: 17px; font-size: 9.5px; line-height: 15px; bottom: 23px; right: 3px; }
   #screenGame .game-card { min-height: 132px; }
   #screenGame .turn-actions { gap: 6px; margin-bottom: 3px; }
   #screenGame .turn-actions button { padding: 8px 6px; font-size: 12px; }
@@ -1652,7 +1656,7 @@
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.46</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.47</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1797,7 +1801,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.46</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.47</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2409,6 +2413,15 @@ function playMicFeedback() {
 const SFX_CACHE = {};
 let activeAudioEl = null;
 
+function stopActiveSfx() {
+  try {
+    if (activeAudioEl && !activeAudioEl.paused) {
+      activeAudioEl.pause();
+      activeAudioEl.currentTime = 0;
+    }
+  } catch (_) {}
+}
+
 function playSfx(name, fallbackFn) {
   if (!soundEnabled) return;
   try {
@@ -2648,11 +2661,12 @@ function triggerJokerBagDraw(pickedIdx) {
   clearTimeout(window._jdTimer);
   window._jdTimer = setTimeout(() => {
     jdPhase = 'revealed';
+    stopActiveSfx();
     stage.className = 'jd-stage revealed';
     document.getElementById('jdSub').textContent = 'Bu Joker kartını oyun boyunca 1 kez kullanabilirsin!';
     btn.disabled = false;
     btn.textContent = '🚀 Hemen Başla!';
-    playSfx('paper', playPaperSlap);
+    playTone(880, 0.09, 'triangle', 0.12);
 
     clearTimeout(window._jdAutoTimer);
     window._jdAutoTimer = setTimeout(() => closeJokerDraw(), 3200);
@@ -2671,6 +2685,7 @@ function closeJokerDraw() {
   clearTimeout(window._jdTimer);
   clearTimeout(window._jdAutoTimer);
   clearInterval(window._jdCountdown);
+  stopActiveSfx();
   document.getElementById('jokerDrawOverlay').classList.remove('active');
   jdPhase = 'idle';
   const cb = window._jdDoneCb;
@@ -3727,7 +3742,9 @@ function render() {
   const _lb = document.getElementById('logBox'); if (_lb) _lb.innerHTML = (s.logs || []).map(l => `<div class="log-entry">${l}</div>`).join('');
 
   const ro = document.getElementById('overlayReaction');
-  if (s.pendingReaction && s.pendingReaction.reactorId === s.meId) {
+  const openingBusy = ['diceOverlay', 'jokerDrawOverlay', 'introOverlay'].some(id => document.getElementById(id)?.classList.contains('active'))
+    || document.getElementById('roundBannerOverlay')?.classList.contains('show');
+  if (!openingBusy && s.phase === 'playing' && s.pendingReaction && s.pendingReaction.reactorId === s.meId) {
     document.getElementById('reactionDesc').innerHTML =
       `<strong>${s.pendingReaction.actorName}</strong>, <em>"${s.pendingReaction.cardTitle}"</em> oynadı!<br><br>` +
       `Elindeki <strong>"${s.pendingReaction.reactCardTitle}"</strong> kartını kullanmak istiyor musun?`;
