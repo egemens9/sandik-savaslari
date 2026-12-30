@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sandik-savaslari-online-v1.0.42';
+const CACHE_NAME = 'sandik-savaslari-online-v1.0.43';
 const ASSETS = [
   './',
   './index.html',

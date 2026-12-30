@@ -1617,7 +1617,7 @@
   #screenGame .game-card { min-height: 132px; }
   #screenGame .turn-actions { gap: 6px; margin-bottom: 3px; }
   #screenGame .turn-actions button { padding: 8px 6px; font-size: 12px; }
-  @media (max-height: 760px) {
+  @media (max-width: 600px) and (max-height: 760px) {
     .topbar { padding: 4px 7px; margin-bottom: 3px; }
     #screenGame .pile-zone { min-height: 142px; padding: 12px 5px 8px 5px; }
     #screenGame .pile-row { min-height: 120px; }
@@ -1630,12 +1630,26 @@
     #screenGame .game-card .gc-effect { font-size: 7.5px; }
     #screenGame .hint-chip { display: none !important; }
   }
+  /* PC / Geniş ekran: ferah ve net okunabilir ortadaki kartlar (v1.0.43) */
+  @media (min-width: 601px) {
+    .app { max-width: 560px; }
+    #screenGame .pile-zone { min-height: 204px; padding: 18px 12px 16px 12px; margin-bottom: 8px; }
+    #screenGame .pile-row { min-height: 174px; gap: 12px; }
+    #screenGame .pile-card { max-width: 146px; height: 158px; }
+    #screenGame .pile-card.mid { max-width: 152px; height: 164px; }
+    #screenGame .pile-card.newest { max-width: 162px; height: 172px; }
+    #screenGame .pc-ico { font-size: 26px; }
+    #screenGame .pc-t { font-size: 11px; -webkit-line-clamp: 2; }
+    #screenGame .pc-desc { font-size: 9.5px; line-height: 1.24; -webkit-line-clamp: 4; }
+    #screenGame .pc-who { font-size: 8.5px; padding: 3px 4px; }
+    #screenGame .game-card { min-height: 152px; }
+  }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="topbar">
-    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.42</span></div>
+    <div class="brand">🗳️ <span>SANDIK SAVAŞLARI</span> <span style="font-size:9.5px; color:#10b981;">ONLINE</span> <span style="font-size:9.5px; color:#94a3b8; font-weight:700;">v1.0.43</span></div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="openThemeModal()" title="Tema Seç">🎨</button>
       <button class="icon-btn" onclick="openStatsModal()" title="Maç Geçmişi">📊</button>
@@ -1779,7 +1793,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.42</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.43</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
