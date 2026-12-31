@@ -1231,10 +1231,15 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .pile-count-badge {
-    position: absolute; right: 7px; bottom: 5px;
-    background: rgba(0,0,0,0.72); border: 1px solid #c69a50; color: #fde68a;
-    font-size: 8px; font-weight: 900; padding: 1px 6px; border-radius: 6px;
+    position: absolute; right: 8px; top: -10px; bottom: auto;
+    z-index: 10;
+    background: rgba(0,0,0,0.82); border: 1.5px solid #fbbf24; color: #fde047;
+    font-size: 9px; font-weight: 900; padding: 2px 9px; border-radius: 999px;
+    cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    line-height: 1.25;
   }
+  .pile-count-badge:active { transform: scale(0.95); }
+  #screenGame .pile-card { cursor: pointer; }
   .pile-hist-item {
     display: flex; align-items: center; gap: 8px;
     background: rgba(15,23,42,0.75); border: 1px solid #334155;
@@ -2023,10 +2028,13 @@
     background: #1e3a8a !important;
     border: 1.5px solid #ffffff !important;
     color: #fde047 !important;
+    left: 10px !important;
+    transform: none !important;
+    z-index: 10 !important;
   }
   #screenGame .pile-count-badge {
     background: #1e3a8a !important;
-    border: 1.5px solid rgba(255,255,255,0.75) !important;
+    border: 1.5px solid #fde047 !important;
     color: #fde047 !important;
   }
   #screenGame .pile-card {
@@ -2338,7 +2346,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.67</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.68</span></span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -2490,7 +2498,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.67</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.68</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2610,11 +2618,11 @@
         <div class="eff" id="gundemEffect">-</div>
       </div>
     </div>
-    <!-- ORTADA BİRİKEN SON 3 KART ALANI (2B-2 — BÜYÜTÜLDÜ, v1.0.30) -->
-    <div class="pile-zone" id="playedPileZone" onclick="openPileHistory()" title="Tüm oynanan kartları görmek için dokun">
-      <div class="pz-lbl">📌 MASADAKİ SON 3 KART (ESKİ → YENİ)</div>
+    <!-- ORTADA BİRİKEN SON 3 KART ALANI (2B-2 — BÜYÜTÜLDÜ, v1.0.68) -->
+    <div class="pile-zone" id="playedPileZone">
+      <div class="pz-lbl">📌 SON 3 KART (ESKİ → YENİ)</div>
+      <button type="button" class="pile-count-badge" id="pileCountBadge" onclick="event.stopPropagation(); openPileHistory()" title="Masa özetini aç">📋 0 kart</button>
       <div id="playedPileInner"><div class="pile-empty">🃏 Henüz masaya kart atılmadı. İlk hamleni yap!</div></div>
-      <div class="pile-count-badge" id="pileCountBadge">0 kart</div>
       <div class="pile-splash" id="cardSplash" onclick="event.stopPropagation()">
         <div class="ps-box" id="csBox">
           <div class="cs-ico ps-ico" id="csIco">🃏</div>
@@ -2763,6 +2771,18 @@
 </div>
 
 <!-- HEDEF SEÇİM -->
+<div class="overlay" id="overlayPlayedDetail" onclick="if(event.target===this) closePlayedCardDetail()">
+  <div class="modal-card" style="text-align:center;">
+    <div id="pdIco" style="font-size:40px; margin-bottom:4px;">🃏</div>
+    <h3 id="pdTitle" style="margin:0 0 6px 0; color:#fde047; font-size:18px;">-</h3>
+    <div id="pdDelta" style="display:inline-block; background:#1e3a8a; border:1.5px solid #fbbf24; color:#fef3c7; font-size:11.5px; font-weight:900; padding:3px 10px; border-radius:999px; margin-bottom:8px;"></div>
+    <div id="pdBlock" style="display:none; background:#581c87; border:1px solid #d8b4fe; color:#f3e8ff; font-size:11.5px; font-weight:900; padding:5px 10px; border-radius:10px; margin-bottom:8px;"></div>
+    <p id="pdDesc" style="margin:0 0 10px 0; font-size:13px; color:#f8fafc; line-height:1.45;"></p>
+    <div id="pdWho" style="font-size:11.5px; font-weight:800; color:#93c5fd; background:rgba(15,23,42,0.75); border:1px solid rgba(147,197,253,0.35); border-radius:10px; padding:6px 10px; margin-bottom:12px;"></div>
+    <button class="btn-primary" onclick="closePlayedCardDetail()">Kapat</button>
+  </div>
+</div>
+
 <div class="overlay" id="overlayTarget">
   <div class="modal">
     <div style="font-size:32px;" id="targetIco">🔥</div>
@@ -3706,7 +3726,7 @@ function renderPlayedPile() {
   const inner = document.getElementById('playedPileInner');
   const badge = document.getElementById('pileCountBadge');
   if (!inner || !badge) return;
-  badge.textContent = `${playedPile.length} kart birikti`;
+  badge.textContent = `📋 ${playedPile.length} kart`;
   if (!playedPile.length) {
     inner.innerHTML = '<div class="pile-empty">🃏 Henüz masaya kart atılmadı. İlk hamleni yap!</div>';
     return;
@@ -3721,6 +3741,8 @@ function renderPlayedPile() {
     const isMid = !isNewest && last3.length === 3 && idx === 1;
     const card = document.createElement('div');
     card.className = `pile-card ${c.kind}` + (isNewest ? ' newest' : (isMid ? ' mid' : ''));
+    card.title = 'İşlem detayını görmek için dokun';
+    card.onclick = (e) => { e.stopPropagation(); openPlayedCardDetail(c); };
     const kindLbl = isNewest ? 'YENİ!' : (c.kind === 'block' ? 'BLOK' : (c.kind === 'kulis' ? 'KULİS' : 'VAAT'));
     const whoText = c.actorName && c.targetName ? `${c.actorName} → ${c.targetName}` : (c.actorName || '-');
     const detailText = c.blockText || c.desc || '';
@@ -3734,6 +3756,25 @@ function renderPlayedPile() {
   });
   inner.innerHTML = '';
   inner.appendChild(row);
+}
+
+function openPlayedCardDetail(c) {
+  if (!c) return;
+  document.getElementById('pdIco').textContent = c.ico || '🃏';
+  document.getElementById('pdTitle').textContent = c.title || '-';
+  const dEl = document.getElementById('pdDelta');
+  dEl.textContent = c.deltaText || (c.kind === 'block' ? 'BLOK' : c.kind === 'kulis' ? 'KULİS' : 'VAAT');
+  const bEl = document.getElementById('pdBlock');
+  if (c.blockText) { bEl.textContent = c.blockText; bEl.style.display = 'block'; }
+  else { bEl.style.display = 'none'; }
+  document.getElementById('pdDesc').textContent = c.desc || 'Detay bilgisi yok.';
+  const who = c.actorName && c.targetName ? `👤 ${c.actorName} ➔ 🎯 ${c.targetName}` : (c.actorName ? `👤 Oynayan: ${c.actorName}` : '');
+  document.getElementById('pdWho').textContent = who || 'Masa olayı';
+  document.getElementById('overlayPlayedDetail').classList.add('active');
+}
+
+function closePlayedCardDetail() {
+  document.getElementById('overlayPlayedDetail').classList.remove('active');
 }
 
 function openPileHistory() {
