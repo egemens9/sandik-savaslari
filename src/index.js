@@ -6,9 +6,9 @@ const LEADERS = [
   { id: 'muteahhit', name: 'Müteahhit Dostu', ico: '🏗️', power: 'Proje, Metro, Kanal veya Uzay vaatlerinden +2 ekstra Oy alır.' },
   { id: 'fenomen', name: 'Sosyal Medya Fenomeni', ico: '📱', power: 'Negatif Gündem krizlerinden etkilenmez; her 3 turda +2 Oy alır.' },
   { id: 'kulis_kurdu', name: 'Kulis Kurdu', ico: '🦊', power: 'Kart çaldığında veya pazarlık yaptığında +2 ekstra Oy alır.' },
-  { id: 'populist', name: 'Popülist Karizma', ico: '🎤', power: 'Tur sonunda elinde 1 veya hiç kart kalırsa +2 Oy kazanır.' },
+  { id: 'populist', name: 'Popülist Karizma', ico: '🎤', power: 'Tur sonunda elinde 1 veya hiç kart kalırsa +3 Oy kazanır.' },
   { id: 'teknokrat', name: 'Teknokrat Ekonomist', ico: '📊', power: 'Dolar/Enflasyon krizlerinden -1 etkilenir; her tur ilk Vaat kartına +1 Oy alır.' },
-  { id: 'belediye', name: 'Belediye Yıldızı', ico: '🚇', power: 'Her kendi turun başladığında garantili +1 Oy alır.' },
+  { id: 'belediye', name: 'Belediye Yıldızı', ico: '🚇', power: '2. turdan itibaren her kendi tur başında garantili +1 Oy alır.' },
   { id: 'bagimsiz', name: 'Sürpriz Bağımsız', ico: '🃏', power: 'En düşük puandayken oynadığın her Vaat +3 ekstra Oy verir.' },
 ];
 
@@ -22,9 +22,9 @@ const MISSIONS = [
   // Yeni 7 Gizli Görev (v1.0.45 — Toplam 12!)
   { id: 'play_kulis_6', title: 'Sabotaj Ustası', ico: '🔥', desc: '6 Kulis kartı oyna → +5 Oy bonus!', goal: 6, reward: 5 },
   { id: 'play_vaat_8', title: 'Büyük Vaatçi', ico: '📢', desc: '8 Vaat kartı oyna → +5 Oy bonus!', goal: 8, reward: 5 },
-  { id: 'first_30', title: 'Hızlı Başkan', ico: '🚀', desc: 'Masada 30 Oy’a ilk ulaşan ol → +4 Oy bonus!', goal: 30, reward: 4 },
+  { id: 'first_30', title: 'Hızlı Başkan', ico: '🚀', desc: 'Masada 30 Oy’a ilk ulaşan ol → +5 Oy bonus!', goal: 30, reward: 5 },
   { id: 'reach_35', title: 'İktidar Yürüyüşü', ico: '🏛️', desc: '35 Oy puanına ulaş → +3 Oy bonus!', goal: 35, reward: 3 },
-  { id: 'double_play_2', title: 'Tam Mesai', ico: '🃏', desc: '3 ayrı turda 2’şer kart hakkını da kullan → +3 Oy bonus!', goal: 3, reward: 3 },
+  { id: 'double_play_2', title: 'Tam Mesai', ico: '🃏', desc: '5 ayrı turda 2’şer kart hakkını da kullan → +3 Oy bonus!', goal: 5, reward: 3 },
   { id: 'survive_sabotage_2', title: 'Krize Dayanıklı', ico: '🛡️', desc: 'Sabotajdan etkilenmeden 3 tur bitir → +3 Oy bonus!', goal: 3, reward: 3 },
   { id: 'kulis_hit_3', title: 'İlk Vuruş', ico: '🎯', desc: 'Rakiplere toplam 3 kez Kulis hasarı vur → +4 Oy bonus!', goal: 3, reward: 4 },
 ];
@@ -324,6 +324,20 @@ export class GameRoom extends DurableObject {
       return;
     }
 
+    // --- LİDER KÜRSÜ SEÇİMİ AŞAMASI (30s) ---
+    if (s.phase === "leader_draft" && s.leaderDraft) {
+      const ld = s.leaderDraft;
+      const curId = ld.order[ld.turnIdx];
+      const curPl = s.players.find((p) => p.id === curId);
+      if (!curPl) {
+        await this.ctx.storage.deleteAlarm();
+        return;
+      }
+      const when = curPl.isBot ? Date.now() + 900 : (ld.deadline || Date.now() + 30000);
+      await this.ctx.storage.setAlarm(when);
+      return;
+    }
+
     if (s.phase !== "playing" || s.pendingReaction) {
       if (s) {
         s.turnDeadline = null;
@@ -367,6 +381,42 @@ export class GameRoom extends DurableObject {
       // Süre dolduysa kalan oyunculara otomatik zar at
       if (s.diceState.deadline && Date.now() + 100 >= s.diceState.deadline) {
         [...pendingIds].forEach((id) => this.recordDiceRoll(id));
+        await this.scheduleNextAlarm();
+        this.save();
+        this.broadcast();
+        return;
+      }
+      await this.scheduleNextAlarm();
+      return;
+    }
+
+    // --- LİDER KÜRSÜ SEÇİMİ: BOT & ZAMAN AŞIMI ---
+    if (s.phase === "leader_draft" && s.leaderDraft) {
+      const ld = s.leaderDraft;
+      const curId = ld.order[ld.turnIdx];
+      const curPl = s.players.find((p) => p.id === curId);
+      if (curPl && curPl.isBot) {
+        const taken = new Set(Object.values(ld.picks));
+        const avail = LEADERS.filter((l) => !taken.has(l.id));
+        const pick = avail[randInt(avail.length)] || LEADERS[0];
+        this.recordLeaderPick(curPl.id, pick.id);
+        await this.scheduleNextAlarm();
+        this.save();
+        this.broadcast();
+        return;
+      }
+      if (ld.deadline && Date.now() + 100 >= ld.deadline) {
+        const taken = new Set(Object.values(ld.picks));
+        const avail = shuffle(LEADERS.filter((l) => !taken.has(l.id)));
+        ld.order.forEach((pid) => {
+          if (!ld.picks[pid]) {
+            const p = avail.pop() || LEADERS[randInt(LEADERS.length)];
+            ld.picks[pid] = p.id;
+          }
+        });
+        const finalPicks = { ...ld.picks };
+        s.leaderDraft = null;
+        this.finishStartAfterDice(finalPicks);
         await this.scheduleNextAlarm();
         this.save();
         this.broadcast();
@@ -555,6 +605,9 @@ export class GameRoom extends DurableObject {
       passed: s.passed,
       targetPts: this.currentGoal(),
       mode: s.mode || 'classic',
+      leaderMode: s.leaderMode || 'random',
+      leaderDraft: s.leaderDraft || null,
+      leadersCatalog: LEADERS,
       alliances: s.alliances || [],
       allyRequest: s.allyRequest || null,
       pollSnapshot: s.pollSnapshot || null,
@@ -897,12 +950,52 @@ export class GameRoom extends DurableObject {
         })),
       };
       s.diceState = null;
-      this.finishStartAfterDice();
+      if (s.leaderMode === 'draft') {
+        this.initLeaderDraft();
+      } else {
+        this.finishStartAfterDice();
+      }
     }
     return true;
   }
 
-  finishStartAfterDice() {
+  initLeaderDraft() {
+    const s = this.state;
+    s.leaderDraft = {
+      id: uid(),
+      order: s.players.map((p) => p.id),
+      turnIdx: 0,
+      picks: {},
+      deadline: Date.now() + 30000,
+    };
+    s.phase = "leader_draft";
+    this.addLog(`🏛️ Lider Kürsü Seçimi başladı! Zar sırasına göre 30 saniyede liderinizi seçin.`);
+  }
+
+  recordLeaderPick(playerId, leaderId) {
+    const s = this.state;
+    const ld = s.leaderDraft;
+    if (!ld || s.phase !== "leader_draft") return "Seçim aşaması aktif değil.";
+    const curId = ld.order[ld.turnIdx];
+    if (curId !== playerId) return "Henüz senin seçim sıran değil!";
+    const leaderObj = LEADERS.find((l) => l.id === leaderId);
+    if (!leaderObj) return "Geçersiz lider.";
+    if (Object.values(ld.picks).includes(leaderId)) return "Bu lider zaten seçildi!";
+
+    ld.picks[playerId] = leaderId;
+    const pl = s.players.find((p) => p.id === playerId);
+    if (pl) this.addLog(`🏛️ ${pl.name}, "${leaderObj.name}" liderini seçti!`);
+    ld.turnIdx++;
+
+    if (ld.turnIdx >= ld.order.length) {
+      const finalPicks = { ...ld.picks };
+      s.leaderDraft = null;
+      this.finishStartAfterDice(finalPicks);
+    }
+    return null;
+  }
+
+  finishStartAfterDice(draftPicks = null) {
     const s = this.state;
     const leaders = shuffle(LEADERS);
     const n = s.players.length;
@@ -928,7 +1021,9 @@ export class GameRoom extends DurableObject {
 
     s.players.forEach((p, i) => {
       p.score = startPts;
-      p.leader = leaders[i % leaders.length];
+      const pickedId = draftPicks && draftPicks[p.id];
+      const pickedObj = pickedId ? LEADERS.find((l) => l.id === pickedId) : null;
+      p.leader = pickedObj || leaders[i % leaders.length];
       p.joker = JOKERS[randInt(JOKERS.length)];
       p.jokerUsed = false;
       p.mission = MISSIONS[randInt(MISSIONS.length)];
@@ -973,7 +1068,7 @@ export class GameRoom extends DurableObject {
     const s = this.state;
     const p = s.players[s.currentIdx];
     if (!p || s.phase !== "playing") return;
-    if (p.leader.id === 'belediye') this.changeScore(p, 1, 'Belediye Hizmeti');
+    if (p.leader.id === 'belediye' && s.round >= 2) this.changeScore(p, 1, 'Belediye Hizmeti');
     if (p.debtNext > 0) {
       this.changeScore(p, -p.debtNext, 'Vaat Faturası');
       p.debtNext = 0;
@@ -1519,7 +1614,7 @@ export class GameRoom extends DurableObject {
     if (!me.gotSabotagedThisCycle && s.round >= 1) this.trackMission(me, 'survive_sabotage_2', 1);
     me.gotSabotagedThisCycle = false;
     if (me.leader.id === 'populist' && me.hand.length <= 1) {
-      this.changeScore(me, 2, 'Popülist Kürsü Şovu');
+      this.changeScore(me, 3, 'Popülist Kürsü Şovu');
       if (this.checkWinner()) return;
     }
     me.teknoVaatUsed = false;
@@ -1680,6 +1775,26 @@ export class GameRoom extends DurableObject {
         this.save();
         this.broadcast();
       }
+      return;
+    }
+
+    if (msg.type === "set_leader_mode") {
+      if (pid !== s.hostId || s.phase !== "lobby") return;
+      if (msg.leaderMode === "random" || msg.leaderMode === "draft") {
+        s.leaderMode = msg.leaderMode;
+        this.save();
+        this.broadcast();
+      }
+      return;
+    }
+
+    if (msg.type === "pick_leader") {
+      if (s.phase !== "leader_draft") return;
+      const err = this.recordLeaderPick(pid, msg.leaderId);
+      if (err) return this.sendError(ws, err);
+      await this.scheduleNextAlarm();
+      this.save();
+      this.broadcast();
       return;
     }
 
