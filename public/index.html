@@ -2338,7 +2338,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.64</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.65</span></span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -2490,7 +2490,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.64</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.65</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -4113,7 +4113,7 @@ function openAllyPicker() {
   if (!roomState) return;
   document.getElementById('targetIco').textContent = '🤝';
   document.getElementById('targetTitle').textContent = 'Koalisyon Ortağı Seç';
-  document.getElementById('targetDesc').textContent = 'Birbirinize saldırmama sözleşmesi! Sözü bozan -3 Oy İhanet Cezası yer.';
+  document.getElementById('targetDesc').textContent = 'Birbirinize saldırmama sözleşmesi! Sözü bozan -6 Oy İhanet Cezası yer.';
   const box = document.getElementById('targetButtons');
   box.innerHTML = '';
   roomState.players.filter(p => p.id !== roomState.meId && !p.allyId).forEach(p => {
