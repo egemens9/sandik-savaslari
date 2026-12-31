@@ -1867,7 +1867,7 @@
     z-index: 0;
     will-change: transform;
   }
-  #screenHome.active > *,
+  #screenHome.active > *:not(.hero-float-ico),
   #screenLobby.active > * {
     position: relative;
     z-index: 2;
@@ -2289,7 +2289,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.60</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.61</span></span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -2428,7 +2428,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.60</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.61</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -4540,6 +4540,54 @@ function onCardClick(card) {
       box.appendChild(b);
     });
     document.getElementById('overlayTarget').classList.add('active');
+  } else if (card.type === 'kulis' && card.kind === 'top2_dmg') {
+    const visiblePlayers = roomState.players.filter(p => p.score !== null);
+    if (visiblePlayers.length > 2) {
+      const sorted = [...visiblePlayers].sort((a, b) => b.score - a.score);
+      const cutoff = sorted[1].score;
+      const above = sorted.filter(p => p.score > cutoff);
+      const atCutoff = sorted.filter(p => p.score === cutoff);
+      const pickCount = 2 - above.length;
+      if (atCutoff.length > pickCount) {
+        pendingCard = card;
+        let selectedIds = [];
+        const baseMsg = above.length
+          ? `${above[0].name} (${above[0].score} Oy) kesin vurulacak. Eşit sıradakilerden (${cutoff} Oy) ${pickCount} kişi seç:`
+          : `İlk 2 sırada eşitlik var (${cutoff} Oy)! ${pickCount} lider seç:`;
+        document.getElementById('targetIco').textContent = '⚖️';
+        document.getElementById('targetTitle').textContent = `İlk 2 Eşitliği! (${card.title})`;
+        document.getElementById('targetDesc').textContent = baseMsg;
+        const box = document.getElementById('targetButtons');
+        box.innerHTML = '';
+        atCutoff.forEach(p => {
+          const b = document.createElement('button');
+          b.className = 'target-btn';
+          const meTag = p.id === roomState.meId ? ' (Sen)' : '';
+          b.innerHTML = `<span style="display:flex; align-items:center; gap:7px;"><span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span>${p.name}${meTag}</span><span style="color:#fcd34d">${p.score} Oy</span>`;
+          b.onclick = () => {
+            if (selectedIds.includes(p.id)) {
+              selectedIds = selectedIds.filter(id => id !== p.id);
+              b.style.borderColor = '';
+              b.style.background = '';
+            } else {
+              selectedIds.push(p.id);
+              b.style.borderColor = '#fbbf24';
+              b.style.background = 'rgba(251,191,36,0.2)';
+            }
+            document.getElementById('targetDesc').textContent = `${baseMsg} (${selectedIds.length}/${pickCount})`;
+            if (selectedIds.length === pickCount) {
+              document.getElementById('overlayTarget').classList.remove('active');
+              sendWS({ type: 'play_card', cardUid: pendingCard.uid, targetIds: selectedIds });
+              pendingCard = null;
+            }
+          };
+          box.appendChild(b);
+        });
+        document.getElementById('overlayTarget').classList.add('active');
+        return;
+      }
+    }
+    sendWS({ type: 'play_card', cardUid: card.uid });
   } else if (card.type === 'kulis' && ['top_dmg', 'top_dmg_3', 'top_dmg_5'].includes(card.kind)) {
     const visiblePlayers = roomState.players.filter(p => p.score !== null);
     if (visiblePlayers.length) {

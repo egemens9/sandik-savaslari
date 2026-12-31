@@ -980,7 +980,21 @@ export class GameRoom extends DurableObject {
     this.checkWinner();
   }
 
-  attemptPlayCard(actorIdx, cardUid, targetId) {
+  getTop2Split(pool) {
+    if (!pool.length) return { definite: [], tiePool: [], pickCount: 0, cutoff: 0 };
+    if (pool.length <= 2) return { definite: [...pool], tiePool: [], pickCount: 0, cutoff: 0 };
+    const sorted = [...pool].sort((a, b) => b.score - a.score);
+    const cutoff = sorted[1].score;
+    const above = sorted.filter((x) => x.score > cutoff);
+    const atCutoff = sorted.filter((x) => x.score === cutoff);
+    const pickCount = 2 - above.length;
+    if (atCutoff.length <= pickCount) {
+      return { definite: [...above, ...atCutoff], tiePool: [], pickCount: 0, cutoff };
+    }
+    return { definite: above, tiePool: atCutoff, pickCount, cutoff };
+  }
+
+  attemptPlayCard(actorIdx, cardUid, targetId, targetIds = null) {
     const s = this.state;
     const actor = s.players[actorIdx];
     const cardIdx = actor.hand.findIndex((c) => c.uid === cardUid);
@@ -989,9 +1003,28 @@ export class GameRoom extends DurableObject {
     if (!this.canPlayCard(actor, card)) return "Bu kart şu an oynanamaz.";
 
     let targetIdx = null;
+    let top2ChosenIds = null;
     if (card.type === 'kulis' && card.kind?.startsWith('target_')) {
       targetIdx = s.players.findIndex((p) => p.id === targetId && p.id !== actor.id);
       if (targetIdx === -1) return "Lütfen geçerli bir hedef seçin.";
+    } else if (card.type === 'kulis' && card.kind === 'top2_dmg') {
+      const pool = s.players.filter((x) => !x.hiddenScore);
+      if (pool.length) {
+        const split = this.getTop2Split(pool);
+        if (split.tiePool.length > split.pickCount) {
+          const validIds = new Set(split.tiePool.map((x) => x.id));
+          const reqIds = Array.isArray(targetIds) ? [...new Set(targetIds)].filter((id) => validIds.has(id)) : [];
+          if (reqIds.length === split.pickCount) {
+            top2ChosenIds = reqIds;
+          } else if (actor.isBot) {
+            const pref = split.tiePool.filter((x) => x.id !== actor.id);
+            const fallback = pref.length >= split.pickCount ? pref : split.tiePool;
+            top2ChosenIds = fallback.slice(0, split.pickCount).map((x) => x.id);
+          } else {
+            return `İlk 2 sırada eşitlik var! Lütfen ${split.pickCount} oyuncu seçin.`;
+          }
+        }
+      }
     } else if (card.type === 'kulis' && ['top_dmg', 'top_dmg_3', 'top_dmg_5'].includes(card.kind)) {
       const pool = s.players.filter((x) => !x.hiddenScore);
       if (pool.length) {
@@ -1108,6 +1141,7 @@ export class GameRoom extends DurableObject {
             actorIdx,
             card,
             targetIdx,
+            top2ChosenIds,
             reactorIdx: i,
             reactCardIdx: rIdx,
             reactCardTitle: rCard.title,
@@ -1119,7 +1153,7 @@ export class GameRoom extends DurableObject {
       }
     }
 
-    this.executeCardEffect(actorIdx, card, targetIdx);
+    this.executeCardEffect(actorIdx, card, targetIdx, top2ChosenIds);
     return null;
   }
 
@@ -1176,11 +1210,11 @@ export class GameRoom extends DurableObject {
       }
       this.checkWinner();
     } else {
-      this.executeCardEffect(pr.actorIdx, pr.card, pr.targetIdx);
+      this.executeCardEffect(pr.actorIdx, pr.card, pr.targetIdx, pr.top2ChosenIds || null);
     }
   }
 
-  executeCardEffect(actorIdx, card, targetIdx) {
+  executeCardEffect(actorIdx, card, targetIdx, top2ChosenIds = null) {
     const s = this.state;
     const p = s.players[actorIdx];
     let summary = '';
@@ -1399,10 +1433,21 @@ export class GameRoom extends DurableObject {
             summary = `Tüm adaylar Gizli Sandık'ta — kimse etkilenmedi!`;
             break;
           }
-          const sorted = [...pool].sort((a, b) => b.score - a.score).slice(0, 2);
-          sorted.forEach((x) => this.changeScore(x, -(2 * dmgMult), `${card.title} (${p.name})`));
+          const split = this.getTop2Split(pool);
+          let targets = [...split.definite];
+          if (split.pickCount > 0 && split.tiePool.length) {
+            if (Array.isArray(top2ChosenIds) && top2ChosenIds.length === split.pickCount) {
+              targets.push(...split.tiePool.filter((x) => top2ChosenIds.includes(x.id)));
+            } else {
+              targets.push(...split.tiePool.slice(0, split.pickCount));
+            }
+          }
+          targets.forEach((x) => {
+            const actualLoss = this.changeScore(x, -(2 * dmgMult), `${card.title} (${p.name})`);
+            if (actualLoss < 0) { x.gotSabotagedThisCycle = true; this.trackMission(p, 'kulis_hit_3', 1); }
+          });
           deltaText = `İLK 2 -${2 * dmgMult} OY`;
-          summary = `${p.name} → ${sorted.map(x => x.name).join(' & ')} (-${2 * dmgMult} Oy)!`;
+          summary = `${p.name} → ${targets.map(x => x.name).join(' & ')} (-${2 * dmgMult} Oy)!`;
           shake = true;
           break;
         }
@@ -1760,7 +1805,7 @@ export class GameRoom extends DurableObject {
       }
       const actorIdx = s.players.findIndex((p) => p.id === pid);
       if (actorIdx !== s.currentIdx) return this.sendError(ws, "Henüz senin sıran değil!");
-      const err = this.attemptPlayCard(actorIdx, msg.cardUid, msg.targetId || null);
+      const err = this.attemptPlayCard(actorIdx, msg.cardUid, msg.targetId || null, msg.targetIds || null);
       if (err) return this.sendError(ws, err);
       if (s.phase === "playing" && !s.pendingReaction && s.movesUsed >= (s.players[actorIdx].maxMoves || 2)) {
         this.endTurn();
