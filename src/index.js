@@ -1770,7 +1770,20 @@ export class GameRoom extends DurableObject {
       else if (j.id === 'magnet') {
         const others = s.players.filter((x) => x.id !== p.id);
         const visible = others.filter((x) => !x.hiddenScore);
-        const pool = (visible.length >= 2 ? visible : others).sort((a, b) => b.score - a.score).slice(0, 2);
+        const basePool = visible.length >= 2 ? visible : (visible.length ? visible : others);
+        const split = this.getTop2Split(basePool);
+        let pool = [...split.definite];
+        if (split.tiePool.length > split.pickCount) {
+          const validIds = new Set(split.tiePool.map((x) => x.id));
+          const reqIds = Array.isArray(msg.targetIds) ? [...new Set(msg.targetIds)].filter((id) => validIds.has(id)) : [];
+          if (reqIds.length === split.pickCount) {
+            pool.push(...split.tiePool.filter((x) => reqIds.includes(x.id)));
+          } else if (p.isBot) {
+            pool.push(...split.tiePool.slice(0, split.pickCount));
+          } else {
+            return this.sendError(ws, `En yüksek rakipler arasında eşitlik var! Lütfen ${split.pickCount} rakip seçin.`);
+          }
+        }
         let total = 0;
         const names = [];
         pool.forEach((o) => {
