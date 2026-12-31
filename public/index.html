@@ -2178,6 +2178,72 @@
     border: 2px solid #fde047 !important;
     outline: none !important;
   }
+
+  /* ===== v1.0.56: D1 ZAR TOPLAM ROZETİ + G2 CANLI 3D GÜNDEM ALANI ===== */
+  .dice-plus { font-size: 12px; font-weight: 900; color: #64748b; }
+  .dice-total-badge {
+    min-width: 34px; height: 30px; padding: 0 7px; border-radius: 999px;
+    background: linear-gradient(180deg, #60a5fa, #1d4ed8);
+    color: #ffffff; border: 2px solid #fff; box-shadow: 0 2px 0 #1e3a8a;
+    font-size: 14px; font-weight: 900;
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-left: 2px; flex-shrink: 0;
+  }
+  .dice-total-badge.r1 {
+    background: linear-gradient(180deg, #fde047, #f59e0b);
+    color: #1c1917; border-color: #fff; box-shadow: 0 2px 0 #b45309;
+  }
+
+  /* G2. Canlı 3D Oyun Plaketi Gündem + Büyük Uzun TUR / HEDEF Rozeti */
+  #screenGame .gundem-box {
+    position: relative !important;
+    overflow: visible !important;
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #ea580c 100%) !important;
+    border: 3px solid #ffffff !important;
+    border-radius: 15px !important;
+    padding: 13px 11px 9px 10px !important;
+    margin-top: 10px !important;
+    margin-bottom: 9px !important;
+    box-shadow: 0 5px 0 #9a3412, 0 10px 20px rgba(0,0,0,0.34) !important;
+    display: flex; align-items: center; gap: 10px;
+  }
+  #screenGame .gundem-box::after {
+    content: ""; position: absolute; inset: 0; border-radius: 12px; pointer-events: none;
+    background: linear-gradient(112deg, transparent 32%, rgba(255,255,255,0.28) 49%, transparent 66%);
+    background-size: 220% 100%;
+    animation: gundemSheen 4.4s ease-in-out infinite;
+  }
+  @keyframes gundemSheen {
+    0%, 55% { background-position: 140% 0; }
+    100% { background-position: -90% 0; }
+  }
+  #screenGame .gundem-ico {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #ffffff; border: 2.5px solid #ea580c;
+    box-shadow: 0 3px 0 #9a3412;
+    font-size: 23px !important; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    animation: gundemIcoFloat 2.6s ease-in-out infinite;
+    position: relative; z-index: 2;
+  }
+  @keyframes gundemIcoFloat {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-3px) rotate(4deg); }
+  }
+  #screenGame .gundem-info { min-width: 0; flex: 1; position: relative; z-index: 2; }
+  #screenGame .gundem-info .lbl {
+    position: absolute; top: -25px; right: -2px;
+    background: linear-gradient(180deg, #1d4ed8, #1e3a8a);
+    color: #fde047 !important;
+    border: 2px solid #ffffff;
+    box-shadow: 0 3px 0 #0f172a;
+    border-radius: 999px;
+    padding: 3px 13px;
+    font-size: 11px !important; font-weight: 900 !important;
+    letter-spacing: 0.55px; white-space: nowrap;
+  }
+  #screenGame .gundem-info .ttl { color: #1c1917 !important; font-size: 14px !important; font-weight: 900 !important; line-height: 1.15; }
+  #screenGame .gundem-info .eff { color: #431407 !important; font-size: 10.5px !important; font-weight: 800 !important; margin-top: 2px; line-height: 1.2; }
 </style>
 </head>
 <body>
@@ -2187,7 +2253,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.55</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.56</span></span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -2326,7 +2392,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.55</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.56</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -3345,9 +3411,10 @@ function renderInteractiveDice(s) {
     const rankBadge = rk ? `<span class="dice-rank-pill ${rkCls}">${rk}. Sıra</span>` : '';
     const diceHtml = r
       ? `<span style="display:flex; gap:4px; align-items:center; flex-shrink:0;">
-           <span class="die-face" style="width:24px; height:24px; font-size:14px;">${r.d1}</span>
-           <span class="die-face" style="width:24px; height:24px; font-size:14px;">${r.d2}</span>
-           <strong style="font-size:12px; color:#fcd34d; min-width:24px; text-align:right;">=${r.val}</strong>
+           <span class="die-face" style="width:26px; height:26px; font-size:15px;">${r.d1}</span>
+           <span class="dice-plus">+</span>
+           <span class="die-face" style="width:26px; height:26px; font-size:15px;">${r.d2}</span>
+           <span class="dice-total-badge ${rk === 1 ? 'r1' : ''}">${r.val}</span>
          </span>`
       : (isMe && pending
           ? `<span style="display:flex; gap:4px; align-items:center; flex-shrink:0;">
@@ -3402,10 +3469,11 @@ function showDiceFinalSummary(diceData, onDone) {
         <span class="dice-rank-pill ${rkCls}">${rk}. Sıra</span>
         <span style="font-size:10.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${o.isBot ? '🤖' : '👤'} ${o.name}</span>
       </span>
-      <span style="display:flex; gap:3px; align-items:center; flex-shrink:0;">
-        <span class="die-face" style="width:22px; height:22px; font-size:13px;">${o.d1}</span>
-        <span class="die-face" style="width:22px; height:22px; font-size:13px;">${o.d2}</span>
-        <strong style="font-size:11px; color:#fcd34d;">=${o.firstVal}</strong>
+      <span style="display:flex; gap:4px; align-items:center; flex-shrink:0;">
+        <span class="die-face" style="width:26px; height:26px; font-size:15px;">${o.d1}</span>
+        <span class="dice-plus">+</span>
+        <span class="die-face" style="width:26px; height:26px; font-size:15px;">${o.d2}</span>
+        <span class="dice-total-badge ${rk === 1 ? 'r1' : ''}">${o.firstVal}</span>
       </span>
     </div>`;
   }).join('');
