@@ -992,6 +992,27 @@ export class GameRoom extends DurableObject {
     if (card.type === 'kulis' && card.kind?.startsWith('target_')) {
       targetIdx = s.players.findIndex((p) => p.id === targetId && p.id !== actor.id);
       if (targetIdx === -1) return "Lütfen geçerli bir hedef seçin.";
+    } else if (card.type === 'kulis' && ['top_dmg', 'top_dmg_3', 'top_dmg_5'].includes(card.kind)) {
+      const pool = s.players.filter((x) => !x.hiddenScore);
+      if (pool.length) {
+        const max = Math.max(...pool.map((x) => x.score));
+        let leaders = pool.filter((x) => x.score === max);
+        const rivalLeaders = leaders.filter((x) => x.id !== actor.id);
+        if (rivalLeaders.length) leaders = rivalLeaders;
+        if (leaders.length > 1) {
+          if (targetId) {
+            const chosenIdx = s.players.findIndex((p) => p.id === targetId && leaders.some((l) => l.id === p.id));
+            if (chosenIdx === -1) return "Lütfen eşit liderlerden birini seçin.";
+            targetIdx = chosenIdx;
+          } else if (actor.isBot) {
+            targetIdx = s.players.findIndex((p) => p.id === leaders[0].id);
+          } else {
+            return "Zirvede eşitlik var! Hedef lideri seçin.";
+          }
+        } else {
+          targetIdx = s.players.findIndex((p) => p.id === leaders[0].id);
+        }
+      }
     }
 
     actor.hand.splice(cardIdx, 1);
@@ -1345,7 +1366,7 @@ export class GameRoom extends DurableObject {
           let leaders = pool.filter((x) => x.score === max);
           const rivalLeaders = leaders.filter((x) => x.id !== p.id);
           if (rivalLeaders.length) leaders = rivalLeaders;
-          const victim = leaders[Math.floor(Math.random() * leaders.length)];
+          const victim = (t && leaders.some((l) => l.id === t.id)) ? t : leaders[0];
           targetObj = victim;
           const actualLoss = this.changeScore(victim, -(baseDmg * dmgMult), `${card.title} (${p.name})`);
           if (actualLoss < 0) { victim.gotSabotagedThisCycle = true; this.trackMission(p, 'kulis_hit_3', 1); }

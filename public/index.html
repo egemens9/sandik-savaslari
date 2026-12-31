@@ -2289,7 +2289,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.59</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.60</span></span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -2428,7 +2428,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.59</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.60</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -4540,6 +4540,36 @@ function onCardClick(card) {
       box.appendChild(b);
     });
     document.getElementById('overlayTarget').classList.add('active');
+  } else if (card.type === 'kulis' && ['top_dmg', 'top_dmg_3', 'top_dmg_5'].includes(card.kind)) {
+    const visiblePlayers = roomState.players.filter(p => p.score !== null);
+    if (visiblePlayers.length) {
+      const maxScore = Math.max(...visiblePlayers.map(p => p.score));
+      let leaders = visiblePlayers.filter(p => p.score === maxScore);
+      const rivalLeaders = leaders.filter(p => p.id !== roomState.meId);
+      if (rivalLeaders.length) leaders = rivalLeaders;
+      if (leaders.length > 1) {
+        pendingCard = card;
+        document.getElementById('targetIco').textContent = '⚖️';
+        document.getElementById('targetTitle').textContent = `Zirvede Eşitlik! (${card.title})`;
+        document.getElementById('targetDesc').textContent = `Birden fazla lider aynı puanda (${maxScore} Oy). Kime vuracaksın?`;
+        const box = document.getElementById('targetButtons');
+        box.innerHTML = '';
+        leaders.forEach(p => {
+          const b = document.createElement('button');
+          b.className = 'target-btn';
+          b.innerHTML = `<span style="display:flex; align-items:center; gap:7px;"><span class="avatar-circle xs">${renderAvatarInner(p.avatar, p.isBot ? '🤖' : '👤')}</span>${p.name}<span class="leader-tag">👑 LİDER</span></span><span style="color:#fcd34d">${p.score} Oy</span>`;
+          b.onclick = () => {
+            document.getElementById('overlayTarget').classList.remove('active');
+            sendWS({ type: 'play_card', cardUid: pendingCard.uid, targetId: p.id });
+            pendingCard = null;
+          };
+          box.appendChild(b);
+        });
+        document.getElementById('overlayTarget').classList.add('active');
+        return;
+      }
+    }
+    sendWS({ type: 'play_card', cardUid: card.uid });
   } else {
     sendWS({ type: 'play_card', cardUid: card.uid });
   }
