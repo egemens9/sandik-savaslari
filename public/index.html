@@ -2253,7 +2253,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.56</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.57</span></span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -2392,7 +2392,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.56</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.57</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2556,7 +2556,7 @@
     <div class="hint-chip" id="hintChip" style="display:none"></div>
     <div class="react-mini-strip" id="reactMiniStrip">
       <span id="reactMiniText" style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">⚡ Tepki hakkın var!</span>
-      <button class="react-skip-btn" onclick="sendWS({type:'react', use:false})">Geç</button>
+      <button class="react-skip-btn" onclick="sendWS({type:'react', useIt:false})">Geç</button>
     </div>
     <div class="hand-grid" id="handGrid"></div>
     <div class="turn-actions">
@@ -4332,7 +4332,7 @@ function render() {
     b.disabled = !(ev.can || ev.reactCard);
     b.onclick = () => {
       if (ev.reactCard) {
-        if (ev.reactMatch) sendWS({ type: 'react', use: true });
+        if (ev.reactMatch) sendWS({ type: 'react', useIt: true });
         else showToast('⚡ <strong>Hazır!</strong> Bir rakip kart oynadığında bu kart titreyecek; dokunup iptal edebilirsin!');
         return;
       }

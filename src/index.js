@@ -1755,7 +1755,7 @@ export class GameRoom extends DurableObject {
     }
 
     if (msg.type === "react") {
-      this.resolveReaction(pid, !!msg.useIt);
+      this.resolveReaction(pid, !!(msg.useIt ?? msg.use));
       if (s.phase === "playing" && !s.pendingReaction && s.movesUsed >= (s.players[s.currentIdx]?.maxMoves || 2)) {
         this.endTurn();
       }
