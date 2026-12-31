@@ -1831,6 +1831,106 @@
     box-shadow: 0 4px 12px rgba(0,0,0,0.65);
   }
   .gc-net-ico { font-size: 9px; margin-left: 3px; opacity: 0.9; }
+
+  /* ===== v1.0.54: HİBRİT ANA EKRAN (B Işınlı Mavi + C Düzeni) ===== */
+  #screenHome.active {
+    background:
+      repeating-conic-gradient(from 0deg at 50% 18%, rgba(255,255,255,0.07) 0deg 14deg, transparent 14deg 28deg),
+      radial-gradient(circle at 50% 16%, #3b82f6 0%, #1d4ed8 46%, #1e1b4b 100%);
+    border-radius: 18px;
+    padding: 18px 16px 16px 16px;
+    margin-top: 4px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(255,255,255,0.16);
+    position: relative;
+    overflow: hidden;
+  }
+  .bc-hero { text-align: center; margin-bottom: 14px; position: relative; z-index: 2; }
+  .bc-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #ef4444; color: #fff; font-size: 10px; font-weight: 900;
+    padding: 3px 12px; border-radius: 999px; border: 2px solid #fff;
+    box-shadow: 0 3px 0 #991b1b; letter-spacing: 0.8px; margin-bottom: 8px;
+  }
+  .bc-hero h1 {
+    margin: 0; font-size: 32px; font-weight: 900; color: #fde047;
+    line-height: 1.0; letter-spacing: 0.6px;
+    text-shadow: 0 4px 0 #92400e, 0 8px 18px rgba(0,0,0,0.42);
+  }
+  .bc-slogan {
+    font-size: 12px; font-weight: 800; color: #fff; margin-top: 7px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+  }
+  .bc-divider {
+    height: 1px; margin: 12px 0;
+    background: linear-gradient(90deg, transparent, rgba(253,224,71,0.65), transparent);
+  }
+  .bc-profile {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    margin-bottom: 14px; position: relative; z-index: 2;
+  }
+  .bc-av-ring {
+    width: 72px; height: 72px; font-size: 34px;
+    border: 3px solid #fde047;
+    box-shadow: 0 0 26px rgba(253,224,71,0.38), 0 6px 14px rgba(0,0,0,0.38);
+    background: rgba(15,23,42,0.55);
+  }
+  .bc-name-inp {
+    width: 100%; max-width: 240px;
+    background: transparent; border: none;
+    border-bottom: 1.5px solid rgba(255,255,255,0.45);
+    color: #fff; text-align: center;
+    font-size: 18px; font-weight: 900; padding: 5px 8px;
+    outline: none; letter-spacing: 0.4px;
+  }
+  .bc-name-inp::placeholder { color: rgba(255,255,255,0.6); font-weight: 700; }
+  .bc-name-inp:focus { border-bottom-color: #fde047; }
+  .bc-selfie-row { display: flex; align-items: center; gap: 8px; }
+  .bc-selfie-link {
+    font-size: 11.5px; font-weight: 800; color: #fde047;
+    cursor: pointer; letter-spacing: 0.3px;
+    background: rgba(15,23,42,0.35); border: 1px solid rgba(253,224,71,0.45);
+    padding: 4px 11px; border-radius: 999px;
+  }
+  .bc-privacy { font-size: 9px; color: rgba(226,232,240,0.78); margin-top: -2px; }
+  .bc-cta {
+    width: 100%;
+    background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+    color: #1c1917; border: 2.5px solid #fff; border-radius: 16px;
+    padding: 14px; font-size: 16px; font-weight: 900; letter-spacing: 0.5px;
+    box-shadow: 0 5px 0 #b45309, 0 12px 22px rgba(0,0,0,0.35);
+    cursor: pointer; margin-bottom: 14px; position: relative; z-index: 2;
+  }
+  .bc-cta:active { transform: translateY(2px); box-shadow: 0 3px 0 #b45309; }
+  .bc-join {
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 2px solid rgba(253,224,71,0.65);
+    padding: 4px 2px 7px 2px; margin-bottom: 18px;
+    position: relative; z-index: 2;
+  }
+  .bc-code-inp {
+    flex: 1; min-width: 0; background: transparent; border: none; outline: none;
+    color: #fff; font-size: 14px; font-weight: 900; letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .bc-code-inp::placeholder { color: rgba(255,255,255,0.65); font-weight: 700; }
+  .bc-join-btn {
+    background: transparent; border: none; color: #fde047;
+    font-size: 14px; font-weight: 900; letter-spacing: 0.4px;
+    cursor: pointer; white-space: nowrap; padding: 4px 6px;
+  }
+  .bc-join-btn:disabled { opacity: 0.55; }
+  .bc-nav { display: flex; flex-direction: column; gap: 2px; position: relative; z-index: 2; }
+  .bc-nav-item {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; background: rgba(15,23,42,0.18); border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.16);
+    border-radius: 10px;
+    color: #f8fafc; font-size: 13.5px; font-weight: 800;
+    padding: 11px 12px; cursor: pointer; text-align: left;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .bc-nav-item:active { background: rgba(255,255,255,0.16); transform: scale(0.99); }
+  .bc-nav-item .bc-arr { color: #fde047; font-size: 17px; font-weight: 900; }
 </style>
 </head>
 <body>
@@ -1840,7 +1940,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.53</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.54</span></span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -1928,60 +2028,50 @@
 
   <!-- OYNANAN KART ANİMASYONU ARTIK #playedPileZone İÇİNDE (v1.0.30) -->
 
-  <!-- ANA MENÜ — HABER BÜLTENİ (TV TARZI — v1.0.25) -->
+  <!-- ANA MENÜ — HİBRİT B (Işınlı Mavi) + C (Sade Merkezli Düzen) (v1.0.54) -->
   <div class="screen active" id="screenHome">
-    <div class="tv-hero">
-      <div class="tv-hero-top">
-        <span class="live-dot"></span>
-        <span>SEÇİM ÖZEL</span>
+    <span class="hero-float-ico f1">🎙️</span>
+    <span class="hero-float-ico f2">🏛️</span>
+    <span class="hero-float-ico f3">🃏</span>
+    <span class="hero-float-ico f4">📰</span>
+    <div class="bc-hero">
+      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI ONLINE</div>
+      <h1>SANDIK<br>SAVAŞLARI</h1>
+      <div class="bc-slogan">Stratejini Kur, Rakiplerini Sandığa Göm!</div>
+    </div>
+    <div class="bc-divider"></div>
+
+    <div class="bc-profile">
+      <div class="avatar-circle bc-av-ring" id="homeAvatarPreview">👤</div>
+      <input class="bc-name-inp" id="inpName" maxlength="18" placeholder="Adın (Örn: ECA)">
+      <div class="bc-selfie-row">
+        <label class="bc-selfie-link">
+          📸 Selfie Ekle
+          <input type="file" accept="image/*" capture="user" style="display:none" onchange="handleAvatarFile(event)">
+        </label>
+        <button class="icon-btn" id="btnClearAvatar" onclick="clearAvatar()" style="display:none; padding:4px 8px; font-size:12px;" title="Resmi Kaldır">🗑️</button>
       </div>
-      <div class="tv-hero-body">
-        <span class="hero-float-ico f1">🎙️</span>
-        <span class="hero-float-ico f2">🏛️</span>
-        <span class="hero-float-ico f3">🃏</span>
-        <span class="hero-float-ico f4">📰</span>
-        <h1>SANDIK<br>SAVAŞLARI</h1>
-        <div style="margin-top:6px; font-size:12.5px; font-weight:800; color:#fef3c7; letter-spacing:0.3px; text-shadow:0 2px 6px rgba(0,0,0,0.5);">Stratejini Kur, Rakiplerini Sandığa Göm!</div>
-        <div class="tv-hero-bar"></div>
-        <div class="tv-hero-sub">2–8 OYUNCU • 170 KART • CANLI ONLINE</div>
-      </div>
+      <div class="bc-privacy">Selfie cihazına kaydedilmez; sayfa kapanınca silinir.</div>
     </div>
 
-    <div class="tv-profile-strip">
-      <div class="avatar-circle sm" id="homeAvatarPreview" style="width:40px; height:40px; font-size:20px;">👤</div>
-      <input class="tv-name-inp" id="inpName" maxlength="18" placeholder="Adın (Örn: ECA)">
-      <label class="tv-selfie-pill">
-        📸 Selfie Ekle
-        <input type="file" accept="image/*" capture="user" style="display:none" onchange="handleAvatarFile(event)">
-      </label>
-      <button class="icon-btn" id="btnClearAvatar" onclick="clearAvatar()" style="display:none; padding:8px;" title="Resmi Kaldır">🗑️</button>
-    </div>
-    <div style="font-size:9.5px; color:#94a3b8; text-align:right; margin:0 4px 10px 0;">Selfie cihazına kaydedilmez; sayfa kapanınca silinir.</div>
-
-    <div class="tv-actions-card">
-      <button class="btn-primary" id="btnCreateRoom" onclick="createRoom()" style="margin-bottom:9px;">🚀 YENİ ODA KUR</button>
-      <div class="join-row">
-        <input class="field" id="inpCode" maxlength="6" placeholder="ODA KODU" style="margin:0; text-align:center; letter-spacing:3px; text-transform:uppercase;">
-        <button class="btn-green" id="btnJoinRoom" onclick="joinRoomFromInput()">Katıl</button>
-      </div>
+    <button class="bc-cta" id="btnCreateRoom" onclick="createRoom()">🚀 YENİ ODA KUR</button>
+    <div class="bc-join">
+      <input class="bc-code-inp" id="inpCode" maxlength="6" placeholder="ODA KODU">
+      <button class="bc-join-btn" id="btnJoinRoom" onclick="joinRoomFromInput()">KATIL ▸</button>
     </div>
 
-    <div class="tv-util-grid">
-      <button class="tv-util-card" onclick="openTutorial(0)">
-        <span class="u-ico">❓</span>
-        <span>Nasıl?</span>
+    <div class="bc-nav">
+      <button class="bc-nav-item" onclick="openTutorial(0)">
+        <span>❓ Nasıl Oynanır?</span><span class="bc-arr">›</span>
       </button>
-      <button class="tv-util-card" onclick="openRulebook()">
-        <span class="u-ico">📖</span>
-        <span>Kurallar &amp; Kartlar</span>
+      <button class="bc-nav-item" onclick="openRulebook()">
+        <span>📖 Kurallar &amp; Kartlar (200)</span><span class="bc-arr">›</span>
       </button>
-      <button class="tv-util-card" onclick="openStatsModal()">
-        <span class="u-ico">🏆</span>
-        <span>Liderlik</span>
+      <button class="bc-nav-item" onclick="openStatsModal()">
+        <span>🏆 Liderlik Tablosu</span><span class="bc-arr">›</span>
       </button>
-      <button class="tv-util-card" onclick="openThemeModal()">
-        <span class="u-ico">🎨</span>
-        <span>Tema</span>
+      <button class="bc-nav-item" onclick="openThemeModal()">
+        <span>🎨 Tema Seçimi</span><span class="bc-arr">›</span>
       </button>
     </div>
   </div>
@@ -1989,7 +2079,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.53</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.54</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
