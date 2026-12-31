@@ -2338,7 +2338,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.65</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.66</span></span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -2490,7 +2490,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.65</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.66</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2500,17 +2500,18 @@
     <div id="rbPaneRules">
     <div class="book-card">
       <h4>🎯 Amaç &amp; Oyun Modları</h4>
-      Herkes <strong>15 Oy</strong> ile başlar! Oda kurucusu lobiden modu seçer: <strong>🏛️ Normal (50 Oy)</strong> veya <strong>🏁 Maraton (70 Oy)</strong>. <strong>170 oyun kartı:</strong> 70 Vaat + 70 Kulis + 30 Gündem + 8 Lider + 10 Joker! *(Bir oyuncunun kutusuna dokunarak Lider özelliğini görebilirsin.)*
+      Herkes <strong>15 Oy</strong> ile başlar! Oda kurucusu lobiden hem oyun modunu (<strong>🏛️ Normal 50 Oy</strong> / <strong>🏁 Maraton 70 Oy</strong>) hem de lider dağıtımını (<strong>🎲 Rastgele Lider</strong> veya <strong>🏛️ Kürsü Seçimi</strong> — zar sırasıyla 30 sn açık seçim) belirler. Toplam <strong>200 kayıt:</strong> 70 Vaat + 70 Kulis + 30 Gündem + 8 Lider + 10 Joker + 12 Gizli Görev! <em>(Bir oyuncunun kutusuna dokunarak Lider özelliğini görebilirsin.)</em>
     </div>
     <div class="book-card" style="border-left-color:#10b981;">
-      <h4>⏱️ 30 Saniye Tur Kuralı, Anket &amp; Koalisyon</h4>
+      <h4>⏱️ 30 Saniye Tur Kuralı, Eşitlik Seçimi &amp; Koalisyon</h4>
       <div class="book-list">
-        <div class="book-item"><b>1. Anlatıcı &amp; Anket Grafiği:</b> Her tur sonunda <em>“Anketler Şu An Ne Diyor?”</em> çubuk grafiğiyle yükseliş/düşüşler gösterilir, ardından yeni tur ve Gündem açılır.</div>
-        <div class="book-item"><b>2. 30 Saniye Süre:</b> Tur geçişinde 2 sn bekleme sonrası maks. <strong>2 kart</strong> oynanır (Ekstra Hamle Jokeri ile 3!) veya <em>Pas (+1 Kart)</em> geçilir.</div>
-        <div class="book-item"><b>3. 🤝 Resmi Koalisyon (4–8 Kişi):</b> Bir oyuncuyla ittifak kur! İttifak ortağına sabotaj atarsan sözleşme bozulur ve <strong>-6 Oy İhanet Cezası</strong> yersin.</div>
-        <div class="book-item"><b>4. 🕵️ Gizli Görev:</b> Oyun başında herkese 1 gizli görev verilir (ör. <em>3 Kulis oyna → +4 Oy</em>).</div>
-        <div class="book-item"><b>5. Bloklama &amp; Baraj Altı:</b> <em>Son Dakika Altyazısı</em>, <em>Müşahit</em>, <em>Kalkan</em> ve <em>Ayna</em> hamleleri bozar! 0'a düşen elenmez; 5 Oy'a çıkınca geri döner.</div>
-        <div class="book-item"><b>6. Maç Sonu Ödülleri &amp; Gizlilik:</b> Oyun sonunda ünvan rozetleri dağıtılır. Selfie resmin cihazına <strong>kaydedilmez</strong>.</div>
+        <div class="book-item"><b>1. Başlangıç Sırası:</b> 2 zar at (15s) → (Kürsü Seçimi açıksa 30s’de liderini seç) → 10 Jokerden 1’ini çek (15s) → Aday Tanıtımı!</div>
+        <div class="book-item"><b>2. 30 Saniye Süre:</b> Sıran geldiğinde en fazla <strong>2 kart</strong> oynanır (Ekstra Hamle Jokeri ile 3!) veya <em>Pas (+1 Kart)</em> geçilir.</div>
+        <div class="book-item"><b>3. ⚖️ Eşitlikte Oynayan Seçsin:</b> Lider (-3/-4/-5), İlk 2 (-2) ve <em>Oy Mıknatısı</em> jokerinde eşitlik varsa hedefi <strong>oynayan kişi seçer</strong>.</div>
+        <div class="book-item"><b>4. 🤝 Resmi Koalisyon (4–8 Kişi):</b> Bir oyuncuyla ittifak kur! İttifak ortağına sabotaj atarsan sözleşme bozulur ve <strong>-6 Oy İhanet Cezası</strong> yersin.</div>
+        <div class="book-item"><b>5. 🕵️ Gizli Görev:</b> Oyun başında herkese 1 gizli görev verilir (ör. <em>4 Kulis oyna → +3 Oy</em>, <em>İlk 30 Oy → +5 Oy</em>).</div>
+        <div class="book-item"><b>6. Bloklama, Kilit &amp; Baraj Altı:</b> <em>Son Dakika Altyazısı</em>, <em>Müşahit</em>, <em>Kalkan</em> ve <em>Ayna</em> hamleleri bozar! Kilitli kartlarda <strong>🔒</strong> görünür; 0'a düşen elenmez, tekrar puan alınca açılır.</div>
+        <div class="book-item"><b>7. Anket, Ödüller &amp; Gizlilik:</b> Her tur sonunda canlı anket grafiği, maç sonunda ünvan rozetleri verilir. Selfie resmin cihazına <strong>kaydedilmez</strong>.</div>
       </div>
     </div>
     <div class="book-card" style="border-left-color:#a855f7;">
@@ -4887,37 +4888,37 @@ const TUT_SLIDES = [
   {
     title: '🎲 Oyun Başlangıcı (Sıra & Joker)',
     stage: `<div class="tut-step-line anim-float">
-        <span class="tut-pill">🎲 1. Zar At (15s)</span>
+        <span class="tut-pill">🎲 1. Zar (15s)</span>
         <span>➔</span>
-        <span class="tut-pill">🃏 2. Joker Seç (15s)</span>
+        <span class="tut-pill">🏛️ 2. Kürsü Seçimi* (30s)</span>
         <span>➔</span>
-        <span class="tut-pill">🏛️ 3. Aday Tanıtımı</span>
+        <span class="tut-pill">🃏 3. Joker (15s)</span>
       </div>
-      <div style="font-size:10.5px; color:#cbd5e1; margin-top:8px; font-weight:700;">Süre dolarsa zar otomatik atılır, Joker otomatik seçilir.</div>`,
-    desc: 'En yüksek 2 zar toplamını atan oyuna ilk başlar. Ardından <strong>10 Joker kartından</strong> birini seçer ve adayların ünvanlarıyla tanışırsınız.'
+      <div style="font-size:10.5px; color:#cbd5e1; margin-top:8px; font-weight:700;">*Kürsü Seçimi açıksa tüm liderler açık görünür; herkes seçince anında Joker’e geçer!</div>`,
+    desc: 'En yüksek 2 zar toplamını atan oyuna ilk başlar. Ardından <strong>(opsiyonel) zar sırasıyla liderini</strong> seçer, <strong>10 Jokerden</strong> birini çeker ve aday tanıtımına geçersiniz.'
   },
   {
-    title: '🃏 170 Kart & 30 Saniyelik Tur',
+    title: '🃏 200 Kart & Eşitlikte Oynayan Seçsin',
     stage: `<div class="tut-card-grid">
         <div class="tut-chip-box green">🎁 70 Vaat<br><span style="font-size:9.5px;color:#d1fae5;">Kendi oyunu artır</span></div>
         <div class="tut-chip-box red">🔥 70 Kulis<br><span style="font-size:9.5px;color:#fee2e2;">Rakibe saldır / çal</span></div>
-        <div class="tut-chip-box gold" style="grid-column:span 2;">📺 30 Gündem • Her tur tüm masaya yeni kural!</div>
+        <div class="tut-chip-box gold" style="grid-column:span 2;">⚖️ Lider / İlk 2 / Oy Mıknatısı eşitliğinde hedefi SEN seç!</div>
       </div>`,
-    desc: 'Sıran geldiğinde <strong>30 saniye</strong> içinde en fazla <strong>2 kart</strong> oynayabilir veya <em>Pas Geç (+1 Kart)</em> diyebilirsin. Oynanan son 3 kart masanın ortasında birikir.'
+    desc: 'Sıran geldiğinde <strong>30 saniye</strong> içinde en fazla <strong>2 kart</strong> oynayabilir veya <em>Pas Geç (+1 Kart)</em> diyebilirsin. Zirvede eşitlik varsa kime vuracağını oynayan belirler.'
   },
   {
-    title: '🛡️ Bloklama, Mor Kart & Baraj Altı',
+    title: '🛡️ Bloklama, Mor Kart & 🔒 Kilit',
     stage: `<div class="tut-card-grid">
         <div class="tut-chip-box purple">🟣 Mor Kart = BLOK<br><span style="font-size:9.5px;color:#e9d5ff;">İptal edilen hamle</span></div>
-        <div class="tut-chip-box gold">⚠️ Baraj Altı (0 Oy)<br><span style="font-size:9.5px;color:#fef3c7;">5 Oy’a çıkınca açılır</span></div>
+        <div class="tut-chip-box gold">🔒 Kilitli Kart<br><span style="font-size:9.5px;color:#fef3c7;">Yasak / Baraj Altı</span></div>
       </div>
-      <div style="font-size:10.5px; color:#e9d5ff; margin-top:6px; font-weight:700;">Son Dakika • Müşahit • Kalkan • Ayna Jokeri</div>`,
-    desc: '<strong>Mor renkli kartlar</strong> bloklanan veya iptal edilen hamleleri gösterir. 0 Oya düşen elenmez; 5 Oya çıkınca Vaat kartları tekrar açılır.'
+      <div style="font-size:10.5px; color:#e9d5ff; margin-top:6px; font-weight:700;">Son Dakika • Müşahit • Kalkan • Ayna • Muhalefet (2. tur, ≥5)</div>`,
+    desc: '<strong>Mor kartlar</strong> bloklanan hamleleri, <strong>🔒 rozeti</strong> ise o an yasaklı/kilitli kartları gösterir. <em>Gizli Sandık</em> kullanan oyuncu hedef listelerinde görünmez.'
   },
   {
     title: '🕵️ Görev, Koalisyon & Lider Gücü',
     stage: `<div class="tut-card-grid">
-        <div class="tut-chip-box gold">🕵️ 12 Gizli Görev<br><span style="font-size:9.5px;color:#fef3c7;">+3 / +5 Oy bonus</span></div>
+        <div class="tut-chip-box gold">🕵️ 12 Gizli Görev<br><span style="font-size:9.5px;color:#fef3c7;">+2 ile +5 Oy bonus</span></div>
         <div class="tut-chip-box green">🤝 Resmi Koalisyon<br><span style="font-size:9.5px;color:#a7f3d0;">İhanet: -6 Oy ceza</span></div>
         <div class="tut-chip-box" style="grid-column:span 2;">👤 8 Lider • Her oyuncunun kutusuna dokunup gücünü gör!</div>
       </div>`,
