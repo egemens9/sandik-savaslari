@@ -1931,6 +1931,253 @@
   }
   .bc-nav-item:active { background: rgba(255,255,255,0.16); transform: scale(0.99); }
   .bc-nav-item .bc-arr { color: #fde047; font-size: 17px; font-weight: 900; }
+
+  /* ===== v1.0.55: B STİL — TÜM EKRANLARDA CANLI & RENKLİ MOBİL OYUN TEMASI ===== */
+  /* Oyun İçi Ekran (#screenGame) */
+  #screenGame.active {
+    background:
+      repeating-conic-gradient(from 0deg at 50% 24%, rgba(255,255,255,0.06) 0deg 14deg, transparent 14deg 28deg),
+      radial-gradient(circle at 50% 20%, #3b82f6 0%, #1d4ed8 46%, #312e81 100%) !important;
+    border: 2.5px solid rgba(255,255,255,0.45) !important;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.28) !important;
+    border-radius: 18px;
+  }
+  #screenGame .last-action-strip {
+    background: rgba(15,23,42,0.72) !important;
+    border: 1.5px solid rgba(255,255,255,0.32) !important;
+    color: #f8fafc !important;
+  }
+  #screenGame .sb-item {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 2px solid #1e3a8a !important;
+    box-shadow: 0 3px 0 #1e3a8a !important;
+    border-radius: 9px;
+  }
+  #screenGame .sb-name { color: #0f172a !important; }
+  #screenGame .sb-score { color: #1d4ed8 !important; }
+  #screenGame .sb-bar { background: #dbeafe !important; }
+  #screenGame .sb-bar-fill { background: linear-gradient(90deg, #22c55e, #3b82f6) !important; }
+  #screenGame .sb-item.current {
+    background: linear-gradient(180deg, #fef08a, #fde047) !important;
+    border: 2px solid #b45309 !important;
+    box-shadow: 0 3px 0 #b45309, 0 0 14px rgba(253,224,71,0.75) !important;
+  }
+  #screenGame .sb-item.current .sb-score { color: #92400e !important; }
+  #screenGame .sb-turn-badge {
+    background: #ef4444 !important; color: #fff !important;
+    border: 1.5px solid #fff !important;
+    box-shadow: 0 2px 0 #991b1b !important;
+  }
+  #screenGame .gundem-box {
+    background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%) !important;
+    border: 2.5px solid #ffffff !important;
+    box-shadow: 0 4px 0 #b45309, 0 8px 16px rgba(0,0,0,0.28) !important;
+    border-radius: 12px;
+  }
+  #screenGame .gundem-info .lbl { color: #78350f !important; }
+  #screenGame .gundem-info .ttl { color: #1c1917 !important; }
+  #screenGame .gundem-info .eff { color: #451a03 !important; }
+
+  #screenGame .pile-zone {
+    background: rgba(15,23,42,0.34) !important;
+    border: 2px dashed rgba(255,255,255,0.52) !important;
+    border-radius: 15px;
+  }
+  #screenGame .pz-lbl {
+    background: #1e3a8a !important;
+    border: 1.5px solid #ffffff !important;
+    color: #fde047 !important;
+  }
+  #screenGame .pile-count-badge {
+    background: #1e3a8a !important;
+    border: 1.5px solid rgba(255,255,255,0.75) !important;
+    color: #fde047 !important;
+  }
+  #screenGame .pile-card {
+    background: #ffffff !important;
+    border: 2.5px solid #16a34a !important;
+    box-shadow: 0 4px 0 #15803d, 0 7px 14px rgba(0,0,0,0.35) !important;
+  }
+  #screenGame .pile-card.kulis {
+    border-color: #ef4444 !important;
+    box-shadow: 0 4px 0 #b91c1c, 0 7px 14px rgba(0,0,0,0.35) !important;
+  }
+  #screenGame .pile-card.block {
+    border-color: #a855f7 !important;
+    box-shadow: 0 4px 0 #6b21a8, 0 7px 14px rgba(0,0,0,0.35) !important;
+  }
+  #screenGame .pile-card.newest {
+    border-color: #fbbf24 !important;
+    box-shadow: 0 4px 0 #b45309, 0 0 16px rgba(251,191,36,0.6) !important;
+  }
+  #screenGame .pc-h { background: #16a34a !important; }
+  #screenGame .pile-card.kulis .pc-h { background: #ef4444 !important; }
+  #screenGame .pile-card.block .pc-h { background: #7e22ce !important; }
+  #screenGame .pc-who { background: #eff6ff !important; color: #1e3a8a !important; border-top-color: #bfdbfe !important; }
+
+  #screenGame .hud-dock {
+    background: rgba(15,23,42,0.66) !important;
+    border: 2px solid #60a5fa !important;
+    outline: none !important;
+    border-radius: 13px;
+    box-shadow: 0 5px 14px rgba(0,0,0,0.32) !important;
+  }
+  #screenGame .hud-dock.my-turn {
+    border-color: #fde047 !important;
+    box-shadow: 0 0 16px rgba(253,224,71,0.55) !important;
+  }
+  #screenGame .hud-cell {
+    background: rgba(30,58,138,0.48) !important;
+    border: 1px solid rgba(147,197,253,0.4) !important;
+  }
+  #screenGame .hud-cell.joker-cell {
+    background: linear-gradient(90deg, #7e22ce, #a855f7) !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 3px 0 #581c87 !important;
+  }
+  #screenGame .hud-cell.joker-cell.active-state {
+    background: linear-gradient(90deg, #16a34a, #22c55e) !important;
+    border-color: #fff !important;
+    box-shadow: 0 3px 0 #15803d !important;
+  }
+  #screenGame .hud-j-btn {
+    background: #fde047 !important; color: #1c1917 !important;
+    border: 1.5px solid #fff !important; box-shadow: 0 2px 0 #b45309 !important;
+  }
+  #screenGame .game-card {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+  }
+  #screenGame .game-card.vaat {
+    border: 3px solid #16a34a !important;
+    box-shadow: 0 5px 0 #15803d, 0 8px 18px rgba(0,0,0,0.42) !important;
+  }
+  #screenGame .game-card.kulis {
+    border: 3px solid #ef4444 !important;
+    box-shadow: 0 5px 0 #b91c1c, 0 8px 18px rgba(0,0,0,0.42) !important;
+  }
+  #screenGame .turn-actions button {
+    border-radius: 13px !important;
+    border: 2px solid #fff !important;
+    font-weight: 900 !important;
+  }
+  #btnPassDraw {
+    background: linear-gradient(180deg, #475569, #334155) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 0 #0f172a !important;
+  }
+  #btnEndTurn {
+    background: linear-gradient(180deg, #fde047, #f59e0b) !important;
+    color: #1c1917 !important;
+    box-shadow: 0 4px 0 #b45309 !important;
+  }
+  #btnProposeAlly {
+    background: linear-gradient(180deg, #22c55e, #15803d) !important;
+    border: 2px solid #fff !important;
+    box-shadow: 0 4px 0 #14532d !important;
+    color: #fff !important;
+  }
+
+  /* Lobi Ekranı (#screenLobby) — B Stil */
+  #screenLobby.active {
+    background:
+      repeating-conic-gradient(from 0deg at 50% 22%, rgba(255,255,255,0.06) 0deg 14deg, transparent 14deg 28deg),
+      radial-gradient(circle at 50% 18%, #3b82f6 0%, #1d4ed8 46%, #312e81 100%) !important;
+    border-radius: 18px;
+    padding: 14px 12px;
+    border: 2.5px solid rgba(255,255,255,0.4);
+  }
+  #screenLobby .room-code-big {
+    background: linear-gradient(180deg, #fef08a, #f59e0b) !important;
+    color: #1c1917 !important;
+    border: 3px solid #fff !important;
+    box-shadow: 0 5px 0 #b45309 !important;
+  }
+  #screenLobby .room-code-big .lbl, #screenLobby .room-code-big .code { color: #1c1917 !important; }
+  #screenLobby .panel {
+    background: rgba(15,23,42,0.58) !important;
+    border: 2px solid rgba(255,255,255,0.32) !important;
+    border-radius: 15px !important;
+  }
+  #btnStartGame {
+    background: linear-gradient(180deg, #4ade80, #16a34a) !important;
+    color: #fff !important; border: 2.5px solid #fff !important;
+    box-shadow: 0 5px 0 #15803d !important; border-radius: 16px !important;
+  }
+
+  /* Zar Atma (#diceOverlay) — B Stil */
+  .dice-overlay {
+    background:
+      repeating-conic-gradient(from 0deg at 50% 30%, rgba(255,255,255,0.06) 0deg 14deg, transparent 14deg 28deg),
+      radial-gradient(circle at 50% 25%, #3b82f6 0%, #1d4ed8 48%, #1e1b4b 100%) !important;
+  }
+  .dice-card {
+    background: rgba(15,23,42,0.88) !important;
+    border: 3px solid #fde047 !important;
+    box-shadow: 0 8px 0 #b45309, 0 24px 60px rgba(0,0,0,0.6) !important;
+  }
+  .dice-row.winner { background: #ffffff !important; color: #0f172a !important; border: 2px solid #16a34a !important; box-shadow: 0 3px 0 #15803d; }
+  .dice-row.winner strong { color: #b45309 !important; }
+  .dice-row.tied { background: #fef08a !important; color: #1c1917 !important; border: 2px solid #b45309 !important; }
+  .dice-row.tied span { color: #1c1917 !important; }
+  #diceRollBtn, #diceNextBtn {
+    background: linear-gradient(180deg, #fde047, #f59e0b) !important;
+    color: #1c1917 !important; border: 2.5px solid #fff !important;
+    box-shadow: 0 5px 0 #b45309 !important; border-radius: 16px !important;
+  }
+
+  /* Joker Kart Seçimi (#jokerDrawOverlay) — B Stil */
+  .joker-draw-overlay {
+    background:
+      repeating-conic-gradient(from 0deg at 50% 30%, rgba(255,255,255,0.06) 0deg 14deg, transparent 14deg 28deg),
+      radial-gradient(circle at 50% 24%, #6366f1 0%, #3730a3 50%, #1e1b4b 100%) !important;
+  }
+  .jd-card {
+    background: rgba(15,23,42,0.86) !important;
+    border: 3px solid #fde047 !important;
+    box-shadow: 0 8px 0 #b45309, 0 24px 60px rgba(0,0,0,0.6) !important;
+  }
+  #jdActionBtn {
+    background: linear-gradient(180deg, #fde047, #f59e0b) !important;
+    color: #1c1917 !important; border: 2.5px solid #fff !important;
+    box-shadow: 0 5px 0 #b45309 !important; border-radius: 16px !important;
+  }
+
+  /* Aday Tanıtımı (#introOverlay) — B Stil */
+  .intro-overlay {
+    background:
+      repeating-conic-gradient(from 0deg at 50% 25%, rgba(255,255,255,0.07) 0deg 14deg, transparent 14deg 28deg),
+      radial-gradient(circle at 50% 20%, #3b82f6 0%, #1d4ed8 46%, #312e81 100%) !important;
+  }
+  #introOverlay .intro-studio.b1-theme {
+    background: rgba(15,23,42,0.45) !important;
+    border: 3px solid #fff !important;
+    box-shadow: 0 8px 0 #1e3a8a, 0 24px 60px rgba(0,0,0,0.55) !important;
+  }
+  #introOverlay .b1-head {
+    background: linear-gradient(180deg, #fef08a, #f59e0b) !important;
+    border: 2.5px solid #fff !important;
+    box-shadow: 0 4px 0 #b45309 !important;
+  }
+  #introOverlay .b1-head h2, #introOverlay .b1-head p { color: #1c1917 !important; }
+  #introOverlay .b1-card {
+    background: #ffffff !important;
+    border: 2.5px solid #1e3a8a !important;
+    box-shadow: 0 5px 0 #1e3a8a !important;
+  }
+  #introOverlay .b1-card.me {
+    background: #fef08a !important;
+    border-color: #b45309 !important;
+    box-shadow: 0 5px 0 #b45309, 0 0 18px rgba(253,224,71,0.75) !important;
+  }
+  #introOverlay .b1-role { background: #1e3a8a !important; color: #fde047 !important; }
+  #introOverlay .b1-rank { background: #ef4444 !important; color: #fff !important; border: 1.5px solid #fff; }
+  #introOverlay .b1-leather {
+    background: rgba(15,23,42,0.82) !important;
+    border: 2px solid #fde047 !important;
+    outline: none !important;
+  }
 </style>
 </head>
 <body>
@@ -1940,7 +2187,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.54</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.55</span></span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -2079,7 +2326,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.54</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.55</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
