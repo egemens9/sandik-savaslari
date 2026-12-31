@@ -6,16 +6,16 @@ const LEADERS = [
   { id: 'muteahhit', name: 'Müteahhit Dostu', ico: '🏗️', power: 'Proje, Metro, Kanal veya Uzay vaatlerinden +2 ekstra Oy alır.' },
   { id: 'fenomen', name: 'Sosyal Medya Fenomeni', ico: '📱', power: 'Negatif Gündem krizlerinden etkilenmez; her 3 turda +2 Oy alır.' },
   { id: 'kulis_kurdu', name: 'Kulis Kurdu', ico: '🦊', power: 'Kart çaldığında veya pazarlık yaptığında +2 ekstra Oy alır.' },
-  { id: 'populist', name: 'Popülist Karizma', ico: '🎤', power: 'Tur sonunda elinde 2 veya az kart varsa +3 Oy kazanır.' },
-  { id: 'teknokrat', name: 'Teknokrat Ekonomist', ico: '📊', power: 'Dolar/Enflasyon krizlerinden yarı yarıya (-1) etkilenir.' },
+  { id: 'populist', name: 'Popülist Karizma', ico: '🎤', power: 'Tur sonunda elinde 1 veya hiç kart kalırsa +2 Oy kazanır.' },
+  { id: 'teknokrat', name: 'Teknokrat Ekonomist', ico: '📊', power: 'Dolar/Enflasyon krizlerinden -1 etkilenir; her tur ilk Vaat kartına +1 Oy alır.' },
   { id: 'belediye', name: 'Belediye Yıldızı', ico: '🚇', power: 'Her kendi turun başladığında garantili +1 Oy alır.' },
-  { id: 'bagimsiz', name: 'Sürpriz Bağımsız', ico: '🃏', power: 'En düşük puandayken oynadığın her Vaat +2 ekstra Oy verir.' },
+  { id: 'bagimsiz', name: 'Sürpriz Bağımsız', ico: '🃏', power: 'En düşük puandayken oynadığın her Vaat +3 ekstra Oy verir.' },
 ];
 
 // ============ GİZLİ GÖREV KARTLARI (v1.0.12) ============
 const MISSIONS = [
-  { id: 'play_kulis_3', title: 'Kulis Ustası', ico: '🔥', desc: '3 Kulis kartı oyna → +3 Oy bonus!', goal: 3, reward: 3 },
-  { id: 'play_vaat_3', title: 'Vaat Makinesi', ico: '🎁', desc: '3 Vaat kartı oyna → +3 Oy bonus!', goal: 3, reward: 3 },
+  { id: 'play_kulis_3', title: 'Kulis Ustası', ico: '🔥', desc: '4 Kulis kartı oyna → +3 Oy bonus!', goal: 4, reward: 3 },
+  { id: 'play_vaat_3', title: 'Vaat Makinesi', ico: '🎁', desc: '4 Vaat kartı oyna → +3 Oy bonus!', goal: 4, reward: 3 },
   { id: 'use_joker_1', title: 'Stratejist', ico: '🎟️', desc: 'Joker kartını kullan → +2 Oy bonus!', goal: 1, reward: 2 },
   { id: 'reach_25', title: 'Hızlı Çıkış', ico: '🚀', desc: '25 Oy puanına ulaş → +2 Oy bonus!', goal: 25, reward: 2 },
   { id: 'steal_1', title: 'Gölge Hamlesi', ico: '🕵️', desc: 'Bir rakipten kart veya Oy çal → +3 Oy bonus!', goal: 1, reward: 3 },
@@ -24,8 +24,8 @@ const MISSIONS = [
   { id: 'play_vaat_8', title: 'Büyük Vaatçi', ico: '📢', desc: '8 Vaat kartı oyna → +5 Oy bonus!', goal: 8, reward: 5 },
   { id: 'first_30', title: 'Hızlı Başkan', ico: '🚀', desc: 'Masada 30 Oy’a ilk ulaşan ol → +4 Oy bonus!', goal: 30, reward: 4 },
   { id: 'reach_35', title: 'İktidar Yürüyüşü', ico: '🏛️', desc: '35 Oy puanına ulaş → +3 Oy bonus!', goal: 35, reward: 3 },
-  { id: 'double_play_2', title: 'Tam Mesai', ico: '🃏', desc: '2 ayrı turda 2’şer kart hakkını da kullan → +2 Oy bonus!', goal: 2, reward: 2 },
-  { id: 'survive_sabotage_2', title: 'Krize Dayanıklı', ico: '🛡️', desc: 'Sabotajdan etkilenmeden 2 tur bitir → +3 Oy bonus!', goal: 2, reward: 3 },
+  { id: 'double_play_2', title: 'Tam Mesai', ico: '🃏', desc: '3 ayrı turda 2’şer kart hakkını da kullan → +3 Oy bonus!', goal: 3, reward: 3 },
+  { id: 'survive_sabotage_2', title: 'Krize Dayanıklı', ico: '🛡️', desc: 'Sabotajdan etkilenmeden 3 tur bitir → +3 Oy bonus!', goal: 3, reward: 3 },
   { id: 'kulis_hit_3', title: 'İlk Vuruş', ico: '🎯', desc: 'Rakiplere toplam 3 kez Kulis hasarı vur → +4 Oy bonus!', goal: 3, reward: 4 },
 ];
 
@@ -786,8 +786,10 @@ export class GameRoom extends DurableObject {
 
   checkWinner() {
     const goal = this.currentGoal();
-    const winner = this.state.players.find((p) => p.score >= goal);
-    if (!winner) return false;
+    const finalists = this.state.players.filter((p) => p.score >= goal);
+    if (!finalists.length) return false;
+    finalists.sort((a, b) => b.score - a.score);
+    const winner = finalists[0];
     this.state.phase = "finished";
     this.state.winnerId = winner.id;
     this.state.turnDeadline = null;
@@ -1256,8 +1258,13 @@ export class GameRoom extends DurableObject {
         }
         const minScore = Math.min(...s.players.map((x) => x.score));
         if (p.leader.id === 'bagimsiz' && p.score === minScore) {
-          pts += 2;
-          notes.push(`Bağımsız +2`);
+          pts += 3;
+          notes.push(`Bağımsız +3`);
+        }
+        if (p.leader.id === 'teknokrat' && !p.teknoVaatUsed) {
+          p.teknoVaatUsed = true;
+          pts += 1;
+          notes.push(`Teknokrat +1`);
         }
 
         const muhalif = (s.round || 1) >= 2
@@ -1293,8 +1300,8 @@ export class GameRoom extends DurableObject {
         summary += ` · Rakipler -${card.allMinus}`;
       }
       if (card.debtNext) p.debtNext += card.debtNext;
-      if (card.drawKulis) p.hand.push(this.drawCard('kulis'));
-      if (card.drawVaat) p.hand.push(this.drawCard('vaat'));
+      if (card.drawKulis && p.hand.length < 7) p.hand.push(this.drawCard('kulis'));
+      if (card.drawVaat && p.hand.length < 7) p.hand.push(this.drawCard('vaat'));
       if (card.stealNext) {
         const next = s.players[(actorIdx + 1) % s.players.length];
         targetObj = next;
@@ -1323,6 +1330,7 @@ export class GameRoom extends DurableObject {
         case 'target_swap_shift': {
           const taken = -this.changeScore(t, -(4 * dmgMult), `${card.title} (${p.name})`);
           const gained = this.changeScore(p, taken, card.title);
+          if (taken > 0) { t.gotSabotagedThisCycle = true; this.trackMission(p, 'kulis_hit_3', 1); }
           deltaText = `±${gained} OY`;
           summary = `${p.name}, ${t.name}'dan ${gained} Oy alıp kendine ekledi!`;
           shake = true;
@@ -1410,9 +1418,14 @@ export class GameRoom extends DurableObject {
           break;
         }
         case 'all_others_dmg':
-          s.players.forEach((x, i) => { if (i !== actorIdx) this.changeScore(x, -card.dmg, `${card.title} (${p.name})`); });
-          deltaText = `RAKİPLER -${card.dmg} OY`;
-          summary = `${p.name} diğer herkese -${card.dmg} Oy vurdu!`;
+          s.players.forEach((x, i) => {
+            if (i !== actorIdx) {
+              const actualLoss = this.changeScore(x, -(card.dmg * dmgMult), `${card.title} (${p.name})`);
+              if (actualLoss < 0) { x.gotSabotagedThisCycle = true; this.trackMission(p, 'kulis_hit_3', 1); }
+            }
+          });
+          deltaText = `RAKİPLER -${card.dmg * dmgMult} OY`;
+          summary = `${p.name} diğer herkese -${card.dmg * dmgMult} Oy vurdu!`;
           shake = true;
           break;
         case 'self_boost':
@@ -1422,7 +1435,7 @@ export class GameRoom extends DurableObject {
           break;
         case 'self_boost_draw':
           this.changeScore(p, card.amt, card.title);
-          p.hand.push(this.drawCard('vaat'));
+          if (p.hand.length < 7) p.hand.push(this.drawCard('vaat'));
           deltaText = `+${card.amt} OY / +1 KART`;
           summary = `${p.name} → +${card.amt} Oy & +1 Vaat çekti!`;
           break;
@@ -1478,9 +1491,10 @@ export class GameRoom extends DurableObject {
           summary = `${p.name} çorba dağıttı (+2 / diğerleri +1 Oy)!`;
           break;
         case 'draw_two':
-          p.hand.push(this.drawCard('vaat'), this.drawCard('kulis'));
+          if (p.hand.length < 7) p.hand.push(this.drawCard('vaat'));
+          if (p.hand.length < 7) p.hand.push(this.drawCard('kulis'));
           deltaText = `+2 KART`;
-          summary = `${p.name} 1 Vaat + 1 Kulis çekti!`;
+          summary = `${p.name} el limitine kadar kart çekti (Vaat + Kulis)!`;
           break;
       }
     }
@@ -1504,10 +1518,11 @@ export class GameRoom extends DurableObject {
     if ((s.movesUsed || 0) >= 2) this.trackMission(me, 'double_play_2', 1);
     if (!me.gotSabotagedThisCycle && s.round >= 1) this.trackMission(me, 'survive_sabotage_2', 1);
     me.gotSabotagedThisCycle = false;
-    if (me.leader.id === 'populist' && me.hand.length <= 2) {
-      this.changeScore(me, 3, 'Popülist Kürsü Şovu');
+    if (me.leader.id === 'populist' && me.hand.length <= 1) {
+      this.changeScore(me, 2, 'Popülist Kürsü Şovu');
       if (this.checkWinner()) return;
     }
+    me.teknoVaatUsed = false;
     me.banKulis = false;
     me.banVaat = false;
     me.maxMoves = 2;
