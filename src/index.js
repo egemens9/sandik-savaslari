@@ -405,18 +405,11 @@ export class GameRoom extends DurableObject {
         this.broadcast();
         return;
       }
-      if (ld.deadline && Date.now() + 100 >= ld.deadline) {
+      if (ld.deadline && Date.now() + 100 >= ld.deadline && curPl) {
         const taken = new Set(Object.values(ld.picks));
         const avail = shuffle(LEADERS.filter((l) => !taken.has(l.id)));
-        ld.order.forEach((pid) => {
-          if (!ld.picks[pid]) {
-            const p = avail.pop() || LEADERS[randInt(LEADERS.length)];
-            ld.picks[pid] = p.id;
-          }
-        });
-        const finalPicks = { ...ld.picks };
-        s.leaderDraft = null;
-        this.finishStartAfterDice(finalPicks);
+        const pick = avail[0] || LEADERS[randInt(LEADERS.length)];
+        this.recordLeaderPick(curPl.id, pick.id);
         await this.scheduleNextAlarm();
         this.save();
         this.broadcast();
@@ -991,6 +984,8 @@ export class GameRoom extends DurableObject {
       const finalPicks = { ...ld.picks };
       s.leaderDraft = null;
       this.finishStartAfterDice(finalPicks);
+    } else {
+      ld.deadline = Date.now() + 30000;
     }
     return null;
   }
