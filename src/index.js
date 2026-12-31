@@ -2,7 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 
 // ============ OYUN KART VERİLERİ (v1.0.5 GENİŞLETİLMİŞ DESTE) ============
 const LEADERS = [
-  { id: 'muhalefet', name: 'Daimi Ana Muhalefet', ico: '📢', power: 'Turda 1 kez rakibin yüksek Vaat kartını (≥4) yarıya düşürür.' },
+  { id: 'muhalefet', name: 'Daimi Ana Muhalefet', ico: '📢', power: '2. turdan itibaren turda 1 kez rakibin büyük Vaat kartını (≥5) yarıya düşürür.' },
   { id: 'muteahhit', name: 'Müteahhit Dostu', ico: '🏗️', power: 'Proje, Metro, Kanal veya Uzay vaatlerinden +2 ekstra Oy alır.' },
   { id: 'fenomen', name: 'Sosyal Medya Fenomeni', ico: '📱', power: 'Negatif Gündem krizlerinden etkilenmez; her 3 turda +2 Oy alır.' },
   { id: 'kulis_kurdu', name: 'Kulis Kurdu', ico: '🦊', power: 'Kart çaldığında veya pazarlık yaptığında +2 ekstra Oy alır.' },
@@ -1205,15 +1205,17 @@ export class GameRoom extends DurableObject {
           notes.push(`Bağımsız +2`);
         }
 
-        const muhalif = s.players.find((x, i) => i !== actorIdx && x.leader.id === 'muhalefet' && !x.muhalefetUsed);
-        if (muhalif && pts >= 4) {
+        const muhalif = (s.round || 1) >= 2
+          ? s.players.find((x, i) => i !== actorIdx && x.leader.id === 'muhalefet' && !x.muhalefetUsed)
+          : null;
+        if (muhalif && pts >= 5) {
           muhalif.muhalefetUsed = true;
           if (muhalif.stats) muhalif.stats.blocks = (muhalif.stats.blocks || 0) + 1;
           const before = pts;
           pts = Math.ceil(pts / 2);
           const cut = before - pts;
           blockText = `📢 ${muhalif.name} BLOKLADI (-${cut} OY)`;
-          notes.push(`${muhalif.name} itirazı: ${before}→${pts}`);
+          notes.push(`${muhalif.name} itirazı (Vaadi yarıya indirdi): ${before}→${pts}`);
           this.addLog(`📢 ${muhalif.name} itiraz etti! ${p.name}'nın vaadi ${before}→${pts} Oy düştü (-${cut} kesinti).`);
           evKind = 'block';
           soundKey = 'block';
@@ -1329,36 +1331,26 @@ export class GameRoom extends DurableObject {
           summary = `${p.name} ile ${t.name} anlaştı!${extra}`;
           break;
         }
-        case 'top_dmg': {
-          const pool = s.players.filter((x) => !x.hiddenScore);
-          const list = pool.length ? pool : s.players;
-          const max = Math.max(...list.map((x) => x.score));
-          const victims = [];
-          list.forEach((x) => { if (x.score === max) { this.changeScore(x, -4, `${card.title} (${p.name})`); victims.push(x.name); } });
-          deltaText = `LİDER -4 OY`;
-          summary = `${p.name} → ${victims.join(', ')} (-4 Oy)!`;
-          shake = true;
-          break;
-        }
-        case 'top_dmg_3': {
-          const pool = s.players.filter((x) => !x.hiddenScore);
-          const list = pool.length ? pool : s.players;
-          const max = Math.max(...list.map((x) => x.score));
-          const victims = [];
-          list.forEach((x) => { if (x.score === max) { this.changeScore(x, -3, `${card.title} (${p.name})`); victims.push(x.name); } });
-          deltaText = `LİDER -3 OY`;
-          summary = `${p.name} → ${victims.join(', ')} (-3 Oy)!`;
-          shake = true;
-          break;
-        }
+        case 'top_dmg':
+        case 'top_dmg_3':
         case 'top_dmg_5': {
+          const baseDmg = card.kind === 'top_dmg_5' ? 5 : (card.kind === 'top_dmg_3' ? 3 : 4);
           const pool = s.players.filter((x) => !x.hiddenScore);
-          const list = pool.length ? pool : s.players;
-          const max = Math.max(...list.map((x) => x.score));
-          const victims = [];
-          list.forEach((x) => { if (x.score === max) { this.changeScore(x, -5, `${card.title} (${p.name})`); victims.push(x.name); } });
-          deltaText = `LİDER -5 OY`;
-          summary = `${p.name} → ${victims.join(', ')} (-5 Oy)!`;
+          if (!pool.length) {
+            deltaText = `GİZLİ`;
+            summary = `Tüm adaylar Gizli Sandık'ta — kimse etkilenmedi!`;
+            break;
+          }
+          const max = Math.max(...pool.map((x) => x.score));
+          let leaders = pool.filter((x) => x.score === max);
+          const rivalLeaders = leaders.filter((x) => x.id !== p.id);
+          if (rivalLeaders.length) leaders = rivalLeaders;
+          const victim = leaders[Math.floor(Math.random() * leaders.length)];
+          targetObj = victim;
+          const actualLoss = this.changeScore(victim, -(baseDmg * dmgMult), `${card.title} (${p.name})`);
+          if (actualLoss < 0) { victim.gotSabotagedThisCycle = true; this.trackMission(p, 'kulis_hit_3', 1); }
+          deltaText = `LİDER ${actualLoss} OY`;
+          summary = `${p.name} → ${victim.name} (${actualLoss} Oy)!` + (dmgMult === 2 ? ' (-2X Joker!)' : '');
           shake = true;
           break;
         }
@@ -1381,11 +1373,15 @@ export class GameRoom extends DurableObject {
           break;
         case 'top2_dmg': {
           const pool = s.players.filter((x) => !x.hiddenScore);
-          const list = pool.length ? pool : s.players;
-          const sorted = [...list].sort((a, b) => b.score - a.score).slice(0, 2);
-          sorted.forEach((x) => this.changeScore(x, -2, `${card.title} (${p.name})`));
-          deltaText = `İLK 2 -2 OY`;
-          summary = `${p.name} → ${sorted.map(x => x.name).join(' & ')} (-2 Oy)!`;
+          if (!pool.length) {
+            deltaText = `GİZLİ`;
+            summary = `Tüm adaylar Gizli Sandık'ta — kimse etkilenmedi!`;
+            break;
+          }
+          const sorted = [...pool].sort((a, b) => b.score - a.score).slice(0, 2);
+          sorted.forEach((x) => this.changeScore(x, -(2 * dmgMult), `${card.title} (${p.name})`));
+          deltaText = `İLK 2 -${2 * dmgMult} OY`;
+          summary = `${p.name} → ${sorted.map(x => x.name).join(' & ')} (-${2 * dmgMult} Oy)!`;
           shake = true;
           break;
         }
