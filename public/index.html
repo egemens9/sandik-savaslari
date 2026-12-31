@@ -2253,7 +2253,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.57</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.58</span></span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -2392,7 +2392,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.57</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.58</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -3539,7 +3539,7 @@ function processEventQueue() {
   updateLastActionStrip(ev);
   playTableThud();
   setTimeout(() => playCardSound(ev), 110);
-  showToast(`${ev.ico} <strong>${ev.title}</strong> — ${ev.desc}`);
+  // Kart oynama toast bildirimi kaldırıldı (ortadaki kart & son 3 kartta zaten detaylı görünüyor — v1.0.58)
   if (ev.shake) {
     const app = document.querySelector('.app');
     if (app) { app.classList.remove('shake-now'); void app.offsetWidth; app.classList.add('shake-now'); }
