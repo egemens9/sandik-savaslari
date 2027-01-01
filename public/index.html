@@ -2650,7 +2650,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.85</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.86</span></span>
       </div>
     </div>
   </div>
@@ -2687,7 +2687,7 @@
     <div class="modal-card">
       <div style="font-size:28px; line-height:1; margin-bottom:4px;">⚙️</div>
       <h3 style="margin:0 0 3px 0; color:#fde047; font-size:20px; font-weight:900;">Ayarlar</h3>
-      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.85</div>
+      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.86</div>
       <div class="settings-list">
         <button type="button" class="settings-row" onclick="toggleLobbyMusic()">
           <span class="sr-lbl"><span>🎵</span><span>Lobi Müziği</span></span>
@@ -2816,7 +2816,7 @@
     <span class="hero-float-ico f3">🃏</span>
     <span class="hero-float-ico f4">📰</span>
     <div class="bc-hero">
-      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.85</div>
+      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.86</div>
       <h1>SANDIK<br>SAVAŞLARI</h1>
       <div class="bc-slogan">Stratejini Kur, Rakiplerini Sandığa Göm!</div>
     </div>
@@ -2864,7 +2864,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.85</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.86</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2944,7 +2944,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.85</span>
+        <span class="gib-ver">v1.0.86</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -2990,7 +2990,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.85</span>
+        <span class="gib-ver">v1.0.86</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -3564,69 +3564,47 @@ function playSfx(name, fallbackFn) {
   }
 }
 
+// ============ TEK KAYNAK SES + ANİMASYON EŞLEŞTİRİCİ (32 MP3, 0 UYUMSUZLUK — v1.0.86) ============
+function resolveCardFX(ev) {
+  const k = (ev?.soundKey || ev?.cardId || ev?.kind || '').toLowerCase();
+  const txt = `${ev?.title || ''} ${ev?.desc || ''}`.toLowerCase();
+  if (/ihanet|sözünü bozdu|-6 oy ceza/.test(txt)) return { anim: 'ico-zap-shake', sfx: 'betrayal', fb: playThunder };
+  if (/koalisyon kuruldu|ittifak kurdu|ittifak imzaladı/.test(txt)) return { anim: 'ico-build-pop', sfx: 'coalition', fb: () => playSweep(392, 587, 0.25, 'triangle', 0.1, 0) };
+  if (ev?.kind === 'block' || /son dakika|müşahit|itiraz|kalkan|dokunulmaz|blok|engel|kilit|veto/.test(txt) || k === 'block') return { anim: 'ico-shield-pulse', sfx: 'shield_block', fb: () => playSweep(620, 210, 0.18, 'triangle', 0.14, 0) };
+  if (k === 'timeout' || /süre doldu|zaman bitti/.test(txt)) return { anim: 'ico-zap-shake', sfx: 'timeout', fb: () => playSweep(420, 260, 0.25, 'triangle', 0.08, 0) };
+  if (/drone|börek|helikopter|kargo/.test(txt)) return { anim: 'ico-drone-fly', sfx: 'drone', fb: () => playNoise(0.28, 320, 'bandpass', 0.12, 0, 2.8) };
+  if (/uçak|ucak|uzay|roket/.test(txt) || ['uzay','ucak','rocket_win'].includes(k)) return { anim: 'ico-rocket-up', sfx: 'rocket', fb: playRocket };
+  if (/yazı-tura|tura geldi|yazı geldi/.test(txt)) return { anim: 'ico-coin-flip', sfx: 'coin_flip', fb: playCashRegister };
+  if (/joker|prizma|gizli sandık/.test(txt)) return { anim: 'ico-coin-flip', sfx: 'magic_joker', fb: () => playSweep(523, 1046, 0.24, 'triangle', 0.12, 0) };
+  if (/metro|tren|tramvay|tünel/.test(txt)) return { anim: 'ico-drive', sfx: 'train_whoosh', fb: playCarHorn };
+  if (/otobüs|otobus|köprü|otoban|trafik|taksi|bisiklet|vapur|dolmuş|araba|mtv|kasko|otopark|yol/.test(txt)) return { anim: 'ico-drive', sfx: 'horn', fb: playCarHorn };
+  if (/konut|ev |apartman|aidat|kira|kentsel|yurt|kreş|stadyum|havuz|park|bahçe|hastane|cami|balkon|halısaha|otel|tarım|köy/.test(txt)) return { anim: 'ico-build-pop', sfx: 'construction', fb: playConstruction };
+  if (/meclis|kararname|yasa|yasak|rtük|seçim yasağı/.test(txt)) return { anim: 'ico-paper-drop', sfx: 'gavel', fb: playPaperSlap };
+  if (/çay|simit|kahve|çorba|lahmacun|döner|kebap|baklava|aşure|kahvaltı|tost|mangal|yemek|ekmek|şerbet|pasta|dondurma|pide/.test(txt)) return { anim: 'ico-food-steam', sfx: 'tea', fb: playTeaClink };
+  if (/su |şişe|yağmur|dökül|deniz|plaj/.test(txt)) return { anim: 'ico-food-steam', sfx: 'splash', fb: playWaterSplash };
+  if (/troll|bot|wi-fi|wifi|5g|internet|sistem|ağ/.test(txt)) return { anim: 'ico-glitch-bot', sfx: 'glitch', fb: playTweetPop };
+  if (/tweet|whatsapp|telefon|stajyer|mesaj|arama/.test(txt)) return { anim: 'ico-glitch-bot', sfx: 'tweet', fb: playTweetPop };
+  if (/kamera|fotoğraf|video|kaset|montaj|slayt|kuyruk|kadraj/.test(txt)) return { anim: 'ico-glitch-bot', sfx: 'camera', fb: playCameraShutter };
+  if (/mikrofon|yayın|tv|zoom|radyo|kulaklık|ses|reyting|röportaj|tartışma/.test(txt)) return { anim: 'ico-glitch-bot', sfx: 'mic', fb: playMicFeedback };
+  if (/okul|sınav|atama|öğretmen|tatil|öğrenci|ders|mezun/.test(txt)) return { anim: 'ico-build-pop', sfx: 'school_bell', fb: playSchoolBell };
+  if (/pazarlık|koalisyon|ittifak|takas|anlaş|el sıkış/.test(txt)) return { anim: 'ico-shield-pulse', sfx: 'handshake', fb: () => playSweep(440, 554, 0.14, 'sine', 0.08, 0) };
+  if (/torba|paket|hediye|sürpriz|deste|kart çek|kart çal|el değiştir/.test(txt)) return { anim: 'ico-paper-drop', sfx: 'bag', fb: playPaperSlap };
+  if (/para|vergi|maaş|zam|enflasyon|dolar|faiz|kredi|taksit|ikramiye|bütçe|fiyat|fiş|etiket|market|akbil|mıknatıs|transfer|çal|borç|destek|indirim|ücretsiz|bedava/.test(txt)) return { anim: 'ico-coin-flip', sfx: 'cash', fb: playCashRegister };
+  if (/elektrik|priz|klima|fatura|gaz|petrol|doğalgaz|şimşek|ısın/.test(txt)) return { anim: 'ico-zap-shake', sfx: 'zap', fb: playThunder };
+  if (/kriz|fırtına|kar|dolu|yangın|panik|skandal|şok|gaf/.test(txt)) return { anim: 'ico-zap-shake', sfx: 'thunder', fb: playThunder };
+  if (/mektup|istifa|zarf|tutanak|imza|rapor|anket|dosya|gazete|manşet|belge|sızıntı|kadro|mülakat|diploma/.test(txt)) return { anim: 'ico-paper-drop', sfx: 'paper', fb: playPaperSlap };
+  if (/karar|resmi|bildiri|açıklama/.test(txt)) return { anim: 'ico-paper-drop', sfx: 'stamp', fb: playPaperSlap };
+  if (/festival|konser|şarkı|dans|konfeti|parti|eğlen|gece/.test(txt)) return { anim: 'ico-cheer', sfx: 'party_confetti', fb: playCrowdCheer };
+  if (/miting|balkon|derbi|maç|gol|şampiyon|alkış|destek|kalabalık/.test(txt) || ev?.kind === 'win') return { anim: 'ico-cheer', sfx: 'cheer', fb: playCrowdCheer };
+  if (/alarm|acil|tehlike|uyarı|son saat/.test(txt)) return { anim: 'ico-zap-shake', sfx: 'alarm_siren', fb: playNewsSting };
+  if (ev?.kind === 'gundem') return { anim: 'ico-glitch-bot', sfx: 'news', fb: playNewsSting };
+  if (ev?.kind === 'kulis') return { anim: 'ico-zap-shake', sfx: 'stamp', fb: playPaperSlap };
+  return { anim: 'ico-coin-flip', sfx: 'cash', fb: playCashRegister };
+}
+
 function playCardSound(ev) {
-  if (!soundEnabled) return;
-  const k = (ev.soundKey || ev.cardId || ev.kind || '').toLowerCase();
-  const txt = `${ev.title || ''} ${ev.desc || ''}`.toLowerCase();
-  if (/ihanet|sözünü bozdu|-6 oy ceza/.test(txt)) {
-    playSfx('betrayal', playThunder);
-  } else if (/koalisyon kuruldu|ittifak kurdu|ittifak imzaladı/.test(txt)) {
-    playSfx('coalition', () => playSweep(392, 587, 0.25, 'triangle', 0.1, 0));
-  } else if (ev.kind === 'block' || /son dakika|müşahit|itiraz|kalkan|dokunulmaz|blok|engel|kilit|veto/.test(txt) || k === 'block') {
-    playSfx('shield_block', () => playSweep(620, 210, 0.18, 'triangle', 0.14, 0));
-  } else if (/drone|börek|helikopter|kargo/.test(txt)) {
-    playSfx('drone', () => playNoise(0.28, 320, 'bandpass', 0.12, 0, 2.8));
-  } else if (/yazı-tura|tura geldi|yazı geldi/.test(txt)) {
-    playSfx('coin_flip', playCashRegister);
-  } else if (/joker|prizma/.test(txt)) {
-    playSfx('magic_joker', () => playSweep(523, 1046, 0.24, 'triangle', 0.12, 0));
-  } else if (/uçak|ucak|uzay|roket/.test(txt) || ['uzay','ucak','rocket_win'].includes(k)) {
-    playSfx('rocket', playRocket);
-  } else if (/metro|tren|tramvay|tünel/.test(txt)) {
-    playSfx('train_whoosh', playCarHorn);
-  } else if (/otobüs|otobus|köprü|otoban|trafik|taksi|bisiklet|vapur|dolmuş|araba|mtv|kasko|otopark/.test(txt)) {
-    playSfx('horn', playCarHorn);
-  } else if (/konut|ev |apartman|aidat|kira|kentsel|yurt|kreş|okul|stadyum|havuz|park|bahçe|hastane|cami|balkon|halısaha|otel/.test(txt)) {
-    playSfx('construction', playConstruction);
-  } else if (/meclis|kararname|yasa|yasak|rtük/.test(txt)) {
-    playSfx('gavel', playPaperSlap);
-  } else if (/çay|simit|kahve|çorba|lahmacun|döner|kebap|baklava|aşure|kahvaltı|tost|mangal|yemek|ekmek|şerbet|pasta|dondurma|pide/.test(txt)) {
-    playSfx('tea', playTeaClink);
-  } else if (/su |şişe|yağmur|dökül/.test(txt)) {
-    playSfx('splash', playWaterSplash);
-  } else if (/troll|bot|wi-fi|wifi|5g|internet/.test(txt)) {
-    playSfx('glitch', playTweetPop);
-  } else if (/tweet|whatsapp|telefon|stajyer/.test(txt)) {
-    playSfx('tweet', playTweetPop);
-  } else if (/kamera|fotoğraf|video|kaset|montaj|slayt|kuyruk/.test(txt)) {
-    playSfx('camera', playCameraShutter);
-  } else if (/mikrofon|yayın|tv|zoom|radyo|kulaklık|ses|reyting/.test(txt)) {
-    playSfx('mic', playMicFeedback);
-  } else if (/sınav|atama|öğretmen|tatil/.test(txt)) {
-    playSfx('school_bell', playSchoolBell);
-  } else if (/pazarlık|koalisyon|ittifak|takas|anlaş/.test(txt)) {
-    playSfx('handshake', () => { playSweep(440, 554, 0.14, 'sine', 0.08, 0); playSweep(659, 880, 0.22, 'sine', 0.08, 0.13); });
-  } else if (/para|vergi|maaş|zam|enflasyon|dolar|faiz|kredi|taksit|ikramiye|bütçe|fiyat|fiş|etiket|market|akbil|mıknatıs|transfer|çal/.test(txt)) {
-    playSfx('cash', playCashRegister);
-  } else if (/elektrik|priz|klima|fatura|gaz|petrol|doğalgaz|şimşek/.test(txt)) {
-    playSfx('zap', playThunder);
-  } else if (/kriz|fırtına|kar|dolu/.test(txt)) {
-    playSfx('thunder', playThunder);
-  } else if (/mektup|istifa|zarf|tutanak|imza|rapor|anket|dosya|gazete|manşet|belge|sızıntı|kadro|mülakat/.test(txt)) {
-    playSfx('stamp', playPaperSlap);
-  } else if (/festival|konser|şarkı|dans|konfeti/.test(txt)) {
-    playSfx('party_confetti', playCrowdCheer);
-  } else if (/miting|balkon|derbi|maç|gol|şampiyon/.test(txt) || ev.kind === 'win') {
-    playSfx('cheer', playCrowdCheer);
-  } else if (k === 'timeout') {
-    playSfx('alarm_siren', () => playSweep(420, 260, 0.25, 'triangle', 0.08, 0));
-  } else if (ev.kind === 'gundem') {
-    playSfx('news', playNewsSting);
-  } else if (ev.kind === 'vaat') {
-    playSfx('coin_flip', playCashRegister);
-  } else {
-    playSfx('stamp', playPaperSlap);
-  }
+  const fx = resolveCardFX(ev);
+  playSfx(fx.sfx, fx.fb);
 }
 
 function enqueueEvents(list) {
@@ -4243,20 +4221,8 @@ function showCardSplash(ev) {
   box.className = 'ps-box ' + cls;
   const icoEl = document.getElementById('csIco');
   icoEl.textContent = ev.ico || '🃏';
-  const cid = (ev.cardId || ev.soundKey || '').toLowerCase();
-  const txt = `${ev.title || ''} ${ev.desc || ''}`.toLowerCase();
-  let icoAnim = 'ico-cheer';
-  if (ev.kind === 'block' || /son dakika|müşahit|itiraz|kalkan|dokunulmaz|blok|engel|kilit|veto/.test(txt)) icoAnim = 'ico-shield-pulse';
-  else if (/drone|börek|helikopter|kargo|gönder/.test(txt)) icoAnim = 'ico-drone-fly';
-  else if (/uçak|ucak|uzay|roket/.test(txt)) icoAnim = 'ico-rocket-up';
-  else if (/metro|otobüs|otobus|tramvay|tünel|köprü|otoban|trafik|taksi|bisiklet|tren|vapur|dolmuş|araba|mtv|kasko|otopark/.test(txt)) icoAnim = 'ico-drive';
-  else if (/konut|ev |apartman|aidat|kira|kentsel|yurt|kreş|okul|stadyum|havuz|park|bahçe|hastane|cami|meclis|balkon|halısaha|otel/.test(txt)) icoAnim = 'ico-build-pop';
-  else if (/çay|simit|kahve|çorba|lahmacun|döner|kebap|baklava|aşure|kahvaltı|tost|mangal|yemek|ekmek|şerbet|pasta|dondurma|pide/.test(txt)) icoAnim = 'ico-food-steam';
-  else if (/yazı-tura|tura|yazı|para|vergi|maaş|zam|enflasyon|dolar|faiz|kredi|taksit|ikramiye|bütçe|fiyat|fiş|etiket|market|akbil|mıknatıs|transfer|çal/.test(txt)) icoAnim = 'ico-coin-flip';
-  else if (/troll|bot|tweet|whatsapp|telefon|wifi|5g|internet|video|youtube|zoom|kulaklık|mikrofon|yayın|tv|ekran|grafik|kamera|reyting/.test(txt)) icoAnim = 'ico-glitch-bot';
-  else if (/elektrik|priz|klima|fatura|gaz|petrol|doğalgaz|şimşek|kriz/.test(txt)) icoAnim = 'ico-zap-shake';
-  else if (/mektup|istifa|zarf|tutanak|imza|kararname|rapor|anket|dosya|kaset|montaj|gazete|manşet|belge|sızıntı|fotoğraf|kuyruk|kadro|mülakat/.test(txt)) icoAnim = 'ico-paper-drop';
-  else if (['toki','metro','kopru','stadyum','tarim'].includes(cid)) icoAnim = 'ico-hammer';
+  const fx = resolveCardFX(ev);
+  const icoAnim = fx.anim;
   else if (['uzay','ucak','rocket_win','dron_kargo'].includes(cid)) icoAnim = 'ico-launch';
   else if (['ikramiye','asgari','vergi','dolar','benzin','self_boost','tutanak','simit_zam','esnaf','eyt'].includes(cid)) icoAnim = 'ico-money';
   else if (['cay','simit_cay','corba','halk_ekmek','cay_dokuldu','baklava','mangal_alani','ucuz_et'].includes(cid)) icoAnim = 'ico-sip';
