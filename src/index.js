@@ -1753,6 +1753,8 @@ export class GameRoom extends DurableObject {
       s.players.forEach((pl) => { s.roundStartScores[pl.id] = pl.score; });
       s.round++;
       this.openNewGundem();
+      // Anket grafiği (3.9s) + yeni tur bannerı (2.0s) boyunca sonraki oyuncunun süresi başlamasın!
+      s.actionUnlockAt = Date.now() + 6200;
     }
     // Bot ise pasif puanını hemen değil, kendi hamlesi başladığında uygula (kafa karışıklığını önler!)
     if (!nextP.isBot) {

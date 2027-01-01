@@ -2650,7 +2650,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.84</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.85</span></span>
       </div>
     </div>
   </div>
@@ -2687,7 +2687,7 @@
     <div class="modal-card">
       <div style="font-size:28px; line-height:1; margin-bottom:4px;">⚙️</div>
       <h3 style="margin:0 0 3px 0; color:#fde047; font-size:20px; font-weight:900;">Ayarlar</h3>
-      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.84</div>
+      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.85</div>
       <div class="settings-list">
         <button type="button" class="settings-row" onclick="toggleLobbyMusic()">
           <span class="sr-lbl"><span>🎵</span><span>Lobi Müziği</span></span>
@@ -2816,7 +2816,7 @@
     <span class="hero-float-ico f3">🃏</span>
     <span class="hero-float-ico f4">📰</span>
     <div class="bc-hero">
-      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.84</div>
+      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.85</div>
       <h1>SANDIK<br>SAVAŞLARI</h1>
       <div class="bc-slogan">Stratejini Kur, Rakiplerini Sandığa Göm!</div>
     </div>
@@ -2864,7 +2864,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.84</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.85</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2944,7 +2944,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.84</span>
+        <span class="gib-ver">v1.0.85</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -2990,7 +2990,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.84</span>
+        <span class="gib-ver">v1.0.85</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -3568,23 +3568,35 @@ function playCardSound(ev) {
   if (!soundEnabled) return;
   const k = (ev.soundKey || ev.cardId || ev.kind || '').toLowerCase();
   const txt = `${ev.title || ''} ${ev.desc || ''}`.toLowerCase();
-  if (ev.kind === 'block' || /son dakika|müşahit|itiraz|kalkan|dokunulmaz|blok|engel|kilit|veto/.test(txt) || k === 'block') {
-    playSfx('news', () => { playSweep(620, 210, 0.16, 'triangle', 0.14, 0); playNoise(0.08, 1800, 'highpass', 0.12, 0.04, 1.5); });
+  if (/ihanet|sözünü bozdu|-6 oy ceza/.test(txt)) {
+    playSfx('betrayal', playThunder);
+  } else if (/koalisyon kuruldu|ittifak kurdu|ittifak imzaladı/.test(txt)) {
+    playSfx('coalition', () => playSweep(392, 587, 0.25, 'triangle', 0.1, 0));
+  } else if (ev.kind === 'block' || /son dakika|müşahit|itiraz|kalkan|dokunulmaz|blok|engel|kilit|veto/.test(txt) || k === 'block') {
+    playSfx('shield_block', () => playSweep(620, 210, 0.18, 'triangle', 0.14, 0));
   } else if (/drone|börek|helikopter|kargo/.test(txt)) {
-    playNoise(0.28, 320, 'bandpass', 0.12, 0, 2.8);
-    playSweep(180, 270, 0.22, 'sawtooth', 0.06, 0);
-    playSweep(270, 160, 0.2, 'triangle', 0.06, 0.19);
+    playSfx('drone', () => playNoise(0.28, 320, 'bandpass', 0.12, 0, 2.8));
+  } else if (/yazı-tura|tura geldi|yazı geldi/.test(txt)) {
+    playSfx('coin_flip', playCashRegister);
+  } else if (/joker|prizma/.test(txt)) {
+    playSfx('magic_joker', () => playSweep(523, 1046, 0.24, 'triangle', 0.12, 0));
   } else if (/uçak|ucak|uzay|roket/.test(txt) || ['uzay','ucak','rocket_win'].includes(k)) {
     playSfx('rocket', playRocket);
-  } else if (/metro|otobüs|otobus|tramvay|tünel|köprü|otoban|trafik|taksi|bisiklet|tren|vapur|dolmuş|araba|mtv|kasko|otopark/.test(txt)) {
+  } else if (/metro|tren|tramvay|tünel/.test(txt)) {
+    playSfx('train_whoosh', playCarHorn);
+  } else if (/otobüs|otobus|köprü|otoban|trafik|taksi|bisiklet|vapur|dolmuş|araba|mtv|kasko|otopark/.test(txt)) {
     playSfx('horn', playCarHorn);
-  } else if (/konut|ev |apartman|aidat|kira|kentsel|yurt|kreş|okul|stadyum|havuz|park|bahçe|hastane|cami|meclis|balkon|halısaha|otel/.test(txt)) {
+  } else if (/konut|ev |apartman|aidat|kira|kentsel|yurt|kreş|okul|stadyum|havuz|park|bahçe|hastane|cami|balkon|halısaha|otel/.test(txt)) {
     playSfx('construction', playConstruction);
+  } else if (/meclis|kararname|yasa|yasak|rtük/.test(txt)) {
+    playSfx('gavel', playPaperSlap);
   } else if (/çay|simit|kahve|çorba|lahmacun|döner|kebap|baklava|aşure|kahvaltı|tost|mangal|yemek|ekmek|şerbet|pasta|dondurma|pide/.test(txt)) {
     playSfx('tea', playTeaClink);
   } else if (/su |şişe|yağmur|dökül/.test(txt)) {
     playSfx('splash', playWaterSplash);
-  } else if (/troll|bot|tweet|whatsapp|wi-fi|wifi|5g|internet/.test(txt)) {
+  } else if (/troll|bot|wi-fi|wifi|5g|internet/.test(txt)) {
+    playSfx('glitch', playTweetPop);
+  } else if (/tweet|whatsapp|telefon|stajyer/.test(txt)) {
     playSfx('tweet', playTweetPop);
   } else if (/kamera|fotoğraf|video|kaset|montaj|slayt|kuyruk/.test(txt)) {
     playSfx('camera', playCameraShutter);
@@ -3596,20 +3608,24 @@ function playCardSound(ev) {
     playSfx('handshake', () => { playSweep(440, 554, 0.14, 'sine', 0.08, 0); playSweep(659, 880, 0.22, 'sine', 0.08, 0.13); });
   } else if (/para|vergi|maaş|zam|enflasyon|dolar|faiz|kredi|taksit|ikramiye|bütçe|fiyat|fiş|etiket|market|akbil|mıknatıs|transfer|çal/.test(txt)) {
     playSfx('cash', playCashRegister);
-  } else if (/elektrik|priz|klima|fatura|gaz|petrol|doğalgaz|şimşek|kriz|fırtına|kar/.test(txt)) {
+  } else if (/elektrik|priz|klima|fatura|gaz|petrol|doğalgaz|şimşek/.test(txt)) {
+    playSfx('zap', playThunder);
+  } else if (/kriz|fırtına|kar|dolu/.test(txt)) {
     playSfx('thunder', playThunder);
-  } else if (/mektup|istifa|zarf|tutanak|imza|kararname|rapor|anket|dosya|gazete|manşet|belge|sızıntı|kadro|mülakat/.test(txt)) {
-    playSfx('paper', playPaperSlap);
-  } else if (/miting|balkon|festival|konser|şarkı|dans|konfeti|derbi|maç|gol|şampiyon/.test(txt) || ev.kind === 'win') {
+  } else if (/mektup|istifa|zarf|tutanak|imza|rapor|anket|dosya|gazete|manşet|belge|sızıntı|kadro|mülakat/.test(txt)) {
+    playSfx('stamp', playPaperSlap);
+  } else if (/festival|konser|şarkı|dans|konfeti/.test(txt)) {
+    playSfx('party_confetti', playCrowdCheer);
+  } else if (/miting|balkon|derbi|maç|gol|şampiyon/.test(txt) || ev.kind === 'win') {
     playSfx('cheer', playCrowdCheer);
   } else if (k === 'timeout') {
-    playSfx('timeout', () => playSweep(420, 260, 0.25, 'triangle', 0.08, 0));
+    playSfx('alarm_siren', () => playSweep(420, 260, 0.25, 'triangle', 0.08, 0));
   } else if (ev.kind === 'gundem') {
     playSfx('news', playNewsSting);
   } else if (ev.kind === 'vaat') {
-    playSfx('cash', playCashRegister);
+    playSfx('coin_flip', playCashRegister);
   } else {
-    playSfx('paper', playPaperSlap);
+    playSfx('stamp', playPaperSlap);
   }
 }
 
@@ -3777,9 +3793,9 @@ function triggerJokerBagDraw(pickedIdx) {
   btn.textContent = `⏳ ${cards.length || 10} Joker kartı karışıyor...`;
   document.getElementById('jdSub').textContent = 'Tüm Joker kartları karıştırılıyor...';
 
-  playSfx('paper', () => {
-    playNoise(0.18, 1200, 'bandpass', 0.08, 0, 1.4);
-    playNoise(0.16, 1500, 'bandpass', 0.07, 0.22, 1.6);
+  playSfx('card_shuffle', () => {
+    playNoise(0.18, 1200, 'bandpass', 0.12, 0, 1.4);
+    playNoise(0.16, 1500, 'bandpass', 0.1, 0.22, 1.6);
   });
 
   clearTimeout(window._jdTimer);
@@ -3790,7 +3806,7 @@ function triggerJokerBagDraw(pickedIdx) {
     document.getElementById('jdSub').textContent = 'Bu Joker kartını oyun boyunca 1 kez kullanabilirsin!';
     btn.disabled = false;
     btn.textContent = '🚀 Hemen Başla!';
-    playTone(880, 0.09, 'triangle', 0.12);
+    playSfx('magic_joker', () => playTone(880, 0.09, 'triangle', 0.14));
 
     clearTimeout(window._jdAutoTimer);
     window._jdAutoTimer = setTimeout(() => closeJokerDraw(), 3200);
@@ -3825,19 +3841,21 @@ function playTableThud() {
 
 function playDiceRollSfx() {
   if (!soundEnabled) return;
-  const ctx = ensureAudio();
-  if (!ctx) return;
-  const fire = () => {
-    const taps = [0, 0.07, 0.14, 0.22, 0.31, 0.42, 0.56];
-    taps.forEach((t, i) => {
-      const vol = i === taps.length - 1 ? 0.24 : 0.12 + Math.random() * 0.08;
-      const freq = i === taps.length - 1 ? 650 : 1100 + Math.random() * 900;
-      playNoise(0.05, freq, 'bandpass', vol, t, 2.0);
-      playSweep(240 + Math.random() * 140, 95, 0.055, 'triangle', vol * 0.7, t);
-    });
-  };
-  if (ctx.state === 'suspended' && ctx.resume) ctx.resume().then(fire).catch(() => {});
-  else fire();
+  playSfx('dice_roll', () => {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const fire = () => {
+      const taps = [0, 0.07, 0.14, 0.22, 0.31, 0.42, 0.56];
+      taps.forEach((t, i) => {
+        const vol = i === taps.length - 1 ? 0.24 : 0.12 + Math.random() * 0.08;
+        const freq = i === taps.length - 1 ? 650 : 1100 + Math.random() * 900;
+        playNoise(0.05, freq, 'bandpass', vol, t, 2.0);
+        playSweep(240 + Math.random() * 140, 95, 0.055, 'triangle', vol * 0.7, t);
+      });
+    };
+    if (ctx.state === 'suspended' && ctx.resume) ctx.resume().then(fire).catch(() => {});
+    else fire();
+  });
 }
 
 let isMyDiceSpinning = false;
@@ -4483,7 +4501,8 @@ function startTurnTimerUI() {
       return;
     }
     const nowSrv = Date.now() + serverOffsetMs;
-    const animBusy = isPlayingSplash || eventQueue.length > 0 || (roomState.actionUnlockAt && nowSrv < roomState.actionUnlockAt);
+    const pollOpen = document.getElementById('overlayPoll')?.classList.contains('active');
+    const animBusy = pollOpen || isPlayingSplash || eventQueue.length > 0 || (roomState.actionUnlockAt && nowSrv < roomState.actionUnlockAt);
     if (animBusy) {
       if (txt) { txt.textContent = '30s'; txt.className = 'timer-ring-txt'; }
       if (ring) { ring.style.strokeDashoffset = '0'; ring.classList.remove('urgent'); }
