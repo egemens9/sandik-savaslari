@@ -2459,7 +2459,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.75</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.76</span></span>
       </div>
     </div>
   </div>
@@ -2469,7 +2469,7 @@
     <div class="modal-card">
       <div style="font-size:28px; line-height:1; margin-bottom:4px;">⚙️</div>
       <h3 style="margin:0 0 3px 0; color:#fde047; font-size:20px; font-weight:900;">Ayarlar</h3>
-      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.75</div>
+      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.76</div>
       <div class="settings-list">
         <button type="button" class="settings-row" onclick="toggleLobbyMusic()">
           <span class="sr-lbl"><span>🎵</span><span>Lobi Müziği</span></span>
@@ -2593,7 +2593,7 @@
     <span class="hero-float-ico f3">🃏</span>
     <span class="hero-float-ico f4">📰</span>
     <div class="bc-hero">
-      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.75</div>
+      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.76</div>
       <h1>SANDIK<br>SAVAŞLARI</h1>
       <div class="bc-slogan">Stratejini Kur, Rakiplerini Sandığa Göm!</div>
     </div>
@@ -2637,7 +2637,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.75</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.76</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2717,7 +2717,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.75</span>
+        <span class="gib-ver">v1.0.76</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -2758,7 +2758,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.75</span>
+        <span class="gib-ver">v1.0.76</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -3829,8 +3829,8 @@ function processEventQueue() {
     const app = document.querySelector('.app');
     if (app) { app.classList.remove('shake-now'); void app.offsetWidth; app.classList.add('shake-now'); }
   }
-  // Animasyon süresi BOT_STEP_MS (2800ms) içinde bitsin; kuyruk birikirse otomatik hızlansın!
-  const dur = eventQueue.length >= 2 ? 1250 : (ev.kind === 'block' ? 2600 : 2200);
+  // Animasyon süresi 2.5sn (REACT_MS / TURN_LOCK_MS / BOT_STEP_MS ile birebir senkron!)
+  const dur = eventQueue.length >= 2 ? 1250 : (ev.kind === 'block' ? 2800 : 2500);
   setTimeout(() => {
     isPlayingSplash = false;
     if (roomState) render();
@@ -4780,7 +4780,7 @@ function render() {
     const updReactTxt = () => {
       if (!rmt || !roomState?.pendingReaction) return;
       const dl = roomState.pendingReaction.deadline;
-      const left = dl ? Math.max(0, Math.ceil((dl - (Date.now() + serverOffsetMs)) / 1000)) : 5;
+      const left = dl ? Math.max(0, Math.ceil((dl - (Date.now() + serverOffsetMs)) / 1000)) : 3;
       rmt.textContent = `⚡ ${roomState.pendingReaction.actorName}: "${roomState.pendingReaction.cardTitle}" — Dokun veya Geç (${left}s)`;
     };
     updReactTxt();

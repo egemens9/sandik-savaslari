@@ -242,11 +242,11 @@ const GUNDEMLER = [
 ];
 
 const TURN_MS = 30000;
-const TURN_LOCK_MS = 2600;
+const TURN_LOCK_MS = 2500;
 const ROUND_LOCK_MS = 3800;
 const INTRO_LOCK_MS = 19000;
-const BOT_STEP_MS = 2800;
-const REACT_MS = 5000;
+const BOT_STEP_MS = 2500;
+const REACT_MS = 2500;
 
 function randInt(max) {
   const buf = new Uint32Array(1);
@@ -1976,6 +1976,9 @@ export class GameRoom extends DurableObject {
       if (actorIdx !== s.currentIdx) return this.sendError(ws, "Henüz senin sıran değil!");
       const err = this.attemptPlayCard(actorIdx, msg.cardUid, msg.targetId || null, msg.targetIds || null);
       if (err) return this.sendError(ws, err);
+      if (!s.pendingReaction && s.phase === "playing") {
+        s.actionUnlockAt = Date.now() + TURN_LOCK_MS;
+      }
       if (s.phase === "playing" && !s.pendingReaction && s.movesUsed >= (s.players[actorIdx].maxMoves || 2)) {
         this.endTurn();
       }
