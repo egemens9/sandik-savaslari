@@ -1464,9 +1464,9 @@
     height: calc(100% - 2px); max-height: calc(100% - 2px);
     overflow: hidden;
     border-radius: 16px;
-    padding: 10px 18px;
+    padding: 7px 16px;
     display: flex; flex-direction: column;
-    align-items: center; justify-content: center; text-align: center; gap: 4px;
+    align-items: center; justify-content: center; text-align: center; gap: 3px;
     border: 2.5px solid #fcd34d;
     box-shadow: 0 12px 26px rgba(0,0,0,0.72), 0 0 18px rgba(251,191,36,0.35);
     background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
@@ -1490,8 +1490,9 @@
   }
   .ps-block { font-size: 9.5px; padding: 2px 8px; margin: 0; line-height: 1.15; text-align: center; flex-shrink: 0; }
   .ps-desc {
-    font-size: 11px; font-weight: 700; color: #f1f5f9; line-height: 1.25; text-align: center;
+    font-size: 11px; font-weight: 700; color: #f1f5f9; line-height: 1.22; text-align: center;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    flex-shrink: 0;
   }
   .ps-actor {
     display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: nowrap;
@@ -1499,70 +1500,438 @@
     background: rgba(0,0,0,0.34); border-radius: 999px; padding: 3px 10px;
     max-width: 100%; overflow: hidden; white-space: nowrap; flex-shrink: 0;
   }
-  /* Karta özel daha gerçekçi fiziksel ikon animasyonları (v1.0.84) */
-  @keyframes icoDroneFly {
-    0% { transform: translate(-42px, -8px) rotate(-14deg) scale(0.85); filter: drop-shadow(0 14px 8px rgba(0,0,0,0.35)); }
-    35% { transform: translate(-4px, -14px) rotate(6deg) scale(1.12); filter: drop-shadow(0 20px 12px rgba(0,0,0,0.45)); }
-    65% { transform: translate(6px, -6px) rotate(-4deg) scale(1.06); filter: drop-shadow(0 12px 8px rgba(0,0,0,0.4)); }
-    100% { transform: translate(0, 0) rotate(0deg) scale(1); filter: drop-shadow(0 6px 8px rgba(0,0,0,0.45)); }
+  /* ===== v1.0.90: 180+ KARTA ÖZEL ÇOK KATMANLI MİKRO-SAHNE ANİMASYONLARI (33 FİZİK ŞABLONU) ===== */
+  .ps-box .ps-ico.has-stage,
+  .rb-gundem .ps-stage {
+    font-size: 16px !important;
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 144px;
+    height: 44px;
+    margin: 0 auto 1px auto !important;
+    position: relative;
+    filter: none;
+    user-select: none;
+    pointer-events: none;
   }
-  @keyframes icoRocketUp {
-    0% { transform: translateY(22px) scale(0.86) rotate(-10deg); filter: drop-shadow(0 4px 4px rgba(249,115,22,0.4)); }
-    40% { transform: translateY(-16px) scale(1.2) rotate(3deg); filter: drop-shadow(0 18px 18px rgba(251,191,36,0.85)); }
-    72% { transform: translateY(-6px) scale(1.06) rotate(-2deg); filter: drop-shadow(0 10px 10px rgba(251,191,36,0.5)); }
-    100% { transform: translateY(0) scale(1) rotate(0deg); filter: drop-shadow(0 6px 8px rgba(0,0,0,0.45)); }
+  .ps-stage {
+    position: relative;
+    width: 144px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
   }
-  @keyframes icoZapShake {
-    0%,100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 6px rgba(250,204,21,0.5)); }
-    15% { transform: scale(1.28) rotate(-14deg); filter: drop-shadow(0 0 22px rgba(250,204,21,0.95)); }
-    30% { transform: scale(1.02) rotate(13deg); filter: drop-shadow(0 0 8px rgba(248,113,113,0.7)); }
-    45% { transform: scale(1.24) rotate(-9deg); filter: drop-shadow(0 0 20px rgba(250,204,21,0.9)); }
-    65% { transform: scale(1.08) rotate(6deg); filter: drop-shadow(0 0 12px rgba(248,113,113,0.75)); }
+  .ps-stage .st-bg { position: absolute; z-index: 1; pointer-events: none; }
+  .ps-stage .st-p1,
+  .ps-stage .st-p2 {
+    position: absolute;
+    z-index: 2;
+    font-size: 19px;
+    line-height: 1;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.42));
   }
-  @keyframes icoCoinFlip {
-    0% { transform: rotateY(0deg) translateY(0) scale(0.92); }
-    45% { transform: rotateY(360deg) translateY(-15px) scale(1.2); filter: drop-shadow(0 16px 14px rgba(250,204,21,0.75)); }
-    78% { transform: rotateY(680deg) translateY(3px) scale(0.96); }
-    100% { transform: rotateY(720deg) translateY(0) scale(1); filter: drop-shadow(0 6px 8px rgba(0,0,0,0.45)); }
+  .ps-stage .st-main {
+    position: relative;
+    z-index: 3;
+    font-size: 38px;
+    line-height: 1;
+    display: inline-block;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.5));
   }
-  @keyframes icoShieldPulse {
-    0% { transform: scale(0.7) rotate(-8deg); filter: drop-shadow(0 0 4px #e9d5ff); }
-    38% { transform: scale(1.24) rotate(4deg); filter: drop-shadow(0 0 24px #c084fc); }
-    68% { transform: scale(0.96) rotate(-2deg); filter: drop-shadow(0 0 14px #a855f7); }
-    100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 12px #a855f7); }
+
+  /* Temel Mikro-Sahne Keyframe Fizikleri */
+  @keyframes stSteamRise {
+    0% { opacity: 0.1; transform: translateY(8px) scale(0.75); }
+    45% { opacity: 0.98; transform: translateY(-4px) scale(1.06); }
+    100% { opacity: 0; transform: translateY(-16px) scale(1.18); }
   }
-  @keyframes icoPaperDrop {
-    0% { transform: translateY(-32px) rotate(-20deg) scale(1.28); opacity: 0.15; }
-    45% { transform: translateY(5px) rotate(6deg) scale(0.94); opacity: 1; }
-    72% { transform: translateY(-3px) rotate(-3deg) scale(1.04); }
-    100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  @keyframes stCupPour {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    30% { transform: rotate(-13deg) translateY(-4px) scale(1.06); }
+    62% { transform: rotate(5deg) translateY(-1px); }
   }
-  @keyframes icoGlitchBot {
-    0%,100% { transform: translateX(0) skewX(0deg); }
-    18% { transform: translateX(-7px) skewX(-12deg) scale(1.08); filter: drop-shadow(3px 0 0 #ef4444) drop-shadow(-3px 0 0 #38bdf8); }
-    36% { transform: translateX(7px) skewX(10deg); filter: drop-shadow(-3px 0 0 #ef4444) drop-shadow(3px 0 0 #38bdf8); }
-    54% { transform: translateX(-4px) skewX(-6deg); }
-    72% { transform: translateX(4px) skewX(4deg); }
+  @keyframes stFlameFlicker {
+    0%, 100% { transform: scale(0.92) translateY(1px); opacity: 0.85; }
+    50% { transform: scale(1.16) translateY(-2px); opacity: 1; }
   }
-  @keyframes icoFoodSteam {
-    0%,100% { transform: translateY(0) scale(1) rotate(-3deg); }
-    50% { transform: translateY(-10px) scale(1.14) rotate(5deg); filter: drop-shadow(0 12px 12px rgba(251,191,36,0.55)); }
+  @keyframes stSizzleHop {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    35% { transform: translateY(-6px) rotate(-5deg) scale(1.07); }
+    70% { transform: translateY(-3px) rotate(5deg); }
   }
-  @keyframes icoBuildPop {
-    0% { transform: scaleY(0.35) scaleX(1.15) translateY(16px); }
-    52% { transform: scaleY(1.16) scaleX(0.94) translateY(-6px); }
-    78% { transform: scaleY(0.96) scaleX(1.03) translateY(2px); }
-    100% { transform: scaleY(1) scaleX(1) translateY(0); }
+  @keyframes stTipOver {
+    0% { transform: translateX(-14px) rotate(0deg); }
+    38% { transform: translateX(-8px) rotate(72deg) translateY(3px); }
+    75% { transform: translateX(-8px) rotate(64deg) translateY(2px); }
+    100% { transform: translateX(-10px) rotate(52deg); }
   }
-  .cs-ico.ico-drone-fly { animation: icoDroneFly 1.3s ease-out both; }
-  .cs-ico.ico-rocket-up { animation: icoRocketUp 1.2s cubic-bezier(.22,1.2,.36,1) both; }
-  .cs-ico.ico-zap-shake { animation: icoZapShake 0.85s ease-in-out 2; }
-  .cs-ico.ico-coin-flip { animation: icoCoinFlip 1.2s ease-out both; }
-  .cs-ico.ico-shield-pulse { animation: icoShieldPulse 1.1s ease-out both; }
-  .cs-ico.ico-paper-drop { animation: icoPaperDrop 0.9s cubic-bezier(.22,1.2,.36,1) both; }
-  .cs-ico.ico-glitch-bot { animation: icoGlitchBot 0.65s steps(2) 2; }
-  .cs-ico.ico-food-steam { animation: icoFoodSteam 1.1s ease-in-out 2; }
-  .cs-ico.ico-build-pop { animation: icoBuildPop 0.9s cubic-bezier(.22,1.25,.36,1) both; }
+  @keyframes stSplashArc {
+    0% { opacity: 0; transform: translate(-18px, 2px) scale(0.5); }
+    40% { opacity: 1; transform: translate(2px, -9px) scale(1.15); }
+    100% { opacity: 0.2; transform: translate(20px, 6px) scale(0.9); }
+  }
+  @keyframes stVictimHit {
+    0%, 30%, 100% { transform: translateX(0) rotate(0deg); }
+    45% { transform: translateX(5px) rotate(12deg); }
+    60% { transform: translateX(-4px) rotate(-8deg); }
+    75% { transform: translateX(3px) rotate(5deg); }
+  }
+  @keyframes stRailGlide {
+    0% { transform: translateX(-48px) skewX(-9deg) scale(0.9); opacity: 0.35; }
+    55% { transform: translateX(7px) skewX(2deg) scale(1.06); opacity: 1; }
+    80% { transform: translateX(-2px) skewX(0deg) scale(1); }
+    100% { transform: translateX(0) skewX(0deg) scale(1); opacity: 1; }
+  }
+  @keyframes stSpeedWind {
+    0% { opacity: 0.95; transform: translateX(8px) scaleX(1.2); }
+    100% { opacity: 0; transform: translateX(-22px) scaleX(0.7); }
+  }
+  @keyframes stCarDrive {
+    0% { transform: translateX(-38px) translateY(0) rotate(-2deg); }
+    35% { transform: translateX(-6px) translateY(-4px) rotate(2deg); }
+    65% { transform: translateX(5px) translateY(1px) rotate(-1deg); }
+    100% { transform: translateX(0) translateY(0) rotate(0deg); }
+  }
+  @keyframes stBreakStall {
+    0% { transform: translateX(-22px) rotate(0deg); }
+    22% { transform: translateX(-8px) rotate(5deg); }
+    38% { transform: translateX(-12px) rotate(-6deg); }
+    56% { transform: translateX(-2px) rotate(8deg); }
+    100% { transform: translateX(0) translateY(3px) rotate(-13deg); }
+  }
+  @keyframes stQuestionWobble {
+    0%, 100% { transform: rotate(-12deg) scale(1); }
+    50% { transform: rotate(14deg) scale(1.18); }
+  }
+  @keyframes stDroneHover {
+    0% { transform: translate(-42px, -12px) rotate(-16deg) scale(0.84); }
+    42% { transform: translate(4px, -11px) rotate(7deg) scale(1.08); }
+    72% { transform: translate(-2px, -8px) rotate(-3deg) scale(1.02); }
+    100% { transform: translate(0, -9px) rotate(0deg) scale(1); }
+  }
+  @keyframes stPayloadDrop {
+    0%, 22% { opacity: 0; transform: translateY(-12px) scale(0.45); }
+    65% { opacity: 1; transform: translateY(14px) scale(1.1); }
+    84% { transform: translateY(9px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(11px) scale(1); }
+  }
+  @keyframes stRocketClimb {
+    0% { transform: translateY(16px) scale(0.88) rotate(-8deg); }
+    20% { transform: translateY(13px) translateX(-2px) rotate(4deg); }
+    58% { transform: translateY(-12px) scale(1.16) rotate(-2deg); filter: drop-shadow(0 14px 16px rgba(251,191,36,0.85)); }
+    100% { transform: translateY(-6px) scale(1.04) rotate(0deg); }
+  }
+  @keyframes stRocketFail {
+    0% { transform: translateY(10px) rotate(0deg); }
+    32% { transform: translateY(-9px) rotate(-12deg); }
+    65% { transform: translateY(-2px) rotate(128deg); }
+    100% { transform: translateY(7px) rotate(142deg) scale(0.92); }
+  }
+  @keyframes stBuildRise {
+    0% { transform: scaleY(0.18) scaleX(1.18) translateY(18px); opacity: 0.35; }
+    56% { transform: scaleY(1.13) scaleX(0.94) translateY(-4px); opacity: 1; }
+    80% { transform: scaleY(0.97) scaleX(1.02) translateY(1px); }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  @keyframes stBadgePop {
+    0% { opacity: 0; transform: scale(0.25) rotate(-18deg); }
+    65% { opacity: 1; transform: scale(1.24) rotate(6deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  @keyframes stSwimStroke {
+    0% { transform: translate(22px, 1px) rotate(-6deg); }
+    33% { transform: translate(6px, -4px) rotate(5deg); }
+    66% { transform: translate(-8px, 1px) rotate(-5deg); }
+    100% { transform: translate(-14px, -2px) rotate(2deg); }
+  }
+  @keyframes stGoalKick {
+    0% { transform: translate(-40px, 9px) rotate(0deg) scale(0.82); }
+    52% { transform: translate(11px, -6px) rotate(420deg) scale(1.14); }
+    76% { transform: translate(6px, 2px) rotate(510deg) scale(0.96); }
+    100% { transform: translate(8px, 0px) rotate(540deg) scale(1); }
+  }
+  @keyframes stCashPulse {
+    0% { transform: scale(0.68) rotate(-8deg); }
+    48% { transform: scale(1.18) rotate(4deg); filter: drop-shadow(0 0 16px rgba(250,204,21,0.8)); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  @keyframes stCoinRain {
+    0% { opacity: 0; transform: translateY(-16px) rotate(-20deg); }
+    50% { opacity: 1; transform: translateY(2px) rotate(12deg); }
+    100% { opacity: 0.85; transform: translateY(7px) rotate(0deg); }
+  }
+  @keyframes stGoldSpin {
+    0% { transform: rotateY(0deg) scale(0.88); }
+    50% { transform: rotateY(360deg) translateY(-7px) scale(1.18); filter: drop-shadow(0 10px 14px rgba(253,224,71,0.85)); }
+    100% { transform: rotateY(720deg) translateY(0) scale(1); }
+  }
+  @keyframes stTwinkle {
+    0%, 100% { transform: scale(0.78) rotate(0deg); opacity: 0.65; }
+    50% { transform: scale(1.26) rotate(22deg); opacity: 1; }
+  }
+  @keyframes stScrubWipe {
+    0% { transform: translateX(-22px) rotate(-10deg); }
+    28% { transform: translateX(20px) rotate(10deg); }
+    56% { transform: translateX(-16px) rotate(-8deg); }
+    82% { transform: translateX(10px) rotate(6deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+  }
+  @keyframes stDebtFade {
+    0%, 18% { opacity: 0.95; transform: scale(1); }
+    100% { opacity: 0.16; transform: scale(0.82); }
+  }
+  @keyframes stStampSlam {
+    0% { opacity: 0.25; transform: translateY(-28px) scale(1.42) rotate(-14deg); }
+    44% { opacity: 1; transform: translateY(3px) scale(0.92) rotate(3deg); }
+    68% { transform: translateY(-2px) scale(1.05) rotate(-1deg); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+  }
+  @keyframes stDoorShudder {
+    0%, 100% { transform: translateX(0); }
+    18%, 46%, 74% { transform: translateX(-4px) rotate(-3deg); }
+    26%, 54%, 82% { transform: translateX(3px) rotate(2deg); }
+  }
+  @keyframes stKnockStrike {
+    0%, 100% { transform: translateX(10px) rotate(0deg); }
+    16%, 44%, 72% { transform: translateX(1px) rotate(-12deg) scale(1.1); }
+    28%, 56%, 84% { transform: translateX(12px) rotate(6deg); }
+  }
+  @keyframes stCatBounce {
+    0%, 100% { transform: translateY(2px) rotate(0deg) scale(1); }
+    28% { transform: translateY(-13px) rotate(-8deg) scale(1.1); }
+    52% { transform: translateY(1px) rotate(3deg) scale(0.96); }
+    76% { transform: translateY(-9px) rotate(7deg) scale(1.06); }
+  }
+  @keyframes stGrooveBounce {
+    0%, 100% { transform: translateY(0) rotate(-5deg) scale(1); }
+    50% { transform: translateY(-8px) rotate(6deg) scale(1.12); }
+  }
+  @keyframes stScissorSnip {
+    0%, 100% { transform: rotate(-22deg) scale(1); }
+    50% { transform: rotate(15deg) scale(1.12); }
+  }
+  @keyframes stWindStream {
+    0% { opacity: 0; transform: translateX(-22px) scale(0.75); }
+    45% { opacity: 1; transform: translateX(6px) scale(1.08); }
+    100% { opacity: 0; transform: translateX(30px) scale(0.9); }
+  }
+  @keyframes stGusherSurge {
+    0%, 100% { transform: scale(1) translateY(0); }
+    50% { transform: scale(1.16) translateY(-6px); filter: drop-shadow(0 10px 14px rgba(251,146,60,0.8)); }
+  }
+  @keyframes stHammockSway {
+    0%, 100% { transform: rotate(-8deg) translateY(0); }
+    50% { transform: rotate(8deg) translateY(-5px); }
+  }
+  @keyframes stAlarmRing {
+    0%, 100% { transform: rotate(0deg) scale(1.06); }
+    25% { transform: rotate(-15deg) scale(1.12); }
+    75% { transform: rotate(15deg) scale(1.12); }
+  }
+  @keyframes stBroadcastGlitch {
+    0%, 100% { transform: translate(0,0) skewX(0deg); }
+    25% { transform: translate(-5px, 1px) skewX(-10deg); filter: drop-shadow(3px 0 0 #ef4444) drop-shadow(-3px 0 0 #38bdf8); }
+    50% { transform: translate(5px, -1px) skewX(10deg); filter: drop-shadow(-3px 0 0 #ef4444) drop-shadow(3px 0 0 #38bdf8); }
+    75% { transform: translate(-3px, 0) skewX(-5deg); }
+  }
+  @keyframes stPhoneBuzz {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-10deg) scale(1.08); }
+    75% { transform: rotate(10deg) scale(1.08); }
+  }
+  @keyframes stFlashStrobe {
+    0%, 100% { opacity: 0; }
+    14%, 48% { opacity: 0.92; }
+    28%, 68% { opacity: 0; }
+  }
+  @keyframes stYankItem {
+    0% { opacity: 1; transform: translateX(22px) scale(1); }
+    55% { opacity: 1; transform: translateX(-18px) scale(1.15) rotate(-14deg); }
+    100% { opacity: 0.92; transform: translateX(-24px) scale(0.95) rotate(-6deg); }
+  }
+  @keyframes stSnatchHand {
+    0%, 100% { transform: translateX(0) scale(1); }
+    35% { transform: translateX(12px) rotate(8deg) scale(1.1); }
+    75% { transform: translateX(-5px) rotate(-5deg) scale(1.05); }
+  }
+  @keyframes stTumbleweed {
+    0% { opacity: 0; transform: translateX(-44px) translateY(4px) rotate(0deg); }
+    20% { opacity: 0.95; }
+    85% { opacity: 0.95; }
+    100% { opacity: 0; transform: translateX(46px) translateY(2px) rotate(540deg); }
+  }
+  @keyframes stSleepNod {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    38%, 82% { transform: rotate(18deg) translateY(6px); }
+    54% { transform: rotate(-4deg) translateY(-1px); }
+  }
+  @keyframes stSlitherWave {
+    0%, 100% { transform: translateX(-6px) translateY(0) rotate(-6deg); }
+    50% { transform: translateX(8px) translateY(-5px) rotate(8deg); }
+  }
+  @keyframes stPrecipFall {
+    0% { opacity: 0; transform: translateY(-16px) scale(0.8); }
+    35% { opacity: 1; }
+    100% { opacity: 0.15; transform: translateY(16px) scale(1.05); }
+  }
+  @keyframes stShockRing {
+    0% { opacity: 0.95; transform: scale(0.45); }
+    100% { opacity: 0; transform: scale(1.85); }
+  }
+  @keyframes stShieldImpact {
+    0% { transform: scale(0.65) rotate(-10deg); }
+    42% { transform: scale(1.22) rotate(4deg); }
+    72% { transform: scale(0.95) rotate(-2deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  /* 33 Sahne Şablonunun Yerleşim & Hareket Kuralları */
+  .st-pour-steam .st-bg { width: 64px; height: 11px; bottom: 2px; border-radius: 50%; background: radial-gradient(rgba(251,191,36,0.45), transparent 72%); }
+  .st-pour-steam .st-main { animation: stCupPour 1.25s ease-in-out both; }
+  .st-pour-steam .st-p1 { left: 16px; bottom: 5px; animation: stFlameFlicker 0.55s ease-in-out 3; }
+  .st-pour-steam .st-p2 { right: 20px; top: 3px; animation: stSteamRise 1.05s ease-out 2; }
+
+  .st-grill-sizzle .st-bg { width: 68px; height: 7px; bottom: 3px; border-radius: 6px; background: repeating-linear-gradient(90deg, #fb923c 0 6px, #7c2d12 6px 10px); box-shadow: 0 0 12px rgba(251,146,60,0.8); }
+  .st-grill-sizzle .st-main { animation: stSizzleHop 0.38s ease-in-out 4; }
+  .st-grill-sizzle .st-p1 { left: 16px; bottom: 4px; animation: stFlameFlicker 0.32s ease-in-out 5; }
+  .st-grill-sizzle .st-p2 { right: 16px; top: 2px; animation: stSteamRise 0.9s ease-out 2; }
+
+  .st-spill-splash .st-main { animation: stTipOver 1.15s cubic-bezier(.22,1.2,.36,1) both; }
+  .st-spill-splash .st-p1 { left: 56px; top: 12px; animation: stSplashArc 0.85s ease-out 2; }
+  .st-spill-splash .st-p2 { right: 14px; bottom: 4px; font-size: 23px; animation: stVictimHit 1.15s ease-out both; }
+
+  .st-rail-rush .st-bg { width: 118px; height: 5px; bottom: 3px; border-top: 2px solid rgba(255,255,255,0.68); border-bottom: 2px dashed rgba(253,224,71,0.85); }
+  .st-rail-rush .st-main { animation: stRailGlide 1.1s cubic-bezier(.18,1.15,.32,1) both; }
+  .st-rail-rush .st-p1 { left: 12px; bottom: 8px; animation: stSpeedWind 0.65s ease-out 2; }
+  .st-rail-rush .st-p2 { right: 16px; top: 2px; animation: stTwinkle 0.7s ease-in-out 2; }
+
+  .st-road-drive .st-bg { width: 116px; height: 7px; bottom: 3px; border-radius: 4px; background: rgba(15,23,42,0.78); border-top: 1.5px dashed #fde047; }
+  .st-road-drive .st-main { animation: stCarDrive 1.15s ease-out both; }
+  .st-road-drive .st-p1 { left: 13px; bottom: 9px; animation: stBadgePop 0.7s 0.1s ease-out both; }
+  .st-road-drive .st-p2 { right: 13px; top: 3px; animation: stBadgePop 0.7s 0.28s ease-out both; }
+
+  .st-bus-breakdown .st-main { animation: stBreakStall 1.25s ease-out both; }
+  .st-bus-breakdown .st-p1 { left: 15px; top: 6px; animation: stSteamRise 0.8s ease-out 2; }
+  .st-bus-breakdown .st-p2 { right: 15px; top: 3px; animation: stQuestionWobble 0.55s ease-in-out 3; }
+
+  .st-drone-drop .st-main { animation: stDroneHover 1.35s ease-out both; font-size: 34px; }
+  .st-drone-drop .st-p1 { left: 50%; margin-left: -10px; top: 16px; font-size: 20px; animation: stPayloadDrop 1.25s cubic-bezier(.22,1.25,.36,1) both; }
+  .st-drone-drop .st-p2 { right: 16px; bottom: 4px; animation: stBadgePop 0.8s 0.35s ease-out both; }
+
+  .st-rocket-launch .st-main { animation: stRocketClimb 1.25s cubic-bezier(.2,1.15,.34,1) both; }
+  .st-rocket-launch .st-p1 { left: 18px; bottom: 2px; animation: stFlameFlicker 0.25s ease-in-out 6; }
+  .st-rocket-launch .st-p2 { right: 16px; top: 3px; animation: stTwinkle 0.6s ease-in-out 3; }
+
+  .st-rocket-fail .st-main { animation: stRocketFail 1.25s ease-in-out both; }
+  .st-rocket-fail .st-p1 { left: 16px; top: 8px; animation: stSteamRise 0.8s ease-out 2; }
+  .st-rocket-fail .st-p2 { right: 16px; bottom: 4px; animation: stBadgePop 0.7s 0.45s ease-out both; }
+
+  .st-build-rise .st-bg { width: 88px; height: 5px; bottom: 3px; border-radius: 99px; background: rgba(253,224,71,0.6); }
+  .st-build-rise .st-main { transform-origin: bottom center; animation: stBuildRise 0.95s cubic-bezier(.22,1.28,.36,1) both; }
+  .st-build-rise .st-p1 { left: 14px; bottom: 6px; animation: stBadgePop 0.75s 0.15s ease-out both; }
+  .st-build-rise .st-p2 { right: 14px; top: 3px; animation: stBadgePop 0.75s 0.32s ease-out both; }
+
+  .st-swim-wave .st-bg { width: 116px; height: 13px; bottom: 2px; border-radius: 8px; background: linear-gradient(90deg, rgba(56,189,248,0.75), rgba(14,165,233,0.95), rgba(56,189,248,0.75)); box-shadow: 0 0 10px rgba(56,189,248,0.55); }
+  .st-swim-wave .st-main { animation: stSwimStroke 1.35s ease-in-out both; }
+  .st-swim-wave .st-p1 { left: 12px; bottom: 3px; animation: stHammockSway 0.8s ease-in-out 2; }
+  .st-swim-wave .st-p2 { right: 15px; top: 3px; animation: stSplashArc 0.75s ease-out 2; }
+
+  .st-soccer-goal .st-main { font-size: 31px; animation: stGoalKick 1.1s cubic-bezier(.2,.9,.32,1.15) both; }
+  .st-soccer-goal .st-p1 { left: 14px; top: 4px; animation: stTwinkle 0.65s ease-in-out 3; }
+  .st-soccer-goal .st-p2 { right: 10px; bottom: 4px; font-size: 27px; animation: stVictimHit 1.15s ease-out both; }
+
+  .st-cash-rain .st-main { animation: stCashPulse 1.05s cubic-bezier(.22,1.25,.36,1) both; }
+  .st-cash-rain .st-p1 { left: 14px; top: 8px; animation: stCoinRain 0.85s ease-in-out 2; }
+  .st-cash-rain .st-p2 { right: 14px; top: 5px; animation: stBadgePop 0.8s 0.18s ease-out both; }
+
+  .st-gold-sparkle .st-bg { width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(rgba(253,224,71,0.52), transparent 70%); }
+  .st-gold-sparkle .st-main { animation: stGoldSpin 1.25s ease-out both; }
+  .st-gold-sparkle .st-p1 { left: 15px; bottom: 6px; animation: stBadgePop 0.75s 0.15s ease-out both; }
+  .st-gold-sparkle .st-p2 { right: 15px; top: 3px; animation: stTwinkle 0.65s ease-in-out 3; }
+
+  .st-wipe-clean .st-p1 { left: 50%; margin-left: -14px; top: 10px; font-size: 28px; z-index: 2; animation: stDebtFade 1.25s ease-in-out both; }
+  .st-wipe-clean .st-main { font-size: 34px; z-index: 3; animation: stScrubWipe 1.25s ease-in-out both; }
+  .st-wipe-clean .st-p2 { right: 12px; top: 2px; animation: stBadgePop 0.75s 0.55s cubic-bezier(.22,1.3,.36,1) both; }
+
+  .st-stamp-slam .st-bg { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(253,224,71,0.8); animation: stShockRing 0.85s 0.3s ease-out both; opacity: 0; }
+  .st-stamp-slam .st-main { animation: stStampSlam 0.9s cubic-bezier(.22,1.3,.36,1) both; }
+  .st-stamp-slam .st-p1 { right: 14px; top: 3px; animation: stBadgePop 0.7s 0.32s cubic-bezier(.22,1.3,.36,1) both; }
+  .st-stamp-slam .st-p2 { left: 14px; bottom: 5px; animation: stBadgePop 0.7s 0.12s ease-out both; }
+
+  .st-door-knock .st-p1 { left: 22px; bottom: 3px; font-size: 34px; animation: stDoorShudder 0.95s ease-in-out both; }
+  .st-door-knock .st-main { font-size: 30px; margin-left: 14px; animation: stKnockStrike 0.95s ease-in-out both; }
+  .st-door-knock .st-p2 { right: 12px; top: 3px; animation: stTwinkle 0.45s ease-in-out 3; }
+
+  .st-cat-hop .st-p1 { left: 14px; bottom: 4px; font-size: 24px; }
+  .st-cat-hop .st-main { margin-left: 8px; animation: stCatBounce 1.15s ease-in-out both; }
+  .st-cat-hop .st-p2 { right: 14px; top: 2px; animation: stSteamRise 1.0s ease-out 2; }
+
+  .st-arcade-pop .st-main { animation: stGrooveBounce 0.52s ease-in-out 3; }
+  .st-arcade-pop .st-p1 { left: 14px; top: 5px; animation: stTwinkle 0.55s ease-in-out 3; }
+  .st-arcade-pop .st-p2 { right: 14px; bottom: 5px; animation: stBadgePop 0.75s 0.2s ease-out both; }
+
+  .st-barber-snip .st-p1 { left: 16px; bottom: 4px; font-size: 25px; }
+  .st-barber-snip .st-main { margin-left: 6px; animation: stScissorSnip 0.26s ease-in-out 5; }
+  .st-barber-snip .st-p2 { right: 14px; top: 3px; animation: stTwinkle 0.55s ease-in-out 3; }
+
+  .st-breeze-flow .st-main { margin-right: 12px; animation: stHammockSway 0.9s ease-in-out 2; }
+  .st-breeze-flow .st-p1 { left: 64px; top: 5px; animation: stWindStream 0.9s ease-in-out 2; }
+  .st-breeze-flow .st-p2 { left: 58px; bottom: 5px; animation: stWindStream 0.9s 0.22s ease-in-out 2; }
+
+  .st-fire-gusher .st-bg { width: 62px; height: 13px; bottom: 2px; border-radius: 50%; background: radial-gradient(rgba(251,146,60,0.65), transparent 72%); }
+  .st-fire-gusher .st-main { animation: stGusherSurge 0.52s ease-in-out 3; }
+  .st-fire-gusher .st-p1 { left: 15px; top: 6px; animation: stSteamRise 0.85s ease-out 2; }
+  .st-fire-gusher .st-p2 { right: 15px; top: 4px; animation: stBadgePop 0.8s 0.25s ease-out both; }
+
+  .st-beach-sway .st-main { animation: stHammockSway 1.2s ease-in-out 2; }
+  .st-beach-sway .st-p1 { left: 14px; top: 3px; animation: stTwinkle 0.9s ease-in-out 2; }
+  .st-beach-sway .st-p2 { right: 14px; bottom: 4px; animation: stHammockSway 1.0s ease-in-out 2; }
+
+  .st-clock-ring .st-main { animation: stAlarmRing 0.15s ease-in-out 9; }
+  .st-clock-ring .st-p1 { left: 14px; top: 4px; animation: stTwinkle 0.45s ease-in-out 3; }
+  .st-clock-ring .st-p2 { right: 14px; bottom: 4px; animation: stBadgePop 0.7s 0.2s ease-out both; }
+
+  .st-mic-glitch .st-main { animation: stBroadcastGlitch 0.42s steps(3) 4; }
+  .st-mic-glitch .st-p1 { left: 14px; top: 6px; animation: stTwinkle 0.45s ease-in-out 3; }
+  .st-mic-glitch .st-p2 { right: 14px; bottom: 4px; animation: stBadgePop 0.7s 0.22s ease-out both; }
+
+  .st-social-ping .st-main { animation: stPhoneBuzz 0.34s ease-in-out 4; }
+  .st-social-ping .st-p1 { left: 13px; top: 4px; animation: stBadgePop 0.65s 0.1s cubic-bezier(.22,1.3,.36,1) both; }
+  .st-social-ping .st-p2 { right: 13px; top: 3px; animation: stBadgePop 0.65s 0.3s cubic-bezier(.22,1.3,.36,1) both; }
+
+  .st-camera-flash .st-bg { inset: -3px; border-radius: 12px; background: radial-gradient(rgba(255,255,255,0.92), transparent 70%); animation: stFlashStrobe 1.05s ease-out both; }
+  .st-camera-flash .st-main { animation: stShieldImpact 0.9s ease-out both; }
+  .st-camera-flash .st-p1 { left: 14px; bottom: 4px; animation: stBadgePop 0.7s 0.18s ease-out both; }
+  .st-camera-flash .st-p2 { right: 14px; top: 3px; animation: stBadgePop 0.7s 0.36s ease-out both; }
+
+  .st-steal-swipe .st-main { animation: stSnatchHand 1.1s ease-in-out both; }
+  .st-steal-swipe .st-p1 { left: 50%; margin-left: -6px; top: 14px; z-index: 4; animation: stYankItem 1.15s cubic-bezier(.22,1.2,.36,1) both; }
+  .st-steal-swipe .st-p2 { right: 13px; top: 4px; animation: stSpeedWind 0.7s 0.2s ease-out 2; }
+
+  .st-empty-crickets .st-main { animation: stHammockSway 1.6s ease-in-out infinite; }
+  .st-empty-crickets .st-p1 { left: 50%; bottom: 4px; font-size: 16px; animation: stTumbleweed 1.65s linear both; }
+  .st-empty-crickets .st-p2 { right: 14px; bottom: 4px; font-size: 18px; animation: stCatBounce 0.95s ease-in-out 2; }
+
+  .st-sleep-zzz .st-main { animation: stSleepNod 1.45s ease-in-out both; }
+  .st-sleep-zzz .st-p1 { right: 18px; top: 2px; animation: stSteamRise 1.1s ease-out 2; }
+  .st-sleep-zzz .st-p2 { left: 15px; bottom: 5px; }
+
+  .st-spooky-slither .st-p1 { left: 14px; bottom: 4px; font-size: 22px; }
+  .st-spooky-slither .st-main { margin-left: 6px; animation: stSlitherWave 0.75s ease-in-out 3; }
+  .st-spooky-slither .st-p2 { right: 14px; top: 3px; animation: stTwinkle 0.6s ease-in-out 3; }
+
+  .st-weather-fall .st-main { transform: translateY(-5px); animation: stHammockSway 1.1s ease-in-out 2; }
+  .st-weather-fall .st-p1 { left: 20px; top: 10px; animation: stPrecipFall 0.85s ease-in 2; }
+  .st-weather-fall .st-p2 { right: 20px; top: 8px; animation: stPrecipFall 0.85s 0.25s ease-in 2; }
+
+  .st-shield-clash .st-bg { width: 48px; height: 48px; border-radius: 50%; border: 2.5px solid rgba(253,224,71,0.85); animation: stShockRing 0.95s ease-out 2; }
+  .st-shield-clash .st-main { animation: stShieldImpact 0.95s cubic-bezier(.22,1.3,.36,1) both; }
+  .st-shield-clash .st-p1 { left: 14px; bottom: 5px; animation: stBadgePop 0.7s 0.14s ease-out both; }
+  .st-shield-clash .st-p2 { right: 14px; top: 3px; animation: stBadgePop 0.7s 0.28s ease-out both; }
 
   /* Kurallar & Kartlar Tabs + Searchable Card Catalog Table */
   .rb-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
@@ -1679,7 +2048,7 @@
   #screenGame .scoreboard { gap: 3px; margin-bottom: 4px; }
   #screenGame .sb-item { padding: 2px 4px; }
   #screenGame .gundem-box { padding: 4px 7px; margin-bottom: 6px; }
-  #screenGame .pile-zone { min-height: 174px; padding: 16px 6px 10px 6px; margin-bottom: 5px; }
+  #screenGame .pile-zone { min-height: 184px; padding: 16px 6px 10px 6px; margin-bottom: 5px; }
   #screenGame .pile-row { min-height: 138px; gap: 6px; }
   #screenGame .pile-card { height: 122px; }
   #screenGame .pile-card.mid { height: 128px; }
@@ -1699,12 +2068,15 @@
   #screenGame .turn-actions button { padding: 8px 6px; font-size: 12px; }
   @media (max-width: 600px) and (max-height: 760px) {
     .topbar { padding: 4px 7px; margin-bottom: 3px; }
-    #screenGame .pile-zone { min-height: 142px; padding: 12px 5px 8px 5px; }
+    #screenGame .pile-zone { min-height: 154px; padding: 12px 5px 8px 5px; }
     #screenGame .pile-row { min-height: 120px; }
     #screenGame .pile-card { height: 108px; }
     #screenGame .pile-card.mid { height: 114px; }
     #screenGame .pile-card.newest { height: 120px; }
     #screenGame .pc-ico { font-size: 18px; }
+    .ps-box .ps-ico.has-stage { height: 34px; transform: scale(0.76); }
+    .ps-box .ps-title { font-size: 13.5px; }
+    .ps-box .ps-desc { font-size: 10px; -webkit-line-clamp: 1; }
     #screenGame .game-card { min-height: 116px; }
     #screenGame .game-card .gc-ico { font-size: 18px; }
     #screenGame .game-card .gc-effect { font-size: 7.5px; }
@@ -2654,7 +3026,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.89</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.90</span></span>
       </div>
     </div>
   </div>
@@ -2691,7 +3063,7 @@
     <div class="modal-card">
       <div style="font-size:28px; line-height:1; margin-bottom:4px;">⚙️</div>
       <h3 style="margin:0 0 3px 0; color:#fde047; font-size:20px; font-weight:900;">Ayarlar</h3>
-      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.89</div>
+      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.90</div>
       <div class="settings-list">
         <button type="button" class="settings-row" onclick="toggleLobbyMusic()">
           <span class="sr-lbl"><span>🎵</span><span>Lobi Müziği</span></span>
@@ -2820,7 +3192,7 @@
     <span class="hero-float-ico f3">🃏</span>
     <span class="hero-float-ico f4">📰</span>
     <div class="bc-hero">
-      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.89</div>
+      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.90</div>
       <h1>SANDIK<br>SAVAŞLARI</h1>
       <div class="bc-slogan">Stratejini Kur, Rakiplerini Sandığa Göm!</div>
     </div>
@@ -2868,7 +3240,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.89</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.90</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2948,7 +3320,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.89</span>
+        <span class="gib-ver">v1.0.90</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -2994,7 +3366,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.89</span>
+        <span class="gib-ver">v1.0.90</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -3380,11 +3752,23 @@ function showRoundBanner(rb) {
   const el = document.getElementById('roundBannerOverlay');
   document.getElementById('rbNum').textContent = `${rb.round}. TUR`;
   document.getElementById('rbSub').textContent = rb.round === 1 ? '📢 SEÇİM BAŞLIYOR!' : '📢 YENİ TUR BAŞLADI!';
-  document.getElementById('rbGundem').innerHTML = `${rb.gundemIco} ${rb.gundemTitle}`;
+  const gEv = {
+    cardId: rb.gundemId || '',
+    ico: rb.gundemIco || '📺',
+    title: rb.gundemTitle || '',
+    desc: rb.gundemEff || '',
+    kind: 'gundem'
+  };
+  const fx = resolveCardFX(gEv);
+  document.getElementById('rbGundem').innerHTML = `
+    <div style="display:flex; justify-content:center; margin-bottom:4px;">${renderCardStageHTML(fx)}</div>
+    <div style="font-size:13.5px; font-weight:900; color:#fde68a;">${rb.gundemTitle || ''}</div>
+    ${rb.gundemEff ? `<div style="font-size:11px; font-weight:700; color:#f1f5f9; margin-top:3px; line-height:1.25;">${rb.gundemEff}</div>` : ''}
+  `;
   el.classList.remove('show');
   void el.offsetWidth;
   el.classList.add('show');
-  playRoundJingle();
+  playCardSound(gEv);
   clearTimeout(window._rbTimer);
   window._rbTimer = setTimeout(() => el.classList.remove('show'), 2500);
 }
@@ -3568,51 +3952,86 @@ function playSfx(name, fallbackFn) {
   }
 }
 
-// ============ TEK KAYNAK SES + ANİMASYON EŞLEŞTİRİCİ (32 MP3, 0 UYUMSUZLUK — v1.0.86) ============
-const CARD_FX_MAP = {"cay": ["ico-food-steam", "tea"], "metro": ["ico-drive", "train_whoosh"], "ikramiye": ["ico-coin-flip", "cash"], "telefon": ["ico-glitch-bot", "tweet"], "asgari": ["ico-coin-flip", "cash"], "uzay": ["ico-rocket-up", "rocket"], "yurt": ["ico-build-pop", "school_bell"], "esnaf": ["ico-coin-flip", "cash"], "balkon": ["ico-cheer", "cheer"], "trafik": ["ico-drive", "horn"], "festival": ["ico-coin-flip", "cash"], "tarim": ["ico-build-pop", "party_confetti"], "miting": ["ico-cheer", "cheer"], "mulakat": ["ico-paper-drop", "paper"], "dortgun": ["ico-coin-flip", "cash"], "wifi": ["ico-glitch-bot", "glitch"], "tatil_koy": ["ico-build-pop", "school_bell"], "enflasyon": ["ico-coin-flip", "cash"], "kopru": ["ico-build-pop", "construction"], "ucak": ["ico-rocket-up", "rocket"], "halk_ekmek": ["ico-food-steam", "tea"], "simit_cay": ["ico-food-steam", "tea"], "toki": ["ico-build-pop", "construction"], "taseron": ["ico-paper-drop", "paper"], "eyt": ["ico-zap-shake", "zap"], "dogalgaz_bulduk": ["ico-zap-shake", "zap"], "stadyum": ["ico-build-pop", "construction"], "kres": ["ico-build-pop", "school_bell"], "atama": ["ico-build-pop", "school_bell"], "otoban": ["ico-drive", "train_whoosh"], "pazartesi_iptal": ["ico-coin-flip", "cash"], "baklava": ["ico-coin-flip", "cash"], "yaz_tatili": ["ico-build-pop", "school_bell"], "mangal_alani": ["ico-food-steam", "tea"], "kasko_indirim": ["ico-drive", "horn"], "uzaktan_is": ["ico-paper-drop", "gavel"], "ucuz_et": ["ico-coin-flip", "cash"], "metrobus": ["ico-drive", "train_whoosh"], "dron_kargo": ["ico-drone-fly", "drone"], "park_yeri": ["ico-build-pop", "construction"], "dugun_altin": ["ico-coin-flip", "cash"], "komsu_gurultu": ["ico-build-pop", "construction"], "cay_saati": ["ico-food-steam", "tea"], "kargo_geldi": ["ico-coin-flip", "cash"], "bedava_lahmacun": ["ico-food-steam", "tea"], "wifi_metro": ["ico-glitch-bot", "glitch"], "berber_zam": ["ico-coin-flip", "cash"], "avm_klima": ["ico-drive", "train_whoosh"], "sinav_iptal": ["ico-build-pop", "school_bell"], "kahvalti_paketi": ["ico-paper-drop", "bag"], "klima_kumanda": ["ico-zap-shake", "zap"], "sokak_kedi": ["ico-coin-flip", "cash"], "elektrik_fatura": ["ico-zap-shake", "zap"], "tatil_koprusu": ["ico-coin-flip", "cash"], "dolmus_para": ["ico-drive", "horn"], "kantin_tost": ["ico-food-steam", "tea"], "gece_metro": ["ico-drive", "train_whoosh"], "eski_borc": ["ico-coin-flip", "cash"], "halisaha": ["ico-build-pop", "construction"], "komsuluk_yasa": ["ico-food-steam", "tea"], "kdv_indirim": ["ico-paper-drop", "paper"], "oyun_kodu": ["ico-coin-flip", "cash"], "kentsel_mujde": ["ico-build-pop", "construction"], "emekli_kamp": ["ico-coin-flip", "cash"], "ucretsiz_sinema": ["ico-coin-flip", "cash"], "gabar_petrol": ["ico-coin-flip", "coin_flip"], "metro_5g": ["ico-drive", "train_whoosh"], "taksit_affi": ["ico-coin-flip", "cash"], "millet_bahcesi": ["ico-build-pop", "party_confetti"], "okul_kahvalti": ["ico-build-pop", "school_bell"], "sondakika": ["ico-shield-pulse", "shield_block"], "tweet": ["ico-glitch-bot", "tweet"], "mikrofon": ["ico-glitch-bot", "mic"], "anket": ["ico-paper-drop", "paper"], "catlak": ["ico-zap-shake", "stamp"], "sise": ["ico-food-steam", "splash"], "sizinti": ["ico-paper-drop", "paper"], "rtuk": ["ico-glitch-bot", "mic"], "otobus": ["ico-drive", "horn"], "pazarlik": ["ico-zap-shake", "stamp"], "troll": ["ico-glitch-bot", "glitch"], "musahit": ["ico-shield-pulse", "shield_block"], "uyku": ["ico-glitch-bot", "mic"], "yeni_parti": ["ico-zap-shake", "zap"], "yagmur": ["ico-food-steam", "splash"], "kaset": ["ico-glitch-bot", "camera"], "corba": ["ico-food-steam", "tea"], "gizli_anket": ["ico-paper-drop", "stamp"], "imza": ["ico-paper-drop", "stamp"], "diploma": ["ico-paper-drop", "stamp"], "istifa": ["ico-paper-drop", "stamp"], "drone": ["ico-drone-fly", "drone"], "vergi": ["ico-coin-flip", "cash"], "manset": ["ico-paper-drop", "stamp"], "secmen_kaydi": ["ico-zap-shake", "stamp"], "transfer": ["ico-zap-shake", "zap"], "ses_kis": ["ico-zap-shake", "stamp"], "tutanak": ["ico-paper-drop", "stamp"], "ittifak_davet": ["ico-zap-shake", "stamp"], "yorumcu": ["ico-glitch-bot", "mic"], "cay_dokuldu": ["ico-food-steam", "splash"], "yanlis_il": ["ico-zap-shake", "stamp"], "fotomontaj": ["ico-cheer", "cheer"], "kulaklik": ["ico-zap-shake", "stamp"], "whatsapp_sizmasi": ["ico-glitch-bot", "tweet"], "taksici": ["ico-drive", "horn"], "kuyruk_krizi": ["ico-glitch-bot", "camera"], "yeni_logo": ["ico-zap-shake", "stamp"], "eski_video": ["ico-glitch-bot", "mic"], "anket_cicek": ["ico-glitch-bot", "mic"], "ses_ekosu": ["ico-glitch-bot", "mic"], "otobus_kacti": ["ico-drive", "horn"], "mikrofon_dustu": ["ico-glitch-bot", "mic"], "yanlis_slayt": ["ico-zap-shake", "stamp"], "bot_takipci": ["ico-glitch-bot", "glitch"], "kapi_kilit": ["ico-cheer", "cheer"], "stajyer_tweet": ["ico-glitch-bot", "tweet"], "bozuk_klima": ["ico-zap-shake", "zap"], "cay_seker": ["ico-food-steam", "tea"], "sira_kavgasi": ["ico-paper-drop", "gavel"], "yazi_tura_gaf": ["ico-glitch-bot", "mic"], "korsan_yayin": ["ico-glitch-bot", "mic"], "bos_sandik": ["ico-cheer", "cheer"], "tost_krizi": ["ico-food-steam", "tea"], "gizli_kayit": ["ico-zap-shake", "stamp"], "fiyat_etiket": ["ico-coin-flip", "cash"], "sahte_anket": ["ico-paper-drop", "stamp"], "uzak_komsu": ["ico-zap-shake", "stamp"], "logo_calinti": ["ico-zap-shake", "stamp"], "surpriz_destek": ["ico-paper-drop", "bag"], "miting_elektrik": ["ico-zap-shake", "zap"], "reyting_coktu": ["ico-glitch-bot", "mic"], "otel_faturasi": ["ico-coin-flip", "cash"], "gizli_fis": ["ico-coin-flip", "cash"], "ysk_uyari": ["ico-zap-shake", "stamp"], "danisman_itiraf": ["ico-zap-shake", "stamp"], "sarki_telif": ["ico-cheer", "party_confetti"], "konfeti_patladi": ["ico-cheer", "party_confetti"], "etiket_sovu": ["ico-coin-flip", "cash"], "whatsapp_sizmasi_yeni": ["ico-glitch-bot", "tweet"], "dolar": ["ico-coin-flip", "cash"], "yasak": ["ico-paper-drop", "gavel"], "tv": ["ico-glitch-bot", "mic"], "elektrik": ["ico-zap-shake", "zap"], "bayram": ["ico-build-pop", "school_bell"], "erken": ["ico-glitch-bot", "news"], "sosyal": ["ico-glitch-bot", "news"], "sahlandi": ["ico-glitch-bot", "news"], "af": ["ico-paper-drop", "bag"], "deprem_tatbikat": ["ico-cheer", "cheer"], "benzin": ["ico-coin-flip", "cash"], "anket_sok": ["ico-paper-drop", "paper"], "kulis_acik": ["ico-paper-drop", "bag"], "vaat_yagmuru": ["ico-food-steam", "splash"], "derbi": ["ico-cheer", "cheer"], "kar_tatili": ["ico-build-pop", "school_bell"], "yaz_saati": ["ico-glitch-bot", "news"], "influencer": ["ico-glitch-bot", "news"], "simit_zam": ["ico-food-steam", "tea"], "kisa_secim": ["ico-paper-drop", "paper"], "cay_zam": ["ico-food-steam", "tea"], "dolu_yagdi": ["ico-drive", "horn"], "avrupa_mac": ["ico-cheer", "cheer"], "yeni_meme": ["ico-glitch-bot", "camera"], "sıcak_hava": ["ico-glitch-bot", "news"], "youtube_yayin": ["ico-glitch-bot", "mic"], "internet_yavas": ["ico-glitch-bot", "news"], "sepet_indirim": ["ico-glitch-bot", "news"], "karar_gece": ["ico-glitch-bot", "news"], "final_duello": ["ico-paper-drop", "gavel"]};
+// ============ 1-E-1 KART SAHNE ANİMASYONU + 189 ÖZEL MP3 EŞLEŞTİRİCİ (v1.0.90) ============
+const CARD_SCENE_DB = {"cay":["st-pour-steam","🍵","🔥","♨️"],"metro":["st-rail-rush","🚇","💨","⚡"],"ikramiye":["st-cash-rain","💸","🪙","✨"],"telefon":["st-social-ping","📲","📶","🎉"],"asgari":["st-cash-rain","📈","💰","⬆️"],"uzay":["st-rocket-launch","🚀","🔥","🌟"],"yurt":["st-build-rise","🎓","🏢","🔑"],"esnaf":["st-build-rise","🏪","💳","✨"],"balkon":["st-arcade-pop","🏛️","🎤","👏"],"trafik":["st-road-drive","🚗","🛣️","💨"],"festival":["st-arcade-pop","🎸","🎵","🎶"],"tarim":["st-fire-gusher","🚜","🌾","🌻"],"miting":["st-steal-swipe","🚩","📢","👏"],"mulakat":["st-stamp-slam","📝","✅","🎉"],"dortgun":["st-beach-sway","🏖️","☀️","🍹"],"wifi":["st-social-ping","📶","🌳","⚡"],"tatil_koy":["st-beach-sway","☀️","🌴","🌊"],"enflasyon":["st-cash-rain","📉","🏷️","✅"],"kopru":["st-build-rise","🌉","🌊","🚗"],"ucak":["st-rocket-launch","✈️","🛫","☁️"],"halk_ekmek":["st-pour-steam","🥖","🌾","♨️"],"simit_cay":["st-pour-steam","🥯","🍵","♨️"],"toki":["st-build-rise","🏢","🏗️","🔑"],"taseron":["st-stamp-slam","🪪","✅","👏"],"eyt":["st-gold-sparkle","🧓","🎉","🏖️"],"dogalgaz_bulduk":["st-fire-gusher","🔥","🌊","✨"],"stadyum":["st-swim-wave","🏊","🌊","💦"],"kres":["st-cat-hop","🧸","🎈","💛"],"atama":["st-stamp-slam","📚","🏫","🔔"],"otoban":["st-rail-rush","🛣️","🚗","💨"],"pazartesi_iptal":["st-clock-ring","📅","❌","🎉"],"baklava":["st-road-drive","🚌","🚇","🎫"],"yaz_tatili":["st-beach-sway","🏖️","🔔","☀️"],"mangal_alani":["st-grill-sizzle","🍖","🔥","💨"],"kasko_indirim":["st-stamp-slam","🚘","🛡️","✅"],"uzaktan_is":["st-beach-sway","🛋️","💻","☕"],"ucuz_et":["st-grill-sizzle","🥩","🏷️","✨"],"metrobus":["st-road-drive","🚌","💺","✅"],"dron_kargo":["st-drone-drop","🚁","🥐","♨️"],"park_yeri":["st-build-rise","🅿️","🚗","✅"],"dugun_altin":["st-gold-sparkle","🪙","🎀","✨"],"komsu_gurultu":["st-build-rise","🏢","🧾","✅"],"cay_saati":["st-clock-ring","⏰","☕","🎉"],"kargo_geldi":["st-door-knock","📦","🚪","👊"],"bedava_lahmacun":["st-pour-steam","🍲","🥄","♨️"],"wifi_metro":["st-social-ping","📡","🛗","📶"],"berber_zam":["st-barber-snip","✂️","💈","✨"],"avm_klima":["st-breeze-flow","🌬️","❄️","❄️"],"sinav_iptal":["st-stamp-slam","📝","🅰️","🎓"],"kahvalti_paketi":["st-gold-sparkle","💍","💐","✨"],"klima_kumanda":["st-breeze-flow","🌡️","❄️","🤝"],"sokak_kedi":["st-cat-hop","🐱","🏠","🐾"],"elektrik_fatura":["st-fire-gusher","🔥","🌡️","🏠"],"tatil_koprusu":["st-clock-ring","🗓️","🏖️","🎉"],"dolmus_para":["st-road-drive","🚐","💳","✅"],"kantin_tost":["st-grill-sizzle","🥪","🥛","✨"],"gece_metro":["st-rail-rush","🌙","🚇","✨"],"eski_borc":["st-wipe-clean","🧽","🧾","🎓"],"halisaha":["st-soccer-goal","⚽","✨","🥅"],"komsuluk_yasa":["st-pour-steam","🥣","🥄","✨"],"kdv_indirim":["st-stamp-slam","⚡","🧾","⬇️"],"oyun_kodu":["st-arcade-pop","🎮","🕹️","⭐"],"kentsel_mujde":["st-build-rise","🏙️","🏗️","✨"],"emekli_kamp":["st-beach-sway","🏖️","🧓","☀️"],"ucretsiz_sinema":["st-arcade-pop","🍿","🎬","✨"],"gabar_petrol":["st-fire-gusher","🛢️","⛲","💰"],"metro_5g":["st-rail-rush","📶","🚇","⚡"],"taksit_affi":["st-wipe-clean","🧾","💳","✅"],"millet_bahcesi":["st-beach-sway","🌳","🐦","🍃"],"okul_kahvalti":["st-pour-steam","🏫","🥐","🥛"],"sondakika":["st-shield-clash","📺","🛑","⚡"],"tweet":["st-social-ping","🐦","📱","💥"],"mikrofon":["st-mic-glitch","🎙️","〰️","😱"],"anket":["st-steal-swipe","📊","🗳️","🔄"],"catlak":["st-shield-clash","⚡","💔","🏛️"],"sise":["st-spill-splash","🍾","💦","🪑"],"sizinti":["st-steal-swipe","🕵️","🃏","💨"],"rtuk":["st-mic-glitch","🚫","📺","🔇"],"otobus":["st-bus-breakdown","🚌","💨","🔧"],"pazarlik":["st-shield-clash","🤝","💼","✨"],"troll":["st-social-ping","🤖","👾","⚡"],"musahit":["st-shield-clash","📦","🛡️","↩️"],"uyku":["st-sleep-zzz","😴","💤","📺"],"yeni_parti":["st-arcade-pop","🆕","🃏","🎉"],"yagmur":["st-weather-fall","🌧️","💧","☔"],"kaset":["st-camera-flash","📼","✂️","⏪"],"corba":["st-pour-steam","🥣","🥄","♨️"],"gizli_anket":["st-steal-swipe","📁","🃏","🔍"],"imza":["st-stamp-slam","📜","✒️","🌙"],"diploma":["st-camera-flash","🎓","🔍","❓"],"istifa":["st-stamp-slam","✉️","💔","💥"],"drone":["st-drone-drop","🛸","📸","🪑"],"vergi":["st-steal-swipe","🧾","💸","📲"],"manset":["st-camera-flash","📰","💣","📸"],"secmen_kaydi":["st-spooky-slither","👻","🗳️","🌫️"],"transfer":["st-steal-swipe","🔄","💼","💸"],"ses_kis":["st-mic-glitch","🔇","🎤","❌"],"tutanak":["st-stamp-slam","✅","📋","✒️"],"ittifak_davet":["st-shield-clash","🪑","🤝","🍵"],"yorumcu":["st-arcade-pop","📺","👏","⭐"],"cay_dokuldu":["st-spill-splash","☕","💦","📄"],"yanlis_il":["st-bus-breakdown","🗺️","🎤","❓"],"fotomontaj":["st-camera-flash","🖼️","🔍","❌"],"kulaklik":["st-mic-glitch","📟","😶","🦗"],"whatsapp_sizmasi":["st-social-ping","💬","📲","👀"],"taksici":["st-road-drive","🚕","🎤","💢"],"kuyruk_krizi":["st-camera-flash","📸","🍞","📉"],"yeni_logo":["st-camera-flash","🎨","🖌️","✨"],"eski_video":["st-camera-flash","📼","📺","😱"],"anket_cicek":["st-mic-glitch","🎤","🗣️","⚡"],"ses_ekosu":["st-mic-glitch","💻","🔊","😳"],"otobus_kacti":["st-bus-breakdown","🧭","🚌","❓"],"mikrofon_dustu":["st-mic-glitch","🎤","⬇️","💥"],"yanlis_slayt":["st-camera-flash","📊","🏖️","😳"],"bot_takipci":["st-social-ping","🤖","📉","🚨"],"kapi_kilit":["st-door-knock","🔐","🚪","❌"],"stajyer_tweet":["st-social-ping","😅","📱","🚨"],"bozuk_klima":["st-breeze-flow","🥵","💦","🔥"],"cay_seker":["st-pour-steam","🍵","🥄","💢"],"sira_kavgasi":["st-shield-clash","🪑","💢","🪑"],"yazi_tura_gaf":["st-camera-flash","👅","🎙️","🤣"],"korsan_yayin":["st-mic-glitch","📺","📡","🚫"],"bos_sandik":["st-empty-crickets","🪑","🍃","🦗"],"tost_krizi":["st-grill-sizzle","🥪","💢","🃏"],"gizli_kayit":["st-steal-swipe","🛗","🎙️","👀"],"fiyat_etiket":["st-steal-swipe","🧾","🛒","📈"],"sahte_anket":["st-stamp-slam","📈","🥇","😏"],"uzak_komsu":["st-mic-glitch","🧓","📞","😱"],"logo_calinti":["st-camera-flash","©️","🖼️","🚨"],"surpriz_destek":["st-barber-snip","✂️","💈","👍"],"miting_elektrik":["st-weather-fall","🔌","⚡","🌑"],"reyting_coktu":["st-mic-glitch","📺","📉","💥"],"otel_faturasi":["st-steal-swipe","🧾","🏨","📸"],"gizli_fis":["st-steal-swipe","💼","🧾","👀"],"ysk_uyari":["st-mic-glitch","📢","⚠️","🚫"],"danisman_itiraf":["st-spooky-slither","🐍","🗣️","❗"],"sarki_telif":["st-shield-clash","🥁","🚫","©️"],"konfeti_patladi":["st-shield-clash","💨","🎉","🌫️"],"etiket_sovu":["st-steal-swipe","🏷️","📉","🃏"],"whatsapp_sizmasi_yeni":["st-social-ping","🤫","💬","🚫"],"dolar":["st-cash-rain","💵","📈","🚨"],"yasak":["st-shield-clash","🤐","🔒","🚫"],"tv":["st-mic-glitch","🎙️","📺","👏"],"elektrik":["st-weather-fall","🕯️","🌑","🃏"],"bayram":["st-beach-sway","🏝️","☀️","🌊"],"erken":["st-clock-ring","⏰","🗳️","⚡"],"sosyal":["st-social-ping","🌐","❌","📵"],"sahlandi":["st-rocket-launch","🚀","📈","💰"],"af":["st-beach-sway","🕊️","🌿","✨"],"deprem_tatbikat":["st-arcade-pop","🏟️","🚩","👏"],"benzin":["st-cash-rain","⛽","💸","⬆️"],"anket_sok":["st-steal-swipe","📈","😮","🚀"],"kulis_acik":["st-fire-gusher","🔥","🃏","🕵️"],"vaat_yagmuru":["st-weather-fall","🌧️","🎁","🃏"],"derbi":["st-soccer-goal","⚽","📺","🥅"],"kar_tatili":["st-weather-fall","❄️","⛄","🍵"],"yaz_saati":["st-clock-ring","🕰️","😴","🌙"],"influencer":["st-arcade-pop","🌟","📱","🔥"],"simit_zam":["st-pour-steam","🥯","🏷️","⬆️"],"kisa_secim":["st-stamp-slam","📊","💥","🃏"],"cay_zam":["st-pour-steam","🫖","💸","⬆️"],"dolu_yagdi":["st-weather-fall","🧊","🚗","💥"],"avrupa_mac":["st-soccer-goal","🇹🇷","⚽","🏆"],"yeni_meme":["st-arcade-pop","🕺","🪩","🎵"],"sıcak_hava":["st-breeze-flow","☀️","🛣️","🔥"],"youtube_yayin":["st-mic-glitch","▶️","🎙️","🔥"],"internet_yavas":["st-shield-clash","🐢","🔌","⏳"],"sepet_indirim":["st-cash-rain","🛒","🏷️","🎉"],"karar_gece":["st-beach-sway","🌅","📜","🃏"],"final_duello":["st-clock-ring","⏳","🚨","🤐"],"double_next":["st-gold-sparkle","✨","2️⃣","🎁"],"double_dmg":["st-fire-gusher","💥","2️⃣","🔥"],"shield":["st-shield-clash","🛡️","✨","🔒"],"reroll":["st-steal-swipe","🔄","🃏","💼"],"extra_move":["st-clock-ring","⚡","3️⃣","🃏"],"mirror":["st-shield-clash","🪞","↩️","✨"],"swap_hand":["st-steal-swipe","🎭","🔄","🃏"],"reroll_gundem":["st-mic-glitch","📺","⚡","🔄"],"hidden_score":["st-spooky-slither","🤫","🗳️","🌫️"],"magnet":["st-steal-swipe","🧲","🪙","⚡"],"uzay_fail":["st-rocket-fail","🚀","💨","💥"],"ucak_fail":["st-rocket-fail","✈️","💨","⚠️"],"gabar_petrol_fail":["st-bus-breakdown","🛢️","💨","❌"],"block_muhalefet":["st-shield-clash","📢","✂️","📉"],"ev_coalition":["st-shield-clash","🤝","🏛️","✨"],"ev_betrayal":["st-shield-clash","💔","⚡","🗡️"],"ev_mission":["st-gold-sparkle","🕵️","🎯","🏆"],"ev_pass":["st-steal-swipe","🃏","➕","✨"],"ev_timeout":["st-clock-ring","⏱️","🚨","⏭️"]};
+const CARD_TITLE_TO_ID = {"2X Vaat Çarpanı":"double_next","-2X Sabotaj Çarpanı":"double_dmg","Dokunulmazlık Kalkanı":"shield","Acil Kabine Değişikliği":"reroll","Ekstra Hamle Hakkı":"extra_move","Ayna Jokeri":"mirror","Takas Jokeri":"swap_hand","Canlı Yayın Baskını":"reroll_gundem","Gizli Sandık":"hidden_score","Oy Mıknatısı":"magnet","Bedava Doğalgaz & Çay":"cay","Her Mahalleye Metro":"metro","Çift Bayram İkramiyesi":"ikramiye","Vergisiz Telefon & Net":"telefon","Asgari Ücrete Ara Zam":"asgari","Çılgın Uzay & Kanal Projesi":"uzay","Öğrenciye Ücretsiz Yurt":"yurt","Esnafa Faizsiz Kredi":"esnaf","Balkon Konuşması Provası":"balkon","Trafiksiz Büyük Şehir":"trafik","Ücretsiz Kültür Festivali":"festival","Köye Dönüş & Tarım":"tarim","Mitingde Kalabalık Şov":"miting","Mülakatları Kaldırıyoruz":"mulakat","4 Gün Çalışma Haftası":"dortgun","Her Parka Bedava Wi-Fi":"wifi","Emekliye Tatil Köyü":"tatil_koy","Tek Haneli Enflasyon":"enflasyon","Boğaza 5. Köprü":"kopru","Yerli Uçak Pistte!":"ucak","Her Köşeye Halk Ekmek":"halk_ekmek","Ücretsiz Simit & Çay":"simit_cay","100 Bin Sosyal Konut":"toki","Herkese Kadro Müjdesi":"taseron","Sürpriz Erken Emeklilik":"eyt","Denizde Gaz Bulduk!":"dogalgaz_bulduk","Her İlçeye Kapalı Yüzme Havuzu":"stadyum","Ücretsiz Kreş & Ulaşım":"kres","100 Bin Öğretmen Ataması":"atama","Tünel & Otoban Açılışı":"otoban","Pazartesi Sendromuna Son":"pazartesi_iptal","Bayramda Ücretsiz Ulaşım":"baklava","Okula 5 Ay Yaz Tatili":"yaz_tatili","Her Balkona Mangal İzni":"mangal_alani","MTV & Kasko Affı":"kasko_indirim","Pijamayla Mesai Yasası":"uzaktan_is","Et Kuyruğuna Son Projesi":"ucuz_et","Metrobüs Koltuk Garantisi":"metrobus","Drone ile Sıcak Börek":"dron_kargo","Her Eve 2 Otopark":"park_yeri","Düğünde Devlet Çeyreği":"dugun_altin","Apartman Aidatına Tavan Fiyat":"komsu_gurultu","Öğle Arasını 2 Saat Yaptık":"cay_saati","Evde Yoktunuz Cezası":"kargo_geldi","Esnaf Lokantasında Yarı Fiyat":"bedava_lahmacun","Asansörde Çeken İnternet":"wifi_metro","Berber Tıraşı Sabit Fiyat":"berber_zam","Her Meydana Serinleme Tüneli":"avm_klima","Bütünlemeler Kolay Olsun":"sinav_iptal","Yeni Evliye Çeyiz Desteği":"kahvalti_paketi","Ofis Klima Barış Yasası":"klima_kumanda","Her Köşeye Kedi Evi":"sokak_kedi","Kışın Kombi Desteği":"elektrik_fatura","3 Günlük Hafta Sonu":"tatil_koprusu","Akıllı Dolmuş & Kart Sistemi":"dolmus_para","Kantinde Ucuz Tost & Ayran":"kantin_tost","7/24 Gece Metrosu":"gece_metro","KYK Faizine Silgi":"eski_borc","Her Mahalleye Halısaha":"halisaha","Ücretsiz Aşure Günü":"komsuluk_yasa","Faturada KDV İndirimi":"kdv_indirim","Gence Ücretsiz Oyun Kodu":"oyun_kodu","Kentsel Dönüşüm Müjdesi":"kentsel_mujde","Emekliye Yazlık Kampı":"emekli_kamp","Hafta Sonu Ücretsiz Sinema":"ucretsiz_sinema","Gabar'da Petrol Bulundu":"gabar_petrol","Metroda Tam Çeken 5G":"metro_5g","Kredi Kartı Taksit Affı":"taksit_affi","Her Mahallede Millet Bahçesi":"millet_bahcesi","Sabah Bedava Okul Kahvaltısı":"okul_kahvalti","Son Dakika Altyazısı!":"sondakika","Eski Tweetleri Çıktı!":"tweet","Mikrofon Açık Kaldı!":"mikrofon","Anket Operasyonu":"anket","İttifak Çatlağı":"catlak","Mecliste Su Şişesi!":"sise","Kulis Sızıntısı":"sizinti","RTÜK Yayın Yasağı":"rtuk","Seçim Otobüsü Arızalı":"otobus","Bakanlık Pazarlığı":"pazarlik","Troll Ordusu Saldırısı":"troll","Sandık Müşahidi İtirazı":"musahit","Canlı Yayında Uyudu":"uyku","Sürpriz Parti Kurdu!":"yeni_parti","Mitingde Yağmur":"yagmur","Montaj Tartışması":"kaset","Büyükşehir Çorba İkramı":"corba","Gizli Anket Raporu":"gizli_anket","Gece Yarısı Kararnamesi":"imza","Diploma Tartışması":"diploma","Sürpriz İstifa Mektubu":"istifa","Mitingde Drone Sayımı":"drone","Özel İletişim Vergisi":"vergi","Manşetten Gönderme":"manset","Hayalet Seçmen İddiası":"secmen_kaydi","Sürpriz Vekil Transferi":"transfer","Kürsüde Ses Kesildi":"ses_kis","Islak İmzalı Tutanak":"tutanak","Altılı Masa Daveti":"ittifak_davet","TV Yorumcusu Övdü":"yorumcu","Canlı Yayında Çay Döküldü":"cay_dokuldu","Yanlış İl Adını Söyledi":"yanlis_il","Kötü Photoshop Mitingi":"fotomontaj","Prompter Bozuldu!":"kulaklik","Grup Mesajı Yanlış Gitti":"whatsapp_sizmasi","Taksici Röportajda Gömdü":"taksici","Eski Kuyruk Fotoğrafı":"kuyruk_krizi","Logo Değiştirdik":"yeni_logo","2009 Röportajı Hortladı":"eski_video","Sokak Röportajı Şoku":"anket_cicek","Zoom’da Ses Açık Kaldı":"ses_ekosu","Miting Otobüsü Yanlış İl":"otobus_kacti","Kürsü Mikrofonu Düştü":"mikrofon_dustu","Yanlış Sunum Açıldı!":"yanlis_slayt","Sahte Takipçi İfşası":"bot_takipci","Balkon Kapısı Kilitlendi":"kapi_kilit","Stajyer Yanlış Hesap":"stajyer_tweet","Stüdyoda Klima Bozuldu":"bozuk_klima","Şekersiz Çay Krizi":"cay_seker","Protokol Koltuğu Krizi":"sira_kavgasi","Canlıda Dil Sürçmesi":"yazi_tura_gaf","Yayın Kesildi Reklama":"korsan_yayin","Mitingde 12 Kişi Vardı":"bos_sandik","Kuliste Tost Kavgası":"tost_krizi","Asansör Kaydı Sızdı":"gizli_kayit","Market Fişi Viral Oldu":"fiyat_etiket","Kendi Kendine Birinci":"sahte_anket","Akraba Açıklaması Şoku":"uzak_komsu","Slogan Çalıntı Çıktı":"logo_calinti","Ünlü Berber Destekledi":"surpriz_destek","Mitingde Elektrik Gitti!":"miting_elektrik","Canlı Yayında Reyting Çöktü":"reyting_coktu","Otel Faturası Sızdı!":"otel_faturasi","Gizli Kaset Değil, Fiş Çıktı":"gizli_fis","Yüksek Seçim Uyarısı!":"ysk_uyari","Eski Danışman İtirafı!":"danisman_itiraf","Seçim Şarkısı Telif Yedi":"sarki_telif","Konfeti Makinesi Patladı":"konfeti_patladi","Fiyat Etiketi Şovu Tutmadı":"etiket_sovu","İttifaktan Sızan WhatsApp Grubu":"whatsapp_sizmasi_yeni","Dolar Kuru Rekor Kırdı!":"dolar","Seçim Yasakları Başladı!":"yasak","Canlı TV Tartışma Programı!":"tv","Sandıkta Elektrikler Kesildi!":"elektrik","9 Günlük Bayram Tatili!":"bayram","Erken Seçim Kararı!":"erken","Sosyal Medya Çöktü!":"sosyal","Ekonomi Şahlandı (!)":"sahlandi","Büyük Af & Barış Paketi":"af","Geniş Katılımlı Miting!":"deprem_tatbikat","Akaryakıta Zam Geldi!":"benzin","Anketler Şaşırttı!":"anket_sok","Kulisler Kaynıyor!":"kulis_acik","Vaat Yağmuru!":"vaat_yagmuru","Derbi Akşamı!":"derbi","Ani Kar Tatili!":"kar_tatili","Saatler İleri Alınmadı":"yaz_saati","Ünlü Yorumcu Paylaştı":"influencer","Simite Zam Geldi!":"simit_zam","Anket Patlaması!":"kisa_secim","Çay Bardağına Zam!":"cay_zam","Arabaları Halıyla Örttük":"dolu_yagdi","Milli Maç Galibiyeti!":"avrupa_mac","Viral Dans Videosu!":"yeni_meme","Asfalt Eridi!":"sıcak_hava","3 Saatlik YouTube Yayını":"youtube_yayin","Kablo Koptu, Ağ Yavaş!":"internet_yavas","Büyük Zincir İndirimi!":"sepet_indirim","Sabah Karar Değişti":"karar_gece","Seçim Yasağına 2 Saat!":"final_duello"};
+
+function getSceneFallbackSfx(tpl) {
+  switch (tpl) {
+    case 'st-pour-steam':
+    case 'st-grill-sizzle': return playTeaClink;
+    case 'st-spill-splash':
+    case 'st-swim-wave':
+    case 'st-weather-fall': return playWaterSplash;
+    case 'st-rail-rush':
+    case 'st-road-drive':
+    case 'st-bus-breakdown': return playCarHorn;
+    case 'st-rocket-launch': return playRocket;
+    case 'st-rocket-fail': return playThunder;
+    case 'st-build-rise': return playConstruction;
+    case 'st-soccer-goal':
+    case 'st-arcade-pop': return playCrowdCheer;
+    case 'st-cash-rain':
+    case 'st-gold-sparkle': return playCashRegister;
+    case 'st-camera-flash': return playCameraShutter;
+    case 'st-mic-glitch': return playMicFeedback;
+    case 'st-social-ping': return playTweetPop;
+    case 'st-shield-clash': return playNewsSting;
+    default: return playPaperSlap;
+  }
+}
+
+function renderCardStageHTML(fx) {
+  return `<div class="ps-stage ${fx.tpl || 'st-stamp-slam'}" data-cid="${fx.id || ''}"><span class="st-bg"></span><span class="st-p1">${fx.p1 || ''}</span><span class="st-main">${fx.m || '🃏'}</span><span class="st-p2">${fx.p2 || ''}</span></div>`;
+}
+
 function resolveCardFX(ev) {
-  const cidRaw = (ev?.cardId || ev?.soundKey || '').trim();
+  const sk = String(ev?.soundKey || '').trim();
+  const cid = String(ev?.cardId || '').trim();
+  if (sk && CARD_SCENE_DB[sk]) {
+    const [tpl, m, p1, p2] = CARD_SCENE_DB[sk];
+    return { id: sk, tpl, m, p1, p2, sfx: `cards/${sk}`, fb: getSceneFallbackSfx(tpl) };
+  }
+  if (cid && CARD_SCENE_DB[cid]) {
+    const [tpl, m, p1, p2] = CARD_SCENE_DB[cid];
+    return { id: cid, tpl, m, p1, p2, sfx: `cards/${cid}`, fb: getSceneFallbackSfx(tpl) };
+  }
+  const cleanTitle = String(ev?.title || '').replace(/^JOKER:\s*/i, '').trim();
+  const byTitle = CARD_TITLE_TO_ID[cleanTitle];
+  if (byTitle && CARD_SCENE_DB[byTitle]) {
+    const [tpl, m, p1, p2] = CARD_SCENE_DB[byTitle];
+    return { id: byTitle, tpl, m, p1, p2, sfx: `cards/${byTitle}`, fb: getSceneFallbackSfx(tpl) };
+  }
   const txt = `${ev?.title || ''} ${ev?.desc || ''}`.toLowerCase();
-  if (ev?.kind === 'block' || /son dakika|müşahit|itiraz|kalkan|dokunulmaz|blok|engel|kilit|veto/.test(txt)) {
-    return { anim: 'ico-shield-pulse', sfx: 'shield_block', fb: () => playSweep(620, 210, 0.18, 'triangle', 0.14, 0) };
+  if (/ihanet|sözünü bozdu|-6 oy ceza/.test(txt)) {
+    const [tpl, m, p1, p2] = CARD_SCENE_DB.ev_betrayal;
+    return { id: 'ev_betrayal', tpl, m, p1, p2, sfx: 'cards/ev_betrayal', fb: playThunder };
   }
-  if (cidRaw && CARD_FX_MAP[cidRaw]) {
-    const [anim, sfx] = CARD_FX_MAP[cidRaw];
-    return { anim, sfx, fb: () => playSweep(520, 740, 0.16, 'triangle', 0.1, 0) };
+  if (/koalisyon kuruldu|ittifak kurdu|ittifak imzaladı/.test(txt)) {
+    const [tpl, m, p1, p2] = CARD_SCENE_DB.ev_coalition;
+    return { id: 'ev_coalition', tpl, m, p1, p2, sfx: 'cards/ev_coalition', fb: () => playSweep(392, 587, 0.25, 'triangle', 0.1, 0) };
   }
-  const k = (ev?.soundKey || ev?.cardId || ev?.kind || '').toLowerCase();
-  if (/ihanet|sözünü bozdu|-6 oy ceza/.test(txt)) return { anim: 'ico-zap-shake', sfx: 'betrayal', fb: playThunder };
-  if (/koalisyon kuruldu|ittifak kurdu|ittifak imzaladı/.test(txt)) return { anim: 'ico-build-pop', sfx: 'coalition', fb: () => playSweep(392, 587, 0.25, 'triangle', 0.1, 0) };
-  if (ev?.kind === 'block' || /son dakika|müşahit|itiraz|kalkan|dokunulmaz|blok|engel|kilit|veto/.test(txt) || k === 'block') return { anim: 'ico-shield-pulse', sfx: 'shield_block', fb: () => playSweep(620, 210, 0.18, 'triangle', 0.14, 0) };
-  if (k === 'timeout' || /süre doldu|zaman bitti/.test(txt)) return { anim: 'ico-zap-shake', sfx: 'timeout', fb: () => playSweep(420, 260, 0.25, 'triangle', 0.08, 0) };
-  if (/drone|börek|helikopter|kargo/.test(txt)) return { anim: 'ico-drone-fly', sfx: 'drone', fb: () => playNoise(0.28, 320, 'bandpass', 0.12, 0, 2.8) };
-  if (/uçak|ucak|uzay|roket/.test(txt) || ['uzay','ucak','rocket_win'].includes(k)) return { anim: 'ico-rocket-up', sfx: 'rocket', fb: playRocket };
-  if (/yazı-tura|tura geldi|yazı geldi/.test(txt)) return { anim: 'ico-coin-flip', sfx: 'coin_flip', fb: playCashRegister };
-  if (/joker|prizma|gizli sandık/.test(txt)) return { anim: 'ico-coin-flip', sfx: 'magic_joker', fb: () => playSweep(523, 1046, 0.24, 'triangle', 0.12, 0) };
-  if (/metro|tren|tramvay|tünel/.test(txt)) return { anim: 'ico-drive', sfx: 'train_whoosh', fb: playCarHorn };
-  if (/otobüs|otobus|köprü|otoban|trafik|taksi|bisiklet|vapur|dolmuş|araba|mtv|kasko|otopark|yol/.test(txt)) return { anim: 'ico-drive', sfx: 'horn', fb: playCarHorn };
-  if (/konut|ev |apartman|aidat|kira|kentsel|yurt|kreş|stadyum|havuz|park|bahçe|hastane|cami|balkon|halısaha|otel|tarım|köy/.test(txt)) return { anim: 'ico-build-pop', sfx: 'construction', fb: playConstruction };
-  if (/meclis|kararname|yasa|yasak|rtük|seçim yasağı/.test(txt)) return { anim: 'ico-paper-drop', sfx: 'gavel', fb: playPaperSlap };
-  if (/çay|simit|kahve|çorba|lahmacun|döner|kebap|baklava|aşure|kahvaltı|tost|mangal|yemek|ekmek|şerbet|pasta|dondurma|pide/.test(txt)) return { anim: 'ico-food-steam', sfx: 'tea', fb: playTeaClink };
-  if (/su |şişe|yağmur|dökül|deniz|plaj/.test(txt)) return { anim: 'ico-food-steam', sfx: 'splash', fb: playWaterSplash };
-  if (/troll|bot|wi-fi|wifi|5g|internet|sistem|ağ/.test(txt)) return { anim: 'ico-glitch-bot', sfx: 'glitch', fb: playTweetPop };
-  if (/tweet|whatsapp|telefon|stajyer|mesaj|arama/.test(txt)) return { anim: 'ico-glitch-bot', sfx: 'tweet', fb: playTweetPop };
-  if (/kamera|fotoğraf|video|kaset|montaj|slayt|kuyruk|kadraj/.test(txt)) return { anim: 'ico-glitch-bot', sfx: 'camera', fb: playCameraShutter };
-  if (/mikrofon|yayın|tv|zoom|radyo|kulaklık|ses|reyting|röportaj|tartışma/.test(txt)) return { anim: 'ico-glitch-bot', sfx: 'mic', fb: playMicFeedback };
-  if (/okul|sınav|atama|öğretmen|tatil|öğrenci|ders|mezun/.test(txt)) return { anim: 'ico-build-pop', sfx: 'school_bell', fb: playSchoolBell };
-  if (/pazarlık|koalisyon|ittifak|takas|anlaş|el sıkış/.test(txt)) return { anim: 'ico-shield-pulse', sfx: 'handshake', fb: () => playSweep(440, 554, 0.14, 'sine', 0.08, 0) };
-  if (/torba|paket|hediye|sürpriz|deste|kart çek|kart çal|el değiştir/.test(txt)) return { anim: 'ico-paper-drop', sfx: 'bag', fb: playPaperSlap };
-  if (/para|vergi|maaş|zam|enflasyon|dolar|faiz|kredi|taksit|ikramiye|bütçe|fiyat|fiş|etiket|market|akbil|mıknatıs|transfer|çal|borç|destek|indirim|ücretsiz|bedava/.test(txt)) return { anim: 'ico-coin-flip', sfx: 'cash', fb: playCashRegister };
-  if (/elektrik|priz|klima|fatura|gaz|petrol|doğalgaz|şimşek|ısın/.test(txt)) return { anim: 'ico-zap-shake', sfx: 'zap', fb: playThunder };
-  if (/kriz|fırtına|kar|dolu|yangın|panik|skandal|şok|gaf/.test(txt)) return { anim: 'ico-zap-shake', sfx: 'thunder', fb: playThunder };
-  if (/mektup|istifa|zarf|tutanak|imza|rapor|anket|dosya|gazete|manşet|belge|sızıntı|kadro|mülakat|diploma/.test(txt)) return { anim: 'ico-paper-drop', sfx: 'paper', fb: playPaperSlap };
-  if (/karar|resmi|bildiri|açıklama/.test(txt)) return { anim: 'ico-paper-drop', sfx: 'stamp', fb: playPaperSlap };
-  if (/festival|konser|şarkı|dans|konfeti|parti|eğlen|gece/.test(txt)) return { anim: 'ico-cheer', sfx: 'party_confetti', fb: playCrowdCheer };
-  if (/miting|balkon|derbi|maç|gol|şampiyon|alkış|destek|kalabalık/.test(txt) || ev?.kind === 'win') return { anim: 'ico-cheer', sfx: 'cheer', fb: playCrowdCheer };
-  if (/alarm|acil|tehlike|uyarı|son saat/.test(txt)) return { anim: 'ico-zap-shake', sfx: 'alarm_siren', fb: playNewsSting };
-  if (ev?.kind === 'gundem') return { anim: 'ico-glitch-bot', sfx: 'news', fb: playNewsSting };
-  if (ev?.kind === 'kulis') return { anim: 'ico-zap-shake', sfx: 'stamp', fb: playPaperSlap };
-  return { anim: 'ico-coin-flip', sfx: 'cash', fb: playCashRegister };
+  if (/gizli görev tamam/.test(txt)) {
+    const [tpl, m, p1, p2] = CARD_SCENE_DB.ev_mission;
+    return { id: 'ev_mission', tpl, m, p1, p2, sfx: 'cards/ev_mission', fb: playRocket };
+  }
+  if (ev?.kind === 'block') {
+    const bid = /ayna/.test(txt) ? 'mirror' : (/kalkan|dokunulmaz/.test(txt) ? 'shield' : (/müşahit|yansı/.test(txt) ? 'musahit' : (/itiraz|yarıya/.test(txt) ? 'block_muhalefet' : 'sondakika')));
+    const [tpl, m, p1, p2] = CARD_SCENE_DB[bid];
+    return { id: bid, tpl, m, p1, p2, sfx: `cards/${bid}`, fb: getSceneFallbackSfx(tpl) };
+  }
+  if (/süre doldu|süre bitti/.test(txt) || sk === 'timeout') {
+    const [tpl, m, p1, p2] = CARD_SCENE_DB.ev_timeout;
+    return { id: 'ev_timeout', tpl, m, p1, p2, sfx: 'cards/ev_timeout', fb: getSceneFallbackSfx(tpl) };
+  }
+  if (/pas geçti/.test(txt)) {
+    const [tpl, m, p1, p2] = CARD_SCENE_DB.ev_pass;
+    return { id: 'ev_pass', tpl, m, p1, p2, sfx: 'cards/ev_pass', fb: playPaperSlap };
+  }
+  if (ev?.kind === 'win') {
+    return { id: 'balkon', tpl: 'st-arcade-pop', m: '🏆', p1: '🎉', p2: '👏', sfx: 'cards/balkon', fb: playCrowdCheer };
+  }
+  return { id: 'tutanak', tpl: 'st-stamp-slam', m: ev?.ico || '🃏', p1: '✨', p2: '🗳️', sfx: 'cards/tutanak', fb: playPaperSlap };
 }
 
 function playCardSound(ev) {
@@ -4233,10 +4652,9 @@ function showCardSplash(ev) {
   const cls = ev.kind === 'block' ? 'block' : ev.kind === 'kulis' ? 'kulis' : ev.kind === 'vaat' ? 'vaat' : 'gundem';
   box.className = 'ps-box ' + cls;
   const icoEl = document.getElementById('csIco');
-  icoEl.textContent = ev.ico || '🃏';
   const fx = resolveCardFX(ev);
-  const icoAnim = fx.anim;
-  icoEl.className = 'cs-ico ps-ico ' + icoAnim;
+  icoEl.className = 'cs-ico ps-ico has-stage';
+  icoEl.innerHTML = renderCardStageHTML(fx);
   document.getElementById('csTitle').textContent = ev.title || '';
   const dEl = document.getElementById('csDelta');
   if (ev.deltaText) { dEl.textContent = ev.deltaText; dEl.style.display = 'inline-block'; } else { dEl.style.display = 'none'; }

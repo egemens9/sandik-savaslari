@@ -479,7 +479,7 @@ export class GameRoom extends DurableObject {
           if (s.movesUsed === 0) {
             cur.hand.push(this.drawCard('vaat'));
             this.addLog(`🤖 ${cur.name} pas geçti (+1 kart).`);
-            this.setLastEvent('🃏', 'PAS GEÇTİ', `${cur.name} hamle yapmayıp +1 kart çekti.`, 'gundem', cur.name, null, { deltaText: '+1 KART', soundKey: 'timeout' });
+            this.setLastEvent('🃏', 'PAS GEÇTİ', `${cur.name} hamle yapmayıp +1 kart çekti.`, 'gundem', cur.name, null, { cardId: 'ev_pass', deltaText: '+1 KART', soundKey: 'ev_pass' });
           }
           this.endTurn();
         } else {
@@ -507,7 +507,7 @@ export class GameRoom extends DurableObject {
       return;
     }
     this.addLog(`⏱️ ${cur.name}'nın 30 saniyesi doldu, sıra geçti!`);
-    this.setLastEvent('⏱️', 'SÜRE DOLDU!', `${cur.name} 30 saniyede hamle yapmadı, sıra sonraki oyuncuya geçti.`, 'gundem', cur.name, cur.avatar || null, { soundKey: 'timeout', deltaText: 'SÜRE BİTTİ' });
+    this.setLastEvent('⏱️', 'SÜRE DOLDU!', `${cur.name} 30 saniyede hamle yapmadı, sıra sonraki oyuncuya geçti.`, 'gundem', cur.name, cur.avatar || null, { cardId: 'ev_timeout', soundKey: 'ev_timeout', deltaText: 'SÜRE BİTTİ' });
     this.endTurn();
     await this.scheduleNextAlarm();
     this.save();
@@ -796,7 +796,7 @@ export class GameRoom extends DurableObject {
       p.missionDone = true;
       this.changeScore(p, p.mission.reward, `Gizli Görev: ${p.mission.title}`);
       this.addLog(`🕵️ ${p.name} gizli görevini tamamladı (+${p.mission.reward} Oy)!`);
-      this.setLastEvent('🕵️', `GİZLİ GÖREV TAMAM!`, `${p.name}, "${p.mission.title}" görevinden +${p.mission.reward} Oy kaptı!`, 'gundem', p.name, p.avatar || null, { deltaText: `+${p.mission.reward} BONUS`, soundKey: 'rocket_win' });
+      this.setLastEvent('🕵️', `GİZLİ GÖREV TAMAM!`, `${p.name}, "${p.mission.title}" görevinden +${p.mission.reward} Oy kaptı!`, 'gundem', p.name, p.avatar || null, { cardId: 'ev_mission', deltaText: `+${p.mission.reward} BONUS`, soundKey: 'ev_mission' });
     }
   }
 
@@ -867,6 +867,7 @@ export class GameRoom extends DurableObject {
     s.roundBanner = {
       id: uid(),
       round: s.round,
+      gundemId: s.gundem.id,
       gundemTitle: s.gundem.title,
       gundemIco: s.gundem.ico,
       gundemEff: s.gundem.eff,
@@ -1258,7 +1259,7 @@ export class GameRoom extends DurableObject {
       this.changeScore(actor, -6, 'Koalisyon İhanet Cezası');
       this.addLog(`💔 ${actor.name}, ittifak ortağı ${targetObj.name}'ya saldırıp -6 Oy ihanet cezası yedi!`);
       this.setLastEvent('💔', 'KOALİSYON İHANETİ!', `${actor.name} sözünü bozdu ve -6 Oy İhanet Cezası yedi!`, 'block', actor.name, actor.avatar || null, {
-        targetName: targetObj.name, targetAvatar: targetObj.avatar || null, deltaText: '-6 OY CEZA!', blockText: '💔 İTTİFAK BOZULDU', soundKey: 'block', shake: true
+        cardId: 'ev_betrayal', targetName: targetObj.name, targetAvatar: targetObj.avatar || null, deltaText: '-6 OY CEZA!', blockText: '💔 İTTİFAK BOZULDU', soundKey: 'ev_betrayal', shake: true
       });
     }
     if (card.type === 'kulis' && targetObj && targetObj.activeShield) {
@@ -1266,7 +1267,7 @@ export class GameRoom extends DurableObject {
       if (targetObj.stats) targetObj.stats.blocks = (targetObj.stats.blocks || 0) + 1;
       this.addLog(`🛡️ ${targetObj.name}'nın Dokunulmazlık Kalkanı, ${actor.name}'nın "${card.title}" saldırısını engelledi!`);
       this.setLastEvent('🛡️', 'KALKAN ENGELLEDİ!', `${targetObj.name}, Dokunulmazlık Jokeri ile "${card.title}" saldırısını sıfırladı!`, 'block', targetObj.name, targetObj.avatar || null, {
-        targetName: actor.name, targetAvatar: actor.avatar || null, deltaText: 'ENGELLENDİ (0 OY)', blockText: `🛡️ ${targetObj.name} KALKANI`, soundKey: 'block', shake: true
+        cardId: 'shield', targetName: actor.name, targetAvatar: actor.avatar || null, deltaText: 'ENGELLENDİ (0 OY)', blockText: `🛡️ ${targetObj.name} KALKANI`, soundKey: 'shield', shake: true
       });
       return null;
     }
@@ -1277,7 +1278,7 @@ export class GameRoom extends DurableObject {
       this.addLog(`🪞 ${targetObj.name}'nın Ayna Jokeri, ${actor.name}'nın "${card.title}" saldırısını geri yansıttı!`);
       this.executeCardEffect(targetIdx, card, actorIdx);
       this.setLastEvent('🪞', 'AYNA GERİ YANSITTI!', `${targetObj.name}, "${card.title}" saldırısını birebir ${actor.name}'ya geri vurdu!`, 'block', targetObj.name, targetObj.avatar || null, {
-        targetName: actor.name, targetAvatar: actor.avatar || null, deltaText: 'AYNA YANSIMASI!', blockText: `🪞 ${targetObj.name} AYNA`, soundKey: 'block', shake: true
+        cardId: 'mirror', targetName: actor.name, targetAvatar: actor.avatar || null, deltaText: 'AYNA YANSIMASI!', blockText: `🪞 ${targetObj.name} AYNA`, soundKey: 'mirror', shake: true
       });
       return null;
     }
@@ -1438,11 +1439,11 @@ export class GameRoom extends DurableObject {
         if (Math.random() < 0.5) {
           pts = winVal;
           notes.push(`Tura geldi!`);
-          soundKey = 'rocket_win';
+          soundKey = card.id;
         } else {
           pts = loseVal;
           notes.push(`Yazı geldi!`);
-          soundKey = 'bad_loss';
+          soundKey = `${card.id}_fail`;
           shake = true;
         }
       } else {
@@ -1479,7 +1480,7 @@ export class GameRoom extends DurableObject {
           notes.push(`${muhalif.name} itirazı (Vaadi yarıya indirdi): ${before}→${pts}`);
           this.addLog(`📢 ${muhalif.name} itiraz etti! ${p.name}'nın vaadi ${before}→${pts} Oy düştü (-${cut} kesinti).`);
           evKind = 'block';
-          soundKey = 'block';
+          soundKey = 'block_muhalefet';
           shake = true;
         }
       }
@@ -1930,7 +1931,7 @@ export class GameRoom extends DurableObject {
       if (target.isBot) {
         s.alliances.push([me.id, target.id]);
         this.addLog(`🤝 ${me.name} ile ${target.name} Resmi Koalisyon imzaladı!`);
-        this.setLastEvent('🤝', 'KOALİSYON KURULDU!', `${me.name} ve ${target.name} birbirine saldırmama sözü verdi!`, 'gundem', me.name, me.avatar || null, { targetName: target.name, targetAvatar: target.avatar || null, deltaText: '🤝 İTTİFAK', soundKey: 'pazarlik' });
+        this.setLastEvent('🤝', 'KOALİSYON KURULDU!', `${me.name} ve ${target.name} birbirine saldırmama sözü verdi!`, 'gundem', me.name, me.avatar || null, { cardId: 'ev_coalition', targetName: target.name, targetAvatar: target.avatar || null, deltaText: '🤝 İTTİFAK', soundKey: 'ev_coalition' });
       } else {
         s.allyRequest = { fromId: me.id, fromName: me.name, toId: target.id, toName: target.name };
         this.addLog(`🤝 ${me.name}, ${target.name}'ya Koalisyon teklif etti!`);
@@ -1947,7 +1948,7 @@ export class GameRoom extends DurableObject {
       if (msg.accept && !this.getAllyId(req.fromId) && !this.getAllyId(req.toId)) {
         s.alliances.push([req.fromId, req.toId]);
         this.addLog(`🤝 ${req.fromName} ile ${req.toName} Resmi Koalisyon imzaladı!`);
-        this.setLastEvent('🤝', 'KOALİSYON KURULDU!', `${req.fromName} ve ${req.toName} ittifak kurdu! İhanet cezası -6 Oy!`, 'gundem', req.fromName, null, { targetName: req.toName, deltaText: '🤝 İTTİFAK', soundKey: 'pazarlik' });
+        this.setLastEvent('🤝', 'KOALİSYON KURULDU!', `${req.fromName} ve ${req.toName} ittifak kurdu! İhanet cezası -6 Oy!`, 'gundem', req.fromName, null, { cardId: 'ev_coalition', targetName: req.toName, deltaText: '🤝 İTTİFAK', soundKey: 'ev_coalition' });
       } else {
         this.addLog(`🚫 ${req.toName}, ${req.fromName}'nın ittifak teklifini reddetti.`);
       }
@@ -2052,10 +2053,11 @@ export class GameRoom extends DurableObject {
       this.trackMission(p, 'use_joker_1', 1);
       this.addLog(`🎟️ ${p.name}, "${j.title}" Jokerini kullandı!`);
       this.setLastEvent(j.ico, `JOKER: ${j.title}`, extraDesc, 'gundem', p.name, p.avatar || null, {
+        cardId: j.id,
         targetName: targetObj ? targetObj.name : '',
         targetAvatar: targetObj ? (targetObj.avatar || null) : null,
         deltaText: extraDelta,
-        soundKey: 'rocket_win',
+        soundKey: j.id,
       });
       this.checkWinner();
       await this.scheduleNextAlarm();
