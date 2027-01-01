@@ -1959,10 +1959,82 @@
   .ios-switch.on .ios-knob {
     transform: translateX(23px);
   }
-  #screenHome.active > *:not(.hero-float-ico):not(.home-gear-btn),
+  /* ===== v1.0.78: KOMPAKT 2x4 LOBİ + ANA EKRAN TAM EKRAN BUTONU ===== */
+  .home-fs-btn {
+    position: absolute !important; top: 56px; right: 12px; z-index: 6 !important;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(15,23,42,0.45); border: 2px solid rgba(255,255,255,0.55);
+    color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.28);
+    padding: 0; line-height: 1; transition: background 0.2s, border-color 0.2s;
+  }
+  .home-fs-btn.on {
+    background: rgba(16,185,129,0.85); border-color: #6ee7b7;
+  }
+  .home-fs-btn:active { transform: scale(0.92); }
+  #screenHome.active > *:not(.hero-float-ico):not(.home-gear-btn):not(.home-fs-btn),
   #screenLobby.active > * {
     position: relative;
     z-index: 2;
+  }
+  #screenLobby.active {
+    padding: 10px 10px 10px 10px !important;
+  }
+  #screenLobby .room-code-big {
+    padding: 8px 10px !important;
+    margin-bottom: 8px !important;
+  }
+  #screenLobby .room-code-big .lbl { font-size: 9.5px !important; }
+  #screenLobby .room-code-big .code { font-size: 26px !important; letter-spacing: 5px !important; margin: 2px 0 6px 0 !important; }
+  #screenLobby .panel {
+    padding: 8px 10px !important;
+    margin-bottom: 8px !important;
+  }
+  #screenLobby .panel h3 {
+    margin: 0 0 6px 0 !important;
+    font-size: 12px !important;
+  }
+  #screenLobby .mode-pill {
+    padding: 7px 6px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+  #lobbyPlayers {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+  #screenLobby .lobby-player {
+    margin: 0 !important;
+    padding: 6px 7px !important;
+    border-radius: 10px !important;
+    font-size: 11.5px !important;
+    min-width: 0;
+  }
+  #screenLobby .lobby-player .lp-left {
+    gap: 5px !important;
+    min-width: 0;
+    overflow: hidden;
+  }
+  #screenLobby .lobby-player .lp-left span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #screenLobby .lobby-player .avatar-circle.sm {
+    width: 24px !important; height: 24px !important; font-size: 12px !important; flex-shrink: 0;
+  }
+  #screenLobby .lobby-player .icon-btn {
+    width: 24px !important; height: 24px !important; font-size: 11px !important; padding: 0 !important; flex-shrink: 0;
+  }
+  #btnStartGame {
+    padding: 11px !important;
+    font-size: 14px !important;
+    margin-top: 2px !important;
+  }
+  @media (min-width: 700px) {
+    #screenLobby .lobby-player { padding: 8px 10px !important; font-size: 13px !important; }
+    #screenLobby .lobby-player .avatar-circle.sm { width: 28px !important; height: 28px !important; }
   }
   @media (prefers-reduced-motion: reduce) {
     #screenHome.active::before,
@@ -2459,7 +2531,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.77</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.78</span></span>
       </div>
     </div>
   </div>
@@ -2469,7 +2541,7 @@
     <div class="modal-card">
       <div style="font-size:28px; line-height:1; margin-bottom:4px;">⚙️</div>
       <h3 style="margin:0 0 3px 0; color:#fde047; font-size:20px; font-weight:900;">Ayarlar</h3>
-      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.77</div>
+      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.78</div>
       <div class="settings-list">
         <button type="button" class="settings-row" onclick="toggleLobbyMusic()">
           <span class="sr-lbl"><span>🎵</span><span>Lobi Müziği</span></span>
@@ -2592,12 +2664,13 @@
   <!-- ANA MENÜ — HİBRİT B (Işınlı Mavi) + C (Sade Merkezli Düzen) (v1.0.70) -->
   <div class="screen active" id="screenHome">
     <button type="button" class="home-gear-btn" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
+    <button type="button" class="home-fs-btn" id="homeFsBtn" onclick="toggleFullscreen()" title="Tam Ekran">⛶</button>
     <span class="hero-float-ico f1">🎙️</span>
     <span class="hero-float-ico f2">🏛️</span>
     <span class="hero-float-ico f3">🃏</span>
     <span class="hero-float-ico f4">📰</span>
     <div class="bc-hero">
-      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.77</div>
+      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.78</div>
       <h1>SANDIK<br>SAVAŞLARI</h1>
       <div class="bc-slogan">Stratejini Kur, Rakiplerini Sandığa Göm!</div>
     </div>
@@ -2641,7 +2714,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.77</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.78</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2721,7 +2794,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.77</span>
+        <span class="gib-ver">v1.0.78</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -2762,7 +2835,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.77</span>
+        <span class="gib-ver">v1.0.78</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -5178,8 +5251,11 @@ function isFullscreenActive() {
   return !!(document.fullscreenElement || document.webkitFullscreenElement);
 }
 function updateFullscreenBtnUI() {
+  const active = isFullscreenActive();
   const b = document.getElementById('btnFullscreen');
-  if (b) b.classList.toggle('on', isFullscreenActive());
+  if (b) b.classList.toggle('on', active);
+  const hb = document.getElementById('homeFsBtn');
+  if (hb) hb.classList.toggle('on', active);
 }
 async function toggleFullscreen() {
   const el = document.documentElement;
