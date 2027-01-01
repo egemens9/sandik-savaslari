@@ -2654,7 +2654,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.88</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.89</span></span>
       </div>
     </div>
   </div>
@@ -2691,7 +2691,7 @@
     <div class="modal-card">
       <div style="font-size:28px; line-height:1; margin-bottom:4px;">⚙️</div>
       <h3 style="margin:0 0 3px 0; color:#fde047; font-size:20px; font-weight:900;">Ayarlar</h3>
-      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.88</div>
+      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.89</div>
       <div class="settings-list">
         <button type="button" class="settings-row" onclick="toggleLobbyMusic()">
           <span class="sr-lbl"><span>🎵</span><span>Lobi Müziği</span></span>
@@ -2820,7 +2820,7 @@
     <span class="hero-float-ico f3">🃏</span>
     <span class="hero-float-ico f4">📰</span>
     <div class="bc-hero">
-      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.88</div>
+      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.89</div>
       <h1>SANDIK<br>SAVAŞLARI</h1>
       <div class="bc-slogan">Stratejini Kur, Rakiplerini Sandığa Göm!</div>
     </div>
@@ -2868,7 +2868,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.88</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.89</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2948,7 +2948,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.88</span>
+        <span class="gib-ver">v1.0.89</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -2994,7 +2994,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.88</span>
+        <span class="gib-ver">v1.0.89</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -3569,9 +3569,18 @@ function playSfx(name, fallbackFn) {
 }
 
 // ============ TEK KAYNAK SES + ANİMASYON EŞLEŞTİRİCİ (32 MP3, 0 UYUMSUZLUK — v1.0.86) ============
+const CARD_FX_MAP = {"cay": ["ico-food-steam", "tea"], "metro": ["ico-drive", "train_whoosh"], "ikramiye": ["ico-coin-flip", "cash"], "telefon": ["ico-glitch-bot", "tweet"], "asgari": ["ico-coin-flip", "cash"], "uzay": ["ico-rocket-up", "rocket"], "yurt": ["ico-build-pop", "school_bell"], "esnaf": ["ico-coin-flip", "cash"], "balkon": ["ico-cheer", "cheer"], "trafik": ["ico-drive", "horn"], "festival": ["ico-coin-flip", "cash"], "tarim": ["ico-build-pop", "party_confetti"], "miting": ["ico-cheer", "cheer"], "mulakat": ["ico-paper-drop", "paper"], "dortgun": ["ico-coin-flip", "cash"], "wifi": ["ico-glitch-bot", "glitch"], "tatil_koy": ["ico-build-pop", "school_bell"], "enflasyon": ["ico-coin-flip", "cash"], "kopru": ["ico-build-pop", "construction"], "ucak": ["ico-rocket-up", "rocket"], "halk_ekmek": ["ico-food-steam", "tea"], "simit_cay": ["ico-food-steam", "tea"], "toki": ["ico-build-pop", "construction"], "taseron": ["ico-paper-drop", "paper"], "eyt": ["ico-zap-shake", "zap"], "dogalgaz_bulduk": ["ico-zap-shake", "zap"], "stadyum": ["ico-build-pop", "construction"], "kres": ["ico-build-pop", "school_bell"], "atama": ["ico-build-pop", "school_bell"], "otoban": ["ico-drive", "train_whoosh"], "pazartesi_iptal": ["ico-coin-flip", "cash"], "baklava": ["ico-coin-flip", "cash"], "yaz_tatili": ["ico-build-pop", "school_bell"], "mangal_alani": ["ico-food-steam", "tea"], "kasko_indirim": ["ico-drive", "horn"], "uzaktan_is": ["ico-paper-drop", "gavel"], "ucuz_et": ["ico-coin-flip", "cash"], "metrobus": ["ico-drive", "train_whoosh"], "dron_kargo": ["ico-drone-fly", "drone"], "park_yeri": ["ico-build-pop", "construction"], "dugun_altin": ["ico-coin-flip", "cash"], "komsu_gurultu": ["ico-build-pop", "construction"], "cay_saati": ["ico-food-steam", "tea"], "kargo_geldi": ["ico-coin-flip", "cash"], "bedava_lahmacun": ["ico-food-steam", "tea"], "wifi_metro": ["ico-glitch-bot", "glitch"], "berber_zam": ["ico-coin-flip", "cash"], "avm_klima": ["ico-drive", "train_whoosh"], "sinav_iptal": ["ico-build-pop", "school_bell"], "kahvalti_paketi": ["ico-paper-drop", "bag"], "klima_kumanda": ["ico-zap-shake", "zap"], "sokak_kedi": ["ico-coin-flip", "cash"], "elektrik_fatura": ["ico-zap-shake", "zap"], "tatil_koprusu": ["ico-coin-flip", "cash"], "dolmus_para": ["ico-drive", "horn"], "kantin_tost": ["ico-food-steam", "tea"], "gece_metro": ["ico-drive", "train_whoosh"], "eski_borc": ["ico-coin-flip", "cash"], "halisaha": ["ico-build-pop", "construction"], "komsuluk_yasa": ["ico-food-steam", "tea"], "kdv_indirim": ["ico-paper-drop", "paper"], "oyun_kodu": ["ico-coin-flip", "cash"], "kentsel_mujde": ["ico-build-pop", "construction"], "emekli_kamp": ["ico-coin-flip", "cash"], "ucretsiz_sinema": ["ico-coin-flip", "cash"], "gabar_petrol": ["ico-coin-flip", "coin_flip"], "metro_5g": ["ico-drive", "train_whoosh"], "taksit_affi": ["ico-coin-flip", "cash"], "millet_bahcesi": ["ico-build-pop", "party_confetti"], "okul_kahvalti": ["ico-build-pop", "school_bell"], "sondakika": ["ico-shield-pulse", "shield_block"], "tweet": ["ico-glitch-bot", "tweet"], "mikrofon": ["ico-glitch-bot", "mic"], "anket": ["ico-paper-drop", "paper"], "catlak": ["ico-zap-shake", "stamp"], "sise": ["ico-food-steam", "splash"], "sizinti": ["ico-paper-drop", "paper"], "rtuk": ["ico-glitch-bot", "mic"], "otobus": ["ico-drive", "horn"], "pazarlik": ["ico-zap-shake", "stamp"], "troll": ["ico-glitch-bot", "glitch"], "musahit": ["ico-shield-pulse", "shield_block"], "uyku": ["ico-glitch-bot", "mic"], "yeni_parti": ["ico-zap-shake", "zap"], "yagmur": ["ico-food-steam", "splash"], "kaset": ["ico-glitch-bot", "camera"], "corba": ["ico-food-steam", "tea"], "gizli_anket": ["ico-paper-drop", "stamp"], "imza": ["ico-paper-drop", "stamp"], "diploma": ["ico-paper-drop", "stamp"], "istifa": ["ico-paper-drop", "stamp"], "drone": ["ico-drone-fly", "drone"], "vergi": ["ico-coin-flip", "cash"], "manset": ["ico-paper-drop", "stamp"], "secmen_kaydi": ["ico-zap-shake", "stamp"], "transfer": ["ico-zap-shake", "zap"], "ses_kis": ["ico-zap-shake", "stamp"], "tutanak": ["ico-paper-drop", "stamp"], "ittifak_davet": ["ico-zap-shake", "stamp"], "yorumcu": ["ico-glitch-bot", "mic"], "cay_dokuldu": ["ico-food-steam", "splash"], "yanlis_il": ["ico-zap-shake", "stamp"], "fotomontaj": ["ico-cheer", "cheer"], "kulaklik": ["ico-zap-shake", "stamp"], "whatsapp_sizmasi": ["ico-glitch-bot", "tweet"], "taksici": ["ico-drive", "horn"], "kuyruk_krizi": ["ico-glitch-bot", "camera"], "yeni_logo": ["ico-zap-shake", "stamp"], "eski_video": ["ico-glitch-bot", "mic"], "anket_cicek": ["ico-glitch-bot", "mic"], "ses_ekosu": ["ico-glitch-bot", "mic"], "otobus_kacti": ["ico-drive", "horn"], "mikrofon_dustu": ["ico-glitch-bot", "mic"], "yanlis_slayt": ["ico-zap-shake", "stamp"], "bot_takipci": ["ico-glitch-bot", "glitch"], "kapi_kilit": ["ico-cheer", "cheer"], "stajyer_tweet": ["ico-glitch-bot", "tweet"], "bozuk_klima": ["ico-zap-shake", "zap"], "cay_seker": ["ico-food-steam", "tea"], "sira_kavgasi": ["ico-paper-drop", "gavel"], "yazi_tura_gaf": ["ico-glitch-bot", "mic"], "korsan_yayin": ["ico-glitch-bot", "mic"], "bos_sandik": ["ico-cheer", "cheer"], "tost_krizi": ["ico-food-steam", "tea"], "gizli_kayit": ["ico-zap-shake", "stamp"], "fiyat_etiket": ["ico-coin-flip", "cash"], "sahte_anket": ["ico-paper-drop", "stamp"], "uzak_komsu": ["ico-zap-shake", "stamp"], "logo_calinti": ["ico-zap-shake", "stamp"], "surpriz_destek": ["ico-paper-drop", "bag"], "miting_elektrik": ["ico-zap-shake", "zap"], "reyting_coktu": ["ico-glitch-bot", "mic"], "otel_faturasi": ["ico-coin-flip", "cash"], "gizli_fis": ["ico-coin-flip", "cash"], "ysk_uyari": ["ico-zap-shake", "stamp"], "danisman_itiraf": ["ico-zap-shake", "stamp"], "sarki_telif": ["ico-cheer", "party_confetti"], "konfeti_patladi": ["ico-cheer", "party_confetti"], "etiket_sovu": ["ico-coin-flip", "cash"], "whatsapp_sizmasi_yeni": ["ico-glitch-bot", "tweet"], "dolar": ["ico-coin-flip", "cash"], "yasak": ["ico-paper-drop", "gavel"], "tv": ["ico-glitch-bot", "mic"], "elektrik": ["ico-zap-shake", "zap"], "bayram": ["ico-build-pop", "school_bell"], "erken": ["ico-glitch-bot", "news"], "sosyal": ["ico-glitch-bot", "news"], "sahlandi": ["ico-glitch-bot", "news"], "af": ["ico-paper-drop", "bag"], "deprem_tatbikat": ["ico-cheer", "cheer"], "benzin": ["ico-coin-flip", "cash"], "anket_sok": ["ico-paper-drop", "paper"], "kulis_acik": ["ico-paper-drop", "bag"], "vaat_yagmuru": ["ico-food-steam", "splash"], "derbi": ["ico-cheer", "cheer"], "kar_tatili": ["ico-build-pop", "school_bell"], "yaz_saati": ["ico-glitch-bot", "news"], "influencer": ["ico-glitch-bot", "news"], "simit_zam": ["ico-food-steam", "tea"], "kisa_secim": ["ico-paper-drop", "paper"], "cay_zam": ["ico-food-steam", "tea"], "dolu_yagdi": ["ico-drive", "horn"], "avrupa_mac": ["ico-cheer", "cheer"], "yeni_meme": ["ico-glitch-bot", "camera"], "sıcak_hava": ["ico-glitch-bot", "news"], "youtube_yayin": ["ico-glitch-bot", "mic"], "internet_yavas": ["ico-glitch-bot", "news"], "sepet_indirim": ["ico-glitch-bot", "news"], "karar_gece": ["ico-glitch-bot", "news"], "final_duello": ["ico-paper-drop", "gavel"]};
 function resolveCardFX(ev) {
-  const k = (ev?.soundKey || ev?.cardId || ev?.kind || '').toLowerCase();
+  const cidRaw = (ev?.cardId || ev?.soundKey || '').trim();
   const txt = `${ev?.title || ''} ${ev?.desc || ''}`.toLowerCase();
+  if (ev?.kind === 'block' || /son dakika|müşahit|itiraz|kalkan|dokunulmaz|blok|engel|kilit|veto/.test(txt)) {
+    return { anim: 'ico-shield-pulse', sfx: 'shield_block', fb: () => playSweep(620, 210, 0.18, 'triangle', 0.14, 0) };
+  }
+  if (cidRaw && CARD_FX_MAP[cidRaw]) {
+    const [anim, sfx] = CARD_FX_MAP[cidRaw];
+    return { anim, sfx, fb: () => playSweep(520, 740, 0.16, 'triangle', 0.1, 0) };
+  }
+  const k = (ev?.soundKey || ev?.cardId || ev?.kind || '').toLowerCase();
   if (/ihanet|sözünü bozdu|-6 oy ceza/.test(txt)) return { anim: 'ico-zap-shake', sfx: 'betrayal', fb: playThunder };
   if (/koalisyon kuruldu|ittifak kurdu|ittifak imzaladı/.test(txt)) return { anim: 'ico-build-pop', sfx: 'coalition', fb: () => playSweep(392, 587, 0.25, 'triangle', 0.1, 0) };
   if (ev?.kind === 'block' || /son dakika|müşahit|itiraz|kalkan|dokunulmaz|blok|engel|kilit|veto/.test(txt) || k === 'block') return { anim: 'ico-shield-pulse', sfx: 'shield_block', fb: () => playSweep(620, 210, 0.18, 'triangle', 0.14, 0) };
