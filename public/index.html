@@ -2086,20 +2086,24 @@
     margin-bottom: 8px !important;
   }
   #screenLobby .panel h3 {
-    margin: 0 0 6px 0 !important;
+    margin: 12px 0 6px 0 !important;
     font-size: 12px !important;
+  }
+  #screenLobby .panel h3:first-child {
+    margin-top: 0 !important;
   }
   #screenLobby .mode-pill {
     display: flex !important;
-    flex-direction: column !important;
+    flex-direction: row !important;
     align-items: center !important;
     justify-content: center !important;
     text-align: center !important;
-    gap: 2px !important;
-    padding: 8px 6px !important;
+    white-space: nowrap !important;
+    gap: 4px !important;
+    padding: 9px 6px !important;
     font-size: 11px !important;
     font-weight: 900 !important;
-    line-height: 1.2 !important;
+    line-height: 1.1 !important;
     border-radius: 13px !important;
     background: linear-gradient(180deg, rgba(30,41,59,0.92), rgba(15,23,42,0.96)) !important;
     border: 1.8px solid rgba(147,197,253,0.38) !important;
@@ -2650,7 +2654,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.87</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.88</span></span>
       </div>
     </div>
   </div>
@@ -2687,7 +2691,7 @@
     <div class="modal-card">
       <div style="font-size:28px; line-height:1; margin-bottom:4px;">⚙️</div>
       <h3 style="margin:0 0 3px 0; color:#fde047; font-size:20px; font-weight:900;">Ayarlar</h3>
-      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.87</div>
+      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.88</div>
       <div class="settings-list">
         <button type="button" class="settings-row" onclick="toggleLobbyMusic()">
           <span class="sr-lbl"><span>🎵</span><span>Lobi Müziği</span></span>
@@ -2816,7 +2820,7 @@
     <span class="hero-float-ico f3">🃏</span>
     <span class="hero-float-ico f4">📰</span>
     <div class="bc-hero">
-      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.87</div>
+      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.88</div>
       <h1>SANDIK<br>SAVAŞLARI</h1>
       <div class="bc-slogan">Stratejini Kur, Rakiplerini Sandığa Göm!</div>
     </div>
@@ -2864,7 +2868,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.87</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.88</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2944,7 +2948,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.87</span>
+        <span class="gib-ver">v1.0.88</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -2959,18 +2963,18 @@
     <div class="panel">
       <h3><span>🎯 Oyun Modu</span><span id="lobbyModeLabel" style="font-size:11px; color:#fcd34d;">Normal (50 Oy)</span></h3>
       <div class="mode-pills" id="modePills">
-        <button class="mode-pill active" data-mode="classic" onclick="setRoomMode('classic')">🏛️ Normal<br>50 Oy</button>
-        <button class="mode-pill" data-mode="marathon" onclick="setRoomMode('marathon')">🏁 Maraton<br>70 Oy</button>
+        <button class="mode-pill active" data-mode="classic" onclick="setRoomMode('classic')">🏛️ Normal (50 Oy)</button>
+        <button class="mode-pill" data-mode="marathon" onclick="setRoomMode('marathon')">🏁 Maraton (70 Oy)</button>
       </div>
-      <h3 style="margin-top:10px;"><span>👑 Lider Dağıtımı</span><span id="lobbyLeaderModeLabel" style="font-size:11px; color:#fcd34d;">🎲 Rastgele Lider</span></h3>
+      <h3><span>👑 Lider Dağıtımı</span><span id="lobbyLeaderModeLabel" style="font-size:11px; color:#fcd34d;">🎲 Rastgele Lider</span></h3>
       <div class="mode-pills" id="leaderModePills">
-        <button class="mode-pill active" data-lmode="random" onclick="setLeaderMode('random')">🎲 Rastgele<br>Lider</button>
-        <button class="mode-pill" data-lmode="draft" onclick="setLeaderMode('draft')">🏛️ Kürsü Seçimi<br>(Zar Sırası)</button>
+        <button class="mode-pill active" data-lmode="random" onclick="setLeaderMode('random')">🎲 Rastgele Lider</button>
+        <button class="mode-pill" data-lmode="draft" onclick="setLeaderMode('draft')">🏛️ Kürsü Seçimi</button>
       </div>
-      <h3 style="margin-top:8px;"><span>🔓 Oda Gizliliği</span><span id="lobbyVisLabel" style="font-size:11px; color:#fcd34d;">🔒 Özel</span></h3>
+      <h3><span>🔓 Oda Gizliliği</span><span id="lobbyVisLabel" style="font-size:11px; color:#fcd34d;">🔒 Özel</span></h3>
       <div class="mode-pills" id="visPills">
-        <button class="mode-pill active" data-vis="private" onclick="setRoomVisibility('private')">🔒 Özel<br>(Davet Koduyla)</button>
-        <button class="mode-pill" data-vis="public" onclick="setRoomVisibility('public')">🌐 Genel<br>(Odalarda Görünür)</button>
+        <button class="mode-pill active" data-vis="private" onclick="setRoomVisibility('private')">🔒 Özel (Kodla)</button>
+        <button class="mode-pill" data-vis="public" onclick="setRoomVisibility('public')">🌐 Genel (Açık)</button>
       </div>
     </div>
     <div class="panel">
@@ -2990,7 +2994,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.87</span>
+        <span class="gib-ver">v1.0.88</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
