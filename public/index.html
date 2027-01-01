@@ -1972,6 +1972,33 @@
     background: rgba(16,185,129,0.85); border-color: #6ee7b7;
   }
   .home-fs-btn:active { transform: scale(0.92); }
+  /* ===== v1.0.80: GENEL ODALAR BUTONU & LİSTESİ ===== */
+  .bc-rooms-btn {
+    width: 100%; margin: 8px 0 10px 0; padding: 11px 14px;
+    border-radius: 14px; border: 2px solid rgba(110,231,183,0.75);
+    background: linear-gradient(180deg, rgba(16,185,129,0.28) 0%, rgba(6,95,70,0.45) 100%);
+    color: #ecfdf5; font-size: 14px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    cursor: pointer; box-shadow: 0 4px 0 rgba(6,78,59,0.75);
+  }
+  .bc-rooms-btn:active { transform: translateY(2px); }
+  .rooms-count-pill {
+    background: #10b981; color: #052e16; font-size: 10.5px; font-weight: 900;
+    padding: 1px 8px; border-radius: 999px;
+  }
+  .pr-list { display: flex; flex-direction: column; gap: 8px; max-height: 52vh; overflow-y: auto; margin: 10px 0 12px 0; }
+  .pr-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: rgba(30,41,59,0.85); border: 1.5px solid rgba(147,197,253,0.35);
+    border-radius: 14px; padding: 10px 12px; text-align: left;
+  }
+  .pr-code { font-size: 14px; font-weight: 900; color: #fde047; letter-spacing: 1.5px; }
+  .pr-meta { font-size: 11px; color: #cbd5e1; font-weight: 700; margin-top: 2px; }
+  .pr-join-btn {
+    background: linear-gradient(180deg, #34d399, #059669); color: #052e16;
+    border: 1.5px solid #a7f3d0; border-radius: 10px;
+    padding: 8px 12px; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+  }
   #screenHome.active > *:not(.hero-float-ico):not(.home-gear-btn):not(.home-fs-btn),
   #screenLobby.active > * {
     position: relative;
@@ -2531,12 +2558,25 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.79</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.80</span></span>
       </div>
     </div>
   </div>
 
-  <!-- DEVAM EDEN OYUN / YENİDEN BAĞLANMA (v1.0.79) -->
+  <!-- GENEL ODALAR LİSTESİ (v1.0.80) -->
+  <div class="overlay" id="overlayPublicRooms" onclick="if(event.target===this) closePublicRooms()">
+    <div class="modal-card" style="width:100%; max-width:380px; background:linear-gradient(180deg,#172554 0%,#0f172a 100%); border:2.5px solid #fbbf24; border-radius:22px; padding:18px 16px 14px; box-shadow:0 24px 60px rgba(0,0,0,0.75); text-align:center;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <h3 style="margin:0; color:#fde047; font-size:18px; font-weight:900;">🌐 Açık Odalar</h3>
+        <button type="button" class="icon-btn" onclick="fetchPublicRooms(true)" title="Yenile">🔄</button>
+      </div>
+      <div style="font-size:11px; color:#93c5fd; font-weight:700; margin-top:3px;">Herkese açık lobiler — dokunup anında katıl!</div>
+      <div class="pr-list" id="publicRoomsList"></div>
+      <button class="btn-primary" onclick="closePublicRooms()" style="border-radius:14px; font-weight:900;">Kapat</button>
+    </div>
+  </div>
+
+  <!-- DEVAM EDEN OYUN / YENİDEN BAĞLANMA (v1.0.80) -->
   <div class="overlay" id="overlayResumeRoom">
     <div class="modal-card" style="width:100%; max-width:340px; background:linear-gradient(180deg,#172554 0%,#0f172a 100%); border:2.5px solid #fbbf24; border-radius:22px; padding:20px 18px 16px; box-shadow:0 24px 60px rgba(0,0,0,0.75); text-align:center;">
       <div style="font-size:34px; line-height:1; margin-bottom:6px;">🔄</div>
@@ -2555,7 +2595,7 @@
     <div class="modal-card">
       <div style="font-size:28px; line-height:1; margin-bottom:4px;">⚙️</div>
       <h3 style="margin:0 0 3px 0; color:#fde047; font-size:20px; font-weight:900;">Ayarlar</h3>
-      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.79</div>
+      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.80</div>
       <div class="settings-list">
         <button type="button" class="settings-row" onclick="toggleLobbyMusic()">
           <span class="sr-lbl"><span>🎵</span><span>Lobi Müziği</span></span>
@@ -2684,7 +2724,7 @@
     <span class="hero-float-ico f3">🃏</span>
     <span class="hero-float-ico f4">📰</span>
     <div class="bc-hero">
-      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.79</div>
+      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.80</div>
       <h1>SANDIK<br>SAVAŞLARI</h1>
       <div class="bc-slogan">Stratejini Kur, Rakiplerini Sandığa Göm!</div>
     </div>
@@ -2704,6 +2744,10 @@
     </div>
 
     <button class="bc-cta" id="btnCreateRoom" onclick="createRoom()">🚀 YENİ ODA KUR</button>
+    <button type="button" class="bc-rooms-btn" id="btnOpenPublicRooms" onclick="openPublicRooms()">
+      <span>🌐 Odalar</span>
+      <span class="rooms-count-pill" id="homePublicCount">Açık</span>
+    </button>
     <div class="bc-join">
       <input class="bc-code-inp" id="inpCode" maxlength="6" placeholder="ODA KODU">
       <button class="bc-join-btn" id="btnJoinRoom" onclick="joinRoomFromInput()">KATIL ▸</button>
@@ -2728,7 +2772,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.79</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.80</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2808,7 +2852,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.79</span>
+        <span class="gib-ver">v1.0.80</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -2831,6 +2875,11 @@
         <button class="mode-pill active" data-lmode="random" onclick="setLeaderMode('random')">🎲 Rastgele<br>Lider</button>
         <button class="mode-pill" data-lmode="draft" onclick="setLeaderMode('draft')">🏛️ Kürsü Seçimi<br>(Zar Sırası)</button>
       </div>
+      <h3 style="margin-top:8px;"><span>🔓 Oda Gizliliği</span><span id="lobbyVisLabel" style="font-size:11px; color:#fcd34d;">🔒 Özel</span></h3>
+      <div class="mode-pills" id="visPills">
+        <button class="mode-pill active" data-vis="private" onclick="setRoomVisibility('private')">🔒 Özel<br>(Davet Koduyla)</button>
+        <button class="mode-pill" data-vis="public" onclick="setRoomVisibility('public')">🌐 Genel<br>(Odalarda Görünür)</button>
+      </div>
     </div>
     <div class="panel">
       <h3><span>👥 Odadaki Oyuncular</span><span id="lobbyCount" style="font-size:12px; color:#38bdf8;">0 / 8</span></h3>
@@ -2849,7 +2898,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.79</span>
+        <span class="gib-ver">v1.0.80</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -4186,6 +4235,7 @@ function connectRoom(code, name) {
       avatar: getSavedAvatar(),
     }));
     try { localStorage.setItem('ss_active_room', JSON.stringify({ code, name, ts: Date.now() })); } catch (_) {}
+    ensureScreenWakeLock();
     document.getElementById('btnLeave').style.display = 'flex';
     const u = new URL(location.href);
     u.searchParams.set('room', code);
@@ -4226,6 +4276,7 @@ function sendWS(payload) {
 
 function leaveRoom() {
   try { localStorage.removeItem('ss_active_room'); } catch (_) {}
+  releaseScreenWakeLock();
   closeSocketCleanly();
   roomCode = null; roomState = null; lastEventId = null; lastEventSeq = 0; eventQueue = []; playedPile = []; renderPlayedPile(); isPlayingSplash = false; prevScores = {}; lastRoundBannerId = null; lastPollId = null; introShownForRound1Id = null; diceShownId = null; winModalReady = false;
   closeIntro();
@@ -4375,6 +4426,87 @@ function setRoomMode(mode) {
 function setLeaderMode(leaderMode) {
   sendWS({ type: 'set_leader_mode', leaderMode });
 }
+function setRoomVisibility(visibility) {
+  sendWS({ type: 'set_visibility', visibility });
+}
+
+// ============ GENEL ODALAR LİSTESİ (v1.0.80) ============
+async function fetchPublicRooms(showSpin = false) {
+  const listEl = document.getElementById('publicRoomsList');
+  const cntEl = document.getElementById('homePublicCount');
+  if (showSpin && listEl) listEl.innerHTML = '<div style="font-size:12px; color:#93c5fd; padding:14px;">🔄 Odalar yükleniyor...</div>';
+  try {
+    const res = await fetch('/api/public-rooms');
+    const data = await res.json();
+    const rooms = Array.isArray(data.rooms) ? data.rooms : [];
+    if (cntEl) cntEl.textContent = rooms.length > 0 ? `${rooms.length} Açık` : '0 Açık';
+    if (!listEl) return;
+    if (!rooms.length) {
+      listEl.innerHTML = `<div style="font-size:12.5px; color:#cbd5e1; padding:16px 10px; background:rgba(15,23,42,0.55); border-radius:14px; border:1px dashed rgba(147,197,253,0.35);">
+        Şu an açık genel oda yok.<br><br>
+        <button type="button" class="btn-primary" onclick="closePublicRooms(); createRoom()" style="padding:10px; font-size:13px;">🚀 İlk Genel Odayı Sen Kur!</button>
+      </div>`;
+      return;
+    }
+    listEl.innerHTML = rooms.map(r => {
+      const mLbl = r.mode === 'marathon' ? '🏁 Maraton' : '🏛️ Normal';
+      const lmLbl = r.leaderMode === 'draft' ? '🏛️ Kürsü' : '🎲 Rastgele';
+      return `<div class="pr-card">
+        <div style="min-width:0;">
+          <div class="pr-code">${r.code} <span style="font-size:11px; color:#e2e8f0; letter-spacing:0;">• ${r.hostName || 'Kurucu'}</span></div>
+          <div class="pr-meta">${mLbl} • ${lmLbl} • 👥 ${r.playerCount || 1}/${r.maxPlayers || 8}</div>
+        </div>
+        <button type="button" class="pr-join-btn" onclick="joinPublicRoom('${r.code}')">Katıl ▸</button>
+      </div>`;
+    }).join('');
+  } catch (_) {
+    if (listEl) listEl.innerHTML = '<div style="font-size:12px; color:#fca5a5; padding:12px;">Odalar yüklenemedi. Tekrar dene!</div>';
+  }
+}
+function openPublicRooms() {
+  document.getElementById('overlayPublicRooms')?.classList.add('active');
+  fetchPublicRooms(true);
+}
+function closePublicRooms() {
+  document.getElementById('overlayPublicRooms')?.classList.remove('active');
+}
+function joinPublicRoom(code) {
+  const inp = document.getElementById('inpName');
+  let name = (inp?.value || '').trim();
+  if (!name) {
+    name = (localStorage.getItem('ss_player_name') || '').trim();
+  }
+  if (!name) {
+    closePublicRooms();
+    alert('Lütfen önce adını gir!');
+    inp?.focus();
+    return;
+  }
+  localStorage.setItem('ss_player_name', name);
+  closePublicRooms();
+  connectRoom(code, name);
+}
+setTimeout(() => fetchPublicRooms(false), 600);
+
+// ============ EKRAN KARARMASINI ÖNLEME (WAKE LOCK — v1.0.80) ============
+let _wakeLock = null;
+async function ensureScreenWakeLock() {
+  if (!('wakeLock' in navigator)) return;
+  try {
+    if (document.visibilityState === 'visible' && !_wakeLock) {
+      _wakeLock = await navigator.wakeLock.request('screen');
+      _wakeLock.addEventListener('release', () => { _wakeLock = null; });
+    }
+  } catch (_) { _wakeLock = null; }
+}
+async function releaseScreenWakeLock() {
+  try {
+    if (_wakeLock) { await _wakeLock.release(); _wakeLock = null; }
+  } catch (_) { _wakeLock = null; }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && roomCode) ensureScreenWakeLock();
+});
 function closeLeaderDraftOverlay() {
   clearInterval(window._ldCountdown);
   const ov = document.getElementById('leaderDraftOverlay');
@@ -4596,6 +4728,13 @@ function render() {
     if (lmEl) lmEl.textContent = lmLabels[s.leaderMode || 'random'] || lmLabels.random;
     document.querySelectorAll('#leaderModePills .mode-pill').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lmode === (s.leaderMode || 'random'));
+      btn.disabled = !isHost;
+    });
+    const vLabels = { private: '🔒 Özel', public: '🌐 Genel' };
+    const vEl = document.getElementById('lobbyVisLabel');
+    if (vEl) vEl.textContent = vLabels[s.visibility || 'private'] || vLabels.private;
+    document.querySelectorAll('#visPills .mode-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.vis === (s.visibility || 'private'));
       btn.disabled = !isHost;
     });
     const list = document.getElementById('lobbyPlayers');

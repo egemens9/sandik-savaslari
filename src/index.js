@@ -292,6 +292,13 @@ export class GameRoom extends DurableObject {
           json TEXT NOT NULL
         )
       `);
+      this.ctx.storage.sql.exec(`
+        CREATE TABLE IF NOT EXISTS public_rooms (
+          code TEXT PRIMARY KEY,
+          json TEXT NOT NULL,
+          updated_at INTEGER NOT NULL
+        )
+      `);
       const row = this.ctx.storage.sql.exec("SELECT json FROM room_state WHERE id = 1").toArray();
       if (row.length > 0) {
         try { this.state = JSON.parse(row[0].json); } catch (_) { this.state = null; }
@@ -519,6 +526,8 @@ export class GameRoom extends DurableObject {
         passed: false,
         targetPts: 50,
         mode: 'classic',
+        leaderMode: 'random',
+        visibility: 'private',
         alliances: [],
         allyRequest: null,
         pollSnapshot: null,
@@ -546,8 +555,76 @@ export class GameRoom extends DurableObject {
     }
   }
 
+  async syncPublicRegistry() {
+    const s = this.state;
+    if (!s || !s.code || s.code === "__PUBLIC_LOBBY__") return;
+    try {
+      const lobbyStub = this.env.GAME_ROOM.getByName("__PUBLIC_LOBBY__");
+      const humans = (s.players || []).filter((p) => !p.isBot);
+      const shouldList = s.visibility === 'public' && s.phase === 'lobby' && humans.length > 0 && (s.players || []).length < 8;
+      if (shouldList) {
+        const host = s.players.find((p) => p.id === s.hostId) || humans[0];
+        const info = {
+          code: s.code,
+          hostName: host?.name || 'Oyuncu',
+          playerCount: s.players.length,
+          maxPlayers: 8,
+          mode: s.mode || 'classic',
+          leaderMode: s.leaderMode || 'random',
+          targetPts: this.currentGoal(),
+          updatedAt: Date.now(),
+        };
+        await lobbyStub.fetch("https://internal/internal/public-rooms/upsert", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(info),
+        });
+      } else {
+        await lobbyStub.fetch("https://internal/internal/public-rooms/remove", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ code: s.code }),
+        });
+      }
+    } catch (_) {}
+  }
+
   async fetch(request) {
     const url = new URL(request.url);
+    if (url.pathname === "/internal/public-rooms" && request.method === "GET") {
+      const cutoff = Date.now() - 2 * 3600 * 1000;
+      this.ctx.storage.sql.exec("DELETE FROM public_rooms WHERE updated_at < ?", cutoff);
+      const rows = this.ctx.storage.sql.exec("SELECT json FROM public_rooms ORDER BY updated_at DESC LIMIT 40").toArray();
+      const rooms = [];
+      for (const r of rows) {
+        try { rooms.push(JSON.parse(r.json)); } catch (_) {}
+      }
+      return Response.json({ rooms });
+    }
+    if (url.pathname === "/internal/public-rooms/upsert" && request.method === "POST") {
+      try {
+        const info = await request.json();
+        if (info && info.code) {
+          this.ctx.storage.sql.exec(
+            "INSERT INTO public_rooms (code, json, updated_at) VALUES (?, ?, ?) ON CONFLICT(code) DO UPDATE SET json = excluded.json, updated_at = excluded.updated_at",
+            String(info.code).toUpperCase(),
+            JSON.stringify(info),
+            Date.now()
+          );
+        }
+      } catch (_) {}
+      return Response.json({ ok: true });
+    }
+    if (url.pathname === "/internal/public-rooms/remove" && request.method === "POST") {
+      try {
+        const body = await request.json();
+        if (body && body.code) {
+          this.ctx.storage.sql.exec("DELETE FROM public_rooms WHERE code = ?", String(body.code).toUpperCase());
+        }
+      } catch (_) {}
+      return Response.json({ ok: true });
+    }
+
     const roomCode = (url.pathname.split("/").pop() || "0000").toUpperCase();
     this.ensureState(roomCode);
 
@@ -629,6 +706,7 @@ export class GameRoom extends DurableObject {
       targetPts: this.currentGoal(),
       mode: s.mode || 'classic',
       leaderMode: s.leaderMode || 'random',
+      visibility: s.visibility || 'private',
       leaderDraft: s.leaderDraft || null,
       leadersCatalog: LEADERS,
       alliances: s.alliances || [],
@@ -1746,6 +1824,7 @@ export class GameRoom extends DurableObject {
       ws.serializeAttachment({ playerId: existing.id });
       this.save();
       this.broadcast();
+      await this.syncPublicRegistry();
       return;
     }
 
@@ -1781,6 +1860,7 @@ export class GameRoom extends DurableObject {
       });
       this.save();
       this.broadcast();
+      await this.syncPublicRegistry();
       return;
     }
 
@@ -1790,6 +1870,7 @@ export class GameRoom extends DurableObject {
       s.players = s.players.filter((p) => p.id !== msg.targetId);
       this.save();
       this.broadcast();
+      await this.syncPublicRegistry();
       return;
     }
 
@@ -1800,6 +1881,7 @@ export class GameRoom extends DurableObject {
         s.targetPts = GAME_MODES[msg.mode].target;
         this.save();
         this.broadcast();
+        await this.syncPublicRegistry();
       }
       return;
     }
@@ -1810,6 +1892,18 @@ export class GameRoom extends DurableObject {
         s.leaderMode = msg.leaderMode;
         this.save();
         this.broadcast();
+        await this.syncPublicRegistry();
+      }
+      return;
+    }
+
+    if (msg.type === "set_visibility") {
+      if (pid !== s.hostId || s.phase !== "lobby") return;
+      if (msg.visibility === "private" || msg.visibility === "public") {
+        s.visibility = msg.visibility;
+        this.save();
+        this.broadcast();
+        await this.syncPublicRegistry();
       }
       return;
     }
@@ -1878,6 +1972,7 @@ export class GameRoom extends DurableObject {
       await this.scheduleNextAlarm();
       this.save();
       this.broadcast();
+      await this.syncPublicRegistry();
       return;
     }
 
@@ -2064,6 +2159,11 @@ export class GameRoom extends DurableObject {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname === "/api/public-rooms" && request.method === "GET") {
+      const lobbyStub = env.GAME_ROOM.getByName("__PUBLIC_LOBBY__");
+      return lobbyStub.fetch("https://internal/internal/public-rooms");
+    }
 
     if (url.pathname === "/api/create-room" && request.method === "POST") {
       // Çakışma ihtimalini sıfıra indiren 5 haneli rastgele kod (crypto ile)
