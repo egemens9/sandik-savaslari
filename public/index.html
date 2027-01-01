@@ -2459,7 +2459,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.76</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.77</span></span>
       </div>
     </div>
   </div>
@@ -2469,7 +2469,7 @@
     <div class="modal-card">
       <div style="font-size:28px; line-height:1; margin-bottom:4px;">⚙️</div>
       <h3 style="margin:0 0 3px 0; color:#fde047; font-size:20px; font-weight:900;">Ayarlar</h3>
-      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.76</div>
+      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.77</div>
       <div class="settings-list">
         <button type="button" class="settings-row" onclick="toggleLobbyMusic()">
           <span class="sr-lbl"><span>🎵</span><span>Lobi Müziği</span></span>
@@ -2482,6 +2482,10 @@
         <button type="button" class="settings-row" onclick="toggleHintMode()">
           <span class="sr-lbl"><span>💡</span><span>Yardımcılı El</span></span>
           <span class="ios-switch" id="btnHintToggle"><span class="ios-knob"></span></span>
+        </button>
+        <button type="button" class="settings-row" onclick="toggleFullscreen()">
+          <span class="sr-lbl"><span>🖥️</span><span>Tam Ekran</span></span>
+          <span class="ios-switch" id="btnFullscreen"><span class="ios-knob"></span></span>
         </button>
         <button type="button" class="settings-row" onclick="closeSettingsMenu(); openRulebook()">
           <span class="sr-lbl"><span>📖</span><span>Kurallar &amp; Kartlar (200)</span></span>
@@ -2593,7 +2597,7 @@
     <span class="hero-float-ico f3">🃏</span>
     <span class="hero-float-ico f4">📰</span>
     <div class="bc-hero">
-      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.76</div>
+      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.77</div>
       <h1>SANDIK<br>SAVAŞLARI</h1>
       <div class="bc-slogan">Stratejini Kur, Rakiplerini Sandığa Göm!</div>
     </div>
@@ -2637,7 +2641,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.76</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.77</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2717,7 +2721,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.76</span>
+        <span class="gib-ver">v1.0.77</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -2758,7 +2762,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.76</span>
+        <span class="gib-ver">v1.0.77</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -5170,10 +5174,39 @@ function stepTutorial(d) { if (d > 0 && tutIdx === TUT_SLIDES.length - 1) return
 function closeTutorial(markSeen) { document.getElementById('overlayTutorial').classList.remove('active'); if (markSeen) try { localStorage.setItem('ss_tutorial_seen', '1'); } catch (_) {} }
 function openRulebook() { const act = document.querySelector('.screen.active'); if (act && act.id !== 'screenRulebook') prevScreenBeforeBook = act.id; showScreen('screenRulebook'); }
 function closeRulebook() { showScreen(prevScreenBeforeBook || 'screenHome'); }
+function isFullscreenActive() {
+  return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+function updateFullscreenBtnUI() {
+  const b = document.getElementById('btnFullscreen');
+  if (b) b.classList.toggle('on', isFullscreenActive());
+}
+async function toggleFullscreen() {
+  const el = document.documentElement;
+  try {
+    if (isFullscreenActive()) {
+      if (document.exitFullscreen) await document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } else if (el.requestFullscreen) {
+      await el.requestFullscreen();
+    } else if (el.webkitRequestFullscreen) {
+      el.webkitRequestFullscreen();
+    } else {
+      showToast('📱 Tam ekran için Paylaş ➔ “Ana Ekrana Ekle” kullanabilirsin!');
+    }
+  } catch (_) {
+    showToast('📱 Tarayıcı tam ekranı engelledi. “Ana Ekrana Ekle” ile tam ekran açılır.');
+  }
+  setTimeout(updateFullscreenBtnUI, 120);
+}
+document.addEventListener('fullscreenchange', updateFullscreenBtnUI);
+document.addEventListener('webkitfullscreenchange', updateFullscreenBtnUI);
+
 function syncSettingsSwitches() {
   if (typeof updateMusicBtnUI === 'function') updateMusicBtnUI();
   if (typeof updateHintBtn === 'function') updateHintBtn();
   if (typeof updateSoundBtnUI === 'function') updateSoundBtnUI();
+  updateFullscreenBtnUI();
 }
 function openSettingsMenu() { syncSettingsSwitches(); document.getElementById('overlaySettings').classList.add('active'); }
 function closeSettingsMenu() { document.getElementById('overlaySettings').classList.remove('active'); }
