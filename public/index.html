@@ -2346,7 +2346,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.68</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.69</span></span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -2498,7 +2498,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.68</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.69</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -3656,7 +3656,7 @@ function processEventQueue() {
   }
   if (ev._isRoundBanner) {
     showRoundBanner(ev);
-    setTimeout(() => { isPlayingSplash = false; if (roomState) render(); processEventQueue(); }, 2550);
+    setTimeout(() => { isPlayingSplash = false; if (roomState) render(); processEventQueue(); }, 2000);
     return;
   }
   showCardSplash(ev);
@@ -3668,7 +3668,8 @@ function processEventQueue() {
     const app = document.querySelector('.app');
     if (app) { app.classList.remove('shake-now'); void app.offsetWidth; app.classList.add('shake-now'); }
   }
-  const dur = ev.kind === 'block' ? 4400 : 3900;
+  // Animasyon süresi BOT_STEP_MS (2800ms) içinde bitsin; kuyruk birikirse otomatik hızlansın!
+  const dur = eventQueue.length >= 2 ? 1250 : (ev.kind === 'block' ? 2600 : 2200);
   setTimeout(() => {
     isPlayingSplash = false;
     if (roomState) render();
@@ -4014,7 +4015,16 @@ function startTurnTimerUI() {
       if (sbT0) { sbT0.textContent = '⏸'; sbT0.classList.remove('urgent'); }
       return;
     }
-    const remMs = Math.max(0, roomState.turnDeadline - (Date.now() + serverOffsetMs));
+    const nowSrv = Date.now() + serverOffsetMs;
+    const animBusy = isPlayingSplash || eventQueue.length > 0 || (roomState.actionUnlockAt && nowSrv < roomState.actionUnlockAt);
+    if (animBusy) {
+      if (txt) { txt.textContent = '30s'; txt.className = 'timer-ring-txt'; }
+      if (ring) { ring.style.strokeDashoffset = '0'; ring.classList.remove('urgent'); }
+      const sbTw = document.getElementById('sbActiveTimer');
+      if (sbTw) { sbTw.textContent = '⏸'; sbTw.classList.remove('urgent'); }
+      return;
+    }
+    const remMs = Math.max(0, roomState.turnDeadline - nowSrv);
     const remSec = Math.min(30, Math.ceil(remMs / 1000));
     const frac = Math.max(0, Math.min(1, remMs / 30000));
     const urgent = remSec <= 5;

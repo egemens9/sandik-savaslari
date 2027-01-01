@@ -242,10 +242,10 @@ const GUNDEMLER = [
 ];
 
 const TURN_MS = 30000;
-const TURN_LOCK_MS = 2200;
-const ROUND_LOCK_MS = 4200;
+const TURN_LOCK_MS = 2600;
+const ROUND_LOCK_MS = 3800;
 const INTRO_LOCK_MS = 19000;
-const BOT_STEP_MS = 3200;
+const BOT_STEP_MS = 2800;
 
 function randInt(max) {
   const buf = new Uint32Array(1);
