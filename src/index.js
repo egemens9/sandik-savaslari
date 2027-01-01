@@ -246,6 +246,7 @@ const TURN_LOCK_MS = 2600;
 const ROUND_LOCK_MS = 3800;
 const INTRO_LOCK_MS = 19000;
 const BOT_STEP_MS = 2800;
+const REACT_MS = 5000;
 
 function randInt(max) {
   const buf = new Uint32Array(1);
@@ -338,7 +339,16 @@ export class GameRoom extends DurableObject {
       return;
     }
 
-    if (s.phase !== "playing" || s.pendingReaction) {
+    // --- ANLIK TEPKİ KARTI (5s OTOMATİK GEÇİŞ) ---
+    if (s.phase === "playing" && s.pendingReaction) {
+      s.turnDeadline = null;
+      s.botActionAt = null;
+      if (!s.pendingReaction.deadline) s.pendingReaction.deadline = Date.now() + REACT_MS;
+      await this.ctx.storage.setAlarm(s.pendingReaction.deadline);
+      return;
+    }
+
+    if (s.phase !== "playing") {
       if (s) {
         s.turnDeadline = null;
         s.botActionAt = null;
@@ -419,7 +429,26 @@ export class GameRoom extends DurableObject {
       return;
     }
 
-    if (s.phase !== "playing" || s.pendingReaction) return;
+    // --- ANLIK TEPKİ SÜRESİ DOLDUYSA OTOMATİK GEÇ & OYUN DEVAM ETSİN ---
+    if (s.phase === "playing" && s.pendingReaction) {
+      const pr = s.pendingReaction;
+      if (pr.deadline && Date.now() + 100 >= pr.deadline) {
+        const reactor = s.players[pr.reactorIdx];
+        if (reactor) {
+          this.resolveReaction(reactor.id, false);
+        } else {
+          s.pendingReaction = null;
+        }
+        await this.scheduleNextAlarm();
+        this.save();
+        this.broadcast();
+        return;
+      }
+      await this.scheduleNextAlarm();
+      return;
+    }
+
+    if (s.phase !== "playing") return;
     const cur = s.players[s.currentIdx];
     if (!cur) return;
 
@@ -584,6 +613,7 @@ export class GameRoom extends DurableObject {
           reactorId: s.players[s.pendingReaction.reactorIdx]?.id,
           reactorName: s.players[s.pendingReaction.reactorIdx]?.name,
           reactCardTitle: s.pendingReaction.reactCardTitle,
+          deadline: s.pendingReaction.deadline || null,
         }
       : null;
 
@@ -1238,6 +1268,7 @@ export class GameRoom extends DurableObject {
             reactCardIdx: rIdx,
             reactCardTitle: rCard.title,
             reactCardKind: rCard.kind,
+            deadline: Date.now() + REACT_MS,
           };
           this.addLog(`⚡ ${opp.name}'nın tepki hakkı bekleniyor...`);
           return null;
