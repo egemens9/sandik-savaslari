@@ -2531,17 +2531,31 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.78</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.79</span></span>
       </div>
     </div>
   </div>
 
-  <!-- AYARLAR ÇARKI MENÜSÜ (v1.0.73) -->
+  <!-- DEVAM EDEN OYUN / YENİDEN BAĞLANMA (v1.0.79) -->
+  <div class="overlay" id="overlayResumeRoom">
+    <div class="modal-card" style="width:100%; max-width:340px; background:linear-gradient(180deg,#172554 0%,#0f172a 100%); border:2.5px solid #fbbf24; border-radius:22px; padding:20px 18px 16px; box-shadow:0 24px 60px rgba(0,0,0,0.75); text-align:center;">
+      <div style="font-size:34px; line-height:1; margin-bottom:6px;">🔄</div>
+      <h3 style="margin:0 0 6px 0; color:#fde047; font-size:19px; font-weight:900;">Devam Eden Oyunun Var!</h3>
+      <div id="resumeRoomCodeBadge" style="display:inline-block; background:#1e3a8a; border:1.5px solid #fbbf24; color:#fef08a; font-size:14px; font-weight:900; letter-spacing:3px; padding:4px 14px; border-radius:999px; margin-bottom:8px;">----</div>
+      <p style="margin:0 0 14px 0; font-size:12.5px; color:#cbd5e1; line-height:1.45;">Sayfayı yeniledin veya bağlantın koptu. Kaldığın yerden devam etmek ister misin?</p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn-primary" onclick="resumeSavedRoom()" style="border-radius:14px; font-weight:900;">▶️ Oyuna Devam Et</button>
+        <button class="btn-secondary" onclick="dismissSavedRoom()" style="border-radius:14px; background:rgba(127,29,29,0.78); border:1.5px solid rgba(248,113,113,0.65); color:#fecaca; font-weight:800;">🚪 Oyundan Çık</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AYARLAR ÇARKI MENÜSÜ (v1.0.79) -->
   <div class="overlay" id="overlaySettings" onclick="if(event.target===this) closeSettingsMenu()">
     <div class="modal-card">
       <div style="font-size:28px; line-height:1; margin-bottom:4px;">⚙️</div>
       <h3 style="margin:0 0 3px 0; color:#fde047; font-size:20px; font-weight:900;">Ayarlar</h3>
-      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.78</div>
+      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.79</div>
       <div class="settings-list">
         <button type="button" class="settings-row" onclick="toggleLobbyMusic()">
           <span class="sr-lbl"><span>🎵</span><span>Lobi Müziği</span></span>
@@ -2670,7 +2684,7 @@
     <span class="hero-float-ico f3">🃏</span>
     <span class="hero-float-ico f4">📰</span>
     <div class="bc-hero">
-      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.78</div>
+      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.79</div>
       <h1>SANDIK<br>SAVAŞLARI</h1>
       <div class="bc-slogan">Stratejini Kur, Rakiplerini Sandığa Göm!</div>
     </div>
@@ -2714,7 +2728,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.78</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.79</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2794,7 +2808,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.78</span>
+        <span class="gib-ver">v1.0.79</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -2835,7 +2849,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.78</span>
+        <span class="gib-ver">v1.0.79</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -4171,7 +4185,8 @@ function connectRoom(code, name) {
       playerId: getPlayerId(),
       avatar: getSavedAvatar(),
     }));
-    document.getElementById('btnLeave').style.display = 'inline-block';
+    try { localStorage.setItem('ss_active_room', JSON.stringify({ code, name, ts: Date.now() })); } catch (_) {}
+    document.getElementById('btnLeave').style.display = 'flex';
     const u = new URL(location.href);
     u.searchParams.set('room', code);
     history.replaceState({}, '', u.toString());
@@ -4210,6 +4225,7 @@ function sendWS(payload) {
 }
 
 function leaveRoom() {
+  try { localStorage.removeItem('ss_active_room'); } catch (_) {}
   closeSocketCleanly();
   roomCode = null; roomState = null; lastEventId = null; lastEventSeq = 0; eventQueue = []; playedPile = []; renderPlayedPile(); isPlayingSplash = false; prevScores = {}; lastRoundBannerId = null; lastPollId = null; introShownForRound1Id = null; diceShownId = null; winModalReady = false;
   closeIntro();
@@ -4226,6 +4242,51 @@ function leaveRoom() {
   const u = new URL(location.href); u.searchParams.delete('room'); history.replaceState({}, '', u.toString());
   showScreen('screenHome');
 }
+
+// ============ SAYFA YENİLENİNCE OYUNA DEVAM ET / ÇIK (v1.0.79) ============
+let _pendingResumeRoom = null;
+function resumeSavedRoom() {
+  const info = _pendingResumeRoom;
+  _pendingResumeRoom = null;
+  document.getElementById('overlayResumeRoom')?.classList.remove('active');
+  if (!info || !info.code) return;
+  const fallbackName = (document.getElementById('inpName')?.value || '').trim() || localStorage.getItem('ss_player_name') || 'Oyuncu';
+  const name = (info.name || fallbackName).trim();
+  const inp = document.getElementById('inpName');
+  if (inp && !inp.value.trim()) inp.value = name;
+  needsLiveSync = true;
+  connectRoom(info.code, name);
+}
+function dismissSavedRoom() {
+  _pendingResumeRoom = null;
+  document.getElementById('overlayResumeRoom')?.classList.remove('active');
+  try { localStorage.removeItem('ss_active_room'); } catch (_) {}
+  const u = new URL(location.href);
+  u.searchParams.delete('room');
+  history.replaceState({}, '', u.toString());
+}
+function checkResumeRoomOnBoot() {
+  try {
+    const u = new URL(location.href);
+    const urlCode = (u.searchParams.get('room') || '').trim().toUpperCase();
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('ss_active_room') || 'null'); } catch (_) {}
+    const freshSaved = saved && saved.code && (!saved.ts || (Date.now() - saved.ts) < 6 * 3600 * 1000);
+    const code = urlCode || (freshSaved ? String(saved.code).toUpperCase() : '');
+    if (!code) return;
+    const savedName = (freshSaved && saved.name) ? saved.name : (localStorage.getItem('ss_player_name') || '');
+    if (!savedName) {
+      const codeInp = document.getElementById('inpCode');
+      if (codeInp) codeInp.value = code;
+      return;
+    }
+    _pendingResumeRoom = { code, name: savedName };
+    const badge = document.getElementById('resumeRoomCodeBadge');
+    if (badge) badge.textContent = code;
+    document.getElementById('overlayResumeRoom')?.classList.add('active');
+  } catch (_) {}
+}
+setTimeout(checkResumeRoomOnBoot, 180);
 
 function shareUrl() { return `${location.origin}${location.pathname}?room=${roomCode}`; }
 function copyShareLink() {
