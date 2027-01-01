@@ -2650,7 +2650,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.86</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.87</span></span>
       </div>
     </div>
   </div>
@@ -2687,7 +2687,7 @@
     <div class="modal-card">
       <div style="font-size:28px; line-height:1; margin-bottom:4px;">⚙️</div>
       <h3 style="margin:0 0 3px 0; color:#fde047; font-size:20px; font-weight:900;">Ayarlar</h3>
-      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.86</div>
+      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.87</div>
       <div class="settings-list">
         <button type="button" class="settings-row" onclick="toggleLobbyMusic()">
           <span class="sr-lbl"><span>🎵</span><span>Lobi Müziği</span></span>
@@ -2816,7 +2816,7 @@
     <span class="hero-float-ico f3">🃏</span>
     <span class="hero-float-ico f4">📰</span>
     <div class="bc-hero">
-      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.86</div>
+      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.87</div>
       <h1>SANDIK<br>SAVAŞLARI</h1>
       <div class="bc-slogan">Stratejini Kur, Rakiplerini Sandığa Göm!</div>
     </div>
@@ -2864,7 +2864,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.86</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.87</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2944,7 +2944,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.86</span>
+        <span class="gib-ver">v1.0.87</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -2990,7 +2990,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.86</span>
+        <span class="gib-ver">v1.0.87</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -4223,12 +4223,6 @@ function showCardSplash(ev) {
   icoEl.textContent = ev.ico || '🃏';
   const fx = resolveCardFX(ev);
   const icoAnim = fx.anim;
-  else if (['uzay','ucak','rocket_win','dron_kargo'].includes(cid)) icoAnim = 'ico-launch';
-  else if (['ikramiye','asgari','vergi','dolar','benzin','self_boost','tutanak','simit_zam','esnaf','eyt'].includes(cid)) icoAnim = 'ico-money';
-  else if (['cay','simit_cay','corba','halk_ekmek','cay_dokuldu','baklava','mangal_alani','ucuz_et'].includes(cid)) icoAnim = 'ico-sip';
-  else if (['tweet','telefon','wifi','troll','drone','whatsapp_sizmasi','kulaklik','ses_kis','mikrofon','fotomontaj'].includes(cid)) icoAnim = 'ico-glitch';
-  else if (['yagmur','catlak','secmen_kaydi','elektrik','eski_video','yanlis_il','kuyruk_krizi','sise'].includes(cid)) icoAnim = 'ico-thunder';
-  else if (['pazarlik','ittifak_davet','imza','mulakat','taseron','manset','gizli_anket','anket','yeni_logo','uyku','uzaktan_is','dortgun','tatil_koy','yaz_tatili','pazartesi_iptal'].includes(cid)) icoAnim = 'ico-float-spin';
   icoEl.className = 'cs-ico ps-ico ' + icoAnim;
   document.getElementById('csTitle').textContent = ev.title || '';
   const dEl = document.getElementById('csDelta');
