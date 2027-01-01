@@ -1872,7 +1872,49 @@
     z-index: 0;
     will-change: transform;
   }
-  #screenHome.active > *:not(.hero-float-ico),
+  /* ===== v1.0.70: SADE ÇARK AYARLAR MENÜSÜ + INLINE ÜST BAR ===== */
+  .topbar { display: none !important; }
+  .home-gear-btn {
+    position: absolute !important; top: 12px; right: 12px; z-index: 6 !important;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(15,23,42,0.45); border: 2px solid rgba(255,255,255,0.55);
+    color: #fff; font-size: 18px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.28);
+    padding: 0; line-height: 1;
+  }
+  .home-gear-btn:active { transform: scale(0.92); }
+  .game-inline-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 6px; padding: 2px 2px 4px 2px;
+  }
+  .gib-left {
+    display: flex; align-items: center; gap: 6px; min-width: 0;
+    font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .gib-title { font-size: 12.5px; color: #fde047; letter-spacing: 0.4px; text-shadow: 0 2px 0 rgba(15,23,42,0.65); }
+  .gib-online { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: #34d399; font-weight: 900; }
+  .gib-ver { font-size: 10px; color: #dbeafe; font-weight: 800; opacity: 0.92; }
+  .gib-gear {
+    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(15,23,42,0.48); border: 1.8px solid rgba(255,255,255,0.55);
+    color: #fff; font-size: 15px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0; line-height: 1;
+  }
+  .gib-gear:active { transform: scale(0.92); }
+  .settings-list { display: grid; gap: 8px; margin: 10px 0 12px 0; }
+  .settings-row {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 12px; border-radius: 12px;
+    background: rgba(15,23,42,0.75); border: 1.5px solid rgba(147,197,253,0.35);
+    color: #f8fafc; font-size: 13px; font-weight: 800; cursor: pointer;
+    text-align: left;
+  }
+  .settings-row:active { transform: scale(0.98); }
+  .settings-row.danger {
+    background: rgba(127,29,29,0.75); border-color: rgba(248,113,113,0.65); color: #fecaca;
+  }
+  .settings-row .sr-ico { font-size: 16px; }
+  #screenHome.active > *:not(.hero-float-ico):not(.home-gear-btn),
   #screenLobby.active > * {
     position: relative;
     z-index: 2;
@@ -2346,15 +2388,39 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.69</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.70</span></span>
       </div>
     </div>
-    <div class="topbar-actions">
-      <button class="icon-btn music-on" id="btnMusic" onclick="toggleLobbyMusic()" title="Lobi Müziği">🎵</button>
-      <button class="icon-btn hint-on" id="btnHintToggle" onclick="toggleHintMode()" title="Yardımcılı El">💡</button>
-      <button class="icon-btn" onclick="openRulebook()" title="Kurallar & Kartlar">📖</button>
-      <button class="icon-btn" id="btnSound" onclick="toggleSound()" title="Ses Efektleri">🔊</button>
-      <button class="icon-btn" id="btnLeave" style="display:none" onclick="leaveRoom()" title="Odadan Çık">🚪</button>
+  </div>
+
+  <!-- AYARLAR ÇARKI MENÜSÜ (v1.0.70) -->
+  <div class="overlay" id="overlaySettings" onclick="if(event.target===this) closeSettingsMenu()">
+    <div class="modal-card" style="text-align:center;">
+      <h3 style="margin:0 0 2px 0; color:#fde047; font-size:18px;">⚙️ Ayarlar</h3>
+      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.70</div>
+      <div class="settings-list">
+        <button type="button" class="settings-row" onclick="toggleLobbyMusic()">
+          <span>🎵 Lobi Müziği</span>
+          <span class="sr-ico" id="btnMusic">🎵</span>
+        </button>
+        <button type="button" class="settings-row" onclick="toggleHintMode()">
+          <span>💡 Yardımcılı El</span>
+          <span class="sr-ico" id="btnHintToggle">💡</span>
+        </button>
+        <button type="button" class="settings-row" onclick="closeSettingsMenu(); openRulebook()">
+          <span>📖 Kurallar &amp; Kartlar (200)</span>
+          <span class="sr-ico">▸</span>
+        </button>
+        <button type="button" class="settings-row" onclick="toggleSound()">
+          <span>🔊 Ses Efektleri</span>
+          <span class="sr-ico" id="btnSound">🔊</span>
+        </button>
+        <button type="button" class="settings-row danger" id="btnLeave" style="display:none" onclick="closeSettingsMenu(); leaveRoom()">
+          <span>🚪 Odadan Çık</span>
+          <span class="sr-ico">▸</span>
+        </button>
+      </div>
+      <button class="btn-primary" onclick="closeSettingsMenu()">Kapat</button>
     </div>
   </div>
 
@@ -2447,14 +2513,15 @@
 
   <!-- OYNANAN KART ANİMASYONU ARTIK #playedPileZone İÇİNDE (v1.0.30) -->
 
-  <!-- ANA MENÜ — HİBRİT B (Işınlı Mavi) + C (Sade Merkezli Düzen) (v1.0.54) -->
+  <!-- ANA MENÜ — HİBRİT B (Işınlı Mavi) + C (Sade Merkezli Düzen) (v1.0.70) -->
   <div class="screen active" id="screenHome">
+    <button type="button" class="home-gear-btn" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     <span class="hero-float-ico f1">🎙️</span>
     <span class="hero-float-ico f2">🏛️</span>
     <span class="hero-float-ico f3">🃏</span>
     <span class="hero-float-ico f4">📰</span>
     <div class="bc-hero">
-      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI ONLINE</div>
+      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.70</div>
       <h1>SANDIK<br>SAVAŞLARI</h1>
       <div class="bc-slogan">Stratejini Kur, Rakiplerini Sandığa Göm!</div>
     </div>
@@ -2498,7 +2565,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.69</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.70</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -2573,6 +2640,15 @@
 
   <!-- LOBİ -->
   <div class="screen" id="screenLobby">
+    <div class="game-inline-bar">
+      <div class="gib-left">
+        <span style="font-size:15px;">🗳️</span>
+        <span class="gib-title">SANDIK SAVAŞLARI</span>
+        <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
+        <span class="gib-ver">v1.0.70</span>
+      </div>
+      <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
+    </div>
     <div class="room-code-big">
       <div class="lbl">ODA KODU (ARKADAŞLARINLA PAYLAŞ)</div>
       <div class="code" id="lobbyCode">----</div>
@@ -2603,8 +2679,17 @@
     <button class="btn-secondary" onclick="leaveRoom()" style="margin-top:8px;">← Geri Dön (Ana Menü)</button>
   </div>
 
-  <!-- OYUN EKRANI — 2B-2 KART YELPAZELİ KUTU MASASI (v1.0.27) -->
+  <!-- OYUN EKRANI — 2B-2 KART YELPAZELİ KUTU MASASI (v1.0.70) -->
   <div class="screen" id="screenGame">
+    <div class="game-inline-bar">
+      <div class="gib-left">
+        <span style="font-size:15px;">🗳️</span>
+        <span class="gib-title">SANDIK SAVAŞLARI</span>
+        <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
+        <span class="gib-ver">v1.0.70</span>
+      </div>
+      <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
+    </div>
     <div class="last-action-strip" id="lastActionStrip" style="display:none">
       <div class="las-left" id="lasLeft"></div>
       <span class="las-pill" id="lasPill"></span>
@@ -5000,6 +5085,8 @@ function stepTutorial(d) { if (d > 0 && tutIdx === TUT_SLIDES.length - 1) return
 function closeTutorial(markSeen) { document.getElementById('overlayTutorial').classList.remove('active'); if (markSeen) try { localStorage.setItem('ss_tutorial_seen', '1'); } catch (_) {} }
 function openRulebook() { const act = document.querySelector('.screen.active'); if (act && act.id !== 'screenRulebook') prevScreenBeforeBook = act.id; showScreen('screenRulebook'); }
 function closeRulebook() { showScreen(prevScreenBeforeBook || 'screenHome'); }
+function openSettingsMenu() { document.getElementById('overlaySettings').classList.add('active'); }
+function closeSettingsMenu() { document.getElementById('overlaySettings').classList.remove('active'); }
 
 // ============ TEMA SEÇİCİ & MAÇ GEÇMİŞİ (v1.0.19) ============
 function applyTheme(theme) {
