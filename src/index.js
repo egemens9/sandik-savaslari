@@ -713,6 +713,7 @@ export class GameRoom extends DurableObject {
       allyRequest: s.allyRequest || null,
       pollSnapshot: s.pollSnapshot || null,
       awards: s.awards || [],
+      rematchVotes: s.rematchVotes || [],
       diceData: s.diceData || null,
       diceState: s.diceState || null,
       turnDeadline: s.turnDeadline,
@@ -948,6 +949,7 @@ export class GameRoom extends DurableObject {
     this.state.winnerId = winner.id;
     this.state.turnDeadline = null;
     this.state.awards = this.computeAwards();
+    this.state.rematchVotes = [];
     this.addLog(`🏆 ${winner.name} %50+1 BARAJINI GEÇİP KAZANDI!`);
     this.setLastEvent('🏆', `${winner.name} KAZANDI!`, `${winner.score} Oy Puanı ile Balkon Konuşması zamanı!`, 'win', winner.name, winner.avatar || null);
     return true;
@@ -1109,6 +1111,7 @@ export class GameRoom extends DurableObject {
     s.allyRequest = null;
     s.pollSnapshot = null;
     s.awards = [];
+    s.rematchVotes = [];
     s.roundStartScores = {};
     s.phase = "playing";
     s.round = 1;
@@ -2134,8 +2137,18 @@ export class GameRoom extends DurableObject {
     }
 
     if (msg.type === "rematch") {
-      if (pid !== s.hostId) return;
-      this.startGame();
+      if (s.phase !== "finished") return;
+      if (!Array.isArray(s.rematchVotes)) s.rematchVotes = [];
+      if (!s.rematchVotes.includes(pid)) {
+        s.rematchVotes.push(pid);
+      }
+      const humanIds = s.players.filter((p) => !p.isBot).map((p) => p.id);
+      const validVotes = s.rematchVotes.filter((id) => humanIds.includes(id));
+      s.rematchVotes = validVotes;
+      if (validVotes.length >= humanIds.length || humanIds.length <= 1) {
+        s.rematchVotes = [];
+        this.startGame();
+      }
       await this.scheduleNextAlarm();
       this.save();
       this.broadcast();
