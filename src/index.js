@@ -211,7 +211,7 @@ const GUNDEMLER = [
   { id: 'tv', title: 'Canlı TV Tartışma Programı!', ico: '🎙️', eff: 'Rastgele en ikna edici lider (+4 Oy) seçildi!', type: 'tv' },
   { id: 'elektrik', title: 'Sandıkta Elektrikler Kesildi!', ico: '🕯️', eff: 'Herkes 1 kartı yanındaki oyuncuya devreder.', type: 'blackout' },
   { id: 'bayram', title: '9 Günlük Bayram Tatili!', ico: '🏝️', eff: 'Bu tur Vaat kartları yarı puan (aşağı yuvarla) verir.', type: 'half_vaat' },
-  { id: 'erken', title: 'Erken Seçim Kararı!', ico: '⏰', eff: 'Bu tur boyunca Zafer Barajı 5 puan düşer!', type: 'early' },
+  { id: 'erken', title: 'Erken Seçim Kararı!', ico: '⏰', eff: 'Seçim ateşlendi! Bu tur oynanan her Vaat kartı +1 ekstra Oy verir.', type: 'early_boost' },
   { id: 'sosyal', title: 'Sosyal Medya Çöktü!', ico: '🌐', eff: 'Bu tur Tweet/Troll kartları etkisizdir.', type: 'no_social' },
   { id: 'sahlandi', title: 'Ekonomi Şahlandı (!)', ico: '🚀', eff: 'Herkes +2 Oy! En düşük puanlı +5 Oy alır.', type: 'boom' },
   { id: 'af', title: 'Büyük Af & Barış Paketi', ico: '🕊️', eff: 'Baraj Altındaki (0 puan) herkes 10 Oy olur!', type: 'amnesty' },
@@ -777,8 +777,7 @@ export class GameRoom extends DurableObject {
   }
 
   currentGoal() {
-    const s = this.state;
-    return s.gundem && s.gundem.type === 'early' ? s.targetPts - 5 : s.targetPts;
+    return this.state.targetPts || 50;
   }
 
   getAllyId(pid) {
@@ -1451,6 +1450,10 @@ export class GameRoom extends DurableObject {
         if (s.gundem?.type === 'half_vaat') {
           pts = Math.floor(pts / 2);
           notes.push(`Bayram Tatili: ${base}→${pts}`);
+        }
+        if (s.gundem?.type === 'early_boost') {
+          pts += 1;
+          notes.push(`Erken Seçim +1`);
         }
         if (card.tag === 'proje' && p.leader.id === 'muteahhit') {
           pts += 2;
