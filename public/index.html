@@ -1449,7 +1449,7 @@
     justify-content: center;
     background: rgba(5,20,13,0.48);
     backdrop-filter: blur(2px);
-    padding: 15px 6px 6px 6px;
+    padding: 13px 6px 5px 6px;
   }
   .pile-splash.show {
     display: flex;
@@ -1460,11 +1460,11 @@
     100% { opacity: 1; transform: scale(1) translateY(0); }
   }
   .ps-box {
-    width: fit-content; min-width: 248px; max-width: min(334px, calc(100% - 14px));
-    height: calc(100% - 2px); max-height: calc(100% - 2px);
+    width: fit-content; min-width: 254px; max-width: min(360px, calc(100% - 10px));
+    height: auto; min-height: min(142px, calc(100% - 2px)); max-height: calc(100% - 2px);
     overflow: hidden;
-    border-radius: 16px;
-    padding: 7px 16px;
+    border-radius: 15px;
+    padding: 6px 14px 7px 14px;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center; text-align: center; gap: 3px;
     border: 2.5px solid #fcd34d;
@@ -1478,29 +1478,49 @@
   .ps-box.block { background: linear-gradient(160deg, #6d28d9 0%, #4c1d95 100%); border-color: #e9d5ff; }
   .ps-box.gundem { background: linear-gradient(160deg, #b45309 0%, #78350f 100%); border-color: #fde68a; }
   .ps-box .ps-ico, .ps-box .cs-ico {
-    font-size: 46px !important; line-height: 1.05 !important;
-    display: inline-block; margin: 0 auto 2px auto !important; flex-shrink: 0;
+    font-size: 42px !important; line-height: 1.02 !important;
+    display: inline-block; margin: 0 auto 1px auto !important; flex-shrink: 0;
     filter: drop-shadow(0 6px 10px rgba(0,0,0,0.45));
   }
-  .ps-title { font-size: 15px; font-weight: 900; line-height: 1.15; color: #fff; text-align: center; flex-shrink: 0; }
+  .ps-title { font-size: 14.5px; font-weight: 900; line-height: 1.13; color: #fff; text-align: center; flex-shrink: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ps-badges {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+    gap: 4px; max-width: 100%; flex-shrink: 0;
+  }
   .ps-delta {
     display: inline-block; flex-shrink: 0;
     background: rgba(0,0,0,0.45); border: 1.5px solid #fcd34d; color: #fde68a;
-    font-size: 11px; font-weight: 900; padding: 2px 10px; border-radius: 999px;
+    font-size: 10px; font-weight: 900; padding: 1.5px 8px; border-radius: 999px; line-height: 1.2;
+    white-space: nowrap;
   }
-  .ps-block { font-size: 9.5px; padding: 2px 8px; margin: 0; line-height: 1.15; text-align: center; flex-shrink: 0; }
+  .ps-block {
+    font-size: 9.5px; font-weight: 900; padding: 1.5px 8px; margin: 0; line-height: 1.2;
+    text-align: center; flex-shrink: 0; border-radius: 999px;
+    background: rgba(239,68,68,0.34); border: 1.5px solid #fca5a5; color: #fef2f2;
+    white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ps-box.vaat .ps-block, .ps-box.kulis .ps-block {
+    background: rgba(251,191,36,0.22); border-color: #fde047; color: #fef08a;
+  }
+  .ps-box.block .ps-block {
+    background: rgba(216,180,254,0.26); border-color: #e9d5ff; color: #faf5ff;
+  }
   .ps-desc {
-    font-size: 11px; font-weight: 700; color: #f1f5f9; line-height: 1.22; text-align: center;
+    font-size: 10.5px; font-weight: 700; color: #f1f5f9; line-height: 1.2; text-align: center;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    flex-shrink: 0;
+    flex-shrink: 0; max-width: 100%;
   }
   .ps-actor {
     display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: nowrap;
-    font-size: 10px; font-weight: 800; color: #fef3c7;
-    background: rgba(0,0,0,0.34); border-radius: 999px; padding: 3px 10px;
+    font-size: 9.5px; font-weight: 800; color: #fef3c7;
+    background: rgba(0,0,0,0.34); border-radius: 999px; padding: 2px 9px;
     max-width: 100%; overflow: hidden; white-space: nowrap; flex-shrink: 0;
   }
-  /* ===== v1.0.90: 180+ KARTA ÖZEL ÇOK KATMANLI MİKRO-SAHNE ANİMASYONLARI (33 FİZİK ŞABLONU) ===== */
+  .ps-box.has-block { gap: 4px; padding: 7px 14px 8px 14px; }
+  .ps-box.has-block .ps-ico.has-stage { height: 42px; transform: scale(0.82); margin: 0 auto 2px auto !important; }
+  .ps-box.has-block .ps-title { font-size: 13.5px; }
+  .ps-box.has-block .ps-desc { font-size: 10px; line-height: 1.18; }
+  /* ===== v1.0.91: 180+ KARTA ÖZEL ÇOK KATMANLI MİKRO-SAHNE ANİMASYONLARI (33 FİZİK ŞABLONU) ===== */
   .ps-box .ps-ico.has-stage,
   .rb-gundem .ps-stage {
     font-size: 16px !important;
@@ -1537,7 +1557,7 @@
   .ps-stage .st-main {
     position: relative;
     z-index: 3;
-    font-size: 38px;
+    font-size: 34px;
     line-height: 1;
     display: inline-block;
     filter: drop-shadow(0 6px 10px rgba(0,0,0,0.5));
@@ -2074,9 +2094,13 @@
     #screenGame .pile-card.mid { height: 114px; }
     #screenGame .pile-card.newest { height: 120px; }
     #screenGame .pc-ico { font-size: 18px; }
-    .ps-box .ps-ico.has-stage { height: 34px; transform: scale(0.76); }
-    .ps-box .ps-title { font-size: 13.5px; }
-    .ps-box .ps-desc { font-size: 10px; -webkit-line-clamp: 1; }
+    .ps-box { padding: 4px 10px 5px 10px; gap: 2px; min-height: min(124px, calc(100% - 2px)); }
+    .ps-box .ps-ico.has-stage { height: 32px; transform: scale(0.74); margin: 0 auto !important; }
+    .ps-box.has-block .ps-ico.has-stage { height: 28px; transform: scale(0.66); }
+    .ps-box .ps-title { font-size: 13px; }
+    .ps-box .ps-delta, .ps-box .ps-block { font-size: 9px; padding: 1px 6px; }
+    .ps-box .ps-desc { font-size: 9.5px; -webkit-line-clamp: 2; line-height: 1.15; }
+    .ps-box .ps-actor { font-size: 9px; padding: 1.5px 7px; }
     #screenGame .game-card { min-height: 116px; }
     #screenGame .game-card .gc-ico { font-size: 18px; }
     #screenGame .game-card .gc-effect { font-size: 7.5px; }
@@ -3026,7 +3050,7 @@
       <span style="font-size:18px; flex-shrink:0;">🗳️</span>
       <div class="brand-title-wrap">
         <span class="brand-main">SANDIK SAVAŞLARI</span>
-        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.90</span></span>
+        <span class="brand-meta"><span class="brand-online-dot"></span><span style="color:#10b981;">ONLINE</span><span>v1.0.91</span></span>
       </div>
     </div>
   </div>
@@ -3063,7 +3087,7 @@
     <div class="modal-card">
       <div style="font-size:28px; line-height:1; margin-bottom:4px;">⚙️</div>
       <h3 style="margin:0 0 3px 0; color:#fde047; font-size:20px; font-weight:900;">Ayarlar</h3>
-      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.90</div>
+      <div style="font-size:11px; color:#93c5fd; font-weight:700;">Sandık Savaşları • v1.0.91</div>
       <div class="settings-list">
         <button type="button" class="settings-row" onclick="toggleLobbyMusic()">
           <span class="sr-lbl"><span>🎵</span><span>Lobi Müziği</span></span>
@@ -3192,7 +3216,7 @@
     <span class="hero-float-ico f3">🃏</span>
     <span class="hero-float-ico f4">📰</span>
     <div class="bc-hero">
-      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.90</div>
+      <div class="bc-badge"><span class="live-dot" style="background:#fff; box-shadow:none;"></span>CANLI • v1.0.91</div>
       <h1>SANDIK<br>SAVAŞLARI</h1>
       <div class="bc-slogan">Stratejini Kur, Rakiplerini Sandığa Göm!</div>
     </div>
@@ -3240,7 +3264,7 @@
   <!-- KURAL KİTAPÇIĞI (v1.0.12) -->
   <div class="screen" id="screenRulebook">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.90</span></h2>
+      <h2 style="margin:0; font-size:18px; color:var(--gold-light);">📖 Kurallar &amp; Kartlar <span style="font-size:11px; color:#10b981;">v1.0.91</span></h2>
       <button class="icon-btn" onclick="closeRulebook()">✕ Kapat</button>
     </div>
     <div class="rb-tabs">
@@ -3320,7 +3344,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.90</span>
+        <span class="gib-ver">v1.0.91</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -3366,7 +3390,7 @@
         <span style="font-size:15px;">🗳️</span>
         <span class="gib-title">SANDIK SAVAŞLARI</span>
         <span class="gib-online"><span class="brand-online-dot"></span>ONLINE</span>
-        <span class="gib-ver">v1.0.90</span>
+        <span class="gib-ver">v1.0.91</span>
       </div>
       <button type="button" class="gib-gear" onclick="openSettingsMenu()" title="Ayarlar">⚙️</button>
     </div>
@@ -3392,8 +3416,10 @@
         <div class="ps-box" id="csBox">
           <div class="cs-ico ps-ico" id="csIco">🃏</div>
           <div class="ps-title" id="csTitle">-</div>
-          <div class="ps-delta" id="csDelta" style="display:none"></div>
-          <div class="cs-block-banner ps-block" id="csBlock" style="display:none"></div>
+          <div class="ps-badges" id="csBadges">
+            <div class="ps-delta" id="csDelta" style="display:none"></div>
+            <div class="cs-block-banner ps-block" id="csBlock" style="display:none"></div>
+          </div>
           <div class="ps-desc" id="csDesc">-</div>
           <div class="ps-actor" id="csActor"></div>
         </div>
@@ -3952,7 +3978,7 @@ function playSfx(name, fallbackFn) {
   }
 }
 
-// ============ 1-E-1 KART SAHNE ANİMASYONU + 189 ÖZEL MP3 EŞLEŞTİRİCİ (v1.0.90) ============
+// ============ 1-E-1 KART SAHNE ANİMASYONU + 189 ÖZEL MP3 EŞLEŞTİRİCİ (v1.0.91) ============
 const CARD_SCENE_DB = {"cay":["st-pour-steam","🍵","🔥","♨️"],"metro":["st-rail-rush","🚇","💨","⚡"],"ikramiye":["st-cash-rain","💸","🪙","✨"],"telefon":["st-social-ping","📲","📶","🎉"],"asgari":["st-cash-rain","📈","💰","⬆️"],"uzay":["st-rocket-launch","🚀","🔥","🌟"],"yurt":["st-build-rise","🎓","🏢","🔑"],"esnaf":["st-build-rise","🏪","💳","✨"],"balkon":["st-arcade-pop","🏛️","🎤","👏"],"trafik":["st-road-drive","🚗","🛣️","💨"],"festival":["st-arcade-pop","🎸","🎵","🎶"],"tarim":["st-fire-gusher","🚜","🌾","🌻"],"miting":["st-steal-swipe","🚩","📢","👏"],"mulakat":["st-stamp-slam","📝","✅","🎉"],"dortgun":["st-beach-sway","🏖️","☀️","🍹"],"wifi":["st-social-ping","📶","🌳","⚡"],"tatil_koy":["st-beach-sway","☀️","🌴","🌊"],"enflasyon":["st-cash-rain","📉","🏷️","✅"],"kopru":["st-build-rise","🌉","🌊","🚗"],"ucak":["st-rocket-launch","✈️","🛫","☁️"],"halk_ekmek":["st-pour-steam","🥖","🌾","♨️"],"simit_cay":["st-pour-steam","🥯","🍵","♨️"],"toki":["st-build-rise","🏢","🏗️","🔑"],"taseron":["st-stamp-slam","🪪","✅","👏"],"eyt":["st-gold-sparkle","🧓","🎉","🏖️"],"dogalgaz_bulduk":["st-fire-gusher","🔥","🌊","✨"],"stadyum":["st-swim-wave","🏊","🌊","💦"],"kres":["st-cat-hop","🧸","🎈","💛"],"atama":["st-stamp-slam","📚","🏫","🔔"],"otoban":["st-rail-rush","🛣️","🚗","💨"],"pazartesi_iptal":["st-clock-ring","📅","❌","🎉"],"baklava":["st-road-drive","🚌","🚇","🎫"],"yaz_tatili":["st-beach-sway","🏖️","🔔","☀️"],"mangal_alani":["st-grill-sizzle","🍖","🔥","💨"],"kasko_indirim":["st-stamp-slam","🚘","🛡️","✅"],"uzaktan_is":["st-beach-sway","🛋️","💻","☕"],"ucuz_et":["st-grill-sizzle","🥩","🏷️","✨"],"metrobus":["st-road-drive","🚌","💺","✅"],"dron_kargo":["st-drone-drop","🚁","🥐","♨️"],"park_yeri":["st-build-rise","🅿️","🚗","✅"],"dugun_altin":["st-gold-sparkle","🪙","🎀","✨"],"komsu_gurultu":["st-build-rise","🏢","🧾","✅"],"cay_saati":["st-clock-ring","⏰","☕","🎉"],"kargo_geldi":["st-door-knock","📦","🚪","👊"],"bedava_lahmacun":["st-pour-steam","🍲","🥄","♨️"],"wifi_metro":["st-social-ping","📡","🛗","📶"],"berber_zam":["st-barber-snip","✂️","💈","✨"],"avm_klima":["st-breeze-flow","🌬️","❄️","❄️"],"sinav_iptal":["st-stamp-slam","📝","🅰️","🎓"],"kahvalti_paketi":["st-gold-sparkle","💍","💐","✨"],"klima_kumanda":["st-breeze-flow","🌡️","❄️","🤝"],"sokak_kedi":["st-cat-hop","🐱","🏠","🐾"],"elektrik_fatura":["st-fire-gusher","🔥","🌡️","🏠"],"tatil_koprusu":["st-clock-ring","🗓️","🏖️","🎉"],"dolmus_para":["st-road-drive","🚐","💳","✅"],"kantin_tost":["st-grill-sizzle","🥪","🥛","✨"],"gece_metro":["st-rail-rush","🌙","🚇","✨"],"eski_borc":["st-wipe-clean","🧽","🧾","🎓"],"halisaha":["st-soccer-goal","⚽","✨","🥅"],"komsuluk_yasa":["st-pour-steam","🥣","🥄","✨"],"kdv_indirim":["st-stamp-slam","⚡","🧾","⬇️"],"oyun_kodu":["st-arcade-pop","🎮","🕹️","⭐"],"kentsel_mujde":["st-build-rise","🏙️","🏗️","✨"],"emekli_kamp":["st-beach-sway","🏖️","🧓","☀️"],"ucretsiz_sinema":["st-arcade-pop","🍿","🎬","✨"],"gabar_petrol":["st-fire-gusher","🛢️","⛲","💰"],"metro_5g":["st-rail-rush","📶","🚇","⚡"],"taksit_affi":["st-wipe-clean","🧾","💳","✅"],"millet_bahcesi":["st-beach-sway","🌳","🐦","🍃"],"okul_kahvalti":["st-pour-steam","🏫","🥐","🥛"],"sondakika":["st-shield-clash","📺","🛑","⚡"],"tweet":["st-social-ping","🐦","📱","💥"],"mikrofon":["st-mic-glitch","🎙️","〰️","😱"],"anket":["st-steal-swipe","📊","🗳️","🔄"],"catlak":["st-shield-clash","⚡","💔","🏛️"],"sise":["st-spill-splash","🍾","💦","🪑"],"sizinti":["st-steal-swipe","🕵️","🃏","💨"],"rtuk":["st-mic-glitch","🚫","📺","🔇"],"otobus":["st-bus-breakdown","🚌","💨","🔧"],"pazarlik":["st-shield-clash","🤝","💼","✨"],"troll":["st-social-ping","🤖","👾","⚡"],"musahit":["st-shield-clash","📦","🛡️","↩️"],"uyku":["st-sleep-zzz","😴","💤","📺"],"yeni_parti":["st-arcade-pop","🆕","🃏","🎉"],"yagmur":["st-weather-fall","🌧️","💧","☔"],"kaset":["st-camera-flash","📼","✂️","⏪"],"corba":["st-pour-steam","🥣","🥄","♨️"],"gizli_anket":["st-steal-swipe","📁","🃏","🔍"],"imza":["st-stamp-slam","📜","✒️","🌙"],"diploma":["st-camera-flash","🎓","🔍","❓"],"istifa":["st-stamp-slam","✉️","💔","💥"],"drone":["st-drone-drop","🛸","📸","🪑"],"vergi":["st-steal-swipe","🧾","💸","📲"],"manset":["st-camera-flash","📰","💣","📸"],"secmen_kaydi":["st-spooky-slither","👻","🗳️","🌫️"],"transfer":["st-steal-swipe","🔄","💼","💸"],"ses_kis":["st-mic-glitch","🔇","🎤","❌"],"tutanak":["st-stamp-slam","✅","📋","✒️"],"ittifak_davet":["st-shield-clash","🪑","🤝","🍵"],"yorumcu":["st-arcade-pop","📺","👏","⭐"],"cay_dokuldu":["st-spill-splash","☕","💦","📄"],"yanlis_il":["st-bus-breakdown","🗺️","🎤","❓"],"fotomontaj":["st-camera-flash","🖼️","🔍","❌"],"kulaklik":["st-mic-glitch","📟","😶","🦗"],"whatsapp_sizmasi":["st-social-ping","💬","📲","👀"],"taksici":["st-road-drive","🚕","🎤","💢"],"kuyruk_krizi":["st-camera-flash","📸","🍞","📉"],"yeni_logo":["st-camera-flash","🎨","🖌️","✨"],"eski_video":["st-camera-flash","📼","📺","😱"],"anket_cicek":["st-mic-glitch","🎤","🗣️","⚡"],"ses_ekosu":["st-mic-glitch","💻","🔊","😳"],"otobus_kacti":["st-bus-breakdown","🧭","🚌","❓"],"mikrofon_dustu":["st-mic-glitch","🎤","⬇️","💥"],"yanlis_slayt":["st-camera-flash","📊","🏖️","😳"],"bot_takipci":["st-social-ping","🤖","📉","🚨"],"kapi_kilit":["st-door-knock","🔐","🚪","❌"],"stajyer_tweet":["st-social-ping","😅","📱","🚨"],"bozuk_klima":["st-breeze-flow","🥵","💦","🔥"],"cay_seker":["st-pour-steam","🍵","🥄","💢"],"sira_kavgasi":["st-shield-clash","🪑","💢","🪑"],"yazi_tura_gaf":["st-camera-flash","👅","🎙️","🤣"],"korsan_yayin":["st-mic-glitch","📺","📡","🚫"],"bos_sandik":["st-empty-crickets","🪑","🍃","🦗"],"tost_krizi":["st-grill-sizzle","🥪","💢","🃏"],"gizli_kayit":["st-steal-swipe","🛗","🎙️","👀"],"fiyat_etiket":["st-steal-swipe","🧾","🛒","📈"],"sahte_anket":["st-stamp-slam","📈","🥇","😏"],"uzak_komsu":["st-mic-glitch","🧓","📞","😱"],"logo_calinti":["st-camera-flash","©️","🖼️","🚨"],"surpriz_destek":["st-barber-snip","✂️","💈","👍"],"miting_elektrik":["st-weather-fall","🔌","⚡","🌑"],"reyting_coktu":["st-mic-glitch","📺","📉","💥"],"otel_faturasi":["st-steal-swipe","🧾","🏨","📸"],"gizli_fis":["st-steal-swipe","💼","🧾","👀"],"ysk_uyari":["st-mic-glitch","📢","⚠️","🚫"],"danisman_itiraf":["st-spooky-slither","🐍","🗣️","❗"],"sarki_telif":["st-shield-clash","🥁","🚫","©️"],"konfeti_patladi":["st-shield-clash","💨","🎉","🌫️"],"etiket_sovu":["st-steal-swipe","🏷️","📉","🃏"],"whatsapp_sizmasi_yeni":["st-social-ping","🤫","💬","🚫"],"dolar":["st-cash-rain","💵","📈","🚨"],"yasak":["st-shield-clash","🤐","🔒","🚫"],"tv":["st-mic-glitch","🎙️","📺","👏"],"elektrik":["st-weather-fall","🕯️","🌑","🃏"],"bayram":["st-beach-sway","🏝️","☀️","🌊"],"erken":["st-clock-ring","⏰","🗳️","⚡"],"sosyal":["st-social-ping","🌐","❌","📵"],"sahlandi":["st-rocket-launch","🚀","📈","💰"],"af":["st-beach-sway","🕊️","🌿","✨"],"deprem_tatbikat":["st-arcade-pop","🏟️","🚩","👏"],"benzin":["st-cash-rain","⛽","💸","⬆️"],"anket_sok":["st-steal-swipe","📈","😮","🚀"],"kulis_acik":["st-fire-gusher","🔥","🃏","🕵️"],"vaat_yagmuru":["st-weather-fall","🌧️","🎁","🃏"],"derbi":["st-soccer-goal","⚽","📺","🥅"],"kar_tatili":["st-weather-fall","❄️","⛄","🍵"],"yaz_saati":["st-clock-ring","🕰️","😴","🌙"],"influencer":["st-arcade-pop","🌟","📱","🔥"],"simit_zam":["st-pour-steam","🥯","🏷️","⬆️"],"kisa_secim":["st-stamp-slam","📊","💥","🃏"],"cay_zam":["st-pour-steam","🫖","💸","⬆️"],"dolu_yagdi":["st-weather-fall","🧊","🚗","💥"],"avrupa_mac":["st-soccer-goal","🇹🇷","⚽","🏆"],"yeni_meme":["st-arcade-pop","🕺","🪩","🎵"],"sıcak_hava":["st-breeze-flow","☀️","🛣️","🔥"],"youtube_yayin":["st-mic-glitch","▶️","🎙️","🔥"],"internet_yavas":["st-shield-clash","🐢","🔌","⏳"],"sepet_indirim":["st-cash-rain","🛒","🏷️","🎉"],"karar_gece":["st-beach-sway","🌅","📜","🃏"],"final_duello":["st-clock-ring","⏳","🚨","🤐"],"double_next":["st-gold-sparkle","✨","2️⃣","🎁"],"double_dmg":["st-fire-gusher","💥","2️⃣","🔥"],"shield":["st-shield-clash","🛡️","✨","🔒"],"reroll":["st-steal-swipe","🔄","🃏","💼"],"extra_move":["st-clock-ring","⚡","3️⃣","🃏"],"mirror":["st-shield-clash","🪞","↩️","✨"],"swap_hand":["st-steal-swipe","🎭","🔄","🃏"],"reroll_gundem":["st-mic-glitch","📺","⚡","🔄"],"hidden_score":["st-spooky-slither","🤫","🗳️","🌫️"],"magnet":["st-steal-swipe","🧲","🪙","⚡"],"uzay_fail":["st-rocket-fail","🚀","💨","💥"],"ucak_fail":["st-rocket-fail","✈️","💨","⚠️"],"gabar_petrol_fail":["st-bus-breakdown","🛢️","💨","❌"],"block_muhalefet":["st-shield-clash","📢","✂️","📉"],"ev_coalition":["st-shield-clash","🤝","🏛️","✨"],"ev_betrayal":["st-shield-clash","💔","⚡","🗡️"],"ev_mission":["st-gold-sparkle","🕵️","🎯","🏆"],"ev_pass":["st-steal-swipe","🃏","➕","✨"],"ev_timeout":["st-clock-ring","⏱️","🚨","⏭️"]};
 const CARD_TITLE_TO_ID = {"2X Vaat Çarpanı":"double_next","-2X Sabotaj Çarpanı":"double_dmg","Dokunulmazlık Kalkanı":"shield","Acil Kabine Değişikliği":"reroll","Ekstra Hamle Hakkı":"extra_move","Ayna Jokeri":"mirror","Takas Jokeri":"swap_hand","Canlı Yayın Baskını":"reroll_gundem","Gizli Sandık":"hidden_score","Oy Mıknatısı":"magnet","Bedava Doğalgaz & Çay":"cay","Her Mahalleye Metro":"metro","Çift Bayram İkramiyesi":"ikramiye","Vergisiz Telefon & Net":"telefon","Asgari Ücrete Ara Zam":"asgari","Çılgın Uzay & Kanal Projesi":"uzay","Öğrenciye Ücretsiz Yurt":"yurt","Esnafa Faizsiz Kredi":"esnaf","Balkon Konuşması Provası":"balkon","Trafiksiz Büyük Şehir":"trafik","Ücretsiz Kültür Festivali":"festival","Köye Dönüş & Tarım":"tarim","Mitingde Kalabalık Şov":"miting","Mülakatları Kaldırıyoruz":"mulakat","4 Gün Çalışma Haftası":"dortgun","Her Parka Bedava Wi-Fi":"wifi","Emekliye Tatil Köyü":"tatil_koy","Tek Haneli Enflasyon":"enflasyon","Boğaza 5. Köprü":"kopru","Yerli Uçak Pistte!":"ucak","Her Köşeye Halk Ekmek":"halk_ekmek","Ücretsiz Simit & Çay":"simit_cay","100 Bin Sosyal Konut":"toki","Herkese Kadro Müjdesi":"taseron","Sürpriz Erken Emeklilik":"eyt","Denizde Gaz Bulduk!":"dogalgaz_bulduk","Her İlçeye Kapalı Yüzme Havuzu":"stadyum","Ücretsiz Kreş & Ulaşım":"kres","100 Bin Öğretmen Ataması":"atama","Tünel & Otoban Açılışı":"otoban","Pazartesi Sendromuna Son":"pazartesi_iptal","Bayramda Ücretsiz Ulaşım":"baklava","Okula 5 Ay Yaz Tatili":"yaz_tatili","Her Balkona Mangal İzni":"mangal_alani","MTV & Kasko Affı":"kasko_indirim","Pijamayla Mesai Yasası":"uzaktan_is","Et Kuyruğuna Son Projesi":"ucuz_et","Metrobüs Koltuk Garantisi":"metrobus","Drone ile Sıcak Börek":"dron_kargo","Her Eve 2 Otopark":"park_yeri","Düğünde Devlet Çeyreği":"dugun_altin","Apartman Aidatına Tavan Fiyat":"komsu_gurultu","Öğle Arasını 2 Saat Yaptık":"cay_saati","Evde Yoktunuz Cezası":"kargo_geldi","Esnaf Lokantasında Yarı Fiyat":"bedava_lahmacun","Asansörde Çeken İnternet":"wifi_metro","Berber Tıraşı Sabit Fiyat":"berber_zam","Her Meydana Serinleme Tüneli":"avm_klima","Bütünlemeler Kolay Olsun":"sinav_iptal","Yeni Evliye Çeyiz Desteği":"kahvalti_paketi","Ofis Klima Barış Yasası":"klima_kumanda","Her Köşeye Kedi Evi":"sokak_kedi","Kışın Kombi Desteği":"elektrik_fatura","3 Günlük Hafta Sonu":"tatil_koprusu","Akıllı Dolmuş & Kart Sistemi":"dolmus_para","Kantinde Ucuz Tost & Ayran":"kantin_tost","7/24 Gece Metrosu":"gece_metro","KYK Faizine Silgi":"eski_borc","Her Mahalleye Halısaha":"halisaha","Ücretsiz Aşure Günü":"komsuluk_yasa","Faturada KDV İndirimi":"kdv_indirim","Gence Ücretsiz Oyun Kodu":"oyun_kodu","Kentsel Dönüşüm Müjdesi":"kentsel_mujde","Emekliye Yazlık Kampı":"emekli_kamp","Hafta Sonu Ücretsiz Sinema":"ucretsiz_sinema","Gabar'da Petrol Bulundu":"gabar_petrol","Metroda Tam Çeken 5G":"metro_5g","Kredi Kartı Taksit Affı":"taksit_affi","Her Mahallede Millet Bahçesi":"millet_bahcesi","Sabah Bedava Okul Kahvaltısı":"okul_kahvalti","Son Dakika Altyazısı!":"sondakika","Eski Tweetleri Çıktı!":"tweet","Mikrofon Açık Kaldı!":"mikrofon","Anket Operasyonu":"anket","İttifak Çatlağı":"catlak","Mecliste Su Şişesi!":"sise","Kulis Sızıntısı":"sizinti","RTÜK Yayın Yasağı":"rtuk","Seçim Otobüsü Arızalı":"otobus","Bakanlık Pazarlığı":"pazarlik","Troll Ordusu Saldırısı":"troll","Sandık Müşahidi İtirazı":"musahit","Canlı Yayında Uyudu":"uyku","Sürpriz Parti Kurdu!":"yeni_parti","Mitingde Yağmur":"yagmur","Montaj Tartışması":"kaset","Büyükşehir Çorba İkramı":"corba","Gizli Anket Raporu":"gizli_anket","Gece Yarısı Kararnamesi":"imza","Diploma Tartışması":"diploma","Sürpriz İstifa Mektubu":"istifa","Mitingde Drone Sayımı":"drone","Özel İletişim Vergisi":"vergi","Manşetten Gönderme":"manset","Hayalet Seçmen İddiası":"secmen_kaydi","Sürpriz Vekil Transferi":"transfer","Kürsüde Ses Kesildi":"ses_kis","Islak İmzalı Tutanak":"tutanak","Altılı Masa Daveti":"ittifak_davet","TV Yorumcusu Övdü":"yorumcu","Canlı Yayında Çay Döküldü":"cay_dokuldu","Yanlış İl Adını Söyledi":"yanlis_il","Kötü Photoshop Mitingi":"fotomontaj","Prompter Bozuldu!":"kulaklik","Grup Mesajı Yanlış Gitti":"whatsapp_sizmasi","Taksici Röportajda Gömdü":"taksici","Eski Kuyruk Fotoğrafı":"kuyruk_krizi","Logo Değiştirdik":"yeni_logo","2009 Röportajı Hortladı":"eski_video","Sokak Röportajı Şoku":"anket_cicek","Zoom’da Ses Açık Kaldı":"ses_ekosu","Miting Otobüsü Yanlış İl":"otobus_kacti","Kürsü Mikrofonu Düştü":"mikrofon_dustu","Yanlış Sunum Açıldı!":"yanlis_slayt","Sahte Takipçi İfşası":"bot_takipci","Balkon Kapısı Kilitlendi":"kapi_kilit","Stajyer Yanlış Hesap":"stajyer_tweet","Stüdyoda Klima Bozuldu":"bozuk_klima","Şekersiz Çay Krizi":"cay_seker","Protokol Koltuğu Krizi":"sira_kavgasi","Canlıda Dil Sürçmesi":"yazi_tura_gaf","Yayın Kesildi Reklama":"korsan_yayin","Mitingde 12 Kişi Vardı":"bos_sandik","Kuliste Tost Kavgası":"tost_krizi","Asansör Kaydı Sızdı":"gizli_kayit","Market Fişi Viral Oldu":"fiyat_etiket","Kendi Kendine Birinci":"sahte_anket","Akraba Açıklaması Şoku":"uzak_komsu","Slogan Çalıntı Çıktı":"logo_calinti","Ünlü Berber Destekledi":"surpriz_destek","Mitingde Elektrik Gitti!":"miting_elektrik","Canlı Yayında Reyting Çöktü":"reyting_coktu","Otel Faturası Sızdı!":"otel_faturasi","Gizli Kaset Değil, Fiş Çıktı":"gizli_fis","Yüksek Seçim Uyarısı!":"ysk_uyari","Eski Danışman İtirafı!":"danisman_itiraf","Seçim Şarkısı Telif Yedi":"sarki_telif","Konfeti Makinesi Patladı":"konfeti_patladi","Fiyat Etiketi Şovu Tutmadı":"etiket_sovu","İttifaktan Sızan WhatsApp Grubu":"whatsapp_sizmasi_yeni","Dolar Kuru Rekor Kırdı!":"dolar","Seçim Yasakları Başladı!":"yasak","Canlı TV Tartışma Programı!":"tv","Sandıkta Elektrikler Kesildi!":"elektrik","9 Günlük Bayram Tatili!":"bayram","Erken Seçim Kararı!":"erken","Sosyal Medya Çöktü!":"sosyal","Ekonomi Şahlandı (!)":"sahlandi","Büyük Af & Barış Paketi":"af","Geniş Katılımlı Miting!":"deprem_tatbikat","Akaryakıta Zam Geldi!":"benzin","Anketler Şaşırttı!":"anket_sok","Kulisler Kaynıyor!":"kulis_acik","Vaat Yağmuru!":"vaat_yagmuru","Derbi Akşamı!":"derbi","Ani Kar Tatili!":"kar_tatili","Saatler İleri Alınmadı":"yaz_saati","Ünlü Yorumcu Paylaştı":"influencer","Simite Zam Geldi!":"simit_zam","Anket Patlaması!":"kisa_secim","Çay Bardağına Zam!":"cay_zam","Arabaları Halıyla Örttük":"dolu_yagdi","Milli Maç Galibiyeti!":"avrupa_mac","Viral Dans Videosu!":"yeni_meme","Asfalt Eridi!":"sıcak_hava","3 Saatlik YouTube Yayını":"youtube_yayin","Kablo Koptu, Ağ Yavaş!":"internet_yavas","Büyük Zincir İndirimi!":"sepet_indirim","Sabah Karar Değişti":"karar_gece","Seçim Yasağına 2 Saat!":"final_duello"};
 
@@ -4650,7 +4676,7 @@ function showCardSplash(ev) {
   const el = document.getElementById('cardSplash');
   const box = document.getElementById('csBox');
   const cls = ev.kind === 'block' ? 'block' : ev.kind === 'kulis' ? 'kulis' : ev.kind === 'vaat' ? 'vaat' : 'gundem';
-  box.className = 'ps-box ' + cls;
+  box.className = 'ps-box ' + cls + (ev.blockText ? ' has-block' : '');
   const icoEl = document.getElementById('csIco');
   const fx = resolveCardFX(ev);
   icoEl.className = 'cs-ico ps-ico has-stage';
@@ -4659,18 +4685,23 @@ function showCardSplash(ev) {
   const dEl = document.getElementById('csDelta');
   if (ev.deltaText) { dEl.textContent = ev.deltaText; dEl.style.display = 'inline-block'; } else { dEl.style.display = 'none'; }
   const bEl = document.getElementById('csBlock');
-  if (ev.blockText) { bEl.textContent = ev.blockText; bEl.style.display = 'block'; } else { bEl.style.display = 'none'; }
+  if (ev.blockText) { bEl.textContent = ev.blockText; bEl.style.display = 'inline-block'; } else { bEl.style.display = 'none'; }
+  const badgesEl = document.getElementById('csBadges');
+  if (badgesEl) badgesEl.style.display = (ev.deltaText || ev.blockText) ? 'flex' : 'none';
   document.getElementById('csDesc').textContent = ev.desc || '';
   const actorEl = document.getElementById('csActor');
   if (ev.actorName && ev.targetName) {
+    actorEl.style.display = 'flex';
     actorEl.innerHTML = `
-      <span style="display:flex; align-items:center; gap:5px;"><span class="avatar-circle xs">${renderAvatarInner(ev.actorAvatar)}</span>${ev.actorName}</span>
+      <span style="display:flex; align-items:center; gap:5px; min-width:0; overflow:hidden; text-overflow:ellipsis;"><span class="avatar-circle xs">${renderAvatarInner(ev.actorAvatar)}</span>${ev.actorName}</span>
       <span class="cs-arrow">${ev.kind === 'block' ? '🛑' : '➔'}</span>
-      <span style="display:flex; align-items:center; gap:5px;"><span class="avatar-circle xs">${renderAvatarInner(ev.targetAvatar)}</span>${ev.targetName}</span>
+      <span style="display:flex; align-items:center; gap:5px; min-width:0; overflow:hidden; text-overflow:ellipsis;"><span class="avatar-circle xs">${renderAvatarInner(ev.targetAvatar)}</span>${ev.targetName}</span>
     `;
   } else if (ev.actorName) {
+    actorEl.style.display = 'flex';
     actorEl.innerHTML = `<span class="avatar-circle xs">${renderAvatarInner(ev.actorAvatar)}</span><span>${ev.actorName}</span>`;
   } else {
+    actorEl.style.display = 'none';
     actorEl.innerHTML = '';
   }
   el.classList.remove('show', 'is-block');
@@ -6009,19 +6040,7 @@ async function toggleFullscreen() {
   } catch (_) {}
   setTimeout(updateFullscreenBtnUI, 120);
 }
-// Açılışta anında dene; tarayıcı engellerse ilk dokunuşta tek sefer otomatik tam ekran yap!
-(function initAutoFullscreen() {
-  const isStandalone = window.matchMedia?.('(display-mode: standalone)')?.matches || navigator.standalone === true;
-  if (isStandalone) return;
-  requestFsSafe(true);
-  const onFirstGesture = () => {
-    if (_userExitedFs || isFullscreenActive()) return;
-    requestFsSafe(true);
-  };
-  document.addEventListener('pointerdown', onFirstGesture, { once: true, passive: true });
-  document.addEventListener('touchstart', onFirstGesture, { once: true, passive: true });
-  document.addEventListener('click', onFirstGesture, { once: true, passive: true });
-})();
+// Otomatik tam ekran devre dışı bırakıldı (v1.0.91); sadece manuel ⛶ veya Ayarlar butonuyla açılır.
 document.addEventListener('fullscreenchange', updateFullscreenBtnUI);
 document.addEventListener('webkitfullscreenchange', updateFullscreenBtnUI);
 
